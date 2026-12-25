@@ -44,7 +44,7 @@ export const questions: Question[] = [
     arabicText: "ٱلصِّرَٰطَ",
     englishGloss: "the path",
     options: [
-      { id: "opt-a", label: { en: "Heaviness: a full, thick sound with the back of the tongue raised", ar: "تسمين الحرف بحيث يمتلئ الفم بصداه مع رفع مؤخّر اللسان" } },
+      { id: "opt-a", label: { en: "Heaviness", ar: "تسمين الحرف" } },
       { id: "opt-b", label: { en: "Lightness", ar: "ترقيق وتنحيف" } },
       { id: "opt-c", label: { en: "Silence", ar: "السكون" } },
       { id: "opt-d", label: { en: "Pronunciation", ar: "النطق" } },
@@ -61,7 +61,7 @@ export const questions: Question[] = [
     arabicText: "بِسْمِ",
     englishGloss: "in the name of",
     options: [
-      { id: "opt-a", label: { en: "Lightness: a thin, soft sound", ar: "تنحيف الحرف فيخرج صوتا رقيقا" } },
+      { id: "opt-a", label: { en: "Lightness", ar: "تنحيف الحرف" } },
       { id: "opt-b", label: { en: "Heaviness", ar: "تسمين الحرف" } },
       { id: "opt-c", label: { en: "Echoing", ar: "الاضطراب" } },
       { id: "opt-d", label: { en: "Lengthening", ar: "الإطالة" } },
@@ -95,7 +95,7 @@ export const questions: Question[] = [
     arabicText: "قَالَ",
     englishGloss: "he said",
     options: [
-      { id: "opt-a", label: { en: "The letter BEFORE it: heavy preceding letter → heavy Alif; light → light", ar: "الحرف الذي قبلها: مفخّم قبلها → مفخّمة، ومرقّق → مرقّقة" } },
+      { id: "opt-a", label: { en: "The letter BEFORE it", ar: "الحرف الذي قبلها" } },
       { id: "opt-b", label: { en: "The letter AFTER it", ar: "الحرف الذي بعدها" } },
       { id: "opt-c", label: { en: "Position in the word", ar: "موضعها من الكلمة" } },
       { id: "opt-d", label: { en: "Always heavy", ar: "مفخّمة دائما" } },
@@ -163,7 +163,7 @@ export const questions: Question[] = [
     arabicText: "طِبَاقًا",
     englishGloss: "in layers",
     options: [
-      { id: "opt-a", label: { en: "Kasrah (e.g., طِبَاقًا)", ar: "الكسرة (كطِبَاقًا)" } },
+      { id: "opt-a", label: { en: "Kasrah", ar: "الكسرة" } },
       { id: "opt-b", label: { en: "Fathah with Alif", ar: "الفتحة مع ألف" } },
       { id: "opt-c", label: { en: "Dammah", ar: "الضمّة" } },
       { id: "opt-d", label: { en: "Sukoon", ar: "السكون" } },
@@ -250,7 +250,7 @@ export const questions: Question[] = [
     arabicText: "طِبَاقًا",
     englishGloss: "in layers",
     options: [
-      { id: "opt-a", label: { en: "Level 5: Kasrah (lightest heavy)", ar: "الخامسة: مكسور (أدنى التفخيم)" } },
+      { id: "opt-a", label: { en: "Level 5: Kasrah", ar: "الخامسة: مكسور" } },
       { id: "opt-b", label: { en: "Level 1: Fathah + Alif", ar: "الأولى: مفتوح بعده ألف" } },
       { id: "opt-c", label: { en: "Light: Taa is light here", ar: "مرقّقة: الطاء مرقّقة هنا" } },
       { id: "opt-d", label: { en: "Level 4: Sukoon", ar: "الرابعة: ساكن" } },
@@ -284,7 +284,7 @@ export const questions: Question[] = [
     arabicText: "بِسْمِ ٱللَّهِ",
     englishGloss: "in the name of Allah",
     options: [
-      { id: "opt-a", label: { en: "Light: preceded by Kasrah", ar: "مرقّقة: مسبوقة بكسرة" } },
+      { id: "opt-a", label: { en: "Light", ar: "مرقّقة" } },
       { id: "opt-b", label: { en: "Heavy", ar: "مفخّمة" } },
       { id: "opt-c", label: { en: "Variable", ar: "متغيّرة" } },
       { id: "opt-d", label: { en: "Silent", ar: "ساكنة" } },
@@ -301,7 +301,7 @@ export const questions: Question[] = [
     arabicText: "ٱلصَّـٰلِحَـٰتِ",
     englishGloss: "good deeds",
     options: [
-      { id: "opt-a", label: { en: "Heavy: Saad is heavy, so the Alif following it is heavy too", ar: "مفخّمة: الصاد مفخّمة، فالألف بعدها مفخّمة" } },
+      { id: "opt-a", label: { en: "Heavy", ar: "مفخّمة" } },
       { id: "opt-b", label: { en: "Light: all Alifs are light", ar: "مرقّقة: كلّ ألف مرقّقة" } },
       { id: "opt-c", label: { en: "Variable", ar: "متغيّرة" } },
       { id: "opt-d", label: { en: "Silent", ar: "ساكنة" } },
@@ -318,7 +318,7 @@ export const questions: Question[] = [
     arabicText: "مَـٰلِكِ",
     englishGloss: "Master",
     options: [
-      { id: "opt-a", label: { en: "Light: Meem is light, so the Alif is light", ar: "مرقّقة: الميم مرقّقة، فالألف مرقّقة" } },
+      { id: "opt-a", label: { en: "Light", ar: "مرقّقة" } },
       { id: "opt-b", label: { en: "Heavy", ar: "مفخّمة" } },
       { id: "opt-c", label: { en: "Variable", ar: "متغيّرة" } },
       { id: "opt-d", label: { en: "Silent", ar: "ساكنة" } },
@@ -388,7 +388,7 @@ export const questions: Question[] = [
     arabicText: "نَسْتَعِينُ",
     englishGloss: "we seek help",
     options: [
-      { id: "opt-a", label: { en: "A common mistake: they share the makhraj but ط is heavy and ت is light", ar: "خطأ شائع: يشتركان في المخرج لكنّ الطاء مفخّمة والتاء مرقّقة" } },
+      { id: "opt-a", label: { en: "A common mistake", ar: "خطأ شائع" } },
       { id: "opt-b", label: { en: "Correct: they sound similar so they should be pronounced the same", ar: "صواب: لتشابه صوتيهما" } },
       { id: "opt-c", label: { en: "Required at end of ayah", ar: "لازم في آخر الآية" } },
       { id: "opt-d", label: { en: "Required when stopping", ar: "لازم عند الوقف" } },
@@ -405,7 +405,7 @@ export const questions: Question[] = [
     arabicText: "بِسْمِ",
     englishGloss: "in the name of",
     options: [
-      { id: "opt-a", label: { en: "A common mistake: ص is heavy (full tafkheem); س is light", ar: "خطأ شائع: الصاد فيها التفخيم التامّ والسين مرقّقة" } },
+      { id: "opt-a", label: { en: "A common mistake", ar: "خطأ شائع" } },
       { id: "opt-b", label: { en: "Correct: both are whistling letters", ar: "صواب: كلاهما من حروف الصفير" } },
       { id: "opt-c", label: { en: "Acceptable in fast recitation", ar: "مقبول في التلاوة السريعة" } },
       { id: "opt-d", label: { en: "Required for clarity", ar: "لازم للوضوح" } },
@@ -422,7 +422,7 @@ export const questions: Question[] = [
     arabicText: "ٱلَّذِينَ",
     englishGloss: "those who",
     options: [
-      { id: "opt-a", label: { en: "A common mistake: ذ is light, ظ is heavy", ar: "خطأ شائع: الذال مرقّقة والظاء مفخّمة" } },
+      { id: "opt-a", label: { en: "A common mistake", ar: "خطأ شائع" } },
       { id: "opt-b", label: { en: "Acceptable since they look similar", ar: "مقبول لتشابه شكليهما" } },
       { id: "opt-c", label: { en: "Required when joined with Alif", ar: "لازم عند اقترانهما بألف" } },
       { id: "opt-d", label: { en: "Required when stopping", ar: "لازم عند الوقف" } },
@@ -439,7 +439,7 @@ export const questions: Question[] = [
     arabicText: "قُلِ ٱللَّهُمَّ",
     englishGloss: "Say: O Allah",
     options: [
-      { id: "opt-a", label: { en: "Light: preceded by Kasrah on the Laam of قُلِ", ar: "مرقّقة: مسبوقة بكسرة على اللام في قُلِ" } },
+      { id: "opt-a", label: { en: "Light", ar: "مرقّقة" } },
       { id: "opt-b", label: { en: "Heavy", ar: "مفخّمة" } },
       { id: "opt-c", label: { en: "Variable", ar: "متغيّرة" } },
       { id: "opt-d", label: { en: "Silent", ar: "ساكنة" } },
@@ -473,7 +473,7 @@ export const questions: Question[] = [
     arabicText: "بِسْمِ",
     englishGloss: "in the name of",
     options: [
-      { id: "opt-a", label: { en: "28: every Arabic letter is classified", ar: "٢٨: كلّ حرف عربي مصنّف" } },
+      { id: "opt-a", label: { en: "28", ar: "٢٨" } },
       { id: "opt-b", label: { en: "29", ar: "٢٩" } },
       { id: "opt-c", label: { en: "27", ar: "٢٧" } },
       { id: "opt-d", label: { en: "30", ar: "٣٠" } },
@@ -490,7 +490,7 @@ export const questions: Question[] = [
     arabicText: "ٱلرَّحْمَـٰنِ",
     englishGloss: "the Most Gracious",
     options: [
-      { id: "opt-a", label: { en: "In the Laam & Raa rules module (laam-raa)", ar: "في درس أحكام اللام والراء (laam-raa)" } },
+      { id: "opt-a", label: { en: "In the Laam & Raa rules module", ar: "في درس أحكام اللام والراء" } },
       { id: "opt-b", label: { en: "In the Madd module", ar: "في درس المدّ" } },
       { id: "opt-c", label: { en: "In the Qalqalah module", ar: "في درس القلقلة" } },
       { id: "opt-d", label: { en: "Nowhere: Raa has no detailed rules", ar: "في لا مكان: لا أحكام تفصيلية للراء" } },
@@ -525,7 +525,7 @@ export const questions: Question[] = [
     englishGloss: "in the name of Allah",
     options: [
       { id: "opt-a", label: { en: "The position of the word in the ayah", ar: "موضع الكلمة في الآية" } },
-      { id: "opt-b", label: { en: "The vowel BEFORE the Laam: heavy after Fathah or Dammah, light after Kasrah", ar: "الحركة قبل اللام: مفخّمة بعد فتح أو ضمّ، مرقّقة بعد كسر" } },
+      { id: "opt-b", label: { en: "The vowel BEFORE the Laam", ar: "الحركة قبل اللام" } },
       { id: "opt-c", label: { en: "Whether you stop or continue", ar: "الوقف أو الوصل" } },
       { id: "opt-d", label: { en: "The Laam of Allah is always heavy", ar: "لام الجلالة مفخّمة دائما" } },
     ],
