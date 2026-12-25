@@ -95,7 +95,7 @@ export const questions: Question[] = [
     arabicText: "هُمْ فِيهَا",
     englishGloss: "they in it",
     options: [
-      { id: "opt-a", label: { en: "No: clear pronunciation, no ghunnah", ar: "لا، نطق واضح بلا غنّة" } },
+      { id: "opt-a", label: { en: "No", ar: "لا" } },
       { id: "opt-b", label: { en: "Yes, 2 beats", ar: "نعم، حركتان" } },
       { id: "opt-c", label: { en: "Only with the letter Faa (ف)", ar: "فقط مع الفاء (ف)" } },
       { id: "opt-d", label: { en: "Only with the letter Waw (و)", ar: "فقط مع الواو (و)" } },
@@ -112,7 +112,7 @@ export const questions: Question[] = [
     arabicText: "أَنْعَمْتَ",
     englishGloss: "You have bestowed favor",
     options: [
-      { id: "opt-a", label: { en: "From شَفَة (lip): the Meem is a lip letter", ar: "من شَفة: لأنّ الميم حرف شفوي" } },
+      { id: "opt-a", label: { en: "From شَفَة (lip)", ar: "من شَفة" } },
       { id: "opt-b", label: { en: "From شَفاء (healing)", ar: "من شفاء" } },
       { id: "opt-c", label: { en: "After a famous reciter", ar: "نسبة إلى قارئ مشهور" } },
       { id: "opt-d", label: { en: "From شَافِع (witness)", ar: "من شافع" } },
@@ -129,7 +129,7 @@ export const questions: Question[] = [
     arabicText: "هُم بِهِۦ",
     englishGloss: "",
     options: [
-      { id: "opt-a", label: { en: "There is no Iqlab for Meem; the four-rule structure is specific to Noon/Tanween", ar: "لا إقلاب للميم؛ والأحكام الأربعة خاصّة بالنون والتنوين" } },
+      { id: "opt-a", label: { en: "There is no Iqlab for Meem", ar: "لا إقلاب للميم" } },
       { id: "opt-b", label: { en: "Iqlab is included within Idgham Shafawi", ar: "الإقلاب مندرج تحت الإدغام الشفوي" } },
       { id: "opt-c", label: { en: "Meem cannot have a sukoon", ar: "الميم لا تكون ساكنة" } },
       { id: "opt-d", label: { en: "There are actually 5 rules", ar: "بل خمسة أحكام" } },
@@ -148,7 +148,7 @@ export const questions: Question[] = [
     arabicText: "تَرْمِيهِم بِحِجَارَةٍ",
     englishGloss: "striking them with stones",
     options: [
-      { id: "opt-a", label: { en: "Ikhfaa Shafawi: Meem Sakinah followed by Baa (ب)", ar: "إخفاء شفوي: ميم ساكنة قبل الباء (ب)" } },
+      { id: "opt-a", label: { en: "Ikhfaa Shafawi", ar: "إخفاء شفوي" } },
       { id: "opt-b", label: { en: "Idgham Shafawi", ar: "إدغام شفوي" } },
       { id: "opt-c", label: { en: "Izhar Shafawi", ar: "إظهار شفوي" } },
       { id: "opt-d", label: { en: "Iqlab", ar: "إقلاب" } },
@@ -182,7 +182,7 @@ export const questions: Question[] = [
     arabicText: "لَهُم مَّا",
     englishGloss: "for them whatever",
     options: [
-      { id: "opt-a", label: { en: "Idgham Shafawi: Meem followed by Meem", ar: "إدغام شفوي: ميم تليها ميم" } },
+      { id: "opt-a", label: { en: "Idgham Shafawi", ar: "إدغام شفوي" } },
       { id: "opt-b", label: { en: "Ikhfaa Shafawi", ar: "إخفاء شفوي" } },
       { id: "opt-c", label: { en: "Izhar Shafawi", ar: "إظهار شفوي" } },
       { id: "opt-d", label: { en: "Iqlab", ar: "إقلاب" } },
@@ -199,7 +199,7 @@ export const questions: Question[] = [
     arabicText: "هُمْ فِيهَا",
     englishGloss: "they in it",
     options: [
-      { id: "opt-a", label: { en: "Izhar Shafawi: Meem followed by Faa (ف)", ar: "إظهار شفوي: ميم قبل الفاء (ف)" } },
+      { id: "opt-a", label: { en: "Izhar Shafawi", ar: "إظهار شفوي" } },
       { id: "opt-b", label: { en: "Ikhfaa Shafawi", ar: "إخفاء شفوي" } },
       { id: "opt-c", label: { en: "Idgham Shafawi", ar: "إدغام شفوي" } },
       { id: "opt-d", label: { en: "Iqlab", ar: "إقلاب" } },
@@ -216,7 +216,7 @@ export const questions: Question[] = [
     arabicText: "أَنْعَمْتَ",
     englishGloss: "You have bestowed favor",
     options: [
-      { id: "opt-a", label: { en: "Izhar Shafawi: Meem followed by Taa (ت) within one word", ar: "إظهار شفوي: ميم قبل التاء (ت) في كلمة واحدة" } },
+      { id: "opt-a", label: { en: "Izhar Shafawi", ar: "إظهار شفوي" } },
       { id: "opt-b", label: { en: "Ikhfaa Shafawi", ar: "إخفاء شفوي" } },
       { id: "opt-c", label: { en: "Idgham Shafawi", ar: "إدغام شفوي" } },
       { id: "opt-d", label: { en: "No rule applies here", ar: "لا حكم هنا" } },
@@ -250,7 +250,7 @@ export const questions: Question[] = [
     arabicText: "هُم بِهِۦ",
     englishGloss: "",
     options: [
-      { id: "opt-a", label: { en: "Because it involves the LIPS (Meem and Baa); 'Haqiqi' refers to Noon Sakinah's Ikhfaa", ar: "لأنه يتعلّق بالشفتين (الميم والباء)، أمّا الحقيقي فهو إخفاء النون الساكنة" } },
+      { id: "opt-a", label: { en: "Because it involves the LIPS", ar: "لأنه يتعلّق بالشفتين" } },
       { id: "opt-b", label: { en: "Because it is less authentic", ar: "لأنّه أدنى ثبوتا" } },
       { id: "opt-c", label: { en: "After the scholar Ash-Shafawi", ar: "نسبة إلى عالم اسمه الشفوي" } },
       { id: "opt-d", label: { en: "Because it only applies in the 30th juz", ar: "لأنّه يقع في جزء عمّ فقط" } },
@@ -284,7 +284,7 @@ export const questions: Question[] = [
     arabicText: "لَهُم مَّا",
     englishGloss: "for them whatever",
     options: [
-      { id: "opt-a", label: { en: "A shaddah (the merged Meem is doubled/emphasized)", ar: "شدّة (الميم المدغمة مشدّدة)" } },
+      { id: "opt-a", label: { en: "A shaddah", ar: "شدّة" } },
       { id: "opt-b", label: { en: "A sukoon", ar: "سكون" } },
       { id: "opt-c", label: { en: "A small Meem above the line", ar: "ميم صغيرة فوق السطر" } },
       { id: "opt-d", label: { en: "No additional mark", ar: "بلا علامة إضافية" } },
@@ -301,7 +301,7 @@ export const questions: Question[] = [
     arabicText: "هُمْ فِيهَا",
     englishGloss: "they in it",
     options: [
-      { id: "opt-a", label: { en: "A common mistake: only Baa triggers Ikhfaa for Meem Sakinah", ar: "خطأ شائع: لا يستوجب الإخفاء للميم إلا الباء" } },
+      { id: "opt-a", label: { en: "A common mistake", ar: "خطأ شائع" } },
       { id: "opt-b", label: { en: "Correct: Faa always triggers ghunnah", ar: "صواب: الفاء تستوجب الغنّة دائما" } },
       { id: "opt-c", label: { en: "Correct only at end of ayah", ar: "صواب عند نهاية الآية فقط" } },
       { id: "opt-d", label: { en: "Required by Hafs", ar: "واجب في رواية حفص" } },
@@ -354,7 +354,7 @@ export const questions: Question[] = [
     arabicText: "هُمْ فِيهَا",
     englishGloss: "they in it",
     options: [
-      { id: "opt-a", label: { en: "Absent: Izhar Shafawi has NO ghunnah; Idgham Shafawi has a 2-beat ghunnah", ar: "معدومة: الإظهار الشفوي لا غنّة فيه، والإدغام الشفوي فيه غنّة بمقدار حركتين" } },
+      { id: "opt-a", label: { en: "Absent", ar: "معدومة" } },
       { id: "opt-b", label: { en: "Stronger", ar: "أقوى" } },
       { id: "opt-c", label: { en: "Equal in beats but lighter in quality", ar: "بنفس المقدار لكنها أرقّ" } },
       { id: "opt-d", label: { en: "4 beats long", ar: "أربع حركات" } },
@@ -405,7 +405,7 @@ export const questions: Question[] = [
     arabicText: "لَهُم مَّا",
     englishGloss: "for them whatever",
     options: [
-      { id: "opt-a", label: { en: "A common mistake: they must become one emphasized Meem (with shaddah)", ar: "خطأ شائع: يجب أن تصبحا ميما واحدة مشدّدة" } },
+      { id: "opt-a", label: { en: "A common mistake", ar: "خطأ شائع" } },
       { id: "opt-b", label: { en: "Permitted in fast recitation", ar: "جائز في التلاوة السريعة" } },
       { id: "opt-c", label: { en: "Required for clarity", ar: "لازم للوضوح" } },
       { id: "opt-d", label: { en: "Acceptable when stopping", ar: "مقبول عند الوقف" } },
@@ -439,7 +439,7 @@ export const questions: Question[] = [
     arabicText: "هُم بِهِۦ",
     englishGloss: "",
     options: [
-      { id: "opt-a", label: { en: "All 28 Arabic letters (1 + 1 + 26)", ar: "جميع الحروف الثمانية والعشرين (١ + ١ + ٢٦)" } },
+      { id: "opt-a", label: { en: "All 28 Arabic letters", ar: "جميع الحروف الثمانية والعشرين" } },
       { id: "opt-b", label: { en: "Only the lip letters", ar: "الحروف الشفوية فقط" } },
       { id: "opt-c", label: { en: "Only the throat letters", ar: "حروف الحلق فقط" } },
       { id: "opt-d", label: { en: "26 letters", ar: "ستّة وعشرون حرفا" } },
