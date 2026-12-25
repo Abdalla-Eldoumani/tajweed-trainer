@@ -89,7 +89,7 @@ export function MurajaahDashboard() {
         {breakdown.map(({ key, label, count }) => (
           <div key={key}>
             <div className="mb-1 flex items-baseline justify-between gap-2">
-              <span className="text-micro font-medium uppercase tracking-wide text-text-muted">
+              <span className="text-micro font-medium text-text-muted">
                 {label}
               </span>
               <span className="text-sm font-semibold tabular-nums">{num(count)}</span>
