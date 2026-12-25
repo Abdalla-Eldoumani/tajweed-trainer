@@ -1,22 +1,11 @@
-// Pure advance decision and queue builders for the verse-playback engine. No
-// React, no next, no zustand, no DOM, same rule as player-position.ts, so the
-// store imports it AND a plain Node verify script
-// (scripts/verify-player-engine.mjs) exercises it directly via TS type-stripping.
-//
-// This module owns the state-machine arithmetic only. usePlayer.onEnded builds a
-// snapshot and applies the returned decision; PlayerHost schedules any
-// inter-verse gap timer. Keeping the math here makes the most fragile area of the
-// codebase (the onEnded precedence) deterministically testable in isolation.
+// What plays next, kept apart from the player so it can be tested without a browser.
 
 export interface QueueItem {
   surah: number;
   ayah: number;
 }
 
-// A contiguous verse range within ONE surah. Inclusive of both ends; normalizes
-// when from > to (swap) so the queue is never empty or reversed; a single verse
-// yields a one-item queue. The single-surah rule matches repeatRange's
-// index===ayah-1 assumption, so a range built here can be walked by ayah number.
+// Both ends included, and either may come first.
 export function buildRangeQueue(surah: number, from: number, to: number): QueueItem[] {
   const s = Math.max(1, Math.floor(surah));
   let lo = Math.max(1, Math.floor(from));
@@ -31,8 +20,7 @@ export function buildRangeQueue(surah: number, from: number, to: number): QueueI
   return q;
 }
 
-// Order-stable de-dup for a hand-picked, possibly non-contiguous set, so adding
-// the same verse twice never doubles it. First occurrence wins; order preserved.
+// The first time a verse appears is the one that stays.
 export function dedupeQueue(items: QueueItem[]): QueueItem[] {
   const seen = new Set<string>();
   const out: QueueItem[] = [];
@@ -45,7 +33,6 @@ export function dedupeQueue(items: QueueItem[]): QueueItem[] {
   return out;
 }
 
-// The snapshot the store hands the decision: exactly the fields onEnded inspects.
 export interface EndedSnapshot {
   repeatOne: number;
   repeatsDone: number;
@@ -59,9 +46,6 @@ export interface EndedSnapshot {
   sleepEndOfSurah: boolean;
 }
 
-// The discriminated decision the store applies in onEnded. The store maps each
-// kind onto the same field writes it does today (index/status/loadToken bump),
-// so existing paths stay byte-for-byte equivalent and only loopSelection is new.
 export type EndedDecision =
   | { kind: "repeat-one" }
   | { kind: "advance"; index: number }
@@ -69,26 +53,14 @@ export type EndedDecision =
   | { kind: "loop-selection"; index: number }
   | { kind: "stop"; status: "paused" | "idle" };
 
-// Decide what happens when the current item ends. Precedence, highest first:
-//   1. repeatOne   : loop the current ayah until repeatsDone+1 reaches the count.
-//   2. repeatRange : walk from..to by ayah, then loop the range `count` times
-//                    (the existing ayah-based loop; assumes index===ayah-1).
-//   3. loopSelection : NEW whole-queue loop: step to index+1, and at the last
-//                    index wrap back to 0. Works for ANY queue (contiguous or a
-//                    hand-picked set); independent of repeatRange and never
-//                    overloads it.
-//   4. continuous  : auto-advance to index+1 unless the end-of-surah sleep flag
-//                    is set.
-//   5. stop        : single returns to "paused", continuous to "idle".
+// The first of these that applies wins.
 export function nextAfterEnded(s: EndedSnapshot): EndedDecision {
-  // 1. Loop the current ayah a set number of times before moving on.
+  // One verse, again and again.
   if (s.repeatOne > 0 && s.repeatsDone + 1 < s.repeatOne) {
     return { kind: "repeat-one" };
   }
 
-  // 2. Loop a verse range [from,to] `count` times, then stop. Mirrors the
-  //    current onEnded exactly: step forward while inside the range, else loop
-  //    back to the range start until the loop count is exhausted.
+  // Part of a surah, `count` times. The queue is the whole surah, so ayah n sits at index n - 1.
   if (s.repeatRange) {
     const { from, to, count } = s.repeatRange;
     if (s.currentAyah < to && s.index < s.queueLength - 1) {
@@ -100,8 +72,7 @@ export function nextAfterEnded(s: EndedSnapshot): EndedDecision {
     return { kind: "stop", status: "idle" };
   }
 
-  // 3. Whole-selection loop: advance through the queue and wrap to 0 at the end.
-  //    Distinct from repeatRange; applies to any queue length.
+  // The whole queue, round and round.
   if (s.loopSelection && s.queueLength > 0) {
     if (s.index < s.queueLength - 1) {
       return { kind: "advance", index: s.index + 1 };
@@ -109,24 +80,15 @@ export function nextAfterEnded(s: EndedSnapshot): EndedDecision {
     return { kind: "loop-selection", index: 0 };
   }
 
-  // 4. Continuous mode auto-advances unless the sleep timer stops at surah end.
+  // On to the next verse, unless the player was asked to stop at the end.
   if (s.mode === "continuous" && s.index < s.queueLength - 1 && !s.sleepEndOfSurah) {
     return { kind: "advance", index: s.index + 1 };
   }
 
-  // 5. End of queue: single returns to paused, continuous goes idle.
   return { kind: "stop", status: s.mode === "single" ? "paused" : "idle" };
 }
 
-// True when the item that just ended was the LAST play of a repeat-one loop: the
-// decision is a terminal stop AND a repeat-one count was armed (setRepeatOne
-// clears repeatRange, and a still-looping repeat-one returns "repeat-one" not
-// "stop", so stop + repeatOne>0 uniquely means the loop finished its final play).
-// The store increments a completion counter on this so a purely-listened rep
-// counter (TikrarDrill) counts the terminal listen too: repeatsDone counts only
-// loop-BACKS (0..N-1), so the last listen ends by stopping and leaves no
-// repeatsDone delta of its own. Pure, so the store and player-engine.test.ts read
-// the same rule.
+// The last listen of a repeat loop stops instead of looping back, so nothing else counts it.
 export function repeatOneJustCompleted(s: EndedSnapshot, d: EndedDecision): boolean {
   return d.kind === "stop" && s.repeatOne > 0;
 }
