@@ -2,12 +2,6 @@ import { describe, it, expect } from "vitest";
 import { getMissedByModule } from "@/lib/weak-rules";
 import type { ReviewState, TajweedProgress } from "@/lib/types";
 
-// Migrated from scripts/verify-weak-rules.mjs. These call the REAL
-// getMissedByModule so a regression in the miss attribution or the ranking math
-// fails the suite; no arithmetic is re-derived here. The question-to-module map
-// and module-id order are passed as arguments (the function takes them so it
-// stays content/storage free).
-
 const today = "2026-06-21";
 
 // getMissedByModule reads only `reviews`; the rest of the TajweedProgress shape
