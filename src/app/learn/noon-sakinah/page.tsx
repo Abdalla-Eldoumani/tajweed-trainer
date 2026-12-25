@@ -9,7 +9,7 @@ import { LessonProgress } from "@/components/learn/LessonProgress";
 import { useProgress } from "@/hooks/useProgress";
 import { useTranslation } from "@/lib/i18n";
 import { toArabicIndic } from "@/lib/utils";
-import { getColorForClass } from "@/lib/tajweed-colors";
+import { ruleColor } from "@/lib/tajweed-colors";
 import noonData from "@/data/content/noon-sakinah-tanween.json";
 
 const SECTIONS = [
@@ -17,22 +17,15 @@ const SECTIONS = [
   ...noonData.rules.flatMap((r) => [r.id, ...((r.subtypes ?? []).map((st) => st.id))]),
 ];
 
-// Rule-indicator colors from the single tajweed source (tajweed-colors.ts),
-// keyed by the API class each rule maps to. Izhar is not emitted by the API
-// (default ink in the mushaf), so like laam-qamariyyah it keeps a distinct
-// teaching color, kept different from idgham's sourced green so the two rules
-// never read alike.
-const IZHAR_COLOR = "#1B5E20";
-const tajHex = (cssClass: string) => getColorForClass(cssClass)?.hex ?? "#1B5E20";
+// Izhar letters aren't coloured in the text, so its green is only used here.
 const RULE_COLORS: Record<string, string> = {
-  "izhar-halqi": IZHAR_COLOR,
-  "idgham": tajHex("idgham_ghunnah"),
-  "iqlab": tajHex("iqlab"),
-  "ikhfaa": tajHex("ikhafa"),
+  "izhar-halqi": "#1B5E20",
+  "idgham": ruleColor("idgham_ghunnah"),
+  "iqlab": ruleColor("iqlab"),
+  "ikhfaa": ruleColor("ikhafa"),
 };
 
-// The rule colour marks the row; the name stays in body ink because no single
-// hex reads at 4.5:1 as 13px text on all five theme grounds.
+// The name stays in ink, because most rule colours are too light to read.
 function RuleName({ color, children }: { color: string; children: string }) {
   return (
     <td className="py-2 pe-4 font-medium">
@@ -62,7 +55,7 @@ export default function NoonSakinahPage() {
 
       <div className="space-y-4">
         {noonData.rules.map((rule) => {
-          const color = RULE_COLORS[rule.id] ?? "#1B5E20";
+          const color = RULE_COLORS[rule.id];
           const allExamples = rule.examples
             ? rule.examples
             : (rule.subtypes ?? []).flatMap((st) => st.examples ?? []);
@@ -116,7 +109,7 @@ export default function NoonSakinahPage() {
                 <tr className="border-b border-gold-light/30 dark:border-gold-dark/20">
                   <th className="text-start py-2 pe-4 font-semibold">{t("module.rule")}</th>
                   <th className="text-start py-2 pe-4 font-semibold">{t("module.letters")}</th>
-                  <th className="text-end py-2 font-semibold">{t("module.count")}</th>
+                  <th className="text-end py-2 font-semibold whitespace-nowrap">{t("module.count")}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gold-light/20 dark:divide-gold-dark/10">
@@ -131,7 +124,7 @@ export default function NoonSakinahPage() {
                   <td className="py-2 text-end">{num(4)}</td>
                 </tr>
                 <tr>
-                  <RuleName color={tajHex("idgham_wo_ghunnah")}>{isAr ? "الإدغام بلا غنّة" : "Idgham (no ghunnah)"}</RuleName>
+                  <RuleName color={ruleColor("idgham_wo_ghunnah")}>{isAr ? "الإدغام بلا غنّة" : "Idgham (no ghunnah)"}</RuleName>
                   <td className="py-2 pe-4"><ArabicText text={noonData.summary_table.idgham_without_ghunnah_letters} size="sm" /></td>
                   <td className="py-2 text-end">{num(2)}</td>
                 </tr>
