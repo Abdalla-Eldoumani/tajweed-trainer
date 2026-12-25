@@ -8,11 +8,8 @@ import { LessonNavigation } from "@/components/learn/LessonNavigation";
 import { LessonProgress } from "@/components/learn/LessonProgress";
 import { useProgress } from "@/hooks/useProgress";
 import { useTranslation } from "@/lib/i18n";
-import { getColorForClass } from "@/lib/tajweed-colors";
+import { ruleColor } from "@/lib/tajweed-colors";
 import qalqalahData from "@/data/content/qalqalah.json";
-
-// The rule-indicator color comes from the single tajweed source (tajweed-colors.ts).
-const QALQALAH_COLOR = getColorForClass("qalaqah")?.hex ?? "#009EE6";
 
 const SECTIONS = [
   "qalqalah-letters",
@@ -66,7 +63,7 @@ export default function QalqalahPage() {
               description={level.description}
               descriptionAr={level.description_ar}
               examples={level.examples}
-              color={QALQALAH_COLOR}
+              color={ruleColor("qalaqah")}
               defaultExpanded
             />
           </div>
