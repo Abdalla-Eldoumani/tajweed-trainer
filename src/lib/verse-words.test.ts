@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import snapshots from "@/data/verse-snapshots.json";
-import { locateWords, splitWords } from "@/lib/verse-words";
+import { locateWords, splitWords, verseMarkup } from "@/lib/verse-words";
 
 // Dictionary words, none of them from a verse.
 const HE_WROTE = "\u0643\u064e\u062a\u064e\u0628\u064e";
@@ -49,5 +49,25 @@ describe("splitWords", () => {
       const joined = splitWords(tajweedHtml).map((w) => text(w.html)).join(" ");
       expect(joined, verse).toBe(text(tajweedHtml).trim());
     }
+  });
+});
+
+describe("verseMarkup", () => {
+  const VERSE = 'alpha <tajweed class="ikhafa">beta g</tajweed>amma <span class="end">1</span>';
+
+  it("keeps the verse number with the last word", () => {
+    expect(verseMarkup(VERSE)).toContain('amma <span class="end">1</span></span>');
+  });
+
+  it("marks one word", () => {
+    expect(verseMarkup(VERSE, { first: 1, last: 1 })).toContain(
+      '<mark><tajweed class="ikhafa">beta</tajweed></mark>',
+    );
+  });
+
+  it("marks words that run up to the verse number", () => {
+    document.body.innerHTML = verseMarkup(VERSE, { first: 1, last: 2 });
+    expect(document.querySelector("mark")?.textContent).toBe("beta gamma");
+    expect(document.querySelector(".verse-tail")?.textContent).toBe("beta gamma 1");
   });
 });
