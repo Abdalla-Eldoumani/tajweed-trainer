@@ -1,16 +1,18 @@
 "use client";
 
+import Link from "next/link";
 import {
+  getColorForClass,
   getColorsByGroup,
   TAJWEED_GROUP_ORDER,
   type TajweedColor,
   type TajweedGroup,
 } from "@/lib/tajweed-colors";
+import { getLessonLinkForClass } from "@/lib/tajweed-rule-links";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { useTranslation } from "@/lib/i18n";
 
-// Groups shown in the legend, in order. tafkheem is omitted: the API does not
-// emit it, so it never appears as a colored letter in a verse.
+// No tafkheem: the API never marks it, so no letter has that colour.
 const GROUP_LABEL: Partial<Record<TajweedGroup, string>> = {
   "ghunnah-idgham": "legend.group.ghunnahIdgham",
   madd: "legend.group.madd",
@@ -19,58 +21,70 @@ const GROUP_LABEL: Partial<Record<TajweedGroup, string>> = {
   "silent-laam": "legend.group.silentLaam",
 };
 
-// One cell per distinct color within a group (first rule of each color wins),
-// matching the verses: rules that share a color are a single entry.
-function dedupeByColor(colors: TajweedColor[]): TajweedColor[] {
-  const seen = new Set<string>();
-  return colors.filter((c) => {
-    if (seen.has(c.hex)) return false;
-    seen.add(c.hex);
-    return true;
-  });
+// Two of the API's names for obligatory madd are the same rule in the same colour.
+function withoutRepeats(colors: TajweedColor[]): TajweedColor[] {
+  return colors.filter((c, i) => colors.findIndex((other) => other.hex === c.hex && other.nameAr === c.nameAr) === i);
 }
 
-// One legend entry: the rule's Arabic name set in its own color, read through
-// the --tajweed-${cssClass} variable (theme-aware, never a hard-coded hex) so
-// the legend cannot disagree with the same rule in a verse. The specimen sits on
-// a bg-subtle chip with a gold hairline; without it the pale grays and light
-// blues wash out on vellum. The English name sits beside it only in the English
-// interface; the Arabic interface already shows the rule's name in the chip.
-function LegendEntry({ color, showEnglish }: { color: TajweedColor; showEnglish: boolean }) {
-  return (
-    <li className="flex items-center gap-2 min-w-0">
+// The name is in ink beside the colour, because most rule colours are too light to read.
+function LegendEntry({ color }: { color: TajweedColor }) {
+  const { isAr } = useTranslation();
+  const lesson = getLessonLinkForClass(color.cssClass);
+  const name = (
+    <>
       <span
-        className="shrink-0 rounded-md border bg-bg-subtle px-2 py-0.5 font-arabic text-base leading-normal whitespace-nowrap dark:bg-bg-subtle-dark"
-        style={{ borderColor: "var(--gold-hairline)", color: `var(--tajweed-${color.cssClass})` }}
-        dir="rtl"
-        lang="ar"
-      >
+        className="size-3.5 shrink-0 self-center rounded-full"
+        style={{ backgroundColor: `var(--tajweed-${color.cssClass})` }}
+        aria-hidden="true"
+      />
+      {!isAr && <span>{color.nameEn}</span>}
+      <span className={isAr ? "" : "font-arabic text-text-muted"} dir="rtl" lang="ar">
         {color.nameAr}
       </span>
-      {showEnglish && <span className="text-small truncate">{color.nameEn}</span>}
-    </li>
+    </>
+  );
+  const className = "inline-flex items-baseline gap-2 py-1.5 text-small";
+  return lesson ? (
+    <Link href={lesson} className={`${className} hover:underline underline-offset-4`}>
+      {name}
+    </Link>
+  ) : (
+    <span className={className}>{name}</span>
+  );
+}
+
+/** The rules behind the colours in one verse. */
+export function RulesInVerse({ tajweedHtml }: { tajweedHtml: string }) {
+  const classes = new Set(Array.from(tajweedHtml.matchAll(/<tajweed class="?(\w+)/g), (m) => m[1]));
+  const colors = [...classes].map(getColorForClass).filter((c) => c !== undefined);
+  return (
+    <ul className="flex flex-wrap gap-x-6">
+      {colors.map((c) => (
+        <li key={c.cssClass}>
+          <LegendEntry color={c} />
+        </li>
+      ))}
+    </ul>
   );
 }
 
 export function ColorLegend() {
-  const { t, isAr } = useTranslation();
+  const { t } = useTranslation();
   const byGroup = getColorsByGroup();
   const groups = TAJWEED_GROUP_ORDER.filter((g) => GROUP_LABEL[g] && byGroup[g].length > 0);
 
   return (
     <section aria-label={t("common.colorLegend")}>
-      <SectionHeading as="h2" rule className="mb-4">
-        {t("common.colorLegend")}
-      </SectionHeading>
-      <div className="space-y-5">
+      <SectionHeading className="mb-4">{t("common.colorLegend")}</SectionHeading>
+      <div className="space-y-4">
         {groups.map((group) => (
           <section key={group} aria-label={t(GROUP_LABEL[group]!)}>
-            <h3 className="text-micro font-medium uppercase tracking-[0.08em] text-text-muted mb-2">
-              {t(GROUP_LABEL[group]!)}
-            </h3>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-2" role="list">
-              {dedupeByColor(byGroup[group]).map((c) => (
-                <LegendEntry key={c.cssClass} color={c} showEnglish={!isAr} />
+            <h3 className="text-small font-bold">{t(GROUP_LABEL[group]!)}</h3>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6">
+              {withoutRepeats(byGroup[group]).map((c) => (
+                <li key={c.cssClass}>
+                  <LegendEntry color={c} />
+                </li>
               ))}
             </ul>
           </section>
