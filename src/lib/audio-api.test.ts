@@ -1,11 +1,30 @@
 import { describe, it, expect } from "vitest";
-import { activeWordIndex, type WordSegment } from "@/lib/audio-api";
+import { activeWordIndex, fetchAudioUrl, type WordSegment } from "@/lib/audio-api";
+import { BAD_FILES, EVERYAYAH_FOLDER } from "@/lib/reciters";
 
-// Migrated from scripts/verify-word-segments.mjs. The .mjs re-implemented
-// activeWordIndex locally because bare Node could not load audio-api.ts; under
-// Vitest we import the REAL export so a regression in the word lookup fails the
-// suite. Only the pure lookup is tested here: the network half
-// (fetchSegments/fetchAudioUrl) is covered by the e2e specs, not here.
+describe("recordings that hold the wrong thing", () => {
+  const reciterOf = (folder: string) => Object.keys(EVERYAYAH_FOLDER).find((id) => EVERYAYAH_FOLDER[id] === folder);
+  const verses = BAD_FILES.flatMap(([folder, surah, first, last]) =>
+    Array.from({ length: last - first + 1 }, (_, i) => ({ folder, surah, ayah: first + i })),
+  );
+
+  it("never gives a listed verse an address", async () => {
+    expect(verses).toContainEqual({ folder: "Khalefa_Al_Tunaiji_64kbps", surah: 14, ayah: 50 });
+    for (const { folder, surah, ayah } of verses) {
+      const reciter = reciterOf(folder);
+      expect(reciter, folder).toBeDefined();
+      expect(await fetchAudioUrl(surah, ayah, reciter), `${folder} ${surah}:${ayah}`).toBeNull();
+    }
+  });
+
+  it("still plays the verses around them", async () => {
+    expect(await fetchAudioUrl(14, 51, "ea-khalifa-al-tunaiji")).toBe(
+      "https://everyayah.com/data/Khalefa_Al_Tunaiji_64kbps/014051.mp3",
+    );
+    expect(await fetchAudioUrl(50, 11, "ea-ahmed-al-ajmi")).toMatch(/050011\.mp3$/);
+    expect(await fetchAudioUrl(14, 1, "ea-ghamdi")).toMatch(/014001\.mp3$/);
+  });
+});
 
 // Real captured segments: verse 1:2, reciter 12 (Al-Husary, the default), four
 // words, confirmed live on 2026-06-13. Each tuple is
