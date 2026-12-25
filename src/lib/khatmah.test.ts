@@ -2,12 +2,6 @@ import { describe, it, expect } from "vitest";
 import { computeKhatmahPace, targetDateForDuration } from "@/lib/khatmah";
 import type { KhatmahPlan } from "@/lib/types";
 
-// Migrated from scripts/verify-khatmah.mjs. These call the REAL exported
-// computeKhatmahPace / targetDateForDuration so a regression in the pace math
-// fails the suite; the arithmetic is never re-derived here (the whole point of
-// the migration). `today` is passed in explicitly, exactly as the source does,
-// so the derivation stays deterministic.
-
 const plan = (over: Partial<KhatmahPlan> = {}): KhatmahPlan => ({
   startDate: "2026-06-01",
   targetDate: "2026-06-30",
