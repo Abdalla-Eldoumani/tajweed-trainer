@@ -10,7 +10,7 @@ export const questions: Question[] = [
     arabicText: "إِنَّ",
     englishGloss: "indeed",
     options: [
-      { id: "opt-a", label: { en: "The nasal cavity (khayshoom)", ar: "الخيشوم (التجويف الأنفي)" } },
+      { id: "opt-a", label: { en: "The nasal cavity", ar: "الخيشوم (التجويف الأنفي)" } },
       { id: "opt-b", label: { en: "The throat", ar: "الحلق" } },
       { id: "opt-c", label: { en: "The lips", ar: "الشفتان" } },
       { id: "opt-d", label: { en: "The middle of the tongue", ar: "وسط اللسان" } },
@@ -44,7 +44,7 @@ export const questions: Question[] = [
     arabicText: "إِنَّ",
     englishGloss: "indeed",
     options: [
-      { id: "opt-a", label: { en: "2 beats (harakaat)", ar: "حركتان" } },
+      { id: "opt-a", label: { en: "2 beats", ar: "حركتان" } },
       { id: "opt-b", label: { en: "1 beat", ar: "حركة واحدة" } },
       { id: "opt-c", label: { en: "4 beats", ar: "أربع حركات" } },
       { id: "opt-d", label: { en: "6 beats", ar: "ستّ حركات" } },
@@ -163,7 +163,7 @@ export const questions: Question[] = [
     arabicText: "أُمَّةً",
     englishGloss: "a nation",
     options: [
-      { id: "opt-a", label: { en: "2 (Noon Mushaddadah and Meem Mushaddadah)", ar: "اثنان: النون المشدّدة والميم المشدّدة" } },
+      { id: "opt-a", label: { en: "2", ar: "اثنان" } },
       { id: "opt-b", label: { en: "3", ar: "ثلاثة" } },
       { id: "opt-c", label: { en: "4", ar: "أربعة" } },
       { id: "opt-d", label: { en: "5", ar: "خمسة" } },
@@ -199,7 +199,7 @@ export const questions: Question[] = [
     arabicText: "ٱلنَّاسِ",
     englishGloss: "the people",
     options: [
-      { id: "opt-a", label: { en: "Shaddah on the Noon (نّ)", ar: "شدّة على النون (نّ)" } },
+      { id: "opt-a", label: { en: "Shaddah on the Noon", ar: "شدّة على النون" } },
       { id: "opt-b", label: { en: "Sukoon on the Laam", ar: "سكون على اللام" } },
       { id: "opt-c", label: { en: "Kasrah on the Seen", ar: "كسرة على السين" } },
       { id: "opt-d", label: { en: "The Alif madd letter", ar: "حرف المدّ الألف" } },
@@ -216,7 +216,7 @@ export const questions: Question[] = [
     arabicText: "أُمَّةً",
     englishGloss: "a nation",
     options: [
-      { id: "opt-a", label: { en: "Shaddah on the Meem (مّ)", ar: "شدّة على الميم (مّ)" } },
+      { id: "opt-a", label: { en: "Shaddah on the Meem", ar: "شدّة على الميم" } },
       { id: "opt-b", label: { en: "Tanween at the end", ar: "التنوين في آخرها" } },
       { id: "opt-c", label: { en: "The damma on the Hamzah", ar: "الضمّة على الهمزة" } },
       { id: "opt-d", label: { en: "The Taa Marbuta", ar: "التاء المربوطة" } },
@@ -233,7 +233,7 @@ export const questions: Question[] = [
     arabicText: "ثُمَّ",
     englishGloss: "then",
     options: [
-      { id: "opt-a", label: { en: "Shaddah on the Meem (مّ)", ar: "شدّة على الميم (مّ)" } },
+      { id: "opt-a", label: { en: "Shaddah on the Meem", ar: "شدّة على الميم" } },
       { id: "opt-b", label: { en: "Sukoon on the Thaa", ar: "سكون على الثاء" } },
       { id: "opt-c", label: { en: "The damma on the Thaa", ar: "الضمّة على الثاء" } },
       { id: "opt-d", label: { en: "The fathah on the Meem", ar: "الفتحة على الميم" } },
@@ -284,7 +284,7 @@ export const questions: Question[] = [
     arabicText: "ٱلنَّاسِ",
     englishGloss: "the people",
     options: [
-      { id: "opt-a", label: { en: "Anywhere: beginning, middle, or end", ar: "في أيّ موضع: البداية أو الوسط أو الآخر" } },
+      { id: "opt-a", label: { en: "Anywhere", ar: "في أيّ موضع" } },
       { id: "opt-b", label: { en: "Only at the end", ar: "في آخر الكلمة فقط" } },
       { id: "opt-c", label: { en: "Only in the middle", ar: "في وسط الكلمة فقط" } },
       { id: "opt-d", label: { en: "Only at the start", ar: "في بداية الكلمة فقط" } },
@@ -335,7 +335,7 @@ export const questions: Question[] = [
     arabicText: "ٱلنَّاسِ",
     englishGloss: "the people",
     options: [
-      { id: "opt-a", label: { en: "Yes, Noon Mushaddadah always carries ghunnah, stopping or continuing", ar: "نعم، النون المشدّدة فيها غنّة دائما في الوقف والوصل" } },
+      { id: "opt-a", label: { en: "Yes", ar: "نعم" } },
       { id: "opt-b", label: { en: "No, ghunnah disappears when stopping", ar: "لا، تختفي الغنّة عند الوقف" } },
       { id: "opt-c", label: { en: "Only on Saktah", ar: "في السكتة فقط" } },
       { id: "opt-d", label: { en: "Only when continuing to the next ayah", ar: "عند الوصل بالآية التالية فقط" } },
@@ -369,7 +369,7 @@ export const questions: Question[] = [
     arabicText: "ٱلنَّاسِ",
     englishGloss: "the people",
     options: [
-      { id: "opt-a", label: { en: "The nasal cavity (khayshoom), the same for Noon and Meem ghunnah", ar: "الخيشوم: وهو واحد لغنّة النون وغنّة الميم" } },
+      { id: "opt-a", label: { en: "The nasal cavity", ar: "الخيشوم" } },
       { id: "opt-b", label: { en: "The two lips (شفتان)", ar: "الشفتان" } },
       { id: "opt-c", label: { en: "The throat", ar: "الحلق" } },
       { id: "opt-d", label: { en: "The middle of the tongue", ar: "وسط اللسان" } },
@@ -388,7 +388,7 @@ export const questions: Question[] = [
     arabicText: "إِنَّ",
     englishGloss: "indeed",
     options: [
-      { id: "opt-a", label: { en: "A common mistake: full ghunnah is 2 beats", ar: "خطأ شائع: الغنّة التامّة حركتان" } },
+      { id: "opt-a", label: { en: "A common mistake", ar: "خطأ شائع" } },
       { id: "opt-b", label: { en: "Acceptable in fast recitation", ar: "جائز في التلاوة السريعة" } },
       { id: "opt-c", label: { en: "Recommended", ar: "مستحسن" } },
       { id: "opt-d", label: { en: "Required when continuing", ar: "لازم عند الوصل" } },
@@ -405,7 +405,7 @@ export const questions: Question[] = [
     arabicText: "أُمَّةً",
     englishGloss: "a nation",
     options: [
-      { id: "opt-a", label: { en: "A common mistake: proportion matters", ar: "خطأ شائع: الإفراط مذموم" } },
+      { id: "opt-a", label: { en: "A common mistake", ar: "خطأ شائع" } },
       { id: "opt-b", label: { en: "Required for clarity", ar: "لازم للوضوح" } },
       { id: "opt-c", label: { en: "Recommended for beginners", ar: "مستحسن للمبتدئين" } },
       { id: "opt-d", label: { en: "Required when stopping", ar: "لازم عند الوقف" } },
@@ -422,7 +422,7 @@ export const questions: Question[] = [
     arabicText: "ٱلنَّاسِ",
     englishGloss: "the people",
     options: [
-      { id: "opt-a", label: { en: "A common mistake: ghunnah on Mushaddad applies stopping or continuing", ar: "خطأ شائع: غنّة المشدّد تجب في الوقف والوصل" } },
+      { id: "opt-a", label: { en: "A common mistake", ar: "خطأ شائع" } },
       { id: "opt-b", label: { en: "Correct: stopping cancels ghunnah", ar: "صواب: الوقف يُلغي الغنّة" } },
       { id: "opt-c", label: { en: "Required by the rule", ar: "مطلوب بالحكم" } },
       { id: "opt-d", label: { en: "Acceptable in Hafs only", ar: "مقبول في حفص فقط" } },
@@ -439,7 +439,7 @@ export const questions: Question[] = [
     arabicText: "إِنَّ",
     englishGloss: "indeed",
     options: [
-      { id: "opt-a", label: { en: "Both: it is an inherent attribute of Noon and Meem, but its prominence varies by tajweed rule", ar: "كلاهما: صفة لازمة للنون والميم، لكنّها تتفاوت بحسب الأحكام" } },
+      { id: "opt-a", label: { en: "Both", ar: "كلاهما" } },
       { id: "opt-b", label: { en: "Only an attribute", ar: "صفة فقط" } },
       { id: "opt-c", label: { en: "Only a rule", ar: "حكم فقط" } },
       { id: "opt-d", label: { en: "Neither", ar: "ولا واحد منهما" } },
@@ -507,7 +507,7 @@ export const questions: Question[] = [
     arabicText: "ٱلنَّاسِ",
     englishGloss: "the people",
     options: [
-      { id: "opt-a", label: { en: "No, ghunnah is exclusively an attribute of Noon and Meem", ar: "لا، الغنّة صفة خاصّة بالنون والميم" } },
+      { id: "opt-a", label: { en: "No", ar: "لا" } },
       { id: "opt-b", label: { en: "Yes, any letter can produce ghunnah", ar: "نعم، كلّ حرف يمكن أن يُنتج غنّة" } },
       { id: "opt-c", label: { en: "Yes, Tanween produces ghunnah independently", ar: "نعم، التنوين يُنتج غنّة باستقلال" } },
       { id: "opt-d", label: { en: "Only at end of ayah", ar: "في آخر الآية فقط" } },
