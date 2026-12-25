@@ -1,50 +1,49 @@
 # Tajweed Trainer
 
-A bilingual (English / Arabic) web app for learning Tajweed, the rules of proper Quran recitation. It pairs nine color-coded lesson modules and practice quizzes with a full 604-page Madinan Mushaf reader, where tapping a verse opens a focused overlay for playback, memorization, notes, and meaning, and a follow-along highlights each word as it is recited. It ships in five art-directed manuscript themes and runs entirely in the browser: no account, no server, and offline as an installed app, with progress kept in `localStorage`.
+Tajweed is the set of rules for reciting the Qur'an properly. This is a web app for learning them, in English and Arabic. It has nine lessons, a quiz for each one, and all 604 pages of the mushaf with the tajweed colours. Press play on a verse and each word lights up as the reciter says it. [Try it here](https://tajweedtrainer.vercel.app).
 
-The text, the color coding, and the per-verse recitation follow Hafs 'an 'Asim, the most widely used Qira'ah. Quranic text and audio come from established APIs; the rule explanations and examples come from JSON that is reviewed against primary sources before it is marked verified.
+![Page 3 of the mushaf in the app, with the tajweed colours on the letters and one word lit up while verse 2:6 plays](docs/reader.png)
 
-## How it stays accurate
+## How the text is checked
 
-Tajweed is an oral science traced through chains of recitation back to the Prophet ﷺ. A missing diacritic or a wrong letter classification can change meaning, so the project holds to a few hard rules:
+The verses come from the Quran.com API and the app doesn't change them. The ones that the lessons and quizzes quote are stored in the repo. This command asks the API for those verses again and compares them, then looks for every quoted piece inside the verse it cites, letter for letter with the vowels. It needs Node 24 and nothing installed, and it takes a few seconds.
 
-1. **No fabricated tajweed content.** Rules, letter classifications, and Quranic examples live in pre-reviewed JSON under `src/data/content/`, each example carrying a surah:ayah reference. The app renders this data and never generates, edits, paraphrases, translates, or classifies it. See [docs/content-schema.md](docs/content-schema.md) and [docs/content-audit.md](docs/content-audit.md).
-2. **Color-coded text comes from the API.** The Quran.com Foundation `text_uthmani_tajweed` field carries the full color markup, sanitized at the boundary and rendered as-is, never mixed with user text. See [docs/api-integrations.md](docs/api-integrations.md).
-3. **Hafs 'an 'Asim for the text and the rules.** No mixing of qira'aat; beat counts and letter sets follow Hafs. The single Warsh ‘an Nāfi‘ recitation on the surah index is a separate listening option behind a disclaimer. The lessons teach Hafs, and the recitation never touches the Hafs text or the per-verse player.
-4. **When in doubt, omit.** It is better to fall back to English than to ship an unreviewed translation.
+```bash
+node scripts/prefetch-tajweed-snapshots.mjs --check && node scripts/verify-content.mjs
+```
 
-The same rule is why per-letter tafkheem coloring is not shipped: the API emits no tafkheem class for those letters, and there is no verified per-letter dataset to drive it without the app classifying tajweed itself.
+```
+PASS: 68 stored verses match api.quran.com letter for letter
+PASS: 276 questions have an id of their own, four options and one right answer
+PASS: 276 questions and 43 lesson examples quote their verse letter for letter, vowels included
+PASS: The opening basmala is the stored text of 1:1
+PASS: Every lesson entry has a line in content-review.json
+  0 of 47 read against a book so far
+```
 
-## Quick start
+The second script had been printing a warning since June, and the build passed anyway. In October I went through the 29 questions on its list. 25 cited the wrong verse, and four used a phrase that isn't in the Qur'an at all. I fixed or removed them, and now the script stops the build.
 
-You need Node 24, pinned in `.nvmrc` and `engines.node`, so `nvm use` picks it up.
+Hafs 'an 'Asim for the text and the rules. No mixing of qira'aat; beat counts and letter sets follow Hafs. The single Warsh ‘an Nāfi‘ recitation on the surah index is a separate listening option behind a disclaimer. The lessons teach Hafs, and the recitation never touches the Hafs text or the per-verse player.
+
+## Run it
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open `http://localhost:3000`. There are no accounts, no server, and no environment variables: the app is fully client-side, state lives in `localStorage`, and the only network calls are read-only fetches to the Quran APIs. For the full list of checks and scripts, and how they mirror CI, see [docs/development.md](docs/development.md).
+It opens on http://localhost:3000. `npm test` runs the unit tests and `npm run e2e` the browser ones.
 
-## Documentation
+There's no account, and your progress stays in your browser. The lessons and quizzes work offline once you've opened the site. The mushaf pages you've already opened do too. Audio needs a connection.
 
-| Topic | Doc |
-|-------|-----|
-| Architecture (layers, wiring, tech stack, the source tree) | [docs/architecture.md](docs/architecture.md) |
-| Development (setup, scripts, checks, CI) | [docs/development.md](docs/development.md) |
-| Contributing (conventions, review checklist, PR template) | [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) |
-| Content schema (JSON shape, how to add a rule) | [docs/content-schema.md](docs/content-schema.md) |
-| Content accuracy (the guarantees and the content check) | [docs/content-audit.md](docs/content-audit.md) |
-| Content authoring (questions, lesson anchors, snapshots) | [docs/CONTENT.md](docs/CONTENT.md) |
-| API integrations (endpoints, response shapes, caching, retries) | [docs/api-integrations.md](docs/api-integrations.md) |
-| Mushaf reader (the 604-page reader design and edge cases) | [docs/mushaf-reader.md](docs/mushaf-reader.md) |
-| Accessibility (keyboard, focus, contrast, RTL, offline) | [docs/accessibility.md](docs/accessibility.md) |
-| Security (sanitization, CSP, headers, local-only data) | [docs/security.md](docs/security.md) |
-| i18n (the bilingual EN/AR model and RTL handling) | [docs/i18n.md](docs/i18n.md) |
-| Advanced features (feasibility notes and deferrals) | [docs/advanced-features.md](docs/advanced-features.md) |
-| Sources & attribution (text, audio, and color-scheme credits) | [docs/sources.md](docs/sources.md) |
-| Changelog (release history) | [docs/CHANGELOG.md](docs/CHANGELOG.md) |
+## What it doesn't do yet
 
-## License
+Nobody has read the lesson rules against a book and signed them off, which is the 0 of 47 above. [content-review.json](src/data/content-review.json) has a line for each entry, with room for who read it, in which book and when.
 
-MIT. See [LICENSE](LICENSE). By contributing you agree your work is licensed under the same terms.
+The lesson tables also use single example words with no verse beside them. The check doesn't look at those.
+
+Some reciters have files on the audio site that are missing or hold the wrong verse. The app skips them and asks you to pick another reciter. They're listed in [reciters.ts](src/lib/reciters.ts).
+
+## More
+
+[Adding or changing a question](docs/CONTENT.md), [where the text, audio, colours and fonts come from](docs/sources.md), and the [changelog](docs/CHANGELOG.md). The code is under the [MIT licence](LICENSE).
