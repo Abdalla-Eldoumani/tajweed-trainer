@@ -416,14 +416,6 @@ export interface QuestionOption {
 export interface QuestionSource {
   surah: number;
   ayah: number;
-  // ID of the Quran.com translation edition the gloss comes from. Null when
-  // the gloss is reused from an existing src/data/content/*.json example whose
-  // translation was hand-authored by the maintainer (not pulled from a
-  // numbered edition).
-  translationEditionId: number | null;
-  // Free-text origin marker. Either a path inside src/data/content/ for reused
-  // examples, or "quran.com api" / similar for snapshot-fetched verses.
-  provenance: string;
 }
 
 export interface Question {
