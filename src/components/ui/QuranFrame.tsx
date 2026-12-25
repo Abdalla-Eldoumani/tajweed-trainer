@@ -7,8 +7,8 @@ interface QuranFrameProps {
 }
 
 const sizeClasses = {
-  sm: "p-3",
-  md: "p-4 sm:p-6",
+  sm: "px-4 py-5",
+  md: "px-4 py-7 sm:px-8",
   lg: "p-6 sm:p-8",
 };
 
@@ -16,12 +16,12 @@ export function QuranFrame({ children, className, size = "md" }: QuranFrameProps
   return (
     <div
       className={cn(
-        "quran-frame islamic-pattern-bg",
+        "quran-frame",
         sizeClasses[size],
         className
       )}
     >
-      <div className="relative z-10">{children}</div>
+      <div className="relative">{children}</div>
     </div>
   );
 }
