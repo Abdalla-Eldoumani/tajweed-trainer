@@ -3,7 +3,6 @@
 import { Button } from "@/components/ui/Button";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { MedallionOrnament } from "@/components/ui/Ornament";
 import { useMemorization } from "@/hooks/useMemorization";
 import { useTranslation } from "@/lib/i18n";
 import { memorizedPercent } from "@/lib/memorization-scope";
@@ -41,13 +40,8 @@ export function MemorizationTracker({ onOpenBulk }: MemorizationTrackerProps) {
         <SectionHeading as="h2" className="mb-4">
           <span id="memorization-heading">{t("memorize.statsTitle")}</span>
         </SectionHeading>
-        <div className="relative overflow-hidden rounded-xl border border-border bg-bg-card p-6 sm:p-8 dark:bg-bg-card-dark">
-          {/* One quiet ornament accent, never a busy band. Anchored to the
-              far inline-end corner and clipped, sized small. */}
-          <MedallionOrnament
-            className="pointer-events-none absolute -top-6 end-[-1.5rem] h-28 w-28 opacity-20"
-          />
-          <div className="relative max-w-prose">
+        <div className="rounded-xl border border-border bg-bg-card p-6 sm:p-8 dark:bg-bg-card-dark">
+          <div className="max-w-prose">
             <h3 className="font-heading text-h3 font-semibold">{t("memorize.emptyTitle")}</h3>
             <p className="mt-2 text-body text-text-muted">{t("memorize.emptyBody")}</p>
             <div className="mt-5">
@@ -84,7 +78,7 @@ export function MemorizationTracker({ onOpenBulk }: MemorizationTrackerProps) {
           <span className="ms-2 text-small text-text-muted">{t("memorize.percentOfQuran")}</span>
         </div>
         <p className="mt-1 text-small text-text-muted tabular-nums">
-          {num(count)} / {num(TOTAL_VERSES)} &middot; {t("memorize.statsCount")}
+          {t("memorize.statsCount")}: {num(count)} / {num(TOTAL_VERSES)}
         </p>
         {/* Slim gold share bar: gold fill on the --bg-subtle track, no glow,
             no gradient, no drop shadow (gold is the headline indicator only). */}
