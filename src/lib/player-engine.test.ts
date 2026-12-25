@@ -7,12 +7,6 @@ import {
   type EndedSnapshot,
 } from "@/lib/player-engine";
 
-// Migrated from scripts/verify-player-engine.mjs. These call the REAL exported
-// functions so a regression in player-engine.ts fails the suite; the arithmetic
-// is never re-derived here (that was the point of the migration). The two
-// invariant tests drive the real nextAfterEnded in a loop and count plays -
-// they exercise the shipped engine, they do not re-implement it.
-
 // A snapshot fixture builder so each case states only the fields that matter.
 // This is test data, not engine logic.
 function snap(over: Partial<EndedSnapshot> = {}): EndedSnapshot {
