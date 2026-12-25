@@ -593,7 +593,7 @@ export function MiniPlayer() {
                 }}
                 aria-label={mode === "continuous" ? t("player.modeToSingle") : t("player.modeToContinuous")}
                 title={mode === "continuous" ? t("player.modeToSingle") : t("player.modeToContinuous")}
-                className="shrink-0 text-micro uppercase tracking-wide rounded px-1.5 py-0.5 min-h-[44px] min-w-[44px] text-primary dark:text-primary-light hover:bg-bg-subtle dark:hover:bg-bg-subtle-dark"
+                className="shrink-0 text-micro rounded px-1.5 py-0.5 min-h-[44px] min-w-[44px] text-primary dark:text-primary-light hover:bg-bg-subtle dark:hover:bg-bg-subtle-dark"
               >
                 {mode === "continuous" ? t("player.modeContinuous") : t("player.modeSingle")}
               </button>
