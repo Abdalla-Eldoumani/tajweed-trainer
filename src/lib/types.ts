@@ -445,7 +445,4 @@ export interface VerseSnapshot {
   fetchedAt: string | null;
   // Provenance, e.g. "api.quran.com/api/v4 uthmani_tajweed".
   source: string;
-  // Optional gloss for snapshot-fetched question verses (see docs/CONTENT.md).
-  gloss?: string;
-  glossEditionId?: number | null;
 }
