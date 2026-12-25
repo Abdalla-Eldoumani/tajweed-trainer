@@ -76,7 +76,6 @@ function questionToPractice(q: Question): PracticeQuestion {
       ayah: q.source.ayah,
       surah_name_en: surahName.en,
       surah_name_ar: surahName.ar,
-      highlight_word: q.arabicText,
       rule_applied: correctEn,
       rule_applied_ar: correctAr,
     },
