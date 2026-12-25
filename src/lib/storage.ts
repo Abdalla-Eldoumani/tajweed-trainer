@@ -16,7 +16,7 @@ import type {
 } from "./types";
 import { normalizeReciterId, resolveReciterIdOrNull, DEFAULT_RECITER_ID } from "./reciters";
 import { sanitizePlayerPosition, type PlayerPosition } from "./player-position";
-import { emitProgressChanged } from "./progress-events";
+import { setSaveFailed } from "./progress-events";
 // The migration function and the SM-2 bounds live with the pure recall curve;
 // storage -> recall-scheduler is one-directional (the lib imports only a type),
 // so there is no cycle. Importing MIN_EF/MAX_EF/MAX_INTERVAL keeps the SM-2
@@ -878,16 +878,17 @@ export function setPlayerPosition(position: PlayerPosition | null): void {
   setProgress(progress);
 }
 
-export function setProgress(progress: TajweedProgress): void {
-  if (!isBrowser()) return;
+// False when the browser refuses, because its storage is full or turned off. SaveNotice says so.
+export function setProgress(progress: TajweedProgress): boolean {
+  if (!isBrowser()) return false;
+  let saved = true;
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
-    // Same-tab subscribers (useProgress and friends) re-read on this signal;
-    // the browser's own "storage" event covers other tabs.
-    emitProgressChanged();
   } catch {
-    // Storage full or unavailable
+    saved = false;
   }
+  setSaveFailed(!saved);
+  return saved;
 }
 
 export function getPlayerMinimized(): boolean {
@@ -1095,10 +1096,8 @@ export function shouldRemindBackup(progress: TajweedProgress, now: Date): boolea
   return now.getTime() - lastMs > BACKUP_REMINDER_DAYS * DAY_MS;
 }
 
-// Replaces stored progress with the parsed payload after sanitization. Returns
-// false when the input isn't valid JSON or isn't an object carrying at least
-// one saved key, so a stray JSON file can never sanitize to empty defaults and
-// overwrite real progress; the caller surfaces that failure to the user.
+// False for anything that isn't a backup. Another JSON file would come out of the sanitizer as an
+// empty one and wipe the real progress.
 export function importProgress(payload: string): boolean {
   if (!isBrowser()) return false;
   let parsed: unknown;
@@ -1108,9 +1107,7 @@ export function importProgress(payload: string): boolean {
     return false;
   }
   if (!isObject(parsed) || !Object.keys(parsed).some((key) => key in DEFAULT_PROGRESS)) return false;
-  const sanitized = sanitizeProgress(parsed);
-  setProgress(sanitized);
-  return true;
+  return setProgress(sanitizeProgress(parsed));
 }
 
 export function getReadSections(moduleId: string): string[] {
