@@ -2,6 +2,31 @@
 
 ## Unreleased
 
+### Listening
+
+- Slow playback plays slowly. The speed used to go back to 1x when each verse loaded.
+- Words light up in 1,171 of 1,175 sampled verses. It was 392 before, because a colour that runs from one word into the next stopped the whole verse from lighting.
+- A pause button in the reader, and a message there when a recording can't be played.
+- Some recordings on everyayah.com are missing, damaged or hold another verse. The app doesn't play those. The longest run is Khalifa al-Tunaiji's surah 14, where files 1 to 50 hold the verse after the one they're named for.
+- Pressing play after a recording fails no longer plays the verse before it.
+
+### Lessons and quizzes
+
+- Every quoted piece of a verse is now cut from the stored verse, vowels included, and the check fails on a missing vowel. Two pieces had lost their last vowel, from 95:6 and 1:4.
+- `content-review.json` records who has read each lesson entry against a book. Nobody has yet. It replaces a "verified" mark that nothing checked.
+- The answers to 25 of the 30 makharij questions link to their part of the lesson. The links went nowhere before.
+- The places where letters are made are shown on a side view of the head.
+- The welcome tour is gone.
+
+### Everywhere
+
+- The lessons and quizzes open offline once the site has been opened. They used to show the home page.
+- A small alif in the coloured text is drawn as a small alif. Browsers were drawing an alif with a hamza.
+- Search takes a verse number such as 18:10 and opens the page that verse is on.
+- The app says so when the browser won't save progress.
+- The reviews due today and the backup's file name go by the learner's own date.
+- Next.js 16.5.3.
+
 ### Corrected Qur'an references
 
 Every lesson example and quiz question was checked against api.quran.com, and the ones whose Arabic was not in the verse they cited were fixed.
