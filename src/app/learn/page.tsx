@@ -15,19 +15,20 @@ export default function LearnPage() {
   return (
     <div>
       <div className="mb-8">
-        <h1 className="font-heading text-h2 font-semibold">{t("learn.title")}</h1>
+        <h1 className="text-h1 font-bold">{t("learn.title")}</h1>
         <p className="text-small text-text-muted mt-2">
           {t("learn.description")}
         </p>
       </div>
 
-      <ol className="divide-y divide-[color:var(--gold-hairline)] border-y border-[color:var(--gold-hairline)]">
+      <ol className="divide-y divide-border border-y border-border">
         {modules.map((module) => {
           const modProgress = moduleProgress(module.id);
           const scores = modProgress.quizScores;
           return (
             <li key={module.id}>
               <ModuleCard
+                as="h2"
                 module={module}
                 lessonDone={modProgress.lessonsCompleted.length > 0}
                 quizScore={scores.length > 0 ? scores[scores.length - 1].score : null}
