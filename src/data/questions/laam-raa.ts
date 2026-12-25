@@ -61,7 +61,7 @@ export const questions: Question[] = [
     arabicText: "ٱلرَّحْمَـٰنِ",
     englishGloss: "the Most Gracious",
     options: [
-      { id: "opt-a", label: { en: "Silent: merged (Idgham) into the following letter, which gets shaddah", ar: "تُدغم في الحرف التالي فيُشدَّد، ولا تُنطق اللام" } },
+      { id: "opt-a", label: { en: "Silent", ar: "تُدغم في الحرف التالي فيُشدَّد، ولا تُنطق اللام" } },
       { id: "opt-b", label: { en: "Pronounced clearly with sukoon", ar: "تُنطق ساكنة واضحة" } },
       { id: "opt-c", label: { en: "Pronounced with a kasrah", ar: "تُنطق مكسورة" } },
       { id: "opt-d", label: { en: "Replaced by a meem", ar: "تُبدل ميما" } },
@@ -112,7 +112,7 @@ export const questions: Question[] = [
     arabicText: "بِسْمِ ٱللَّهِ",
     englishGloss: "in the name of Allah",
     options: [
-      { id: "opt-a", label: { en: "When preceded by Kasrah (e.g., بِسْمِ اللَّهِ)", ar: "إذا سبقتها كسرة (كبِسْمِ اللَّهِ)" } },
+      { id: "opt-a", label: { en: "When preceded by Kasrah", ar: "إذا سبقتها كسرة" } },
       { id: "opt-b", label: { en: "When preceded by Fathah", ar: "إذا سبقتها فتحة" } },
       { id: "opt-c", label: { en: "When preceded by Dammah", ar: "إذا سبقتها ضمّة" } },
       { id: "opt-d", label: { en: "Never: always heavy", ar: "لا تكون مرقّقة: دائما مفخّمة" } },
@@ -182,7 +182,7 @@ export const questions: Question[] = [
     arabicText: "ٱلْحَمْدُ",
     englishGloss: "all praise",
     options: [
-      { id: "opt-a", label: { en: "Laam Qamariyyah: followed by Haa (ح), a moon letter", ar: "لام قمرية: قبل الحاء (ح) وهي قمرية" } },
+      { id: "opt-a", label: { en: "Laam Qamariyyah", ar: "لام قمرية" } },
       { id: "opt-b", label: { en: "Laam Shamsiyyah", ar: "لام شمسية" } },
       { id: "opt-c", label: { en: "Laam Tafkheem (heavy)", ar: "لام مفخّمة" } },
       { id: "opt-d", label: { en: "Laam Tarqeeq (light)", ar: "لام مرقّقة" } },
@@ -199,7 +199,7 @@ export const questions: Question[] = [
     arabicText: "ٱلرَّحْمَـٰنِ",
     englishGloss: "the Most Gracious",
     options: [
-      { id: "opt-a", label: { en: "Laam Shamsiyyah: Laam silent, merged into Raa (which is shamsiyyah)", ar: "لام شمسية: اللام مدغمة في الراء (الشمسية)" } },
+      { id: "opt-a", label: { en: "Laam Shamsiyyah", ar: "لام شمسية" } },
       { id: "opt-b", label: { en: "Laam Qamariyyah", ar: "لام قمرية" } },
       { id: "opt-c", label: { en: "Laam of Allah", ar: "لام لفظ الجلالة" } },
       { id: "opt-d", label: { en: "Laam Tarqeeq", ar: "لام مرقّقة" } },
@@ -216,7 +216,7 @@ export const questions: Question[] = [
     arabicText: "بِسْمِ ٱللَّهِ",
     englishGloss: "in the name of Allah",
     options: [
-      { id: "opt-a", label: { en: "Light: preceded by Kasrah (مِ)", ar: "مرقّقة: مسبوقة بكسرة (مِ)" } },
+      { id: "opt-a", label: { en: "Light", ar: "مرقّقة" } },
       { id: "opt-b", label: { en: "Heavy", ar: "مفخّمة" } },
       { id: "opt-c", label: { en: "Variable", ar: "متغيّرة" } },
       { id: "opt-d", label: { en: "Silent", ar: "ساكنة لا تُنطق" } },
@@ -267,7 +267,7 @@ export const questions: Question[] = [
     arabicText: "رَبِّ",
     englishGloss: "Lord",
     options: [
-      { id: "opt-a", label: { en: "Heavy: Raa with Fathah is always heavy", ar: "مفخّمة: الراء المفتوحة مفخّمة دائما" } },
+      { id: "opt-a", label: { en: "Heavy", ar: "مفخّمة" } },
       { id: "opt-b", label: { en: "Light", ar: "مرقّقة" } },
       { id: "opt-c", label: { en: "Variable", ar: "متغيّرة" } },
       { id: "opt-d", label: { en: "Silent", ar: "ساكنة لا تُنطق" } },
@@ -284,7 +284,7 @@ export const questions: Question[] = [
     arabicText: "ٱلنَّاسِ",
     englishGloss: "the people",
     options: [
-      { id: "opt-a", label: { en: "Laam Shamsiyyah: followed by Noon (a sun letter)", ar: "لام شمسية: قبل النون (شمسية)" } },
+      { id: "opt-a", label: { en: "Laam Shamsiyyah", ar: "لام شمسية" } },
       { id: "opt-b", label: { en: "Laam Qamariyyah", ar: "لام قمرية" } },
       { id: "opt-c", label: { en: "Laam of Allah", ar: "لام لفظ الجلالة" } },
       { id: "opt-d", label: { en: "No Laam rule", ar: "لا حكم لاميّ" } },
@@ -301,7 +301,7 @@ export const questions: Question[] = [
     arabicText: "ٱلْفَجْرِ",
     englishGloss: "the dawn",
     options: [
-      { id: "opt-a", label: { en: "Heavy: Sakinah preceded by Sukoon, with the Sukoon's letter preceded by Fathah/Dammah", ar: "مفخّمة: ساكنة بعد ساكن مسبوق بفتحة أو ضمّة" } },
+      { id: "opt-a", label: { en: "Heavy", ar: "مفخّمة" } },
       { id: "opt-b", label: { en: "Light: Kasrah on the Raa", ar: "مرقّقة: كسرة على الراء" } },
       { id: "opt-c", label: { en: "Variable", ar: "متغيّرة" } },
       { id: "opt-d", label: { en: "Silent", ar: "ساكنة لا تُنطق" } },
@@ -352,7 +352,7 @@ export const questions: Question[] = [
     arabicText: "مَـٰلِكِ",
     englishGloss: "Master",
     options: [
-      { id: "opt-a", label: { en: "Light: Laam is always light EXCEPT in الله after Fathah/Dammah", ar: "مرقّقة: اللام مرقّقة دائما إلا في لفظ الجلالة بعد فتح أو ضمّ" } },
+      { id: "opt-a", label: { en: "Light", ar: "مرقّقة" } },
       { id: "opt-b", label: { en: "Heavy", ar: "مفخّمة" } },
       { id: "opt-c", label: { en: "Variable", ar: "متغيّرة" } },
       { id: "opt-d", label: { en: "Silent", ar: "ساكنة" } },
@@ -388,7 +388,7 @@ export const questions: Question[] = [
     arabicText: "ٱلْحَمْدُ",
     englishGloss: "all praise",
     options: [
-      { id: "opt-a", label: { en: "14 sun + 14 moon = 28, so every Arabic letter falls into one category", ar: "أربع عشرة شمسية + أربع عشرة قمرية = ٢٨: كلّ حرف عربي ينتمي إلى إحداهما" } },
+      { id: "opt-a", label: { en: "14 sun + 14 moon", ar: "أربع عشرة شمسية + أربع عشرة قمرية" } },
       { id: "opt-b", label: { en: "10 sun + 18 moon", ar: "١٠ شمسية + ١٨ قمرية" } },
       { id: "opt-c", label: { en: "7 sun + 21 moon", ar: "٧ شمسية + ٢١ قمرية" } },
       { id: "opt-d", label: { en: "All 28 are sun letters", ar: "الجميع شمسية" } },
@@ -405,7 +405,7 @@ export const questions: Question[] = [
     arabicText: "قُلِ ٱللَّهُمَّ",
     englishGloss: "Say: O Allah",
     options: [
-      { id: "opt-a", label: { en: "Light: preceded by a Kasrah on the Laam of قُلِ", ar: "مرقّقة: مسبوقة بكسرة على اللام في قُلِ" } },
+      { id: "opt-a", label: { en: "Light", ar: "مرقّقة" } },
       { id: "opt-b", label: { en: "Heavy: قُلِ ends in a Dammah originally", ar: "مفخّمة: قُلِ أصلها بضمّة" } },
       { id: "opt-c", label: { en: "Variable", ar: "متغيّرة" } },
       { id: "opt-d", label: { en: "Silent", ar: "ساكنة لا تُنطق" } },
@@ -439,7 +439,7 @@ export const questions: Question[] = [
     arabicText: "بِسْمِ ٱللَّهِ",
     englishGloss: "in the name of Allah",
     options: [
-      { id: "opt-a", label: { en: "A common mistake: Kasrah preceding lightens the Laam", ar: "خطأ شائع: الكسرة قبلها تُرقّقها" } },
+      { id: "opt-a", label: { en: "A common mistake", ar: "خطأ شائع" } },
       { id: "opt-b", label: { en: "Required in some recitations", ar: "لازم في بعض الروايات" } },
       { id: "opt-c", label: { en: "Acceptable when stopping", ar: "جائز عند الوقف" } },
       { id: "opt-d", label: { en: "Required in Hafs", ar: "لازم في حفص" } },
@@ -507,7 +507,7 @@ export const questions: Question[] = [
     arabicText: "بِسْمِ ٱللَّهِ",
     englishGloss: "in the name of Allah",
     options: [
-      { id: "opt-a", label: { en: "Both اللَّهُ and اللَّهُمَّ: same rule based on the preceding vowel", ar: "اللَّهُ واللَّهُمَّ كلتاهما: الحكم بحسب الحركة قبلها" } },
+      { id: "opt-a", label: { en: "Both اللَّهُ and اللَّهُمَّ", ar: "اللَّهُ واللَّهُمَّ كلتاهما" } },
       { id: "opt-b", label: { en: "Only الله, not اللهم", ar: "الله فقط دون اللهم" } },
       { id: "opt-c", label: { en: "Only at the start of an ayah", ar: "في بداية الآية فقط" } },
       { id: "opt-d", label: { en: "Only when stopping", ar: "عند الوقف فقط" } },
@@ -547,7 +547,7 @@ export const questions: Question[] = [
     options: [
       { id: "opt-a", label: { en: "Light: there is a Kasrah before it", ar: "مرقّقة: لوجود كسرة قبلها" } },
       { id: "opt-b", label: { en: "Light: every sakin Raa is light", ar: "مرقّقة: كلّ راء ساكنة مرقّقة" } },
-      { id: "opt-c", label: { en: "Heavy: the Kasrah on Hamzat Al-Wasl is temporary, so it does not cause Tarqeeq", ar: "مفخّمة: الكسرة على همزة الوصل عارضة فلا توجب الترقيق" } },
+      { id: "opt-c", label: { en: "Heavy", ar: "مفخّمة" } },
       { id: "opt-d", label: { en: "It varies by reciter", ar: "تختلف بحسب القارئ" } },
     ],
     correctOptionId: "opt-c",
