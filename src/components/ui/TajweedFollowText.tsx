@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import { useSettings } from "@/hooks/useSettings";
 import { sanitizeTajweedHtml } from "@/lib/sanitize";
 import { canAlign } from "@/lib/follow-along";
-import { splitWords } from "@/lib/verse-words";
+import { splitWords, tailStart } from "@/lib/verse-words";
 
 interface TajweedFollowTextProps {
   tajweedHtml: string;
@@ -42,6 +42,20 @@ export function TajweedFollowText({
   const aligned = canAlign(segmentCount, words.filter((w) => w.spoken !== null).length);
   const reveal = aligned && blurUnrevealed;
 
+  const tail = Math.max(0, tailStart(words));
+  const word = ({ html, spoken }: (typeof words)[number], i: number) => (
+    <Fragment key={i}>
+      {i > 0 && " "}
+      <span
+        className={cn(
+          aligned && spoken !== null && spoken === activeIdx && "mushaf-word-active",
+          reveal && spoken !== null && spoken > activeIdx && "mushaf-word-blurred",
+        )}
+        dangerouslySetInnerHTML={{ __html: html }}
+      />
+    </Fragment>
+  );
+
   return (
     <span
       dir="rtl"
@@ -58,18 +72,9 @@ export function TajweedFollowText({
         reveal && "mushaf-reveal-active",
       )}
     >
-      {words.map(({ html, spoken }, i) => (
-        <Fragment key={i}>
-          {i > 0 && " "}
-          <span
-            className={cn(
-              aligned && spoken !== null && spoken === activeIdx && "mushaf-word-active",
-              reveal && spoken !== null && spoken > activeIdx && "mushaf-word-blurred",
-            )}
-            dangerouslySetInnerHTML={{ __html: html }}
-          />
-        </Fragment>
-      ))}
+      {words.slice(0, tail).map(word)}
+      {tail > 0 && " "}
+      <span className="verse-tail">{words.slice(tail).map(word)}</span>
     </span>
   );
 }
