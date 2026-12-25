@@ -1,5 +1,5 @@
 import type { ReciterId } from "./types";
-import { DEFAULT_RECITER_ID, EVERYAYAH_FOLDER, isEveryAyahReciter, normalizeReciterId } from "./reciters";
+import { BAD_FILES, DEFAULT_RECITER_ID, EVERYAYAH_FOLDER, isEveryAyahReciter, normalizeReciterId } from "./reciters";
 import { toSafeAudioUrl } from "./media-url";
 import { clampSurah, clampAyah } from "./validate";
 
@@ -25,31 +25,27 @@ export function getAudioEndpoint(surah: number, ayah: number, reciter: ReciterId
   return `${QURAN_API}/recitations/${normalizeReciterId(reciter)}/by_ayah/${clampSurah(surah)}:${clampAyah(ayah)}`;
 }
 
-export function getEveryAyahUrl(folder: string, surah: number, ayah: number): string {
-  return `${EVERYAYAH_BASE}${folder}/${pad3(clampSurah(surah))}${pad3(clampAyah(ayah))}.mp3`;
+// Null for a file that holds the wrong thing, so nobody reads one verse and hears another.
+function getEveryAyahUrl(folder: string, surah: number, ayah: number): string | null {
+  const s = clampSurah(surah);
+  const a = clampAyah(ayah);
+  const bad = BAD_FILES.some(([f, inSurah, first, last]) => f === folder && inSurah === s && a >= first && a <= last);
+  return bad ? null : `${EVERYAYAH_BASE}${folder}/${pad3(s)}${pad3(a)}.mp3`;
 }
 
-// Null when the reciter has no recording of the verse. Throws when the lookup itself fails.
+// Null when the reciter has no usable recording of the verse. Throws when the lookup itself fails.
 export async function fetchAudioUrl(
   surah: number,
   ayah: number,
   reciter: ReciterId = DEFAULT_RECITER_ID,
 ): Promise<string | null> {
   const id = normalizeReciterId(reciter);
+  if (isEveryAyahReciter(id)) return toSafeAudioUrl(getEveryAyahUrl(EVERYAYAH_FOLDER[id], surah, ayah), "");
+
   const cacheKey = `${surah}:${ayah}:${id}`;
   const cached = audioCache.get(cacheKey);
   if (cached && Date.now() - cached.timestamp < AUDIO_CACHE_TTL) {
     return cached.url;
-  }
-
-  if (isEveryAyahReciter(id)) {
-    const folder = EVERYAYAH_FOLDER[id];
-    const everyAyahUrl = toSafeAudioUrl(getEveryAyahUrl(folder, surah, ayah), "");
-    if (!everyAyahUrl) {
-      throw new Error("Could not build a valid audio URL for this reciter");
-    }
-    audioCache.set(cacheKey, { url: everyAyahUrl, timestamp: Date.now() });
-    return everyAyahUrl;
   }
 
   const response = await fetch(getAudioEndpoint(surah, ayah, id));
