@@ -1,15 +1,13 @@
 import type { Question } from "@/lib/types";
 
-const PROVENANCE = "src/data/content/ghunnah.json";
-
 export const questions: Question[] = [
-  // ---------- EASY (10) ----------
+  // Easy
   {
     id: "ghunnah-easy-source",
     moduleId: "ghunnah",
     difficulty: "easy",
     prompt: { en: "Where does the ghunnah sound come from?", ar: "من أين يخرج صوت الغنّة؟" },
-    arabicText: "إِنَّ",
+    arabicText: "إِنَّ",
     englishGloss: "indeed",
     options: [
       { id: "opt-a", label: { en: "The nasal cavity (khayshoom)", ar: "الخيشوم (التجويف الأنفي)" } },
@@ -19,14 +17,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Ghunnah originates from the nasal cavity (khayshoom). You can test it by pinching your nose while making the sound: the vibration is the ghunnah.", ar: "الغنّة تخرج من الخيشوم. ويمكن اختبارها بإمساك الأنف عند نطق الصوت، والاهتزاز الذي يُحَسّ هو الغنّة.", lessonAnchor: "ghunnah-definition" },
-    source: { surah: 2, ayah: 6, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 6 },
   },
   {
     id: "ghunnah-easy-letters",
     moduleId: "ghunnah",
     difficulty: "easy",
     prompt: { en: "Ghunnah is an inherent quality of which letters?", ar: "الغنّة صفة لازمة لأيّ الحروف؟" },
-    arabicText: "النَّاسِ",
+    arabicText: "ٱلنَّاسِ",
     englishGloss: "the people",
     options: [
       { id: "opt-a", label: { en: "Noon (ن) and Meem (م)", ar: "النون (ن) والميم (م)" } },
@@ -36,14 +34,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Ghunnah is an inherent attribute of Noon (ن) and Meem (م). It appears most prominently when these letters carry shaddah.", ar: "الغنّة صفة لازمة للنون والميم. وتظهر أوضح ما تكون إذا كانتا مشدّدتين.", lessonAnchor: "ghunnah-definition" },
-    source: { surah: 114, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 114, ayah: 1 },
   },
   {
     id: "ghunnah-easy-beats",
     moduleId: "ghunnah",
     difficulty: "easy",
     prompt: { en: "When fully applied, ghunnah is held for how many beats?", ar: "ما مقدار الغنّة عند التطبيق التامّ؟" },
-    arabicText: "إِنَّ",
+    arabicText: "إِنَّ",
     englishGloss: "indeed",
     options: [
       { id: "opt-a", label: { en: "2 beats (harakaat)", ar: "حركتان" } },
@@ -53,14 +51,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Full ghunnah is 2 beats (harakaat).", ar: "الغنّة التامّة بمقدار حركتين.", lessonAnchor: "ghunnah-definition" },
-    source: { surah: 2, ayah: 6, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 6 },
   },
   {
     id: "ghunnah-easy-noon-shaddah-required",
     moduleId: "ghunnah",
     difficulty: "easy",
     prompt: { en: "When Noon has a shaddah (نّ), the ghunnah is...", ar: "إذا كانت النون مشدّدة (نّ)، فالغنّة..." },
-    arabicText: "النَّاسِ",
+    arabicText: "ٱلنَّاسِ",
     englishGloss: "the people",
     options: [
       { id: "opt-a", label: { en: "Mandatory: must hold 2 beats", ar: "واجبة: حركتان" } },
@@ -70,14 +68,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Ghunnah on Noon Mushaddadah is mandatory whether stopping or continuing.", ar: "الغنّة على النون المشدّدة واجبة في الوقف والوصل.", lessonAnchor: "noon-mushaddad" },
-    source: { surah: 114, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 114, ayah: 1 },
   },
   {
     id: "ghunnah-easy-meem-shaddah-required",
     moduleId: "ghunnah",
     difficulty: "easy",
     prompt: { en: "When Meem has a shaddah (مّ), the ghunnah is...", ar: "إذا كانت الميم مشدّدة (مّ)، فالغنّة..." },
-    arabicText: "ثُمَّ",
+    arabicText: "ثُمَّ",
     englishGloss: "then",
     options: [
       { id: "opt-a", label: { en: "Mandatory: must hold 2 beats", ar: "واجبة: حركتان" } },
@@ -87,14 +85,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Ghunnah on Meem Mushaddadah is mandatory whether stopping or continuing.", ar: "الغنّة على الميم المشدّدة واجبة في الوقف والوصل.", lessonAnchor: "meem-mushaddad" },
-    source: { surah: 2, ayah: 28, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 28 },
   },
   {
     id: "ghunnah-easy-rank-1",
     moduleId: "ghunnah",
     difficulty: "easy",
     prompt: { en: "Which context gives the MOST prominent ghunnah?", ar: "أيّ سياق فيه الغنّة أعلى؟" },
-    arabicText: "إِنَّ",
+    arabicText: "إِنَّ",
     englishGloss: "indeed",
     options: [
       { id: "opt-a", label: { en: "Noon/Meem Mushaddadah", ar: "النون والميم المشدّدتان" } },
@@ -104,14 +102,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The lesson places Noon/Meem Mushaddadah at the first and most complete level of ghunnah, together with Idgham with Ghunnah.", ar: "جعل الدرس النون والميم المشدّدتين في المرتبة الأولى، وهي أكمل مراتب الغنّة، ومعهما الإدغام بغنّة.", lessonAnchor: "ghunnah-prominence" },
-    source: { surah: 2, ayah: 6, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 6 },
   },
   {
     id: "ghunnah-easy-rank-last",
     moduleId: "ghunnah",
     difficulty: "easy",
     prompt: { en: "Which context has the LEAST prominent ghunnah?", ar: "أيّ سياق فيه الغنّة أدنى؟" },
-    arabicText: "إِنَّ",
+    arabicText: "إِنَّ",
     englishGloss: "indeed",
     options: [
       { id: "opt-a", label: { en: "Voweled (moving) Noon or Meem", ar: "النون أو الميم المتحرّكة" } },
@@ -121,14 +119,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The lesson ranks voweled Noon and Meem lowest: only the letter's own inherent ghunnah, the shortest of all.", ar: "رتّب الدرس النون والميم المتحرّكتين في أدنى المراتب: غنّة أصلية قصيرة في الحرف نفسه.", lessonAnchor: "ghunnah-prominence" },
-    source: { surah: 2, ayah: 6, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 6 },
   },
   {
     id: "ghunnah-easy-test-method",
     moduleId: "ghunnah",
     difficulty: "easy",
     prompt: { en: "How can you test if you are producing ghunnah correctly?", ar: "كيف تختبر صحّة نطقك للغنّة؟" },
-    arabicText: "النَّاسِ",
+    arabicText: "ٱلنَّاسِ",
     englishGloss: "the people",
     options: [
       { id: "opt-a", label: { en: "Pinch your nose: if the sound stops or muffles, you are producing ghunnah", ar: "أمسك أنفك: فإن انقطع الصوت أو خَفِيَ فأنت تنطقها بصحّة" } },
@@ -138,14 +136,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The lesson states that pinching the nose while saying 'mmm' or 'nnn' lets you feel the vibration. That vibration IS the ghunnah.", ar: "نصّ الدرس على إمكان اختبار الغنّة بإمساك الأنف عند نطق 'مْـ' أو 'نْـ'، والاهتزاز الذي يُحَسّ هو الغنّة.", lessonAnchor: "ghunnah-definition" },
-    source: { surah: 114, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 114, ayah: 1 },
   },
   {
     id: "ghunnah-easy-mushaddad-stop-or-continue",
     moduleId: "ghunnah",
     difficulty: "easy",
     prompt: { en: "Does ghunnah on a Mushaddad letter apply when stopping at the end of an ayah?", ar: "هل تظهر الغنّة على المشدّد عند الوقف؟" },
-    arabicText: "النَّاسِ",
+    arabicText: "ٱلنَّاسِ",
     englishGloss: "the people",
     options: [
       { id: "opt-a", label: { en: "Yes, both when stopping and continuing", ar: "نعم، في الوقف والوصل" } },
@@ -155,14 +153,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Ghunnah on Noon/Meem Mushaddadah applies in BOTH cases: stopping and continuing.", ar: "الغنّة على النون والميم المشدّدتين تجب في حالتي الوقف والوصل.", lessonAnchor: "noon-mushaddad" },
-    source: { surah: 114, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 114, ayah: 1 },
   },
   {
     id: "ghunnah-easy-rules-count",
     moduleId: "ghunnah",
     difficulty: "easy",
     prompt: { en: "How many core ghunnah rules does the lesson teach?", ar: "كم حكما للغنّة في هذا الدرس؟" },
-    arabicText: "أُمَّةً",
+    arabicText: "أُمَّةً",
     englishGloss: "a nation",
     options: [
       { id: "opt-a", label: { en: "2 (Noon Mushaddadah and Meem Mushaddadah)", ar: "اثنان: النون المشدّدة والميم المشدّدة" } },
@@ -172,16 +170,16 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The lesson presents 2 core ghunnah rules: Noon Mushaddadah and Meem Mushaddadah. Ghunnah also appears (in varying degrees) inside Idgham, Iqlab, and Ikhfaa, taught in their own modules.", ar: "للدرس حكمان للغنّة: النون المشدّدة والميم المشدّدة. وتظهر الغنّة أيضا (بدرجات متفاوتة) في الإدغام والإقلاب والإخفاء، وقد دُرست في أبوابها.", lessonAnchor: "ghunnah-prominence" },
-    source: { surah: 2, ayah: 128, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 128 },
   },
 
-  // ---------- MEDIUM (12) ----------
+  // Medium
   {
     id: "ghunnah-medium-inna-rule",
     moduleId: "ghunnah",
     difficulty: "medium",
     prompt: { en: "Why does إِنَّ require ghunnah?", ar: "لماذا تجب الغنّة في إِنَّ؟" },
-    arabicText: "إِنَّ",
+    arabicText: "إِنَّ",
     englishGloss: "indeed",
     options: [
       { id: "opt-a", label: { en: "The Noon carries a shaddah (Noon Mushaddadah)", ar: "النون مشدّدة (نون مشدّدة)" } },
@@ -191,14 +189,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "إِنَّ contains a Noon with shaddah. Ghunnah is mandatory for 2 beats.", ar: "إِنَّ فيها نون مشدّدة، فتجب الغنّة بمقدار حركتين.", lessonAnchor: "noon-mushaddad" },
-    source: { surah: 2, ayah: 6, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 6 },
   },
   {
     id: "ghunnah-medium-naas-rule",
     moduleId: "ghunnah",
     difficulty: "medium",
     prompt: { en: "Which mark on which letter triggers ghunnah in النَّاسِ?", ar: "أيّ علامة وعلى أيّ حرف تستوجب الغنّة في النَّاسِ؟" },
-    arabicText: "النَّاسِ",
+    arabicText: "ٱلنَّاسِ",
     englishGloss: "the people",
     options: [
       { id: "opt-a", label: { en: "Shaddah on the Noon (نّ)", ar: "شدّة على النون (نّ)" } },
@@ -208,14 +206,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "النَّاسِ has shaddah on the Noon (نّ). Noon Mushaddadah requires ghunnah 2 beats.", ar: "في النَّاسِ شدّة على النون (نّ)، والنون المشدّدة تستوجب الغنّة بمقدار حركتين.", lessonAnchor: "noon-mushaddad" },
-    source: { surah: 114, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 114, ayah: 1 },
   },
   {
     id: "ghunnah-medium-ummatan-rule",
     moduleId: "ghunnah",
     difficulty: "medium",
     prompt: { en: "What triggers ghunnah in أُمَّةً?", ar: "ما الذي يستوجب الغنّة في أُمَّةً؟" },
-    arabicText: "أُمَّةً",
+    arabicText: "أُمَّةً",
     englishGloss: "a nation",
     options: [
       { id: "opt-a", label: { en: "Shaddah on the Meem (مّ)", ar: "شدّة على الميم (مّ)" } },
@@ -225,14 +223,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "أُمَّةً contains Meem with shaddah (مّ), so Meem Mushaddadah requires ghunnah for 2 beats.", ar: "في أُمَّةً ميم مشدّدة (مّ)، والميم المشدّدة تستوجب الغنّة بمقدار حركتين.", lessonAnchor: "meem-mushaddad" },
-    source: { surah: 2, ayah: 128, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 128 },
   },
   {
     id: "ghunnah-medium-thumma-rule",
     moduleId: "ghunnah",
     difficulty: "medium",
     prompt: { en: "What triggers ghunnah in ثُمَّ?", ar: "ما الذي يستوجب الغنّة في ثُمَّ؟" },
-    arabicText: "ثُمَّ",
+    arabicText: "ثُمَّ",
     englishGloss: "then",
     options: [
       { id: "opt-a", label: { en: "Shaddah on the Meem (مّ)", ar: "شدّة على الميم (مّ)" } },
@@ -242,14 +240,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "ثُمَّ has Meem with shaddah (مّ). Ghunnah for 2 beats applies.", ar: "في ثُمَّ ميم مشدّدة (مّ)، فتجب الغنّة بمقدار حركتين.", lessonAnchor: "meem-mushaddad" },
-    source: { surah: 2, ayah: 28, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 28 },
   },
   {
     id: "ghunnah-medium-rank-2-and-3",
     moduleId: "ghunnah",
     difficulty: "medium",
     prompt: { en: "Which two contexts share the second level (Complete) on the lesson's ghunnah scale?", ar: "أيّ سياقين يشتركان في المرتبة الثانية (كاملة) من سُلّم الغنّة في الدرس؟" },
-    arabicText: "إِنَّ",
+    arabicText: "إِنَّ",
     englishGloss: "indeed",
     options: [
       { id: "opt-a", label: { en: "Ikhfaa and Iqlab", ar: "الإخفاء والإقلاب" } },
@@ -259,14 +257,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The lesson groups Ikhfaa (Haqiqi and Shafawi) and Iqlab at the second level, Complete, both with 2 beats of ghunnah.", ar: "جمع الدرس الإخفاء (الحقيقي والشفوي) والإقلاب في المرتبة الثانية، وهي الكاملة، وكلاهما بحركتين من الغنّة.", lessonAnchor: "ghunnah-prominence" },
-    source: { surah: 2, ayah: 6, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 6 },
   },
   {
     id: "ghunnah-medium-rank-4",
     moduleId: "ghunnah",
     difficulty: "medium",
     prompt: { en: "Where does the lesson place Ikhfaa (Haqiqi & Shafawi) on the ghunnah scale?", ar: "أين يضع الدرس الإخفاء (الحقيقي والشفوي) في سُلّم الغنّة؟" },
-    arabicText: "إِنَّ",
+    arabicText: "إِنَّ",
     englishGloss: "indeed",
     options: [
       { id: "opt-a", label: { en: "Level 2: Complete, 2 beats", ar: "المرتبة الثانية: كاملة، حركتان" } },
@@ -276,14 +274,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Ikhfaa (both forms) sits at the second level, Complete, with 2 beats.", ar: "الإخفاء بنوعيه في المرتبة الثانية، وهي الكاملة، بحركتين.", lessonAnchor: "ghunnah-prominence" },
-    source: { surah: 2, ayah: 6, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 6 },
   },
   {
     id: "ghunnah-medium-mushaddad-position",
     moduleId: "ghunnah",
     difficulty: "medium",
     prompt: { en: "Where in a word can a Mushaddad letter triggering ghunnah appear?", ar: "أين يقع الحرف المشدّد المُغَنُّ في الكلمة؟" },
-    arabicText: "النَّاسِ",
+    arabicText: "ٱلنَّاسِ",
     englishGloss: "the people",
     options: [
       { id: "opt-a", label: { en: "Anywhere: beginning, middle, or end", ar: "في أيّ موضع: البداية أو الوسط أو الآخر" } },
@@ -293,14 +291,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The shaddah position alone determines ghunnah: wherever it sits in the word, ghunnah applies. Examples in the lesson: إِنَّ (end), النَّاسِ (after Laam), أُمَّةً (mid).", ar: "موضع الشدّة هو ما يحدّد الغنّة، أيّا كان موضعها في الكلمة. وأمثلة الدرس: إِنَّ (في الآخر) والنَّاسِ (بعد اللام) وأُمَّةً (في الوسط).", lessonAnchor: "noon-mushaddad" },
-    source: { surah: 114, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 114, ayah: 1 },
   },
   {
     id: "ghunnah-medium-shaddah-vs-no-shaddah",
     moduleId: "ghunnah",
     difficulty: "medium",
     prompt: { en: "Which Meem requires the FULLEST ghunnah: a sakin Meem before Baa, or a Meem Mushaddadah?", ar: "أيّ ميم تستوجب أعلى غنّة: ميم ساكنة قبل الباء أم ميم مشدّدة؟" },
-    arabicText: "أُمَّةً",
+    arabicText: "أُمَّةً",
     englishGloss: "a nation",
     options: [
       { id: "opt-a", label: { en: "Meem Mushaddadah (level 1)", ar: "الميم المشدّدة (المرتبة الأولى)" } },
@@ -310,14 +308,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Meem Mushaddadah is at level 1 (most complete). Sakin Meem before Baa is Ikhfaa Shafawi, at level 2 (Complete). Both have 2 beats, but the lesson places them on different levels.", ar: "الميم المشدّدة في المرتبة الأولى، وهي الأكمل. والميم الساكنة قبل الباء إخفاء شفوي في المرتبة الثانية، وهي الكاملة. كلاهما بحركتين، لكن الدرس يضعهما في مرتبتين مختلفتين.", lessonAnchor: "ghunnah-prominence" },
-    source: { surah: 2, ayah: 128, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 128 },
   },
   {
     id: "ghunnah-medium-ranks-total",
     moduleId: "ghunnah",
     difficulty: "medium",
     prompt: { en: "How many ghunnah levels does the lesson list?", ar: "كم مرتبة لمراتب الغنّة في الدرس؟" },
-    arabicText: "إِنَّ",
+    arabicText: "إِنَّ",
     englishGloss: "indeed",
     options: [
       { id: "opt-a", label: { en: "4", ar: "أربع" } },
@@ -327,14 +325,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Four levels: Mushaddad with Idgham with Ghunnah; Ikhfaa with Iqlab; Izhar; then voweled Noon and Meem.", ar: "أربع مراتب: المشدّد مع الإدغام بغنّة؛ ثم الإخفاء مع الإقلاب؛ ثم الإظهار؛ ثم النون والميم المتحرّكتان.", lessonAnchor: "ghunnah-prominence" },
-    source: { surah: 2, ayah: 6, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 6 },
   },
   {
     id: "ghunnah-medium-meem-naas-shaddah",
     moduleId: "ghunnah",
     difficulty: "medium",
     prompt: { en: "Does النَّاسِ contain ghunnah on the Noon when stopping at the end of 114:1?", ar: "هل تجب الغنّة على النون في النَّاسِ عند الوقف على آخر آية الناس الأولى؟" },
-    arabicText: "النَّاسِ",
+    arabicText: "ٱلنَّاسِ",
     englishGloss: "the people",
     options: [
       { id: "opt-a", label: { en: "Yes, Noon Mushaddadah always carries ghunnah, stopping or continuing", ar: "نعم، النون المشدّدة فيها غنّة دائما في الوقف والوصل" } },
@@ -344,14 +342,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Ghunnah on Noon Mushaddadah is mandatory in BOTH conditions. Forgetting it when stopping is a common mistake.", ar: "الغنّة على النون المشدّدة واجبة في الوقف والوصل. وإغفالها عند الوقف من الأخطاء الشائعة.", lessonAnchor: "noon-mushaddad" },
-    source: { surah: 114, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 114, ayah: 1 },
   },
   {
     id: "ghunnah-medium-iqlab-vs-mushaddad",
     moduleId: "ghunnah",
     difficulty: "medium",
     prompt: { en: "Where does the lesson place Iqlab's ghunnah relative to Mushaddad's?", ar: "أين يضع الدرس غنّة الإقلاب مقارنة بغنّة المشدّد؟" },
-    arabicText: "إِنَّ",
+    arabicText: "إِنَّ",
     englishGloss: "indeed",
     options: [
       { id: "opt-a", label: { en: "Iqlab is level 2 (Complete); Mushaddad is level 1 (Most complete)", ar: "الإقلاب المرتبة الثانية (كاملة)؛ المشدّد المرتبة الأولى (أكمل)" } },
@@ -361,14 +359,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Mushaddad is at level 1 (Most complete). Iqlab is at level 2 (Complete). Both carry 2 beats of ghunnah, but the lesson places them on different levels.", ar: "المشدّد في المرتبة الأولى (أكمل)، والإقلاب في المرتبة الثانية (كاملة). كلاهما بحركتين، لكن الدرس يضعهما في مرتبتين مختلفتين.", lessonAnchor: "ghunnah-prominence" },
-    source: { surah: 2, ayah: 6, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 6 },
   },
   {
     id: "ghunnah-medium-noon-meem-makhraj",
     moduleId: "ghunnah",
     difficulty: "medium",
     prompt: { en: "The makhraj of the GHUNNAH itself (separate from the consonant) is...", ar: "مخرج الغنّة (مستقلّا عن الحرف الأصلي):" },
-    arabicText: "النَّاسِ",
+    arabicText: "ٱلنَّاسِ",
     englishGloss: "the people",
     options: [
       { id: "opt-a", label: { en: "The nasal cavity (khayshoom), the same for Noon and Meem ghunnah", ar: "الخيشوم: وهو واحد لغنّة النون وغنّة الميم" } },
@@ -378,16 +376,16 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The ghunnah itself comes from the nasal cavity (khayshoom). Noon and Meem each have their own makhraj for the consonant body, but the ghunnah component is shared.", ar: "الغنّة ذاتها تخرج من الخيشوم. وللنون والميم مخرجاهما الأصليّان للحرف، أمّا الغنّة فمخرجها مشترك من الخيشوم.", lessonAnchor: "ghunnah-definition" },
-    source: { surah: 114, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 114, ayah: 1 },
   },
 
-  // ---------- HARD (8) ----------
+  // Hard
   {
     id: "ghunnah-hard-rushing-mistake",
     moduleId: "ghunnah",
     difficulty: "hard",
     prompt: { en: "A reciter rushes through the ghunnah on إِنَّ, holding it for less than 2 beats. This is...", ar: "أسرع قارئ في غنّة إِنَّ فلم يبلغ بها حركتين. هذا..." },
-    arabicText: "إِنَّ",
+    arabicText: "إِنَّ",
     englishGloss: "indeed",
     options: [
       { id: "opt-a", label: { en: "A common mistake: full ghunnah is 2 beats", ar: "خطأ شائع: الغنّة التامّة حركتان" } },
@@ -397,14 +395,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The lesson explicitly lists 'Not holding the Ghunnah for a full 2 beats (rushing through it)' as a common mistake.", ar: "نصّ الدرس على أنّ من الأخطاء الشائعة عدم إعطاء الغنّة حقّها من حركتين والإسراع فيها.", lessonAnchor: "noon-mushaddad" },
-    source: { surah: 2, ayah: 6, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 6 },
   },
   {
     id: "ghunnah-hard-exaggeration-mistake",
     moduleId: "ghunnah",
     difficulty: "hard",
     prompt: { en: "Making the ghunnah extremely nasal and exaggerated is...", ar: "المبالغة في الغنّة فتصبح مفرطة في الأنفية..." },
-    arabicText: "أُمَّةً",
+    arabicText: "أُمَّةً",
     englishGloss: "a nation",
     options: [
       { id: "opt-a", label: { en: "A common mistake: proportion matters", ar: "خطأ شائع: الإفراط مذموم" } },
@@ -414,14 +412,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The lesson lists 'Making the ghunnah too nasal or exaggerated' as a common mistake.", ar: "ذكر الدرس من الأخطاء الشائعة المبالغة في الغنّة فتصبح مفرطة في الأنفية.", lessonAnchor: "meem-mushaddad" },
-    source: { surah: 2, ayah: 128, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 128 },
   },
   {
     id: "ghunnah-hard-stopping-mistake",
     moduleId: "ghunnah",
     difficulty: "hard",
     prompt: { en: "When stopping at the end of an ayah on a Mushaddad letter, forgetting the ghunnah is...", ar: "عند الوقف على آخر الآية على حرف مشدّد، إغفال الغنّة..." },
-    arabicText: "النَّاسِ",
+    arabicText: "ٱلنَّاسِ",
     englishGloss: "the people",
     options: [
       { id: "opt-a", label: { en: "A common mistake: ghunnah on Mushaddad applies stopping or continuing", ar: "خطأ شائع: غنّة المشدّد تجب في الوقف والوصل" } },
@@ -431,14 +429,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The lesson lists 'Forgetting ghunnah on Noon/Meem Mushaddad when stopping at end of ayah' as a common mistake. Both cases require the full ghunnah.", ar: "ذكر الدرس من الأخطاء الشائعة إغفال الغنّة على النون والميم المشدّدتين عند الوقف على آخر الآية. وكلتا الحالتين تستوجب الغنّة التامّة.", lessonAnchor: "noon-mushaddad" },
-    source: { surah: 114, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 114, ayah: 1 },
   },
   {
     id: "ghunnah-hard-attribute-or-rule",
     moduleId: "ghunnah",
     difficulty: "hard",
     prompt: { en: "Is ghunnah a tajweed RULE that you apply, or an attribute (sifah) that you preserve?", ar: "هل الغنّة حكم يُطبَّق أم صفة لازمة تُحفَظ؟" },
-    arabicText: "إِنَّ",
+    arabicText: "إِنَّ",
     englishGloss: "indeed",
     options: [
       { id: "opt-a", label: { en: "Both: it is an inherent attribute of Noon and Meem, but its prominence varies by tajweed rule", ar: "كلاهما: صفة لازمة للنون والميم، لكنّها تتفاوت بحسب الأحكام" } },
@@ -448,14 +446,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The lesson states ghunnah is 'an inherent quality' of Noon and Meem and 'the duration and prominence vary depending on the tajweed rule being applied'. So it is an attribute whose application varies by rule.", ar: "ذكر الدرس أنّ الغنّة 'صفة لازمة للنون والميم' وأنّ 'مقدارها ودرجة وضوحها يختلف بحسب الحكم'. فهي صفة وتطبيقها يتفاوت بحسب الأحكام.", lessonAnchor: "ghunnah-definition" },
-    source: { surah: 2, ayah: 6, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 6 },
   },
   {
     id: "ghunnah-hard-rank-distinction",
     moduleId: "ghunnah",
     difficulty: "hard",
     prompt: { en: "Idgham with Ghunnah and Iqlab both have 2 beats. Why does the lesson place them on different levels (1 and 2)?", ar: "الإدغام بغنّة والإقلاب كلاهما حركتان، لكنّ الدرس يضعهما في مرتبتين مختلفتين (١ و٢). لماذا؟" },
-    arabicText: "إِنَّ",
+    arabicText: "إِنَّ",
     englishGloss: "indeed",
     options: [
       { id: "opt-a", label: { en: "The lesson grades how complete the ghunnah is, not only how many beats it lasts", ar: "يفرّق الدرس بينهما بتمام الغنّة لا بمجرّد عدد الحركات" } },
@@ -465,14 +463,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The lesson's levels (maratib) describe how complete the ghunnah is, not only its length in beats. Both rules carry 2 beats; the lesson puts Idgham with Ghunnah at the first level and Iqlab at the second.", ar: "مراتب الدرس تصف تمام الغنّة لا طولها بالحركات وحده. وكلا الحكمين بحركتين، لكنّ الدرس يضع الإدغام بغنّة في المرتبة الأولى والإقلاب في الثانية.", lessonAnchor: "ghunnah-prominence" },
-    source: { surah: 2, ayah: 6, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 6 },
   },
   {
     id: "ghunnah-hard-izhar-zero-beats",
     moduleId: "ghunnah",
     difficulty: "hard",
     prompt: { en: "Why does Izhar appear in the ghunnah levels with no held beats?", ar: "لماذا يُذكر الإظهار في مراتب الغنّة وليس له حركات ممدودة؟" },
-    arabicText: "إِنَّ",
+    arabicText: "إِنَّ",
     englishGloss: "indeed",
     options: [
       { id: "opt-a", label: { en: "It carries only the natural ghunnah of the Noon/Meem letter, with no tajweed-rule extension", ar: "فيه الغنّة الطبيعية للنون والميم فقط، بلا إطالة لحكم تجويدي" } },
@@ -482,14 +480,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Izhar produces only the natural ghunnah inherent to Noon/Meem, not held and with no rule-driven extension. The lesson places it below the rules that hold the ghunnah and above voweled Noon and Meem.", ar: "الإظهار يُنتج الغنّة الطبيعية في النون والميم فقط، دون إطالة بحكم. ويضعه الدرس دون الأحكام التي تُمَدّ فيها الغنّة وفوق النون والميم المتحرّكتين.", lessonAnchor: "ghunnah-prominence" },
-    source: { surah: 2, ayah: 6, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 6 },
   },
   {
     id: "ghunnah-hard-mushaddad-includes-tanween",
     moduleId: "ghunnah",
     difficulty: "hard",
     prompt: { en: "Tanween is essentially a doubled vowel ending. Does it carry the same kind of ghunnah as a Noon Mushaddadah when followed by a non-Idgham/Iqlab letter?", ar: "التنوين في حقيقته نون ساكنة. هل تحمل غنّة كغنّة النون المشدّدة عند مجيء حرف لا يستوجب إدغاما ولا إقلابا؟" },
-    arabicText: "إِنَّ",
+    arabicText: "إِنَّ",
     englishGloss: "indeed",
     options: [
       { id: "opt-a", label: { en: "No, Tanween's ghunnah follows the rule that applies to its hidden Noon (Izhar/Idgham/Iqlab/Ikhfaa). Mushaddadah is a separate, full-weight rule.", ar: "لا، تنوين النون يخضع لحكم النون الساكنة (إظهار/إدغام/إقلاب/إخفاء). والمشدّدة حكم مستقلّ بكامل الوزن." } },
@@ -499,14 +497,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Tanween's ghunnah follows whichever Noon Sakinah rule applies to its embedded Noon. Mushaddadah is level 1 (a stand-alone, most complete case); Tanween's ghunnah varies by context, from level 1 to level 3.", ar: "غنّة التنوين تتبع حكم النون الساكنة المنخفية فيه. أمّا المشدّدة فحكم مستقلّ في المرتبة الأولى (الأكمل). وغنّة التنوين تتراوح من المرتبة الأولى إلى الثالثة بحسب السياق.", lessonAnchor: "ghunnah-prominence" },
-    source: { surah: 2, ayah: 6, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 6 },
   },
   {
     id: "ghunnah-hard-noon-or-meem-only",
     moduleId: "ghunnah",
     difficulty: "hard",
     prompt: { en: "Could a letter other than Noon or Meem ever produce ghunnah in tajweed?", ar: "هل يمكن أن يُنتج حرف غير النون والميم غنّة في التجويد؟" },
-    arabicText: "النَّاسِ",
+    arabicText: "ٱلنَّاسِ",
     englishGloss: "the people",
     options: [
       { id: "opt-a", label: { en: "No, ghunnah is exclusively an attribute of Noon and Meem", ar: "لا، الغنّة صفة خاصّة بالنون والميم" } },
@@ -516,6 +514,6 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Ghunnah is an inherent attribute of Noon (ن) and Meem (م) only. Tanween's ghunnah comes from its embedded Noon. No other Arabic letter has this attribute.", ar: "الغنّة صفة لازمة للنون والميم فحسب. وغنّة التنوين منشؤها النون المنخفية فيه. ولا توجد هذه الصفة في غيرهما من الحروف.", lessonAnchor: "ghunnah-definition" },
-    source: { surah: 114, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 114, ayah: 1 },
   },
 ];
