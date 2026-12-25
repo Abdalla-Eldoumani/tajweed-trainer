@@ -1,15 +1,13 @@
 import type { Question } from "@/lib/types";
 
-const PROVENANCE = "src/data/content/meem-sakinah.json";
-
 export const questions: Question[] = [
-  // ---------- EASY (10) ----------
+  // Easy
   {
     id: "meem-easy-rules-count",
     moduleId: "meem-sakinah",
     difficulty: "easy",
     prompt: { en: "How many rules govern Meem Sakinah?", ar: "كم حكما للميم الساكنة؟" },
-    arabicText: "هُمْ بِهِ",
+    arabicText: "هُم بِهِۦ",
     englishGloss: "",
     options: [
       { id: "opt-a", label: { en: "2", ar: "٢" } },
@@ -19,14 +17,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-b",
     explanation: { en: "Three rules: Ikhfaa Shafawi, Idgham Shafawi, Izhar Shafawi.", ar: "ثلاثة أحكام: الإخفاء الشفوي، والإدغام الشفوي، والإظهار الشفوي.", lessonAnchor: "meem-sakinah-overview" },
-    source: { surah: 16, ayah: 100, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 16, ayah: 100 },
   },
   {
     id: "meem-easy-ikhfaa-shafawi-letter",
     moduleId: "meem-sakinah",
     difficulty: "easy",
     prompt: { en: "Ikhfaa Shafawi is triggered by which letter?", ar: "ما الحرف الذي يستوجب الإخفاء الشفوي؟" },
-    arabicText: "تَرْمِيهِمْ بِحِجَارَةٍ",
+    arabicText: "تَرْمِيهِم بِحِجَارَةٍ",
     englishGloss: "striking them with stones",
     options: [
       { id: "opt-a", label: { en: "Baa (ب)", ar: "الباء (ب)" } },
@@ -36,14 +34,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Only Baa (ب) triggers Ikhfaa Shafawi after Meem Sakinah.", ar: "الإخفاء الشفوي لا يكون إلا قبل الباء (ب).", lessonAnchor: "ikhfaa-shafawi" },
-    source: { surah: 105, ayah: 4, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 105, ayah: 4 },
   },
   {
     id: "meem-easy-idgham-shafawi-letter",
     moduleId: "meem-sakinah",
     difficulty: "easy",
     prompt: { en: "Idgham Shafawi is triggered by which letter?", ar: "ما الحرف الذي يستوجب الإدغام الشفوي؟" },
-    arabicText: "لَهُمْ مَا",
+    arabicText: "لَهُم مَّا",
     englishGloss: "for them whatever",
     options: [
       { id: "opt-a", label: { en: "Meem (م)", ar: "الميم (م)" } },
@@ -53,7 +51,7 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Idgham Shafawi occurs when Meem Sakinah meets another Meem (م). The two Meems merge into one shaddah-marked Meem with ghunnah for 2 beats.", ar: "يقع الإدغام الشفوي عند التقاء الميم الساكنة بميم متحرّكة، فتُدغَم فيها وتصبح ميما واحدة مشدّدة مع الغنّة بمقدار حركتين.", lessonAnchor: "idgham-shafawi" },
-    source: { surah: 39, ayah: 34, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 39, ayah: 34 },
   },
   {
     id: "meem-easy-izhar-shafawi-letters",
@@ -70,14 +68,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Izhar Shafawi covers the remaining 26 letters (everything except Baa and Meem).", ar: "الإظهار الشفوي يشمل سائر الحروف الستّة والعشرين سوى الباء والميم.", lessonAnchor: "izhar-shafawi" },
-    source: { surah: 2, ayah: 39, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 39 },
   },
   {
     id: "meem-easy-ghunnah-beats",
     moduleId: "meem-sakinah",
     difficulty: "easy",
     prompt: { en: "How long is the ghunnah held in Ikhfaa Shafawi and Idgham Shafawi?", ar: "كم مقدار الغنّة في الإخفاء الشفوي والإدغام الشفوي؟" },
-    arabicText: "هُمْ بِهِ",
+    arabicText: "هُم بِهِۦ",
     englishGloss: "",
     options: [
       { id: "opt-a", label: { en: "2 beats", ar: "حركتان" } },
@@ -87,7 +85,7 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Both rules carry 2 beats of ghunnah.", ar: "كلا الحكمين فيه غنّة بمقدار حركتين.", lessonAnchor: "ikhfaa-shafawi" },
-    source: { surah: 16, ayah: 100, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 16, ayah: 100 },
   },
   {
     id: "meem-easy-izhar-no-ghunnah",
@@ -104,7 +102,7 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Izhar Shafawi is clear pronunciation. Adding ghunnah at Faa (ف) or Waw (و) is a common mistake.", ar: "الإظهار الشفوي نطق واضح بلا غنّة. وإضافة الغنّة عند الفاء (ف) أو الواو (و) من الأخطاء الشائعة.", lessonAnchor: "izhar-shafawi" },
-    source: { surah: 2, ayah: 39, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 39 },
   },
   {
     id: "meem-easy-shafawi-meaning",
@@ -121,14 +119,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Shafawi (شفوي) means 'related to the lips' (شَفَة). Meem is a lip letter (its makhraj is the two lips).", ar: "الشفوي نسبة إلى الشَفَة، لأنّ الميم حرف من حروف الشفتين (مخرجها بين الشفتين).", lessonAnchor: "ikhfaa-shafawi" },
-    source: { surah: 1, ayah: 7, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 7 },
   },
   {
     id: "meem-easy-only-three-rules",
     moduleId: "meem-sakinah",
     difficulty: "easy",
     prompt: { en: "Why does Meem Sakinah have 3 rules instead of 4?", ar: "لماذا كان للميم الساكنة ثلاثة أحكام لا أربعة؟" },
-    arabicText: "هُمْ بِهِ",
+    arabicText: "هُم بِهِۦ",
     englishGloss: "",
     options: [
       { id: "opt-a", label: { en: "There is no Iqlab for Meem; the four-rule structure is specific to Noon/Tanween", ar: "لا إقلاب للميم؛ والأحكام الأربعة خاصّة بالنون والتنوين" } },
@@ -138,16 +136,16 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Meem Sakinah has only three rules: Ikhfaa, Idgham, and Izhar, all Shafawi. There is no Iqlab for Meem; the four-rule structure is specific to Noon Sakinah and Tanween.", ar: "الميم الساكنة لها ثلاثة أحكام فحسب: إخفاء وإدغام وإظهار، كلّها شفوية. ولا إقلاب للميم؛ والأحكام الأربعة خاصّة بالنون والتنوين.", lessonAnchor: "meem-sakinah-overview" },
-    source: { surah: 16, ayah: 100, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 16, ayah: 100 },
   },
 
-  // ---------- MEDIUM (12) ----------
+  // Medium
   {
     id: "meem-medium-tarmeehim-rule",
     moduleId: "meem-sakinah",
     difficulty: "medium",
     prompt: { en: "Which rule applies in تَرْمِيهِمْ بِحِجَارَةٍ?", ar: "ما الحكم في تَرْمِيهِمْ بِحِجَارَةٍ؟" },
-    arabicText: "تَرْمِيهِمْ بِحِجَارَةٍ",
+    arabicText: "تَرْمِيهِم بِحِجَارَةٍ",
     englishGloss: "striking them with stones",
     options: [
       { id: "opt-a", label: { en: "Ikhfaa Shafawi: Meem Sakinah followed by Baa (ب)", ar: "إخفاء شفوي: ميم ساكنة قبل الباء (ب)" } },
@@ -157,14 +155,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Meem Sakinah followed by Baa (ب) → Ikhfaa Shafawi. Lips approach but do not fully press; ghunnah held 2 beats.", ar: "ميم ساكنة قبل الباء → إخفاء شفوي. تتقارب الشفتان دون انطباق تامّ مع الغنّة بمقدار حركتين.", lessonAnchor: "ikhfaa-shafawi" },
-    source: { surah: 105, ayah: 4, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 105, ayah: 4 },
   },
   {
     id: "meem-medium-hum-bihi-rule",
     moduleId: "meem-sakinah",
     difficulty: "medium",
     prompt: { en: "Which rule applies in هُمْ بِهِ?", ar: "ما الحكم في هُمْ بِهِ؟" },
-    arabicText: "هُمْ بِهِ",
+    arabicText: "هُم بِهِۦ",
     englishGloss: "",
     options: [
       { id: "opt-a", label: { en: "Ikhfaa Shafawi", ar: "إخفاء شفوي" } },
@@ -174,14 +172,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Meem Sakinah at the end of هُمْ followed by Baa at the start of بِهِ → Ikhfaa Shafawi.", ar: "ميم ساكنة في آخر هُمْ تليها باء في بِهِ → إخفاء شفوي.", lessonAnchor: "ikhfaa-shafawi" },
-    source: { surah: 16, ayah: 100, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 16, ayah: 100 },
   },
   {
     id: "meem-medium-lahum-maa-rule",
     moduleId: "meem-sakinah",
     difficulty: "medium",
     prompt: { en: "Which rule applies in لَهُمْ مَا?", ar: "ما الحكم في لَهُمْ مَا؟" },
-    arabicText: "لَهُمْ مَا",
+    arabicText: "لَهُم مَّا",
     englishGloss: "for them whatever",
     options: [
       { id: "opt-a", label: { en: "Idgham Shafawi: Meem followed by Meem", ar: "إدغام شفوي: ميم تليها ميم" } },
@@ -191,7 +189,7 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Meem Sakinah followed by Meem → Idgham Shafawi. Two Meems merge into one with shaddah and ghunnah for 2 beats.", ar: "ميم ساكنة تليها ميم → إدغام شفوي. تُدغَم الميمان في ميم مشدّدة مع غنّة بمقدار حركتين.", lessonAnchor: "idgham-shafawi" },
-    source: { surah: 39, ayah: 34, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 39, ayah: 34 },
   },
   {
     id: "meem-medium-hum-feeha-rule",
@@ -208,7 +206,7 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Faa (ف) is neither Baa nor Meem, so Izhar Shafawi applies. Adding ghunnah here is a common mistake.", ar: "الفاء (ف) ليست بالباء ولا بالميم، فالحكم إظهار شفوي. وإضافة الغنّة هنا من الأخطاء الشائعة.", lessonAnchor: "izhar-shafawi" },
-    source: { surah: 2, ayah: 39, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 39 },
   },
   {
     id: "meem-medium-anamta-rule",
@@ -225,14 +223,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Taa (ت) triggers Izhar Shafawi for Meem Sakinah. The rule applies within a single word (unlike Idgham, which requires two words).", ar: "التاء (ت) تستوجب الإظهار الشفوي للميم الساكنة. والحكم يطبَّق في كلمة واحدة بخلاف الإدغام الذي لا يكون إلا بين كلمتين.", lessonAnchor: "izhar-shafawi" },
-    source: { surah: 1, ayah: 7, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 7 },
   },
   {
     id: "meem-medium-letter-comparison-baa-meem",
     moduleId: "meem-sakinah",
     difficulty: "medium",
     prompt: { en: "Both ب and م share which articulation point?", ar: "ما المخرج المشترك بين الباء والميم؟" },
-    arabicText: "تَرْمِيهِمْ بِحِجَارَةٍ",
+    arabicText: "تَرْمِيهِم بِحِجَارَةٍ",
     englishGloss: "striking them with stones",
     options: [
       { id: "opt-a", label: { en: "The two lips (شفتان)", ar: "الشفتان" } },
@@ -242,14 +240,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Both Baa and Meem are lip letters, which is why these rules are called Shafawi (lip-related).", ar: "الباء والميم من حروف الشفتين، ولذلك سُمّيت أحكامهما بالشفوي.", lessonAnchor: "ikhfaa-shafawi" },
-    source: { surah: 105, ayah: 4, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 105, ayah: 4 },
   },
   {
     id: "meem-medium-shafawi-vs-haqiqi",
     moduleId: "meem-sakinah",
     difficulty: "medium",
     prompt: { en: "Why is the Ikhfaa here called 'Shafawi' rather than 'Haqiqi'?", ar: "لماذا يُسمّى الإخفاء هنا شفويا لا حقيقيا؟" },
-    arabicText: "هُمْ بِهِ",
+    arabicText: "هُم بِهِۦ",
     englishGloss: "",
     options: [
       { id: "opt-a", label: { en: "Because it involves the LIPS (Meem and Baa); 'Haqiqi' refers to Noon Sakinah's Ikhfaa", ar: "لأنه يتعلّق بالشفتين (الميم والباء)، أمّا الحقيقي فهو إخفاء النون الساكنة" } },
@@ -259,14 +257,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Shafawi means 'related to the lips' (Meem and Baa are lip letters). The Ikhfaa for Noon Sakinah is called Haqiqi (true) because the Noon's makhraj is hidden in 15 different positions.", ar: "الشفوي نسبة إلى الشفتين (الميم والباء حرفان شفويّان). أمّا إخفاء النون الساكنة فيُسمّى حقيقيا لإخفاء حقيقة مخرج النون عند خمسة عشر حرفا.", lessonAnchor: "ikhfaa-shafawi" },
-    source: { surah: 16, ayah: 100, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 16, ayah: 100 },
   },
   {
     id: "meem-medium-baa-versus-meem-rule",
     moduleId: "meem-sakinah",
     difficulty: "medium",
     prompt: { en: "Meem Sakinah + Baa = which rule? Meem Sakinah + Meem = which rule?", ar: "ميم ساكنة + باء = أيّ حكم؟ وميم ساكنة + ميم = أيّ حكم؟" },
-    arabicText: "هُمْ بِهِ",
+    arabicText: "هُم بِهِۦ",
     englishGloss: "",
     options: [
       { id: "opt-a", label: { en: "Ikhfaa Shafawi (with Baa); Idgham Shafawi (with Meem)", ar: "إخفاء شفوي (مع الباء)؛ إدغام شفوي (مع الميم)" } },
@@ -276,14 +274,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Baa triggers Ikhfaa (hidden Meem); Meem triggers Idgham (merged Meem). Memorise: Baa = Ikhfaa, Meem = Idgham, anything else = Izhar.", ar: "الباء تستوجب الإخفاء (ميم مخفاة)، والميم تستوجب الإدغام (ميم مدغمة). والقاعدة: الباء إخفاء، والميم إدغام، وما سواهما إظهار.", lessonAnchor: "ikhfaa-shafawi" },
-    source: { surah: 16, ayah: 100, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 16, ayah: 100 },
   },
   {
     id: "meem-medium-stop-meem-shaddah",
     moduleId: "meem-sakinah",
     difficulty: "medium",
     prompt: { en: "After Idgham Shafawi (Meem + Meem), the result has which mark?", ar: "بعد الإدغام الشفوي (ميم + ميم)، يحمل الحرف الناتج:" },
-    arabicText: "لَهُمْ مَا",
+    arabicText: "لَهُم مَّا",
     englishGloss: "for them whatever",
     options: [
       { id: "opt-a", label: { en: "A shaddah (the merged Meem is doubled/emphasized)", ar: "شدّة (الميم المدغمة مشدّدة)" } },
@@ -293,7 +291,7 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The two Meems merge into a single Meem with shaddah, pronounced with ghunnah for 2 beats.", ar: "تُدغَم الميمان في ميم واحدة مشدّدة، تُنطق مع الغنّة بمقدار حركتين.", lessonAnchor: "idgham-shafawi" },
-    source: { surah: 39, ayah: 34, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 39, ayah: 34 },
   },
   {
     id: "meem-medium-meem-with-faa-mistake",
@@ -310,14 +308,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The lesson lists 'Adding ghunnah when followed by Waw or Faa' as a common mistake. Only Baa triggers Ikhfaa with ghunnah.", ar: "ذكر الدرس أنّ إضافة الغنّة عند الواو أو الفاء من الأخطاء الشائعة. ولا يستوجب الإخفاء للميم الساكنة إلا الباء.", lessonAnchor: "izhar-shafawi" },
-    source: { surah: 2, ayah: 39, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 39 },
   },
   {
     id: "meem-medium-tarmeehim-lips",
     moduleId: "meem-sakinah",
     difficulty: "medium",
     prompt: { en: "When reading the Meem in تَرْمِيهِمْ before بِحِجَارَةٍ, what should the lips do?", ar: "عند نطق الميم في تَرْمِيهِمْ قبل بِحِجَارَةٍ، كيف تكون الشفتان؟" },
-    arabicText: "تَرْمِيهِمْ بِحِجَارَةٍ",
+    arabicText: "تَرْمِيهِم بِحِجَارَةٍ",
     englishGloss: "striking them with stones",
     options: [
       { id: "opt-a", label: { en: "Come close together but do not press fully", ar: "تتقاربان دون انطباق تامّ" } },
@@ -327,16 +325,16 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Ikhfaa Shafawi requires the lips to come CLOSE but not fully press. Pressing them fully shut creates a clear Meem (the lesson's listed common mistake).", ar: "في الإخفاء الشفوي تتقارب الشفتان دون انطباق تامّ. وإطباقهما يُنتج ميما واضحة، وهذا من الأخطاء الشائعة.", lessonAnchor: "ikhfaa-shafawi" },
-    source: { surah: 105, ayah: 4, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 105, ayah: 4 },
   },
 
-  // ---------- HARD (8) ----------
+  // Hard
   {
     id: "meem-hard-iqlab-difference",
     moduleId: "meem-sakinah",
     difficulty: "hard",
     prompt: { en: "How does Ikhfaa Shafawi (Meem→Baa) differ from Iqlab (Noon→Baa)?", ar: "ما الفرق بين الإخفاء الشفوي (ميم → باء) والإقلاب (نون → باء)؟" },
-    arabicText: "هُمْ بِهِ",
+    arabicText: "هُم بِهِۦ",
     englishGloss: "",
     options: [
       { id: "opt-a", label: { en: "Iqlab CONVERTS the Noon to a hidden Meem; Ikhfaa Shafawi keeps the Meem and hides it before Baa", ar: "الإقلاب يُحوّل النون إلى ميم مخفاة، أمّا الإخفاء الشفوي فيُبقي الميم ويُخفيها قبل الباء" } },
@@ -346,7 +344,7 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Iqlab transforms the Noon into a hidden Meem before Baa. Ikhfaa Shafawi keeps the existing Meem but hides it. Both involve a hidden Meem before Baa with 2 beats of ghunnah, but the starting letter is different.", ar: "الإقلاب يُحوّل النون إلى ميم مخفاة قبل الباء. أمّا الإخفاء الشفوي فيُبقي الميم الموجودة ويُخفيها. وكلاهما ينتهي بميم مخفاة قبل الباء بغنّة بمقدار حركتين، والفرق في الحرف الأصلي.", lessonAnchor: "ikhfaa-shafawi" },
-    source: { surah: 16, ayah: 100, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 16, ayah: 100 },
   },
   {
     id: "meem-hard-ghunnah-on-shafawi-ranking",
@@ -363,14 +361,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Izhar Shafawi means clear pronunciation with NO ghunnah. Idgham Shafawi (and Ikhfaa Shafawi) carry a 2-beat ghunnah.", ar: "الإظهار الشفوي نطق واضح بلا غنّة. أمّا الإدغام الشفوي والإخفاء الشفوي ففيهما غنّة بمقدار حركتين.", lessonAnchor: "izhar-shafawi" },
-    source: { surah: 2, ayah: 39, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 39 },
   },
   {
     id: "meem-hard-shafawi-mistakes-pressing",
     moduleId: "meem-sakinah",
     difficulty: "hard",
     prompt: { en: "Pressing the lips fully together for Ikhfaa Shafawi is...", ar: "إطباق الشفتين تماما في الإخفاء الشفوي..." },
-    arabicText: "تَرْمِيهِمْ بِحِجَارَةٍ",
+    arabicText: "تَرْمِيهِم بِحِجَارَةٍ",
     englishGloss: "striking them with stones",
     options: [
       { id: "opt-a", label: { en: "A common mistake: the lips should only come CLOSE", ar: "خطأ شائع: الشفتان تتقاربان فقط" } },
@@ -380,14 +378,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The lesson lists 'Pressing the lips fully' as a common mistake for Ikhfaa Shafawi. The Meem is HIDDEN, not clearly pronounced.", ar: "ذكر الدرس أنّ إطباق الشفتين تماما من الأخطاء الشائعة في الإخفاء الشفوي. لأنّ الميم مخفاة لا واضحة.", lessonAnchor: "ikhfaa-shafawi" },
-    source: { surah: 105, ayah: 4, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 105, ayah: 4 },
   },
   {
     id: "meem-hard-rule-derivation",
     moduleId: "meem-sakinah",
     difficulty: "hard",
     prompt: { en: "Given the Meem Sakinah rules, what determines whether to use Ikhfaa, Idgham, or Izhar?", ar: "ما الذي يحدّد تطبيق الإخفاء أو الإدغام أو الإظهار للميم الساكنة؟" },
-    arabicText: "هُمْ بِهِ",
+    arabicText: "هُم بِهِۦ",
     englishGloss: "",
     options: [
       { id: "opt-a", label: { en: "The single letter that follows the Meem Sakinah", ar: "الحرف الذي يلي الميم الساكنة" } },
@@ -397,14 +395,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The rule is determined entirely by the letter following the Meem Sakinah: Baa → Ikhfaa Shafawi, Meem → Idgham Shafawi, anything else → Izhar Shafawi.", ar: "يُحدَّد الحكم بالحرف الذي يلي الميم الساكنة فقط: الباء إخفاء شفوي، والميم إدغام شفوي، وما سواهما إظهار شفوي.", lessonAnchor: "meem-sakinah-overview" },
-    source: { surah: 16, ayah: 100, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 16, ayah: 100 },
   },
   {
     id: "meem-hard-incomplete-merge",
     moduleId: "meem-sakinah",
     difficulty: "hard",
     prompt: { en: "Failing to fully merge the two Meems in Idgham Shafawi is...", ar: "عدم استكمال إدغام الميمين في الإدغام الشفوي..." },
-    arabicText: "لَهُمْ مَا",
+    arabicText: "لَهُم مَّا",
     englishGloss: "for them whatever",
     options: [
       { id: "opt-a", label: { en: "A common mistake: they must become one emphasized Meem (with shaddah)", ar: "خطأ شائع: يجب أن تصبحا ميما واحدة مشدّدة" } },
@@ -414,7 +412,7 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The lesson explicitly lists incomplete merging as a common mistake. The two Meems must become a single shaddah-marked Meem.", ar: "ذكر الدرس أنّ عدم الإدغام التامّ من الأخطاء الشائعة. يجب أن تصير الميمان ميما واحدة مشدّدة.", lessonAnchor: "idgham-shafawi" },
-    source: { surah: 39, ayah: 34, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 39, ayah: 34 },
   },
   {
     id: "meem-hard-izhar-lips-position",
@@ -431,14 +429,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Izhar Shafawi requires a clearly pronounced Meem, and the lips must close fully. The lesson notes that not closing them fully is a common mistake.", ar: "الإظهار الشفوي يتطلّب ميما واضحة، فتنطبق الشفتان تماما. وذكر الدرس أنّ عدم إطباقهما من الأخطاء الشائعة.", lessonAnchor: "izhar-shafawi" },
-    source: { surah: 1, ayah: 7, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 7 },
   },
   {
     id: "meem-hard-three-rules-coverage",
     moduleId: "meem-sakinah",
     difficulty: "hard",
     prompt: { en: "Together, the three Meem Sakinah rules cover how many letters?", ar: "كم عدد الحروف التي تشملها أحكام الميم الساكنة الثلاثة مجتمعة؟" },
-    arabicText: "هُمْ بِهِ",
+    arabicText: "هُم بِهِۦ",
     englishGloss: "",
     options: [
       { id: "opt-a", label: { en: "All 28 Arabic letters (1 + 1 + 26)", ar: "جميع الحروف الثمانية والعشرين (١ + ١ + ٢٦)" } },
@@ -448,7 +446,7 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Ikhfaa covers Baa (1), Idgham covers Meem (1), and Izhar covers everything else (26). Together they cover 28 letters, so every Arabic letter has a defined behavior after Meem Sakinah.", ar: "الإخفاء يشمل الباء (واحد)، والإدغام يشمل الميم (واحد)، والإظهار يشمل ما سواهما (ستّة وعشرون). والمجموع: ثمانية وعشرون حرفا، فلكلّ حرف بعد الميم الساكنة حكم مقرّر.", lessonAnchor: "meem-sakinah-overview" },
-    source: { surah: 16, ayah: 100, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 16, ayah: 100 },
   },
   {
     id: "meem-new-izhar-shafawi-no-ghunnah",
@@ -469,6 +467,6 @@ export const questions: Question[] = [
       ar: "الباء (ب) وحدها تستوجب الإخفاء الشفوي، وكلّ حرف آخر غير الميم، والفاء (ف) هنا، إظهار شفوي يُنطق واضحا بلا غنّة.",
       lessonAnchor: "izhar-shafawi",
     },
-    source: { surah: 2, ayah: 39, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 39 },
   },
 ];
