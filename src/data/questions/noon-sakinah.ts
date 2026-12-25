@@ -1,12 +1,7 @@
 import type { Question } from "@/lib/types";
 
-// All Arabic and English strings reused verbatim from
-// src/data/content/noon-sakinah-tanween.json. translationEditionId = null
-// (existing translations were maintainer-authored, not from a numbered edition).
-const PROVENANCE = "src/data/content/noon-sakinah-tanween.json";
-
 export const questions: Question[] = [
-  // ---------- EASY (10) ----------
+  // Easy
   {
     id: "noon-easy-rules-count",
     moduleId: "noon-sakinah",
@@ -26,7 +21,7 @@ export const questions: Question[] = [
       ar: "أربعة أحكام: الإظهار، والإدغام، والإقلاب، والإخفاء. ويُحدَّد الحكم بحسب الحرف الذي يلي النون الساكنة أو التنوين.",
       lessonAnchor: "noon-sakinah-overview",
     },
-    source: { surah: 26, ayah: 109, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 26, ayah: 109 },
   },
   {
     id: "noon-easy-izhar-letters-count",
@@ -47,7 +42,7 @@ export const questions: Question[] = [
       ar: "ستّة من حروف الحلق تستوجب الإظهار: ء هـ ع ح غ خ.",
       lessonAnchor: "izhar-halqi",
     },
-    source: { surah: 53, ayah: 28, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 53, ayah: 28 },
   },
   {
     id: "noon-easy-iqlab-letters-count",
@@ -68,14 +63,14 @@ export const questions: Question[] = [
       ar: "حرف واحد فقط يستوجب الإقلاب: الباء (ب). فتُقلب النون أو التنوين ميما مخفاة قبل الباء.",
       lessonAnchor: "iqlab",
     },
-    source: { surah: 2, ayah: 27, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 27 },
   },
   {
     id: "noon-easy-ikhfaa-letters-count",
     moduleId: "noon-sakinah",
     difficulty: "easy",
     prompt: { en: "How many letters trigger Ikhfaa?", ar: "كم حرفا يستوجب الإخفاء؟" },
-    arabicText: "مِنْ قَبْلُ",
+    arabicText: "مِن قَبْلُ",
     englishGloss: "before",
     options: [
       { id: "opt-a", label: { en: "6", ar: "٦" } },
@@ -89,7 +84,7 @@ export const questions: Question[] = [
       ar: "خمسة عشر حرفا يستوجب الإخفاء: ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك. وهو أكثر أحكام النون الساكنة والتنوين ورودا في القرآن.",
       lessonAnchor: "ikhfaa",
     },
-    source: { surah: 30, ayah: 4, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 30, ayah: 4 },
   },
   {
     id: "noon-easy-idgham-mnemonic",
@@ -110,14 +105,14 @@ export const questions: Question[] = [
       ar: "يَرْمَلُون يجمع حروف الإدغام الستة: ي ر م ل و ن.",
       lessonAnchor: "idgham",
     },
-    source: { surah: 2, ayah: 8, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 8 },
   },
   {
     id: "noon-easy-idgham-with-ghunnah-letters",
     moduleId: "noon-sakinah",
     difficulty: "easy",
     prompt: { en: "Idgham with Ghunnah applies to which letters?", ar: "حروف الإدغام بغنّة هي:" },
-    arabicText: "مِن وَلِيٍّ",
+    arabicText: "مِن وَلِىٍّ",
     englishGloss: "of a protector",
     options: [
       { id: "opt-a", label: { en: "ي ن م و (collected as يَنْمُو)", ar: "ي ن م و (يَنْمُو)" } },
@@ -131,14 +126,14 @@ export const questions: Question[] = [
       ar: "الإدغام بغنّة في الحروف ي ن م و (يَنْمُو). والإدغام بلا غنّة في اللام والراء.",
       lessonAnchor: "idgham-with-ghunnah",
     },
-    source: { surah: 42, ayah: 31, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 42, ayah: 31 },
   },
   {
     id: "noon-easy-idgham-without-ghunnah-letters",
     moduleId: "noon-sakinah",
     difficulty: "easy",
     prompt: { en: "Which letters trigger Idgham without Ghunnah?", ar: "أيّ الحروف يستوجب الإدغام بلا غنّة؟" },
-    arabicText: "مِن رَّبِّهِمْ",
+    arabicText: "مِّن رَّبِّهِمْ",
     englishGloss: "from their Lord",
     options: [
       { id: "opt-a", label: { en: "ل and ر", ar: "اللام والراء" } },
@@ -152,14 +147,14 @@ export const questions: Question[] = [
       ar: "اللام والراء حرفا الإدغام بلا غنّة. تُدغَم النون فيهما إدغاما تامّا بلا غنّة.",
       lessonAnchor: "idgham-without-ghunnah",
     },
-    source: { surah: 2, ayah: 5, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 5 },
   },
   {
     id: "noon-easy-iqlab-result",
     moduleId: "noon-sakinah",
     difficulty: "easy",
     prompt: { en: "In Iqlab, the Noon Sakinah/Tanween becomes which sound?", ar: "في الإقلاب، تُقلب النون الساكنة أو التنوين إلى:" },
-    arabicText: "سَمِيعٌۢ بَصِيرٌ",
+    arabicText: "سَمِيعُۢ بَصِيرٌ",
     englishGloss: "All-Hearing, All-Seeing",
     options: [
       { id: "opt-a", label: { en: "A hidden Meem (مۢ) with ghunnah", ar: "ميم مخفاة (مۢ) مع الغنّة" } },
@@ -173,14 +168,14 @@ export const questions: Question[] = [
       ar: "يُقلب الصوت إلى ميم مخفاة مع الغنّة بمقدار حركتين. وفي كثير من المصاحف تُكتب ميم صغيرة (مۢ) فوق النون للدلالة على ذلك.",
       lessonAnchor: "iqlab",
     },
-    source: { surah: 22, ayah: 61, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 22, ayah: 61 },
   },
   {
     id: "noon-easy-ghunnah-beats",
     moduleId: "noon-sakinah",
     difficulty: "easy",
     prompt: { en: "How long is the ghunnah held in Idgham, Iqlab, and Ikhfaa?", ar: "كم مقدار الغنّة في الإدغام والإقلاب والإخفاء؟" },
-    arabicText: "أَنْتُمْ",
+    arabicText: "أَنتُمْ",
     englishGloss: "you (plural)",
     options: [
       { id: "opt-a", label: { en: "1 beat (haraka)", ar: "حركة واحدة" } },
@@ -194,7 +189,7 @@ export const questions: Question[] = [
       ar: "تُمَدّ الغنّة بمقدار حركتين بالضبط.",
       lessonAnchor: "ikhfaa",
     },
-    source: { surah: 2, ayah: 85, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 85 },
   },
   {
     id: "noon-easy-izhar-no-ghunnah",
@@ -215,10 +210,10 @@ export const questions: Question[] = [
       ar: "الإظهار يعني النطق الواضح. تُنطق النون نطقا واضحا تامّا بلا غنّة، وإضافة الغنّة من الأخطاء الشائعة.",
       lessonAnchor: "izhar-halqi",
     },
-    source: { surah: 6, ayah: 26, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 6, ayah: 26 },
   },
 
-  // ---------- MEDIUM (12) ----------
+  // Medium
   {
     id: "noon-medium-min-ajr-rule",
     moduleId: "noon-sakinah",
@@ -238,7 +233,7 @@ export const questions: Question[] = [
       ar: "تأتي النون الساكنة قبل الهمزة (ء) وهي من حروف الحلق الستّة، فيطبَّق الإظهار: تُنطق النون نطقا واضحا بلا غنّة.",
       lessonAnchor: "izhar-halqi",
     },
-    source: { surah: 26, ayah: 109, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 26, ayah: 109 },
   },
   {
     id: "noon-medium-min-ilm-rule",
@@ -259,7 +254,7 @@ export const questions: Question[] = [
       ar: "العين (ع) من حروف الحلق الستّة التي تستوجب الإظهار.",
       lessonAnchor: "izhar-halqi",
     },
-    source: { surah: 53, ayah: 28, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 53, ayah: 28 },
   },
   {
     id: "noon-medium-yanhawn-rule",
@@ -280,7 +275,7 @@ export const questions: Question[] = [
       ar: "الهاء من حروف الحلق. والإظهار يطبَّق سواء كان في كلمة واحدة أو بين كلمتين، بخلاف الإدغام الذي لا يكون إلا بين كلمتين.",
       lessonAnchor: "izhar-halqi",
     },
-    source: { surah: 6, ayah: 26, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 6, ayah: 26 },
   },
   {
     id: "noon-medium-jurufin-haar-rule",
@@ -301,7 +296,7 @@ export const questions: Question[] = [
       ar: "التنوين له أحكام النون الساكنة الأربعة. وهنا يأتي قبل الهاء (هـ) من حروف الحلق، فيطبَّق الإظهار.",
       lessonAnchor: "izhar-halqi",
     },
-    source: { surah: 9, ayah: 109, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 9, ayah: 109 },
   },
   {
     id: "noon-medium-may-yaqool-rule",
@@ -322,14 +317,14 @@ export const questions: Question[] = [
       ar: "الياء (ي) من حروف الإدغام بغنّة الأربعة (يَنْمُو). تُدغَم النون في الياء مع الغنّة بمقدار حركتين.",
       lessonAnchor: "idgham-with-ghunnah",
     },
-    source: { surah: 2, ayah: 8, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 8 },
   },
   {
     id: "noon-medium-min-walyy-rule",
     moduleId: "noon-sakinah",
     difficulty: "medium",
     prompt: { en: "Which rule applies between مِن and وَلِيٍّ?", ar: "ما الحكم بين مِن ووَلِيٍّ؟" },
-    arabicText: "مِن وَلِيٍّ",
+    arabicText: "مِن وَلِىٍّ",
     englishGloss: "of a protector",
     options: [
       { id: "opt-a", label: { en: "Idgham with Ghunnah: Waw is in يَنْمُو", ar: "إدغام بغنّة: الواو من حروف يَنْمُو" } },
@@ -343,14 +338,14 @@ export const questions: Question[] = [
       ar: "الواو (و) من حروف الإدغام بغنّة الأربعة.",
       lessonAnchor: "idgham-with-ghunnah",
     },
-    source: { surah: 42, ayah: 31, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 42, ayah: 31 },
   },
   {
     id: "noon-medium-min-rabbihim-rule",
     moduleId: "noon-sakinah",
     difficulty: "medium",
     prompt: { en: "Which rule applies between مِن and رَّبِّهِمْ?", ar: "ما الحكم بين مِن ورَّبِّهِمْ؟" },
-    arabicText: "مِن رَّبِّهِمْ",
+    arabicText: "مِّن رَّبِّهِمْ",
     englishGloss: "from their Lord",
     options: [
       { id: "opt-a", label: { en: "Idgham without Ghunnah: Raa", ar: "إدغام بلا غنّة: الراء" } },
@@ -364,14 +359,14 @@ export const questions: Question[] = [
       ar: "الراء (ر) إحدى حرفي الإدغام بلا غنّة (مع اللام). يختفي صوت النون كلّيّا دون غنّة.",
       lessonAnchor: "idgham-without-ghunnah",
     },
-    source: { surah: 2, ayah: 5, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 5 },
   },
   {
     id: "noon-medium-min-ladunhu-rule",
     moduleId: "noon-sakinah",
     difficulty: "medium",
     prompt: { en: "Which rule applies between مِن and لَّدُنْهُ?", ar: "ما الحكم بين مِن ولَّدُنْهُ؟" },
-    arabicText: "مِن لَّدُنْهُ",
+    arabicText: "مِّن لَّدُنْهُ",
     englishGloss: "from Himself",
     options: [
       { id: "opt-a", label: { en: "Idgham without Ghunnah: Laam", ar: "إدغام بلا غنّة: اللام" } },
@@ -385,7 +380,7 @@ export const questions: Question[] = [
       ar: "اللام (ل) مع الراء يكوّنان حروف الإدغام بلا غنّة. إدغام تامّ بلا غنّة.",
       lessonAnchor: "idgham-without-ghunnah",
     },
-    source: { surah: 18, ayah: 2, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 18, ayah: 2 },
   },
   {
     id: "noon-medium-min-bad-rule",
@@ -406,14 +401,14 @@ export const questions: Question[] = [
       ar: "الباء (ب) الحرف الوحيد الذي يستوجب الإقلاب. تُقلب النون ميما مخفاة مع الغنّة بمقدار حركتين.",
       lessonAnchor: "iqlab",
     },
-    source: { surah: 2, ayah: 27, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 27 },
   },
   {
     id: "noon-medium-mansoora-rule",
     moduleId: "noon-sakinah",
     difficulty: "medium",
     prompt: { en: "Which rule applies in مَنْصُورًا?", ar: "ما الحكم في مَنْصُورًا؟" },
-    arabicText: "مَنْصُورًا",
+    arabicText: "مَنصُورًا",
     englishGloss: "aided/victorious",
     options: [
       { id: "opt-a", label: { en: "Ikhfaa: Noon Sakinah followed by Saad (ص)", ar: "إخفاء: نون ساكنة قبل الصاد (ص)" } },
@@ -427,14 +422,14 @@ export const questions: Question[] = [
       ar: "الصاد (ص) من حروف الإخفاء الخمسة عشر. تُخفى النون مع الغنّة بمقدار حركتين. وكون الصاد مفخّمة يجعل غنّة الإخفاء هنا أثقل.",
       lessonAnchor: "ikhfaa",
     },
-    source: { surah: 17, ayah: 33, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 17, ayah: 33 },
   },
   {
     id: "noon-medium-min-zaheer-rule",
     moduleId: "noon-sakinah",
     difficulty: "medium",
     prompt: { en: "Which rule applies between مِنْ and ظَهِيرٍ?", ar: "ما الحكم بين مِنْ وظَهِيرٍ؟" },
-    arabicText: "مِنْ ظَهِيرٍ",
+    arabicText: "مِّن ظَهِيرٍ",
     englishGloss: "of a helper",
     options: [
       { id: "opt-a", label: { en: "Ikhfaa: Noon Sakinah before Dhaa (ظ)", ar: "إخفاء: قبل الظاء (ظ)" } },
@@ -448,14 +443,14 @@ export const questions: Question[] = [
       ar: "الظاء (ظ) من حروف الإخفاء الخمسة عشر. ولأنها مفخّمة، تكون غنّة الإخفاء قبلها أثقل من غنّة الإخفاء قبل الحروف المرقّقة.",
       lessonAnchor: "ikhfaa",
     },
-    source: { surah: 34, ayah: 22, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 34, ayah: 22 },
   },
   {
     id: "noon-medium-min-qabl-rule",
     moduleId: "noon-sakinah",
     difficulty: "medium",
     prompt: { en: "Which rule applies between مِنْ and قَبْلُ?", ar: "ما الحكم بين مِنْ وقَبْلُ؟" },
-    arabicText: "مِنْ قَبْلُ",
+    arabicText: "مِن قَبْلُ",
     englishGloss: "before",
     options: [
       { id: "opt-a", label: { en: "Ikhfaa: Noon Sakinah followed by Qaaf (ق)", ar: "إخفاء: قبل القاف (ق)" } },
@@ -469,10 +464,10 @@ export const questions: Question[] = [
       ar: "القاف (ق) من حروف الإخفاء الخمسة عشر. تُخفى النون بغنّة مفخّمة لأنّ القاف مفخّمة.",
       lessonAnchor: "ikhfaa",
     },
-    source: { surah: 30, ayah: 4, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 30, ayah: 4 },
   },
 
-  // ---------- HARD (8) ----------
+  // Hard
   {
     id: "noon-hard-idgham-condition",
     moduleId: "noon-sakinah",
@@ -492,7 +487,7 @@ export const questions: Question[] = [
       ar: "لا يقع الإدغام إلا بين كلمتين منفصلتين. وإذا اجتمعا في كلمة واحدة فالحكم هو الإظهار المطلق، ولم يرد في القرآن إلا في أربع كلمات: دُنْيَا، بُنْيَان، صِنْوَان، قِنْوَان.",
       lessonAnchor: "idgham",
     },
-    source: { surah: 2, ayah: 8, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 8 },
   },
   {
     id: "noon-hard-dunya-exception",
@@ -513,14 +508,14 @@ export const questions: Question[] = [
       ar: "دُنْيَا من الكلمات الأربع الاستثنائية (دُنْيَا، بُنْيَان، صِنْوَان، قِنْوَان) التي تجتمع فيها النون الساكنة وحرف الإدغام في كلمة واحدة، فالحكم هو الإظهار المطلق لا الإدغام.",
       lessonAnchor: "idgham",
     },
-    source: { surah: 2, ayah: 8, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 8 },
   },
   {
     id: "noon-hard-iqlab-lips",
     moduleId: "noon-sakinah",
     difficulty: "hard",
     prompt: { en: "When pronouncing Iqlab, how should the lips be positioned?", ar: "كيف تكون وضعية الشفتين عند نطق الإقلاب؟" },
-    arabicText: "أَنۢبِئْهُمْ",
+    arabicText: "أَنۢبِئْهُم",
     englishGloss: "inform them",
     options: [
       { id: "opt-a", label: { en: "Lips come close together but do NOT fully press", ar: "الشفتان تتقاربان ولا تنطبقان انطباقا تامّا" } },
@@ -534,14 +529,14 @@ export const questions: Question[] = [
       ar: "الميم في الإقلاب مخفاة. الشفتان تتقاربان دون انطباق تامّ، وإطباقهما يُنتج ميما واضحة، وهذا من الأخطاء الشائعة.",
       lessonAnchor: "iqlab",
     },
-    source: { surah: 2, ayah: 33, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 33 },
   },
   {
     id: "noon-hard-ikhfaa-tongue",
     moduleId: "noon-sakinah",
     difficulty: "hard",
     prompt: { en: "Where should the tongue be during Ikhfaa?", ar: "أين يكون اللسان أثناء الإخفاء؟" },
-    arabicText: "أَنْتُمْ",
+    arabicText: "أَنتُمْ",
     englishGloss: "you (plural)",
     options: [
       { id: "opt-a", label: { en: "Hovering near the position of the FOLLOWING letter, not on the Noon's makhraj", ar: "قريبا من مخرج الحرف الذي بعدها لا على مخرج النون" } },
@@ -555,14 +550,14 @@ export const questions: Question[] = [
       ar: "في الإخفاء، يكون اللسان قريبا من مخرج الحرف الذي بعد النون لا على مخرج النون. وقد ذكر الدرس أنّ تلامس اللسان مع مخرج النون من الأخطاء الشائعة.",
       lessonAnchor: "ikhfaa",
     },
-    source: { surah: 2, ayah: 85, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 85 },
   },
   {
     id: "noon-hard-ikhfaa-quality-varies",
     moduleId: "noon-sakinah",
     difficulty: "hard",
     prompt: { en: "Why does the ghunnah quality differ between مَنْصُورًا and أَنْتُمْ?", ar: "لماذا تختلف غنّة الإخفاء بين مَنْصُورًا وأَنْتُمْ؟" },
-    arabicText: "مَنْصُورًا",
+    arabicText: "مَنصُورًا",
     englishGloss: "aided/victorious",
     options: [
       { id: "opt-a", label: { en: "Saad (ص) is heavy (mufakhham), Taa (ت) is light, so the ghunnah takes on the quality of the following letter", ar: "الصاد مفخّمة والتاء مرقّقة: تأخذ الغنّة صفة الحرف الذي بعدها" } },
@@ -576,14 +571,14 @@ export const questions: Question[] = [
       ar: "تعلّم الدرس أنّ غنّة الإخفاء تتلوّن تفخيما أو ترقيقا بحسب الحرف الذي بعدها. فتفخّم مع الصاد وترقّق مع التاء.",
       lessonAnchor: "ikhfaa",
     },
-    source: { surah: 17, ayah: 33, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 17, ayah: 33 },
   },
   {
     id: "noon-hard-laam-raa-no-ghunnah",
     moduleId: "noon-sakinah",
     difficulty: "hard",
     prompt: { en: "A reciter applies a 2-beat ghunnah while merging Noon into Laam in مِن لَّدُنْهُ. This is...", ar: "أدغم قارئ النون في اللام في مِن لَّدُنْهُ مع غنّة بمقدار حركتين. هذا..." },
-    arabicText: "مِن لَّدُنْهُ",
+    arabicText: "مِّن لَّدُنْهُ",
     englishGloss: "from Himself",
     options: [
       { id: "opt-a", label: { en: "A common mistake: Idgham with Laam/Raa is WITHOUT ghunnah", ar: "خطأ شائع: الإدغام في اللام والراء بلا غنّة" } },
@@ -597,14 +592,14 @@ export const questions: Question[] = [
       ar: "ذكر الدرس صراحة في الأخطاء الشائعة إضافة الغنّة مع اللام والراء، فهذان الحرفان إدغام بلا غنّة، يختفي صوت النون كلّيّا.",
       lessonAnchor: "idgham-without-ghunnah",
     },
-    source: { surah: 18, ayah: 2, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 18, ayah: 2 },
   },
   {
     id: "noon-hard-most-common-rule",
     moduleId: "noon-sakinah",
     difficulty: "hard",
     prompt: { en: "Which of the four rules is the most common in the Quran?", ar: "أيّ الأحكام الأربعة أكثر ورودا في القرآن؟" },
-    arabicText: "أَنْتُمْ",
+    arabicText: "أَنتُمْ",
     englishGloss: "you (plural)",
     options: [
       { id: "opt-a", label: { en: "Ikhfaa: its 15 letters are by far the most numerous", ar: "الإخفاء: لكثرة حروفه (خمسة عشر حرفا)" } },
@@ -618,7 +613,7 @@ export const questions: Question[] = [
       ar: "نصّ الدرس على أنّ 'الإخفاء أكثر أحكام النون الساكنة والتنوين ورودا في القرآن'. ويوافق ذلك كثرة حروفه الخمسة عشر مقابل حرف الإقلاب الواحد وستّة لكلّ من الإظهار والإدغام.",
       lessonAnchor: "ikhfaa",
     },
-    source: { surah: 2, ayah: 85, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 85 },
   },
   {
     id: "noon-hard-tanween-same-rules",
@@ -639,7 +634,7 @@ export const questions: Question[] = [
       ar: "افتتح الدرس ببيان أنّ التنوين (ـًـ ـٍـ ـٌـ) ينطق نونا، فيخضع للأحكام الأربعة ذاتها.",
       lessonAnchor: "noon-sakinah-overview",
     },
-    source: { surah: 9, ayah: 109, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 9, ayah: 109 },
   },
   {
     id: "noon-new-izhar-jurufin",
@@ -660,14 +655,14 @@ export const questions: Question[] = [
       ar: "الهاء (هـ) من حروف الحلق الستّة للإظهار، فيُنطق التنوين واضحا بلا غنّة.",
       lessonAnchor: "izhar-halqi",
     },
-    source: { surah: 9, ayah: 109, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 9, ayah: 109 },
   },
   {
     id: "noon-new-waw-vs-raa-ghunnah",
     moduleId: "noon-sakinah",
     difficulty: "hard",
     prompt: { en: "Why is the Noon in مِن وَلِيٍّ (42:31) read with ghunnah, but the Noon in مِن رَّبِّهِمْ (2:5) without?", ar: "لماذا تُقرأ النون في مِن وَلِيٍّ (٤٢:٣١) بغنّة، والنون في مِن رَّبِّهِمْ (٢:٥) بلا غنّة؟" },
-    arabicText: "مِن وَلِيٍّ",
+    arabicText: "مِن وَلِىٍّ",
     englishGloss: "of a protector",
     options: [
       { id: "opt-a", label: { en: "Both are read with ghunnah", ar: "كلتاهما بغنّة" } },
@@ -681,14 +676,14 @@ export const questions: Question[] = [
       ar: "حروف الإدغام بغنّة أربعة هي يَنْمُو (ي ن م و) ومنها الواو. واللام والراء حرفا الإدغام بلا غنّة، فتُدغَم مِن رَّبِّهِمْ بلا غنّة.",
       lessonAnchor: "idgham-without-ghunnah",
     },
-    source: { surah: 42, ayah: 31, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 42, ayah: 31 },
   },
   {
     id: "noon-new-ikhfa-antum-one-word",
     moduleId: "noon-sakinah",
     difficulty: "medium",
     prompt: { en: "In أَنْتُمْ (2:85), the Noon Sakinah and ت sit in one word. What is the rule?", ar: "في أَنْتُمْ (٢:٨٥)، اجتمعت النون الساكنة والتاء في كلمة واحدة: ما الحكم؟" },
-    arabicText: "أَنْتُمْ",
+    arabicText: "أَنتُمْ",
     englishGloss: "you (plural)",
     options: [
       { id: "opt-a", label: { en: "Ikhfaa: ت is one of the 15 Ikhfaa letters, and Ikhfaa applies within or across words", ar: "إخفاء: التاء من حروف الإخفاء الخمسة عشر، والإخفاء يقع داخل الكلمة وبين الكلمتين" } },
@@ -702,6 +697,6 @@ export const questions: Question[] = [
       ar: "التاء (ت) من حروف الإخفاء الخمسة عشر. والإدغام وحده مقيّد بالكلمتين (وفي الكلمة الواحدة يصير إظهارا مطلقا)، أمّا الإخفاء فلا يتقيّد بذلك، فتُقرأ أَنْتُمْ بالإخفاء.",
       lessonAnchor: "ikhfaa",
     },
-    source: { surah: 2, ayah: 85, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 85 },
   },
 ];
