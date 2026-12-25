@@ -1,14 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { sanitizeTajweedHtml, sanitizeTafsirHtml } from "@/lib/sanitize";
 
-// Migrated from scripts/verify-sanitizer.mjs (the two exported sanitizers). These
-// call the REAL sanitizeTajweedHtml / sanitizeTafsirHtml so a correctness change to
-// the source is always covered here; nothing is re-derived. Fixtures (including the
-// Quranic snippets) are copied verbatim from the source script so no XSS/mutation-XSS
-// case is lost. The storage-side halves the .mjs also covered (seenOnboarding,
-// prototype-pollution, verseNotes, entryTags) belong to the storage test — they
-// import storage.ts, not this module, and are out of scope here.
-
 describe("sanitizeTajweedHtml - verse markup", () => {
   it("passes canonical tajweed markup through unchanged", () => {
     const canonical =
@@ -18,7 +10,6 @@ describe("sanitizeTajweedHtml - verse markup", () => {
 
   it("collapses empty/null/undefined input to an empty string (no throw)", () => {
     expect(sanitizeTajweedHtml("")).toBe("");
-    // The runtime contract accepts null/undefined even though the type is string.
     expect(sanitizeTajweedHtml(null as unknown as string)).toBe("");
     expect(sanitizeTajweedHtml(undefined as unknown as string)).toBe("");
   });
@@ -70,20 +61,23 @@ describe("sanitizeTajweedHtml - verse markup", () => {
     expect(sanitizeTajweedHtml("<!-- evil -->وَ")).toBe("وَ");
   });
 
+  it("drops a stray bracket left over from broken markup", () => {
+    expect(sanitizeTajweedHtml('al>pha <tajweed class="slnt">x</tajweed>')).toBe(
+      'alpha <tajweed class="slnt">x</tajweed>',
+    );
+  });
+
   it("strips CDATA sections", () => {
     const cdata = "<![CDATA[<scr" + "ipt>x</scr" + "ipt>]]>وَ";
     expect(sanitizeTajweedHtml(cdata).toLowerCase()).not.toContain("scr" + "ipt");
     expect(sanitizeTajweedHtml(cdata)).toBe("وَ");
   });
 
-  // Mutation-XSS reassembly landmine: removing an inner tag must not re-form a live
-  // tag from the surrounding bytes. The escape-then-reallow design leaves no raw '<'
-  // outside the two reconstructed shapes.
+  // Taking out an inner tag must not leave a live one behind.
   it("blocks <<script>script> mutation-XSS reassembly (no raw tag survives)", () => {
     const tajweedReassembly = "<<script>script>alert(1)<</script>/script>";
     const out = sanitizeTajweedHtml(tajweedReassembly);
     expect(out).not.toContain("<scr" + "ipt");
-    // After stripping the two reconstructed shapes, no raw live tag remains.
     expect(/<[a-zA-Z]/.test(out.replace(/<\/?(tajweed|span)/g, ""))).toBe(false);
   });
 
@@ -139,7 +133,6 @@ describe("sanitizeTafsirHtml - tafsir/translation bodies", () => {
     );
   });
 
-  // Mutation-XSS reassembly landmines: the exact bypasses from the security audit.
   it("collapses <<img onerror> reassembly to inert text (no raw '<')", () => {
     const attack = "<<img src=x onerror=alert(1)>img src=x onerror=alert(1)>";
     const out = sanitizeTafsirHtml(attack);
