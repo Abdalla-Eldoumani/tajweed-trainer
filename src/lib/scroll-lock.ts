@@ -1,7 +1,5 @@
-// Ref-counted body-scroll lock so stacked overlays (drawer, palette, playback
-// sheet, onboarding) coordinate: the body stays locked until the last one
-// releases. Each overlay calls lockBodyScroll() on open and unlockBodyScroll()
-// in its effect cleanup.
+// Counted, because panels can be open on top of each other and the page has to
+// stay still until the last one closes.
 let locks = 0;
 
 export function lockBodyScroll(): void {
