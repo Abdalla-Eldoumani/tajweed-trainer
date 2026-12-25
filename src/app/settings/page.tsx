@@ -5,8 +5,7 @@ import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { useSettings } from "@/hooks/useSettings";
 import { useTranslation } from "@/lib/i18n";
-import { exportProgress, importProgress, getProgress, shouldRemindBackup, getOnboardingSeen, setOnboardingSeen } from "@/lib/storage";
-import { subscribeProgressChanged } from "@/lib/progress-events";
+import { exportProgress, importProgress, getProgress, shouldRemindBackup } from "@/lib/storage";
 import { isNotificationSupported, isInstalled } from "@/lib/notification-gate";
 import { RECITATIONS, DEFAULT_RECITER_ID, styleGroup, normalizeReciterId, type ReciterStyleGroup } from "@/lib/reciters";
 import { getResourceTranslations, getResourceTafsirs } from "@/lib/quran-api";
@@ -14,19 +13,6 @@ import { CURATED_TRANSLATIONS, CURATED_TAFSIRS, mergeResources } from "@/lib/rea
 import type { Recitation, TranslationResource, Theme } from "@/lib/types";
 import { withThemeFade } from "@/lib/motion";
 import { cn, formatSpeed, toArabicIndic } from "@/lib/utils";
-
-// Literal anchor hexes per theme, used only to paint the
-// preview swatch: ground, ink, gold. These cannot be var(--bg)/var(--text)/
-// var(--gold) because exactly one [data-theme] is active on <html> at a time, so
-// the variables would render every swatch in the active theme. The order is the
-// switcher's display order (two light, then three dark).
-const THEME_PREVIEW: Record<Theme, { bg: string; text: string; gold: string }> = {
-  vellum: { bg: "#F5F1E8", text: "#2A2620", gold: "#D4A843" },
-  pearl: { bg: "#F4F6F8", text: "#1B2733", gold: "#A8801F" },
-  night: { bg: "#0A0F1C", text: "#ECE7DA", gold: "#D4A843" },
-  sepia: { bg: "#1C1812", text: "#ECE0CC", gold: "#D8A24A" },
-  mihrab: { bg: "#08110D", text: "#E6E9DF", gold: "#CBA85A" },
-};
 
 const THEME_OPTIONS: { value: Theme; labelKey: string }[] = [
   { value: "vellum", labelKey: "settings.themeVellum" },
@@ -41,44 +27,20 @@ export default function SettingsPage() {
   const { t, isAr } = useTranslation();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [backupStatus, setBackupStatus] = useState<{ kind: "success" | "error"; key: string } | null>(null);
-  // Gentle backup reminder. Computed after mount (localStorage is client-only)
-  // and only when there is meaningful progress and no recent backup. Dismiss is
-  // session-scoped in-memory state, and an export clears it immediately because
-  // exportProgress() stamps a fresh lastBackupAt.
   const [showBackupReminder, setShowBackupReminder] = useState(false);
-  // The welcome-tour toggle reads the same seenOnboarding flag the tour reads;
-  // "show the tour" is the inverse of the flag. The flag is client-only
-  // (localStorage), so seed it after mount (and gate the control on
-  // onboardingMounted) to avoid a hydration flash, mirroring showBackupReminder.
-  const [showTour, setShowTour] = useState(false);
-  const [onboardingMounted, setOnboardingMounted] = useState(false);
-  // The revision-reminder toggle reads the Notification API and the installed
-  // display-mode, both client-only, so gate its render behind a post-mount flag
-  // to avoid a hydration flash (mirrors onboardingMounted). revisionDenied shows
-  // the honest "blocked" copy when a permission request is refused.
+  // Notifications and the installed mode are only known in the browser.
   const [notifyMounted, setNotifyMounted] = useState(false);
   const [revisionDenied, setRevisionDenied] = useState(false);
   const [reciterQuery, setReciterQuery] = useState("");
   const [translations, setTranslations] = useState<TranslationResource[]>(CURATED_TRANSLATIONS);
   const [tafsirs, setTafsirs] = useState<TranslationResource[]>(CURATED_TAFSIRS);
 
-  // Decide once after mount whether to nudge the user to back up. The clock is
-  // read here (app code, so new Date() is fine); shouldRemindBackup gates on
-  // meaningful progress and the 30-day window.
   useEffect(() => {
     setShowBackupReminder(shouldRemindBackup(getProgress(), new Date()));
-    setShowTour(!getOnboardingSeen());
-    setOnboardingMounted(true);
     setNotifyMounted(true);
-    // Keep the toggle in lockstep with the flag through the change bus: if the
-    // tour self-dismisses (writes seenOnboarding=true) while Settings is open,
-    // the checkbox reflects it without needing a revisit.
-    return subscribeProgressChanged(() => setShowTour(!getOnboardingSeen()));
   }, []);
 
-  // Resource catalogues load from the API when online; offline the curated
-  // fallback keeps the selectors usable. English resources only, to keep the
-  // lists short for this app.
+  // The built-in lists stay when these can't be fetched.
   useEffect(() => {
     getResourceTranslations()
       .then((list) => {
@@ -106,7 +68,6 @@ export default function SettingsPage() {
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
     setBackupStatus({ kind: "success", key: "settings.backup.exported" });
-    // The backup is fresh now, so the reminder no longer applies.
     setShowBackupReminder(false);
   };
 
@@ -119,7 +80,7 @@ export default function SettingsPage() {
       const ok = importProgress(text);
       setBackupStatus({ kind: ok ? "success" : "error", key: ok ? "settings.backup.imported" : "settings.backup.invalid" });
       if (ok) {
-        // Reload so cached hooks (settings, progress) re-read the new state.
+        // Every hook has already read the old state.
         window.setTimeout(() => window.location.reload(), 600);
       }
     };
@@ -127,20 +88,7 @@ export default function SettingsPage() {
     e.target.value = "";
   };
 
-  // "Show the tour" is the inverse of seenOnboarding. Checking it clears the flag
-  // (writes false), which the change bus delivers to the mounted-once tour so it
-  // re-opens over this page with no reload; unchecking dismisses it (writes true).
-  const handleTourToggle = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const show = e.target.checked;
-    setOnboardingSeen(!show);
-    setShowTour(show);
-  };
-
-  // Enabling reminders must request permission from this user gesture (browsers
-  // reject Notification.requestPermission outside one). The toggle only flips on
-  // when the grant succeeds; a denial keeps it off and surfaces the honest
-  // blocked copy. Disabling is a plain write. Read e.target.checked before the
-  // await so the pooled event is not consumed after suspension.
+  // Browsers only take a permission request from a click, so ask here.
   const handleReminderToggle = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const enable = e.target.checked;
     if (!enable) {
@@ -158,10 +106,7 @@ export default function SettingsPage() {
     }
   };
 
-  // Reciters grouped into the two display styles (Mujawwad, then Murattal),
-  // narrowed by the search query against the English or Arabic name or style.
-  // The selected reciter always stays in the list so the control never loses
-  // its value while filtering.
+  // The chosen reciter stays in the list while it's filtered, or the select would lose its value.
   const selectedValue = settings.reciter;
   const reciterView = useMemo(() => {
     const q = reciterQuery.trim();
@@ -184,12 +129,6 @@ export default function SettingsPage() {
     return r.id === DEFAULT_RECITER_ID ? `${styled} (${t("settings.recitersDefault")})` : styled;
   };
 
-  // Revision reciter: the recall / revision surfaces resolve their
-  // reciter through resolveRevisionReciter, which falls back to the browse reciter
-  // when this override is unset (undefined). Its selector mirrors the browse
-  // reciter's grouped-by-style shape (no search box — the grouped list is short
-  // enough) and prepends a "same as reading reciter" option (value "") that writes
-  // undefined to clear the override. The grouping is static, so it memoizes once.
   const revisionReciterGroups = useMemo(() => {
     const groups: Array<{ key: ReciterStyleGroup; labelKey: string; list: Recitation[] }> = [
       { key: "mujawwad", labelKey: "settings.reciterStyleMujawwad", list: [] },
@@ -198,17 +137,11 @@ export default function SettingsPage() {
     for (const r of RECITATIONS) groups.find((x) => x.key === styleGroup(r))?.list.push(r);
     return groups.filter((g) => g.list.length > 0);
   }, []);
-  // normalizeReciterId keeps a legacy stored id selectable; an unset override maps
-  // to "" so the "same as reading reciter" default option shows.
   const revisionReciterValue = settings.revisionReciter ? normalizeReciterId(settings.revisionReciter) : "";
 
-  // Keep the saved id selectable even if it is not in the loaded catalogue.
   const ensurePresent = (list: TranslationResource[], id: number): TranslationResource[] =>
     list.some((r) => r.id === id) ? list : [{ id, name: `#${id}`, authorName: "", languageName: "" }, ...list];
 
-  // One source for both segmented controls (playback speed, font size) so their
-  // state classes stay identical. The active branch mirrors the primary Button:
-  // lapis fill on vellum, gold leaf with navy ink at night.
   const segChip = (active: boolean) =>
     cn(
       "px-4 py-2 min-h-[44px] min-w-[44px] rounded-lg text-sm font-medium transition-colors",
@@ -220,13 +153,12 @@ export default function SettingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-heading text-h2 font-bold">{t("settings.title")}</h1>
+        <h1 className="text-h1 font-bold">{t("settings.title")}</h1>
         <p className="text-sm text-text-muted mt-2">{t("settings.description")}</p>
       </div>
 
-      {/* Language */}
       <Card>
-        <h2 className="font-heading font-semibold text-sm mb-3">{t("settings.language")}</h2>
+        <h2 className="font-bold text-h3 mb-3">{t("settings.language")}</h2>
         <div className="space-y-2" role="radiogroup" aria-label={t("settings.language")}>
           {([
             { value: "en" as const, label: t("settings.languageEn") },
@@ -256,9 +188,8 @@ export default function SettingsPage() {
         </div>
       </Card>
 
-      {/* Reciter */}
       <Card>
-        <h2 className="font-heading font-semibold text-sm mb-3">{t("settings.reciter")}</h2>
+        <h2 className="font-bold text-h3 mb-3">{t("settings.reciter")}</h2>
         <input
           type="search"
           value={reciterQuery}
@@ -291,12 +222,8 @@ export default function SettingsPage() {
         </p>
       </Card>
 
-      {/* Revision reciter: a selector distinct from the browse reciter,
-          honored ONLY by the memorization revision / recall playback surfaces. The
-          first "same as reading reciter" option writes undefined so the shared
-          resolveRevisionReciter falls back to the browse reciter. */}
       <Card>
-        <h2 className="font-heading font-semibold text-sm mb-1">{t("settings.revisionReciter")}</h2>
+        <h2 className="font-bold text-h3 mb-1">{t("settings.revisionReciter")}</h2>
         <p className="text-xs text-text-muted mb-3">{t("settings.revisionReciterHelp")}</p>
         <select
           value={revisionReciterValue}
@@ -319,9 +246,8 @@ export default function SettingsPage() {
         </select>
       </Card>
 
-      {/* Playback Speed */}
       <Card>
-        <h2 className="font-heading font-semibold text-sm mb-3">{t("settings.playbackSpeed")}</h2>
+        <h2 className="font-bold text-h3 mb-3">{t("settings.playbackSpeed")}</h2>
         <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={t("settings.playbackSpeed")}>
           {[0.5, 0.75, 1.0].map((speed) => (
             <button
@@ -337,9 +263,8 @@ export default function SettingsPage() {
         </div>
       </Card>
 
-      {/* Font Size */}
       <Card>
-        <h2 className="font-heading font-semibold text-sm mb-3">{t("settings.fontSize")}</h2>
+        <h2 className="font-bold text-h3 mb-3">{t("settings.fontSize")}</h2>
         <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={t("settings.fontSize")}>
           {([
             { value: "normal", labelKey: "settings.normal" },
@@ -360,13 +285,11 @@ export default function SettingsPage() {
         </div>
       </Card>
 
-      {/* Theme */}
       <Card>
-        <h2 className="font-heading font-semibold text-sm mb-1">{t("settings.theme")}</h2>
+        <h2 className="font-bold text-h3 mb-1">{t("settings.theme")}</h2>
         <p className="text-xs text-text-muted mb-3">{t("settings.themeHelp")}</p>
         <div className="grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label={t("settings.theme")}>
           {THEME_OPTIONS.map(({ value, labelKey }) => {
-            const preview = THEME_PREVIEW[value];
             const active = settings.theme === value;
             return (
               <label
@@ -387,16 +310,13 @@ export default function SettingsPage() {
                   className="accent-primary dark:accent-gold"
                   aria-label={t(labelKey)}
                 />
-                {/* Live preview of this theme's ground, ink, and gold. The frame is
-                    a gold hairline so the swatch reads as a small illuminated tile
-                    rather than a flat color chip. */}
                 <span
                   aria-hidden="true"
-                  className="flex items-center gap-1.5 rounded-md px-2 py-1.5 shrink-0 border border-[var(--gold-hairline)]"
-                  style={{ backgroundColor: preview.bg }}
+                  data-theme={value}
+                  className="flex shrink-0 items-center gap-1.5 rounded-md border border-border bg-bg px-2 py-1.5"
                 >
-                  <span className="block h-4 w-4 rounded-full" style={{ backgroundColor: preview.text }} />
-                  <span className="block h-4 w-4 rounded-full" style={{ backgroundColor: preview.gold }} />
+                  <span className="block h-4 w-4 rounded-full bg-[var(--text)]" />
+                  <span className="block h-4 w-4 rounded-full bg-gold" />
                 </span>
                 <span className="text-sm font-medium">{t(labelKey)}</span>
               </label>
@@ -405,9 +325,8 @@ export default function SettingsPage() {
         </div>
       </Card>
 
-      {/* Display Options */}
       <Card>
-        <h2 className="font-heading font-semibold text-sm mb-3">{t("settings.displayOptions")}</h2>
+        <h2 className="font-bold text-h3 mb-3">{t("settings.displayOptions")}</h2>
         <div className="space-y-3">
           <label className="flex items-center justify-between cursor-pointer min-h-[44px]">
             <span className="text-sm">{t("settings.showTransliteration")}</span>
@@ -448,9 +367,8 @@ export default function SettingsPage() {
         </div>
       </Card>
 
-      {/* Reading depth */}
       <Card>
-        <h2 className="font-heading font-semibold text-sm mb-3">{t("settings.readingDepth")}</h2>
+        <h2 className="font-bold text-h3 mb-3">{t("settings.readingDepth")}</h2>
         <div className="space-y-3">
           <label className="block">
             <span className="text-sm">{t("settings.translationResource")}</span>
@@ -497,7 +415,7 @@ export default function SettingsPage() {
 
       {/* Review spacing (SM-2 balanced interval modifier) */}
       <Card>
-        <h2 className="font-heading font-semibold text-sm mb-1">{t("settings.reviewIntervalModifier")}</h2>
+        <h2 className="font-bold text-h3 mb-1">{t("settings.reviewIntervalModifier")}</h2>
         <p className="text-xs text-text-muted mb-3">{t("settings.reviewIntervalModifierHelp")}</p>
         <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={t("settings.reviewIntervalModifier")}>
           {[0.5, 0.75, 1.0, 1.5, 2.0].map((mod) => {
@@ -523,7 +441,7 @@ export default function SettingsPage() {
           storage clamp [1, 10]; the write funnels through updateSettings like
           every other preference. Mirrors the review-spacing radiogroup. */}
       <Card>
-        <h2 className="font-heading font-semibold text-sm mb-1">{t("settings.peekBudget")}</h2>
+        <h2 className="font-bold text-h3 mb-1">{t("settings.peekBudget")}</h2>
         <p className="text-xs text-text-muted mb-3">{t("settings.peekBudgetHelp")}</p>
         <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={t("settings.peekBudget")}>
           {[1, 2, 3, 5, 10].map((n) => {
@@ -550,7 +468,7 @@ export default function SettingsPage() {
           Mirrors the recall-hint-budget radiogroup. Due reviews of known verses
           are never capped — only the new tail is. */}
       <Card>
-        <h2 className="font-heading font-semibold text-sm mb-1">{t("settings.newVerseCap")}</h2>
+        <h2 className="font-bold text-h3 mb-1">{t("settings.newVerseCap")}</h2>
         <p className="text-xs text-text-muted mb-3">{t("settings.newVerseCapHelp")}</p>
         <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={t("settings.newVerseCap")}>
           {[3, 5, 7, 10].map((n) => {
@@ -579,7 +497,7 @@ export default function SettingsPage() {
           on-open reminder, never a server push — nothing fires while closed. */}
       {notifyMounted && isNotificationSupported() && isInstalled() && (
         <Card>
-          <h2 className="font-heading font-semibold text-sm mb-1">{t("settings.revisionReminders")}</h2>
+          <h2 className="font-bold text-h3 mb-1">{t("settings.revisionReminders")}</h2>
           <p className="text-xs text-text-muted mb-3">{t("settings.revisionRemindersHelp")}</p>
           <label className="flex items-center justify-between cursor-pointer min-h-[44px]">
             <span className="text-sm">{t("settings.revisionReminders")}</span>
@@ -599,7 +517,7 @@ export default function SettingsPage() {
 
       {/* Backup & Restore */}
       <Card>
-        <h2 className="font-heading font-semibold text-sm mb-2">{t("settings.backup.title")}</h2>
+        <h2 className="font-bold text-h3 mb-2">{t("settings.backup.title")}</h2>
         <p className="text-xs text-text-muted mb-3">{t("settings.backup.description")}</p>
         {showBackupReminder && (
           <div className="flex items-start justify-between gap-3 mb-3 rounded-lg border border-gold-light/60 dark:border-gold-dark/40 bg-bg-subtle dark:bg-bg-subtle-dark px-3 py-2">
@@ -647,22 +565,6 @@ export default function SettingsPage() {
         )}
       </Card>
 
-      {/* Welcome tour */}
-      <Card>
-        <h2 className="font-heading font-semibold text-sm mb-3">{t("settings.onboardingTour")}</h2>
-        <label className="flex items-center justify-between cursor-pointer min-h-[44px]">
-          <span className="text-sm">{t("settings.onboardingTour")}</span>
-          <input
-            type="checkbox"
-            checked={showTour}
-            onChange={handleTourToggle}
-            disabled={!onboardingMounted}
-            className="accent-primary dark:accent-gold w-4 h-4"
-            aria-label={t("settings.onboardingTour")}
-          />
-        </label>
-        <p className="text-xs text-text-muted mt-2">{t("settings.onboardingTourHelp")}</p>
-      </Card>
     </div>
   );
 }
