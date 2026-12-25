@@ -1,26 +1,11 @@
-// Content Security Policy assembled once and shared by every response.
-// connect-src whitelists the Quran.com API we call; media-src whitelists the
-// audio CDNs it hands us (verses.quran.com and the quranicaudio.com mirrors)
-// plus everyayah.com, the reviewed per-ayah source for the EveryAyah reciters,
-// and server16.mp3quran.net, the reviewed per-surah Warsh source for the
-// walled-off Younes narration (the specific host only, no wildcard).
-// script-src needs 'unsafe-inline' for Next's runtime hydration shims;
-// style-src needs it for inlined critical CSS.
-//
-// 'unsafe-eval' is only kept in development (webpack/HMR uses eval); the
-// production bundle does not need it, so it is dropped from prod responses.
-// Verify under `next build && next start` in a network-capable env.
+// verses.quran.com and quranicaudio.com carry the audio the Quran.com API links to, everyayah.com
+// has the other reciters, and server16.mp3quran.net has the Warsh recording.
 const isDev = process.env.NODE_ENV !== "production";
 const csp = [
   "default-src 'self'",
-  // 'unsafe-inline' is required: the theme/dir bootstrap in src/app/layout.tsx
-  // is an inline <script> that sets dark mode and lang/dir from localStorage
-  // before paint (to avoid a flash), and Next.js emits inline hydration scripts
-  // of its own. Dropping it would need a nonce-based CSP, which requires a
-  // server or middleware to mint a per-request nonce. That is out of scope for
-  // this static, server-less model, so do not remove it without that work.
+  // Next and the theme script in layout.tsx both need inline scripts. A nonce would do it, but it
+  // changes per request and most pages are built ahead of time.
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
-  // Fonts are self-hosted via next/font; no Google Fonts origins needed.
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self' data:",
   "img-src 'self' data: blob:",
@@ -37,14 +22,9 @@ const securityHeaders = [
   { key: "X-Frame-Options", value: "DENY" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  // Isolate the browsing context from cross-origin windows. The app opens no
-  // popups and uses no window.opener, so same-origin is free defense.
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
-  // Deny every powerful feature except the microphone. The record-your-own-voice
-  // comparison (RecitationCompare/useRecorder) needs same-origin, user-prompted
-  // mic access; the recorded clip stays a local blob and is never uploaded, so
-  // `self` is the minimal grant. Everything else stays denied, shrinking the
-  // surface a post-XSS attacker could reach.
+  // The microphone is for recording yourself next to the reciter. The recording never leaves the
+  // browser.
   {
     key: "Permissions-Policy",
     value: [
@@ -69,8 +49,7 @@ const securityHeaders = [
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Pin the workspace root to this project so a stray parent-directory lockfile
-  // doesn't get inferred as the root (Next 16 / Turbopack root detection).
+  // Or a lockfile in a parent folder makes that folder the root.
   turbopack: {
     root: import.meta.dirname,
   },
@@ -79,8 +58,9 @@ const nextConfig = {
   },
   poweredByHeader: false,
   reactStrictMode: true,
-  // Keeps next dev from writing generated rule files into the repo root.
+  // Both write files into the repo root when next dev starts.
   agentRules: false,
+  experimental: { agentUpgrade: false },
   async headers() {
     return [
       {
