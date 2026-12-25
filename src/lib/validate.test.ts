@@ -10,12 +10,7 @@ import {
   sanitizeSearchQuery,
 } from "@/lib/validate";
 
-// Migrated from scripts/verify-security.mjs (the validate half). The .mjs only
-// regexed the source for the exported names; this exercises the REAL functions so
-// a regression in a bound, a validator pattern, or the query sanitizer fails the
-// suite. Bounds are never re-derived here — every range is asserted through the
-// shipped clamp helper. These values bound every user-influenced number/string
-// before it is interpolated into a Quran.com request URL.
+// These bound every number and string before it goes into a Quran.com address.
 
 describe("clampInt - core clamp", () => {
   it("returns an in-range integer unchanged", () => {
