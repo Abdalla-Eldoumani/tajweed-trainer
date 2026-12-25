@@ -20,7 +20,7 @@ const translations: Record<string, { en: string; ar: string }> = {
   "footer.source": { en: "Source", ar: "الشيفرة المصدرية" },
 
   // Connectivity
-  "offline.notice": { en: "Offline, opened pages still work", ar: "غير متصل، الصفحات المفتوحة تعمل" },
+  "offline.notice": { en: "Offline. The lessons and quizzes still work.", ar: "غير متصل. الدروس والاختبارات ما زالت تعمل." },
 
   // Home page
   "home.title": { en: "Learn the rules of reciting the Quran", ar: "تعلّم أحكام تلاوة القرآن" },
