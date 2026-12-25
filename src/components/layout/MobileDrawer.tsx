@@ -18,8 +18,6 @@ export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
   const [learnExpanded, setLearnExpanded] = useState(pathname.startsWith("/learn"));
   const closeRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-  // The control that had focus when the drawer opened, so focus returns there
-  // on close instead of being lost to the top of the page.
   const openerRef = useRef<HTMLElement | null>(null);
   const { t, isAr } = useTranslation();
 
@@ -28,23 +26,17 @@ export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
       openerRef.current = (document.activeElement as HTMLElement) ?? null;
       closeRef.current?.focus();
     } else {
-      // Return focus to the opener (the hamburger button) when closing.
       openerRef.current?.focus?.();
       openerRef.current = null;
     }
   }, [open]);
 
-  // Body-scroll lock via the shared ref-counted source, so a stacked overlay
-  // (e.g. the quick-jump palette over the drawer) keeps the body locked until
-  // the last one closes. Exactly one lock per open, released on close/unmount.
   useEffect(() => {
     if (!open) return;
     lockBodyScroll();
     return () => unlockBodyScroll();
   }, [open]);
 
-  // Keep Tab focus inside the open drawer (it is an aria-modal dialog). Wrap
-  // from the last focusable element back to the first and vice versa.
   const trapTab = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (e.key !== "Tab") return;
     const panel = panelRef.current;
@@ -75,7 +67,6 @@ export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
 
   return (
     <>
-      {/* Backdrop */}
       <div
         className={cn(
           "fixed inset-0 z-50 bg-black/50 transition-opacity duration-300",
@@ -85,15 +76,13 @@ export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
         aria-hidden="true"
       />
 
-      {/* Drawer panel */}
       <div
         ref={panelRef}
         onKeyDown={trapTab}
-        // While closed the panel is translated off-screen but still in the DOM;
-        // `inert` keeps its links out of the tab order and a11y tree until open.
+        // Closed, it's only moved off screen, so its links have to leave the tab order.
         inert={!open}
         className={cn(
-          "fixed top-0 bottom-0 w-[280px] z-50 bg-[var(--margin-bg)] text-[var(--margin-text)] border-e border-[var(--margin-line)] flex flex-col transition-transform duration-300 ease-in-out",
+          "fixed top-0 bottom-0 w-[280px] z-50 bg-bg text-text border-e border-border flex flex-col transition-transform duration-300 ease-in-out",
           isAr ? "right-0" : "left-0",
           open
             ? "translate-x-0"
@@ -104,20 +93,19 @@ export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
         aria-modal="true"
         aria-label={t("nav.toggleMenu")}
       >
-        {/* Header with close button */}
-        <div className="flex items-center justify-between p-4 border-b border-[var(--margin-line)]">
+        <div className="flex items-center justify-between p-4 border-b border-border">
           <div>
-            <h2 className="text-base font-heading font-bold text-[var(--margin-active)]">
+            <h2 className="text-base font-heading font-bold">
               {t("app.title")}
             </h2>
-            <p className="text-xs font-arabic text-[var(--margin-muted)]" dir="rtl" lang="ar">
+            <p className="text-xs font-arabic text-text-muted" dir="rtl" lang="ar">
               {t("app.titleAr")}
             </p>
           </div>
           <button
             ref={closeRef}
             onClick={onClose}
-            className="w-11 h-11 flex items-center justify-center rounded-lg text-[var(--margin-text)] hover:bg-[var(--margin-hover-bg)]"
+            className="w-11 h-11 flex items-center justify-center rounded-lg hover:bg-bg-subtle"
             aria-label={t("nav.closeMenu")}
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -127,7 +115,6 @@ export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
           </button>
         </div>
 
-        {/* Scrollable nav */}
         <nav className="flex-1 overflow-y-auto p-3 space-y-1" aria-label={t("nav.drawer")}>
           {NAV_ITEMS.map((item) => {
             const isActive = item.href === "/"
@@ -144,8 +131,8 @@ export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
                     className={cn(
                       "flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-colors w-full min-h-[44px]",
                       isActive
-                        ? "bg-[var(--margin-active-bg)] text-[var(--margin-active)]"
-                        : "text-[var(--margin-muted)] hover:bg-[var(--margin-hover-bg)] hover:text-[var(--margin-text)]"
+                        ? "bg-bg-subtle text-text"
+                        : "text-text-muted hover:bg-bg-subtle hover:text-text"
                     )}
                   >
                     <item.icon className="w-5 h-5" />
@@ -160,8 +147,8 @@ export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
                     className={cn(
                       "flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-colors min-h-[44px]",
                       isActive
-                        ? "bg-[var(--margin-active-bg)] text-[var(--margin-active)]"
-                        : "text-[var(--margin-muted)] hover:bg-[var(--margin-hover-bg)] hover:text-[var(--margin-text)]"
+                        ? "bg-bg-subtle text-text"
+                        : "text-text-muted hover:bg-bg-subtle hover:text-text"
                     )}
                   >
                     <item.icon className="w-5 h-5" />
@@ -177,8 +164,8 @@ export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
                       className={cn(
                         "flex items-center px-3 py-2 rounded text-xs font-medium transition-colors min-h-[44px]",
                         pathname === "/learn"
-                          ? "text-[var(--margin-active)]"
-                          : "text-[var(--margin-muted)] hover:text-[var(--margin-text)]"
+                          ? "text-text"
+                          : "text-text-muted hover:text-text"
                       )}
                     >
                       {t("nav.allModules")}
@@ -193,8 +180,8 @@ export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
                           className={cn(
                             "flex items-center gap-1.5 px-3 py-2 rounded text-xs transition-colors min-h-[44px]",
                             moduleActive
-                              ? "text-[var(--margin-active)] font-medium"
-                              : "text-[var(--margin-muted)] hover:text-[var(--margin-text)]"
+                              ? "text-text font-medium"
+                              : "text-text-muted hover:text-text"
                           )}
                         >
                           <span className="flex-1">{isAr ? m.labelAr : m.label}</span>
