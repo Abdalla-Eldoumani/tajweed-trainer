@@ -1,4 +1,5 @@
 import { test, expect, seedProgress, expectNoConsoleErrors } from "./support/fixtures";
+import { openReader, openVerse } from "./support/reader";
 import wordsByChapter from "./fixtures/words-by-chapter.json" with { type: "json" };
 
 // The words the stub serves. "end" is the verse number.
@@ -111,19 +112,8 @@ test("the reading-depth word-by-word renders only real words after the ayah-end 
   consoleErrors,
 }) => {
   await seedProgress(context, { settings: { showWordByWord: true } });
-  await page.goto("/mushaf/page/1");
-
-  await expect(
-    page.getByRole("button", { name: "Mark verses as memorized first" }),
-  ).toBeVisible();
-
-  await page
-    .getByRole("button", { name: "Translation, tafsir, and verse actions (1:7)" })
-    .click();
-  const overlay = page.getByRole("dialog").filter({
-    has: page.getByRole("button", { name: "Play this verse" }),
-  });
-  await expect(overlay).toBeVisible();
+  await openReader(page, "/mushaf/page/1");
+  const overlay = await openVerse(page, "1:7");
 
   await overlay.getByRole("button", { name: "Translation and tafsir" }).click();
   const heading = overlay.getByRole("heading", { name: "Word by word" });
