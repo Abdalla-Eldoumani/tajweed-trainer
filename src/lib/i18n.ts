@@ -22,6 +22,11 @@ const translations: Record<string, { en: string; ar: string }> = {
   // Connectivity
   "offline.notice": { en: "Offline. The lessons and quizzes still work.", ar: "غير متصل. الدروس والاختبارات ما زالت تعمل." },
 
+  "storage.failed": {
+    en: "Your progress isn't being saved. This browser's storage is full or turned off.",
+    ar: "لا يُحفظ تقدّمك. مساحة التخزين في هذا المتصفّح ممتلئة أو متوقّفة.",
+  },
+
   // Home page
   "home.title": { en: "Learn the rules of reciting the Quran", ar: "تعلّم أحكام تلاوة القرآن" },
   "home.subtitle": {
@@ -135,23 +140,17 @@ const translations: Record<string, { en: string; ar: string }> = {
     ar: "اختر وحدة للتدريب عليها وحدها، أو خذ مراجعة مختلطة من كل الوحدات.",
   },
   "practice.hub.questions": { en: "questions", ar: "سؤال" },
-  "practice.hub.taken": { en: "quizzes taken", ar: "اختبارات مأخوذة" },
   "practice.hub.lastScore": { en: "Last score", ar: "آخر نتيجة" },
-  "practice.hub.notStarted": { en: "Not started yet", ar: "لم يبدأ بعد" },
-  "practice.hub.start": { en: "Start", ar: "ابدأ" },
-  "practice.hub.continue": { en: "Continue", ar: "تابع" },
   "practice.hub.mixedTitle": { en: "Mixed Review", ar: "مراجعة مختلطة" },
   "practice.hub.mixedDesc": {
-    en: "Random questions from every module you have content for.",
-    ar: "أسئلة عشوائية من كل وحدة فيها محتوى.",
+    en: "Random questions from all nine lessons.",
+    ar: "أسئلة عشوائية من الدروس التسعة.",
   },
-  "practice.hub.mixedBadge": { en: "All modules", ar: "كل الوحدات" },
   "practice.hub.backToHub": { en: "Practice hub", ar: "صفحة التدريب" },
   "practice.hub.reviewDesc": {
     en: "Questions you've answered before, scheduled by spaced repetition.",
     ar: "أسئلة أجبت عنها سابقا، مجدولة وفق المراجعة المتباعدة.",
   },
-  "practice.hub.reviewBadge": { en: "Spaced", ar: "متباعد" },
   "review.title": { en: "Review Due", ar: "مراجعة مستحقّة" },
   "review.subtitle": {
     en: "Revisit questions on a spaced schedule. Missed answers come back tomorrow; mastered ones every 30 days.",
@@ -432,8 +431,7 @@ const translations: Record<string, { en: string; ar: string }> = {
   "mushaf.subtitle": { en: "All 604 pages, with the tajweed rules in colour", ar: "المصحف الشريف ملوّنا بأحكام التجويد" },
   "mushaf.openReader": { en: "Open Mushaf", ar: "افتح المصحف" },
   "mushaf.continueReading": { en: "Continue from page {page}", ar: "تابع من الصفحة {page}" },
-  "mushaf.resumeSurah": { en: "Resume", ar: "تابع" },
-  "mushaf.resumeSurahHint": { en: "Resume {name} from page {page}", ar: "تابع {name} من الصفحة {page}" },
+  "mushaf.resumeSurah": { en: "Resume {name} from page {page}", ar: "تابع {name} من الصفحة {page}" },
   "mushaf.surahIndex": { en: "Surah Index", ar: "فهرس السور" },
   "mushaf.juzIndex": { en: "Juz Index", ar: "فهرس الأجزاء" },
   "mushaf.bookmarks": { en: "Bookmarks", ar: "المفضلة" },
