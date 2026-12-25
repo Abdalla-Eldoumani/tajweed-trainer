@@ -16,21 +16,24 @@ const translations: Record<string, { en: string; ar: string }> = {
   "nav.sidebar": { en: "Main navigation", ar: "التنقل الرئيسي" },
   "nav.bottomTabs": { en: "Quick navigation", ar: "التنقل السريع" },
   "nav.drawer": { en: "Menu navigation", ar: "تنقل القائمة" },
+  "nav.skip": { en: "Skip to content", ar: "تخطَّ إلى المحتوى" },
+  "footer.madeBy": { en: "Made by", ar: "من إعداد" },
+  "footer.source": { en: "Source", ar: "الشيفرة المصدرية" },
 
   // Connectivity
   "offline.notice": { en: "Offline, opened pages still work", ar: "غير متصل، الصفحات المفتوحة تعمل" },
 
   // Home page
-  "home.title": { en: "Tajweed Trainer", ar: "معلّم التجويد" },
+  "home.title": { en: "Learn the rules of reciting the Quran", ar: "تعلّم أحكام تلاوة القرآن" },
   "home.subtitle": {
-    en: "Learn the rules of proper Quran recitation through interactive lessons, color-coded text, and audio examples.",
-    ar: "تعلّم أحكام تلاوة القرآن الكريم من خلال دروس تفاعلية، ونصوص ملوّنة بأحكام التجويد، وأمثلة صوتية.",
+    en: "Nine lessons with a quiz each, and the whole mushaf with every rule in its own colour. Press play on a verse and each word lights up as the reciter says it.",
+    ar: "تسعة دروس لكل منها اختبار، والمصحف كاملًا ولكل حكم فيه لون. شغّل أي آية تُضئ كلماتها كلمة كلمة مع القارئ.",
   },
   "home.startLearning": { en: "Start Learning", ar: "ابدأ التعلّم" },
   "home.yourProgress": { en: "Your Progress", ar: "تقدّمك" },
   "home.riwaya": { en: "Rules follow the recitation of Hafs 'an 'Asim.", ar: "الأحكام وفق رواية حفص عن عاصم." },
   "home.nextLesson": { en: "Next lesson", ar: "الدرس التالي" },
-  "home.learningPath": { en: "Learning Path", ar: "مسار التعلّم" },
+  "home.learningPath": { en: "Lessons", ar: "الدروس" },
   "home.dailyVerse": { en: "Verse of the day", ar: "آية اليوم" },
   "home.resumeReading": { en: "Continue reading", ar: "تابع القراءة" },
   "home.resumePage": { en: "Page", ar: "صفحة" },
@@ -62,11 +65,15 @@ const translations: Record<string, { en: string; ar: string }> = {
   },
 
   // Makharij specific
-  "makharij.diagram": { en: "Articulation Points Diagram", ar: "مخطط مخارج الحروف" },
-  "makharij.articulationPoints": { en: "articulation point(s)", ar: "مخرج/مخارج" },
-  "makharij.allLetters": { en: "All Letters by Region", ar: "جميع الحروف حسب المنطقة" },
-  "makharij.totalPoints": { en: "Total articulation points", ar: "إجمالي المخارج" },
-  "makharij.totalLetters": { en: "Total letters", ar: "إجمالي الحروف" },
+  "makharij.diagram": { en: "Where the letters are made", ar: "مواضع خروج الحروف" },
+  "makharij.diagramAlt": { en: "Side view of a head with this part filled in: {region}", ar: "مقطع جانبي للرأس، والجزء الملوّن فيه: {region}" },
+  "makharij.totals": { en: "{points} places in all, for {letters} letters.", ar: "عدد المخارج {points}، وعدد الحروف {letters}." },
+  "makharij.part.nose": { en: "nose", ar: "الأنف" },
+  "makharij.part.palate": { en: "palate", ar: "الحنك" },
+  "makharij.part.teeth": { en: "teeth", ar: "الأسنان" },
+  "makharij.part.lips": { en: "lips", ar: "الشفتان" },
+  "makharij.part.tongue": { en: "tongue", ar: "اللسان" },
+  "makharij.part.throat": { en: "throat", ar: "الحلق" },
 
   // Ghunnah specific
   "ghunnah.definition": { en: "Definition", ar: "التعريف" },
@@ -305,7 +312,7 @@ const translations: Record<string, { en: string; ar: string }> = {
   "common.markComplete": { en: "Mark as Complete", ar: "وضع علامة إتمام" },
   "common.completed": { en: "Completed", ar: "مكتمل" },
   "common.loading": { en: "Loading...", ar: "جاري التحميل..." },
-  "common.colorLegend": { en: "Tajweed Color Legend", ar: "دليل ألوان التجويد" },
+  "common.colorLegend": { en: "What the colours mean", ar: "دليل ألوان التجويد" },
   "legend.group.ghunnahIdgham": { en: "Ghunnah & Idgham", ar: "الغنة والإدغام" },
   "legend.group.madd": { en: "Madd", ar: "المدّ" },
   "legend.group.qalqalah": { en: "Qalqalah", ar: "القلقلة" },
@@ -428,7 +435,7 @@ const translations: Record<string, { en: string; ar: string }> = {
 
   // Mushaf reader
   "mushaf.title": { en: "Mushaf", ar: "المصحف" },
-  "mushaf.subtitle": { en: "The complete Quran with tajweed coloring", ar: "المصحف الشريف ملوّنا بأحكام التجويد" },
+  "mushaf.subtitle": { en: "All 604 pages, with the tajweed rules in colour", ar: "المصحف الشريف ملوّنا بأحكام التجويد" },
   "mushaf.openReader": { en: "Open Mushaf", ar: "افتح المصحف" },
   "mushaf.continueReading": { en: "Continue from page {page}", ar: "تابع من الصفحة {page}" },
   "mushaf.resumeSurah": { en: "Resume", ar: "تابع" },
@@ -436,9 +443,13 @@ const translations: Record<string, { en: string; ar: string }> = {
   "mushaf.surahIndex": { en: "Surah Index", ar: "فهرس السور" },
   "mushaf.juzIndex": { en: "Juz Index", ar: "فهرس الأجزاء" },
   "mushaf.bookmarks": { en: "Bookmarks", ar: "المفضلة" },
-  "mushaf.tapToHear": { en: "Tap to hear this verse", ar: "اضغط لسماع الآية" },
-  "mushaf.tapToPlayHint": { en: "Tap a verse to play it", ar: "اضغط على آية لتشغيلها" },
-  "mushaf.verseActions": { en: "Translation, tafsir, and verse actions", ar: "الترجمة والتفسير وإجراءات الآية" },
+  "mushaf.tapHint": {
+    en: "Tap a verse to open it and listen, read or memorize.",
+    ar: "اضغط على آية لفتحها والاستماع إليها أو قراءة معناها أو حفظها.",
+  },
+  "mushaf.openVerse": { en: "Open verse {ref}", ar: "فتح الآية {ref}" },
+  "mushaf.more": { en: "More", ar: "المزيد" },
+  "mushaf.turnPage": { en: "Turn the page", ar: "تقليب الصفحة" },
   "mushaf.pageNumber": { en: "Page", ar: "الصفحة" },
   "mushaf.previousPage": { en: "Previous page", ar: "الصفحة السابقة" },
   "mushaf.nextPage": { en: "Next page", ar: "الصفحة التالية" },
@@ -515,7 +526,7 @@ const translations: Record<string, { en: string; ar: string }> = {
   },
   "mushaf.drill": { en: "Highlight one rule", ar: "تمييز حكم واحد" },
   "mushaf.drillOff": { en: "All rules", ar: "كل الأحكام" },
-  "mushaf.legend": { en: "Color legend", ar: "دليل الألوان" },
+  "mushaf.legend": { en: "What the colours mean", ar: "دليل الألوان" },
   "mushaf.quickJump": { en: "Jump to…", ar: "انتقال سريع" },
   "mushaf.quickJumpPlaceholder": { en: "Surah, juz, or page…", ar: "سورة أو جزء أو صفحة…" },
   "mushaf.quickJumpHint": { en: "Type a surah name, juz, or page number.", ar: "اكتب اسم سورة أو رقم جزء أو صفحة." },
