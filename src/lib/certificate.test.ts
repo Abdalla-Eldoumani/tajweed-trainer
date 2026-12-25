@@ -3,14 +3,6 @@ import { getCompletedJuz, isKhatmahComplete } from "@/lib/certificate";
 import { versesForJuz } from "@/lib/navigation";
 import type { KhatmahPlan } from "@/lib/types";
 
-// Migrated from scripts/verify-certificate.mjs (the pure completion half).
-// certificate.ts imports memorization-scope -> navigation via the "@/" alias, so
-// it could not load under bare Node; under Vite's alias it loads and these call
-// the REAL getCompletedJuz / isKhatmahComplete. The canvas render/export half is
-// deferred to the browser phase (jsdom implements no 2D canvas), so only the
-// pure completion math is asserted here. The real versesForJuz builds the
-// fixtures; the completion logic is never re-derived.
-
 const plan = (over: Partial<KhatmahPlan> = {}): KhatmahPlan => ({
   startDate: "2026-06-01",
   targetDate: "2026-06-30",
