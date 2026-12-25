@@ -78,7 +78,7 @@ export const questions: Question[] = [
     arabicText: "ٱلْحَمْدُ",
     englishGloss: "all praise",
     options: [
-      { id: "opt-a", label: { en: "3 (for 6 letters)", ar: "ثلاثة لستّة حروف" } },
+      { id: "opt-a", label: { en: "3", ar: "ثلاثة" } },
       { id: "opt-b", label: { en: "1", ar: "واحد" } },
       { id: "opt-c", label: { en: "5", ar: "خمسة" } },
       { id: "opt-d", label: { en: "10", ar: "عشرة" } },
@@ -146,7 +146,7 @@ export const questions: Question[] = [
     arabicText: "ٱلَّيْلِ",
     englishGloss: "the night",
     options: [
-      { id: "opt-a", label: { en: "10, producing 18 letters", ar: "عشرة مخارج تخرج منها ثمانية عشر حرفا" } },
+      { id: "opt-a", label: { en: "10", ar: "عشرة" } },
       { id: "opt-b", label: { en: "5", ar: "خمسة" } },
       { id: "opt-c", label: { en: "3", ar: "ثلاثة" } },
       { id: "opt-d", label: { en: "17", ar: "سبعة عشر" } },
@@ -163,7 +163,7 @@ export const questions: Question[] = [
     arabicText: "ٱلنَّاسِ",
     englishGloss: "the people",
     options: [
-      { id: "opt-a", label: { en: "The ghunnah (nasal resonance) for Noon and Meem", ar: "الغنّة المصاحبة للنون والميم" } },
+      { id: "opt-a", label: { en: "The ghunnah", ar: "الغنّة" } },
       { id: "opt-b", label: { en: "The qalqalah letters", ar: "حروف القلقلة" } },
       { id: "opt-c", label: { en: "The madd letters", ar: "حروف المدّ" } },
       { id: "opt-d", label: { en: "The throat letters", ar: "حروف الحلق" } },
@@ -369,7 +369,7 @@ export const questions: Question[] = [
     arabicText: "بِسْمِ",
     englishGloss: "in the name of",
     options: [
-      { id: "opt-a", label: { en: "2, producing 4 letters", ar: "اثنان لأربعة حروف" } },
+      { id: "opt-a", label: { en: "2", ar: "اثنان" } },
       { id: "opt-b", label: { en: "1", ar: "واحد" } },
       { id: "opt-c", label: { en: "3", ar: "ثلاثة" } },
       { id: "opt-d", label: { en: "4", ar: "أربعة" } },
