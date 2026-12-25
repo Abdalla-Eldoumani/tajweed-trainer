@@ -9,12 +9,10 @@ import { LessonProgress } from "@/components/learn/LessonProgress";
 import { useProgress } from "@/hooks/useProgress";
 import { useTranslation } from "@/lib/i18n";
 import { toArabicIndic } from "@/lib/utils";
-import { getColorForClass } from "@/lib/tajweed-colors";
+import { ruleColor } from "@/lib/tajweed-colors";
 import maddData from "@/data/content/madd-rules.json";
 
-// Beat counts are authored for English ("4-5", "2, 4, or 6"). In an Arabic page
-// the digits, the range and the "or" are converted, and the group is isolated so
-// the bidi algorithm cannot reverse "4-5" into "5-4".
+// Isolated, or "4-5" would turn into "5-4" in an Arabic line.
 function beatsLabel(beats: number | string, isAr: boolean): string {
   const text = String(beats);
   if (!isAr) return text;
@@ -24,28 +22,16 @@ function beatsLabel(beats: number | string, isAr: boolean): string {
 
 const SECTIONS = ["madd-letters", ...maddData.types.map((t) => t.id)];
 
-// Rule-indicator colors come from the single tajweed source (tajweed-colors.ts)
-// keyed by the API class each madd type maps to. Badal (a 2-beat substitute) and
-// Leen (a soft-letter madd) have no dedicated API class, so they are left out of
-// the mapping and keep their prior bespoke hue rather than a guessed class.
-const MADD_CLASS: Record<string, string> = {
-  "madd-tabeeee": "madda_normal",
-  "madd-muttasil": "madda_obligatory_mottasel",
-  "madd-munfasil": "madda_obligatory_monfasel",
-  "madd-arid": "madda_permissible",
-  "madd-lazim": "madda_necessary",
-};
-
-const MADD_UNMAPPED: Record<string, string> = {
+// Badal and leen have no class of their own in the text, so their colours are only used here.
+const MADD_COLORS: Record<string, string> = {
+  "madd-tabeeee": ruleColor("madda_normal"),
+  "madd-muttasil": ruleColor("madda_obligatory"),
+  "madd-munfasil": ruleColor("madda_obligatory"),
+  "madd-arid": ruleColor("madda_permissible"),
+  "madd-lazim": ruleColor("madda_necessary"),
   "madd-badal": "#E06050",
   "madd-leen": "#E8567F",
 };
-
-function maddColor(typeId: string): string {
-  const cssClass = MADD_CLASS[typeId];
-  if (cssClass) return getColorForClass(cssClass)?.hex ?? "#537FFF";
-  return MADD_UNMAPPED[typeId] ?? "#E06050";
-}
 
 export default function MaddPage() {
   const { markLessonComplete, moduleProgress } = useProgress();
@@ -86,7 +72,7 @@ export default function MaddPage() {
               description={type.description}
               descriptionAr={type.description_ar}
               examples={type.examples}
-              color={maddColor(type.id)}
+              color={MADD_COLORS[type.id]}
             />
           </div>
         ))}
