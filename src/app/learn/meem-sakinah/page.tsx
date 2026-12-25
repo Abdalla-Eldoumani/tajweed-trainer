@@ -6,20 +6,16 @@ import { LessonNavigation } from "@/components/learn/LessonNavigation";
 import { LessonProgress } from "@/components/learn/LessonProgress";
 import { useProgress } from "@/hooks/useProgress";
 import { useTranslation } from "@/lib/i18n";
-import { getColorForClass } from "@/lib/tajweed-colors";
+import { ruleColor } from "@/lib/tajweed-colors";
 import meemData from "@/data/content/meem-sakinah.json";
 
 const SECTIONS = ["meem-sakinah-overview", ...meemData.rules.map((r) => r.id)];
 
-// Rule-indicator colors from the single tajweed source (tajweed-colors.ts).
-// Izhar Shafawi is not emitted by the API (default ink in the mushaf), so it
-// keeps its teaching green rather than a class.
-const IZHAR_COLOR = "#169200";
-const tajHex = (cssClass: string) => getColorForClass(cssClass)?.hex ?? IZHAR_COLOR;
+// Izhar letters aren't coloured in the text, so its green is only used here.
 const RULE_COLORS: Record<string, string> = {
-  "ikhfaa-shafawi": tajHex("ikhafa_shafawi"),
-  "idgham-shafawi": tajHex("idgham_shafawi"),
-  "izhar-shafawi": IZHAR_COLOR,
+  "ikhfaa-shafawi": ruleColor("ikhafa_shafawi"),
+  "idgham-shafawi": ruleColor("idgham_shafawi"),
+  "izhar-shafawi": "#169200",
 };
 
 export default function MeemSakinahPage() {
@@ -51,7 +47,7 @@ export default function MeemSakinahPage() {
               examples={rule.examples}
               commonMistakes={rule.common_mistakes}
               commonMistakesAr={rule.common_mistakes_ar}
-              color={RULE_COLORS[rule.id] ?? "#1B5E20"}
+              color={RULE_COLORS[rule.id]}
             />
           </div>
         ))}
