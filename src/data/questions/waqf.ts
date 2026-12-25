@@ -27,7 +27,7 @@ export const questions: Question[] = [
     arabicText: "ٱلْحَمْدُ",
     englishGloss: "all praise",
     options: [
-      { id: "opt-a", label: { en: "Waqf Lazim: must stop", ar: "الوقف اللازم: يجب الوقوف" } },
+      { id: "opt-a", label: { en: "Waqf Lazim", ar: "الوقف اللازم" } },
       { id: "opt-b", label: { en: "Waqf Mutlaq", ar: "الوقف المطلق" } },
       { id: "opt-c", label: { en: "Waqf Jaiz", ar: "الوقف الجائز" } },
       { id: "opt-d", label: { en: "La (do not stop)", ar: "لا تقف" } },
@@ -44,7 +44,7 @@ export const questions: Question[] = [
     arabicText: "ٱلرَّحْمَـٰنِ",
     englishGloss: "the Most Gracious",
     options: [
-      { id: "opt-a", label: { en: "NOT stop here: continue to the next natural stopping point", ar: "عدم الوقف عندها: يُتابَع إلى أقرب موضع مناسب" } },
+      { id: "opt-a", label: { en: "NOT stop here", ar: "عدم الوقف عندها" } },
       { id: "opt-b", label: { en: "Stop mandatorily", ar: "الوقف الواجب" } },
       { id: "opt-c", label: { en: "Pause without breathing", ar: "السكوت بلا تنفّس" } },
       { id: "opt-d", label: { en: "Repeat the verse", ar: "إعادة الآية" } },
@@ -78,7 +78,7 @@ export const questions: Question[] = [
     arabicText: "أَحَدٌ",
     englishGloss: "One",
     options: [
-      { id: "opt-a", label: { en: "It drops: Tanween becomes silent when stopping", ar: "يسقط: يُحذف صوت النون عند الوقف" } },
+      { id: "opt-a", label: { en: "It drops", ar: "يسقط" } },
       { id: "opt-b", label: { en: "It is doubled", ar: "يُضاعف" } },
       { id: "opt-c", label: { en: "It is held longer", ar: "يُمدّ أطول" } },
       { id: "opt-d", label: { en: "It becomes a Meem", ar: "يُقلب ميما" } },
@@ -112,7 +112,7 @@ export const questions: Question[] = [
     arabicText: "ٱلنَّاسِ",
     englishGloss: "the people",
     options: [
-      { id: "opt-a", label: { en: "ONE of the two markers, but NOT both", ar: "إحدى العلامتين لا كلتاهما" } },
+      { id: "opt-a", label: { en: "ONE of the two markers", ar: "إحدى العلامتين" } },
       { id: "opt-b", label: { en: "Both markers", ar: "كلتا العلامتين" } },
       { id: "opt-c", label: { en: "Neither marker: continue", ar: "لا واحدة منهما: يُوصل" } },
       { id: "opt-d", label: { en: "The first one only", ar: "الأولى فقط" } },
@@ -129,7 +129,7 @@ export const questions: Question[] = [
     arabicText: "ٱلرَّحْمَـٰنِ",
     englishGloss: "the Most Gracious",
     options: [
-      { id: "opt-a", label: { en: "Waqf Mutlaq: better to stop, meaning is complete", ar: "الوقف المطلق: الوقف أَولى لأنّ المعنى تامّ" } },
+      { id: "opt-a", label: { en: "Waqf Mutlaq", ar: "الوقف المطلق" } },
       { id: "opt-b", label: { en: "Waqf Lazim: must stop", ar: "الوقف اللازم: وجوب الوقف" } },
       { id: "opt-c", label: { en: "Waqf Mujaawaz", ar: "المجاوز" } },
       { id: "opt-d", label: { en: "La (do not stop)", ar: "لا تقف" } },
@@ -146,7 +146,7 @@ export const questions: Question[] = [
     arabicText: "ٱلْحَمْدُ",
     englishGloss: "all praise",
     options: [
-      { id: "opt-a", label: { en: "Waqf Jaiz: both stopping and continuing are acceptable", ar: "الوقف الجائز: الوقف والوصل سواء" } },
+      { id: "opt-a", label: { en: "Waqf Jaiz", ar: "الوقف الجائز" } },
       { id: "opt-b", label: { en: "Waqf Lazim: must stop", ar: "اللازم: وجوب الوقف" } },
       { id: "opt-c", label: { en: "La (do not stop)", ar: "لا تقف" } },
       { id: "opt-d", label: { en: "Saktah", ar: "السكتة" } },
@@ -182,7 +182,7 @@ export const questions: Question[] = [
     arabicText: "ٱلرَّحْمَـٰنِ",
     englishGloss: "the Most Gracious",
     options: [
-      { id: "opt-a", label: { en: "Continuing is better, but stopping is permissible", ar: "الوصل أَولى عندها مع جواز الوقف" } },
+      { id: "opt-a", label: { en: "Continuing is better", ar: "الوصل أَولى" } },
       { id: "opt-b", label: { en: "Stopping is mandatory", ar: "الوقف الواجب" } },
       { id: "opt-c", label: { en: "Do not stop", ar: "لا تقف" } },
       { id: "opt-d", label: { en: "Saktah", ar: "السكتة" } },
@@ -216,7 +216,7 @@ export const questions: Question[] = [
     arabicText: "ٱلْحَمْدُ",
     englishGloss: "all praise",
     options: [
-      { id: "opt-a", label: { en: "Stopping is preferred even though the meaning connects forward", ar: "يُستحبّ الوقوف عندها وإن كان المعنى متّصلا بما بعدها" } },
+      { id: "opt-a", label: { en: "Stopping is preferred", ar: "يُستحبّ الوقوف" } },
       { id: "opt-b", label: { en: "Mandatory stop", ar: "الوقف الواجب" } },
       { id: "opt-c", label: { en: "Do not stop", ar: "لا تقف" } },
       { id: "opt-d", label: { en: "Continue without pause", ar: "الوصل دون توقّف" } },
@@ -233,7 +233,7 @@ export const questions: Question[] = [
     arabicText: "ٱلرَّحْمَـٰنِ",
     englishGloss: "the Most Gracious",
     options: [
-      { id: "opt-a", label: { en: "Stopping is BETTER than continuing, but continuing is permissible", ar: "الوقف أَولى من الوصل مع جواز الوصل" } },
+      { id: "opt-a", label: { en: "Stopping is BETTER", ar: "الوقف أَولى" } },
       { id: "opt-b", label: { en: "Continuing is better", ar: "الوصل أَولى" } },
       { id: "opt-c", label: { en: "Mandatory stop", ar: "الوقف الواجب" } },
       { id: "opt-d", label: { en: "Do not stop", ar: "لا تقف" } },
@@ -250,7 +250,7 @@ export const questions: Question[] = [
     arabicText: "ٱلْحَمْدُ",
     englishGloss: "all praise",
     options: [
-      { id: "opt-a", label: { en: "Continuing is BETTER, but stopping is permissible", ar: "الوصل أَولى من الوقف مع جواز الوقف" } },
+      { id: "opt-a", label: { en: "Continuing is BETTER", ar: "الوصل أَولى" } },
       { id: "opt-b", label: { en: "Stopping is better", ar: "الوقف أَولى" } },
       { id: "opt-c", label: { en: "Mandatory stop", ar: "الوقف الواجب" } },
       { id: "opt-d", label: { en: "Do not stop", ar: "لا تقف" } },
@@ -284,7 +284,7 @@ export const questions: Question[] = [
     arabicText: "ٱلنَّاسِ",
     englishGloss: "the people",
     options: [
-      { id: "opt-a", label: { en: "No breath is taken: the pause is silent but breathing continues across it", ar: "لا تنفّس فيها: السكوت مع استمرار حبس النفس" } },
+      { id: "opt-a", label: { en: "No breath is taken", ar: "لا تنفّس فيها" } },
       { id: "opt-b", label: { en: "Saktah is longer than a stop", ar: "السكتة أطول من الوقف" } },
       { id: "opt-c", label: { en: "Saktah is louder", ar: "السكتة أعلى صوتا" } },
       { id: "opt-d", label: { en: "Saktah requires whispering the next word", ar: "تتطلّب السكتة همسا في الكلمة التالية" } },
@@ -318,7 +318,7 @@ export const questions: Question[] = [
     arabicText: "ٱلْفَلَقِ",
     englishGloss: "the daybreak",
     options: [
-      { id: "opt-a", label: { en: "Sukoon: the vowel/tanween drops", ar: "سكون: تسقط الحركة أو التنوين" } },
+      { id: "opt-a", label: { en: "Sukoon", ar: "سكون" } },
       { id: "opt-b", label: { en: "Shaddah", ar: "شدّة" } },
       { id: "opt-c", label: { en: "Madd", ar: "مدّ" } },
       { id: "opt-d", label: { en: "Tanween", ar: "تنوين" } },
@@ -335,7 +335,7 @@ export const questions: Question[] = [
     arabicText: "ٱلْفَلَقِ",
     englishGloss: "the daybreak",
     options: [
-      { id: "opt-a", label: { en: "Qalqalah Kubra: the strongest echoing", ar: "قلقلة كبرى: أقوى القلقلات" } },
+      { id: "opt-a", label: { en: "Qalqalah Kubra", ar: "قلقلة كبرى" } },
       { id: "opt-b", label: { en: "No qalqalah", ar: "لا قلقلة" } },
       { id: "opt-c", label: { en: "Qalqalah Sughra", ar: "قلقلة صغرى" } },
       { id: "opt-d", label: { en: "Idgham", ar: "إدغام" } },
@@ -352,7 +352,7 @@ export const questions: Question[] = [
     arabicText: "ٱلْعَـٰلَمِينَ",
     englishGloss: "the worlds",
     options: [
-      { id: "opt-a", label: { en: "Madd 'Arid lil-Sukoon (2/4/6 beats)", ar: "المدّ العارض للسكون (حركتان أو أربع أو ستّ)" } },
+      { id: "opt-a", label: { en: "Madd 'Arid lil-Sukoon", ar: "المدّ العارض للسكون" } },
       { id: "opt-b", label: { en: "Madd Lazim", ar: "المدّ اللازم" } },
       { id: "opt-c", label: { en: "No madd", ar: "لا مدّ" } },
       { id: "opt-d", label: { en: "Madd Tabee'i 2 beats only", ar: "مدّ طبيعي حركتان فقط" } },
@@ -369,7 +369,7 @@ export const questions: Question[] = [
     arabicText: "ٱلْحَمْدُ",
     englishGloss: "all praise",
     options: [
-      { id: "opt-a", label: { en: "Waqf Lazim (مـ): must stop", ar: "الوقف اللازم (مـ): وجوب الوقف" } },
+      { id: "opt-a", label: { en: "Waqf Lazim (مـ)", ar: "الوقف اللازم (مـ)" } },
       { id: "opt-b", label: { en: "Waqf Mutlaq (ط)", ar: "الوقف المطلق (ط)" } },
       { id: "opt-c", label: { en: "Waqf Jaiz (ج)", ar: "الوقف الجائز (ج)" } },
       { id: "opt-d", label: { en: "Waqf Mujaawaz (ز)", ar: "المجاوز (ز)" } },
@@ -405,7 +405,7 @@ export const questions: Question[] = [
     arabicText: "ٱلنَّاسِ",
     englishGloss: "the people",
     options: [
-      { id: "opt-a", label: { en: "A mistake: stopping at both breaks the meaning", ar: "خطأ: الجمع بين الوقفين يُخلّ بالمعنى" } },
+      { id: "opt-a", label: { en: "A mistake", ar: "خطأ" } },
       { id: "opt-b", label: { en: "Recommended", ar: "مستحسن" } },
       { id: "opt-c", label: { en: "Required", ar: "واجب" } },
       { id: "opt-d", label: { en: "Acceptable in Hafs", ar: "مقبول في حفص" } },
@@ -439,7 +439,7 @@ export const questions: Question[] = [
     arabicText: "ٱلْفَلَقِ",
     englishGloss: "the daybreak",
     options: [
-      { id: "opt-a", label: { en: "5: Tanween drop, Ta Marbuta→Ha, sukoon, qalqalah, possible Madd 'Arid", ar: "خمسة: سقوط التنوين، وقلب التاء المربوطة هاء، والسكون، والقلقلة، واحتمال المدّ العارض" } },
+      { id: "opt-a", label: { en: "5", ar: "خمسة" } },
       { id: "opt-b", label: { en: "3", ar: "ثلاثة" } },
       { id: "opt-c", label: { en: "7", ar: "سبعة" } },
       { id: "opt-d", label: { en: "10", ar: "عشرة" } },
@@ -473,7 +473,7 @@ export const questions: Question[] = [
     arabicText: "ٱلنَّاسِ",
     englishGloss: "the people",
     options: [
-      { id: "opt-a", label: { en: "A mistake: Saktah requires holding the breath, NOT breathing", ar: "خطأ: السكتة بحبس النفس لا التنفّس" } },
+      { id: "opt-a", label: { en: "A mistake", ar: "خطأ" } },
       { id: "opt-b", label: { en: "Required", ar: "لازم" } },
       { id: "opt-c", label: { en: "Recommended", ar: "مستحسن" } },
       { id: "opt-d", label: { en: "Acceptable", ar: "جائز" } },
