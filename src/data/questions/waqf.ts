@@ -1,20 +1,13 @@
 import type { Question } from "@/lib/types";
 
-// The waqf lesson describes stopping symbols and carries no embedded verse
-// examples, so each question's arabicText is drawn from the word's cited
-// `source` surah:ayah in the authenticated Quran text (Al-Fatihah and Juz 30),
-// NOT from the lesson JSON. verify-content.mjs checks every arabicText against
-// the Uthmani text of its cited verse in verse-snapshots.json.
-const PROVENANCE = "cited source surah:ayah (authenticated Quran text)";
-
 export const questions: Question[] = [
-  // ---------- EASY (10) ----------
+  // Easy
   {
     id: "waqf-easy-symbols-not-quran",
     moduleId: "waqf",
     difficulty: "easy",
     prompt: { en: "The waqf symbols in the mushaf are...", ar: "علامات الوقف في المصحف..." },
-    arabicText: "الْحَمْدُ",
+    arabicText: "ٱلْحَمْدُ",
     englishGloss: "all praise",
     options: [
       { id: "opt-a", label: { en: "Added by scholars to assist recitation, not part of the Quran itself", ar: "أضافها العلماء لإعانة القارئ، وليست من القرآن ذاته" } },
@@ -24,14 +17,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The lesson opens by stating the waqf symbols 'are not part of the Quran itself but were added by scholars to assist recitation.'", ar: "افتتح الدرس ببيان أنّ علامات الوقف 'ليست من القرآن ذاته، بل أضافها العلماء لإعانة القارئ على حسن الأداء'.", lessonAnchor: "waqf-overview" },
-    source: { surah: 1, ayah: 2, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 2 },
   },
   {
     id: "waqf-easy-lazim-symbol",
     moduleId: "waqf",
     difficulty: "easy",
     prompt: { en: "The symbol 'مـ' indicates which waqf?", ar: "العلامة (مـ) تدلّ على أيّ وقف؟" },
-    arabicText: "الْحَمْدُ",
+    arabicText: "ٱلْحَمْدُ",
     englishGloss: "all praise",
     options: [
       { id: "opt-a", label: { en: "Waqf Lazim: must stop", ar: "الوقف اللازم: يجب الوقوف" } },
@@ -41,14 +34,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "مـ marks Waqf Lazim: you MUST stop. Continuing would change or distort the meaning.", ar: "تدلّ العلامة (مـ) على الوقف اللازم؛ يجب الوقوف لأنّ الوصل يُخلّ بالمعنى.", lessonAnchor: "waqf-lazim" },
-    source: { surah: 1, ayah: 2, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 2 },
   },
   {
     id: "waqf-easy-la-symbol",
     moduleId: "waqf",
     difficulty: "easy",
     prompt: { en: "The symbol 'لا' tells the reciter to...", ar: "العلامة (لا) تدلّ القارئ على..." },
-    arabicText: "الرَّحْمَنِ",
+    arabicText: "ٱلرَّحْمَـٰنِ",
     englishGloss: "the Most Gracious",
     options: [
       { id: "opt-a", label: { en: "NOT stop here: continue to the next natural stopping point", ar: "عدم الوقف عندها: يُتابَع إلى أقرب موضع مناسب" } },
@@ -58,14 +51,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "لا is a 'do not stop' marker. Stopping there would break the meaning. Continue to the next natural stopping point.", ar: "العلامة (لا) للنهي عن الوقف، لأنّ الوقف عندها يُخلّ بالمعنى. ويُتابَع إلى أقرب موضع وقف مناسب.", lessonAnchor: "la-taqif" },
-    source: { surah: 1, ayah: 3, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 3 },
   },
   {
     id: "waqf-easy-saktah-symbol",
     moduleId: "waqf",
     difficulty: "easy",
     prompt: { en: "The symbol 'سـ' indicates...", ar: "العلامة (سـ) تدلّ على..." },
-    arabicText: "النَّاسِ",
+    arabicText: "ٱلنَّاسِ",
     englishGloss: "the people",
     options: [
       { id: "opt-a", label: { en: "Saktah: pause briefly (~2 beats) WITHOUT taking a breath", ar: "السكتة: سكتة لطيفة بمقدار حركتين دون تنفّس" } },
@@ -75,7 +68,7 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "سـ marks a Saktah, a brief silent pause without breathing. There are 4 mandatory Saktah positions in Hafs.", ar: "(سـ) للسكتة، وهي سكتة لطيفة بمقدار حركتين دون تنفّس. وفي رواية حفص أربعة مواضع للسكتة الواجبة.", lessonAnchor: "saktah" },
-    source: { surah: 114, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 114, ayah: 1 },
   },
   {
     id: "waqf-easy-tanween-stop",
@@ -92,14 +85,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "When stopping, Tanween's 'n' sound drops. The lesson lists this as the first stopping effect.", ar: "عند الوقف يسقط التنوين، فيُحذف صوت النون. وهو أوّل أثر من آثار الوقف في الدرس.", lessonAnchor: "stopping-effects" },
-    source: { surah: 112, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 112, ayah: 1 },
   },
   {
     id: "waqf-easy-ta-marbuta-stop",
     moduleId: "waqf",
     difficulty: "easy",
     prompt: { en: "When stopping on a word ending in Ta Marbuta (ة), it is pronounced as...", ar: "عند الوقف على كلمة تنتهي بالتاء المربوطة (ة)، تُنطق:" },
-    arabicText: "الْحَاقَّةُ",
+    arabicText: "ٱلْحَآقَّةُ",
     englishGloss: "the inevitable reality",
     options: [
       { id: "opt-a", label: { en: "Haa (ه) sound", ar: "هاء (ه)" } },
@@ -109,14 +102,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "When stopping, ة becomes a Haa (ه) sound. This is the second stopping effect listed.", ar: "عند الوقف تُقلب التاء المربوطة (ة) هاء (ه). وهو الأثر الثاني من آثار الوقف.", lessonAnchor: "stopping-effects" },
-    source: { surah: 69, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 69, ayah: 1 },
   },
   {
     id: "waqf-easy-mu-anaqah",
     moduleId: "waqf",
     difficulty: "easy",
     prompt: { en: "If you stop at a Mu'anaqah pair (∴ ∴), you stop at...", ar: "إذا وقفتَ عند المعانقة (∴ ∴) فإنّك تقف عند..." },
-    arabicText: "النَّاسِ",
+    arabicText: "ٱلنَّاسِ",
     englishGloss: "the people",
     options: [
       { id: "opt-a", label: { en: "ONE of the two markers, but NOT both", ar: "إحدى العلامتين لا كلتاهما" } },
@@ -126,14 +119,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Mu'anaqah is a pair of stop marks where you may stop at ONE of them, never both. Stopping at both would break the meaning.", ar: "المعانقة علامتا وقف متجاورتان، يُوقف عند إحداهما لا كلتيهما. والجمع بين الوقفين يُخلّ بالمعنى.", lessonAnchor: "mu-anaqah" },
-    source: { surah: 114, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 114, ayah: 1 },
   },
   {
     id: "waqf-easy-mutlaq-symbol",
     moduleId: "waqf",
     difficulty: "easy",
     prompt: { en: "The symbol 'ط' indicates which waqf?", ar: "العلامة (ط) تدلّ على أيّ وقف؟" },
-    arabicText: "الرَّحْمَنِ",
+    arabicText: "ٱلرَّحْمَـٰنِ",
     englishGloss: "the Most Gracious",
     options: [
       { id: "opt-a", label: { en: "Waqf Mutlaq: better to stop, meaning is complete", ar: "الوقف المطلق: الوقف أَولى لأنّ المعنى تامّ" } },
@@ -143,14 +136,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "ط marks Waqf Mutlaq: stopping is BETTER, since the meaning is complete at this point.", ar: "(ط) للوقف المطلق، والوقف عندها أَولى لأنّ المعنى تامّ.", lessonAnchor: "waqf-mutlaq" },
-    source: { surah: 1, ayah: 3, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 3 },
   },
   {
     id: "waqf-easy-jaiz-symbol",
     moduleId: "waqf",
     difficulty: "easy",
     prompt: { en: "The symbol 'ج' indicates which waqf?", ar: "العلامة (ج) تدلّ على أيّ وقف؟" },
-    arabicText: "الْحَمْدُ",
+    arabicText: "ٱلْحَمْدُ",
     englishGloss: "all praise",
     options: [
       { id: "opt-a", label: { en: "Waqf Jaiz: both stopping and continuing are acceptable", ar: "الوقف الجائز: الوقف والوصل سواء" } },
@@ -160,14 +153,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "ج marks Waqf Jaiz: both stopping and continuing are acceptable; the meaning works either way.", ar: "(ج) للوقف الجائز، والوقف والوصل عندها سواء، فالمعنى يستقيم في الحالتين.", lessonAnchor: "waqf-jaiz" },
-    source: { surah: 1, ayah: 2, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 2 },
   },
   {
     id: "waqf-easy-saktah-beats",
     moduleId: "waqf",
     difficulty: "easy",
     prompt: { en: "How long is a Saktah (سـ) held?", ar: "كم مقدار السكتة (سـ)؟" },
-    arabicText: "النَّاسِ",
+    arabicText: "ٱلنَّاسِ",
     englishGloss: "the people",
     options: [
       { id: "opt-a", label: { en: "About 2 beats", ar: "بمقدار حركتين" } },
@@ -177,16 +170,16 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Saktah is held about 2 beats, without breathing.", ar: "السكتة بمقدار حركتين دون تنفّس.", lessonAnchor: "saktah" },
-    source: { surah: 114, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 114, ayah: 1 },
   },
 
-  // ---------- MEDIUM (12) ----------
+  // Medium
   {
     id: "waqf-medium-mujaawaz-symbol",
     moduleId: "waqf",
     difficulty: "medium",
     prompt: { en: "The symbol 'ز' (Waqf Mujaawaz) indicates...", ar: "العلامة (ز) للمجاوز تدلّ على..." },
-    arabicText: "الرَّحْمَنِ",
+    arabicText: "ٱلرَّحْمَـٰنِ",
     englishGloss: "the Most Gracious",
     options: [
       { id: "opt-a", label: { en: "Continuing is better, but stopping is permissible", ar: "الوصل أَولى عندها مع جواز الوقف" } },
@@ -196,14 +189,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Waqf Mujaawaz (ز): continuing is preferred, but stopping is permissible.", ar: "المجاوز (ز): الوصل أَولى مع جواز الوقف.", lessonAnchor: "waqf-mujaawaz" },
-    source: { surah: 1, ayah: 3, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 3 },
   },
   {
     id: "waqf-medium-murakhkhas-symbol",
     moduleId: "waqf",
     difficulty: "medium",
     prompt: { en: "The symbol 'ص' (Waqf Murakhkhas) indicates...", ar: "العلامة (ص) للمرخص تدلّ على..." },
-    arabicText: "الصِّرَاطَ",
+    arabicText: "ٱلصِّرَٰطَ",
     englishGloss: "the path",
     options: [
       { id: "opt-a", label: { en: "Stopping is permitted out of NECESSITY (e.g., running out of breath); continuing is preferred", ar: "يُرخَّص الوقف عند الحاجة (كانقطاع النفَس)؛ والأفضل الوصل" } },
@@ -213,14 +206,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Waqf Murakhkhas (ص): you may stop out of necessity, but continuing is preferred. The 'rukhsah' (license) is the key word.", ar: "المرخص (ص): يُرخَّص الوقف عند الحاجة، والأفضل الوصل. والمعنى من الرخصة.", lessonAnchor: "waqf-murakhkhas" },
-    source: { surah: 1, ayah: 6, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 6 },
   },
   {
     id: "waqf-medium-qif-symbol",
     moduleId: "waqf",
     difficulty: "medium",
     prompt: { en: "The symbol 'قف' (Qif) indicates...", ar: "العلامة (قف) تدلّ على..." },
-    arabicText: "الْحَمْدُ",
+    arabicText: "ٱلْحَمْدُ",
     englishGloss: "all praise",
     options: [
       { id: "opt-a", label: { en: "Stopping is preferred even though the meaning connects forward", ar: "يُستحبّ الوقوف عندها وإن كان المعنى متّصلا بما بعدها" } },
@@ -230,14 +223,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Qif (قف): stopping is recommended, though the meaning has some connection to what follows.", ar: "(قف): يُستحبّ الوقوف عندها وإن اتّصل المعنى بما بعدها.", lessonAnchor: "qif" },
-    source: { surah: 1, ayah: 2, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 2 },
   },
   {
     id: "waqf-medium-aula-symbol",
     moduleId: "waqf",
     difficulty: "medium",
     prompt: { en: "The symbol 'قلى' (Al-Waqf Awla) indicates...", ar: "العلامة (قلى) للوقف أَولى تدلّ على..." },
-    arabicText: "الرَّحْمَنِ",
+    arabicText: "ٱلرَّحْمَـٰنِ",
     englishGloss: "the Most Gracious",
     options: [
       { id: "opt-a", label: { en: "Stopping is BETTER than continuing, but continuing is permissible", ar: "الوقف أَولى من الوصل مع جواز الوصل" } },
@@ -247,14 +240,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "قلى (Al-Waqf Awla): stopping is the BETTER choice; continuing is still permissible.", ar: "(قلى): الوقف أَولى من الوصل مع جواز الوصل.", lessonAnchor: "waqf-aula" },
-    source: { surah: 1, ayah: 3, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 3 },
   },
   {
     id: "waqf-medium-wasl-aula-symbol",
     moduleId: "waqf",
     difficulty: "medium",
     prompt: { en: "The symbol 'صلى' (Al-Wasl Awla) indicates...", ar: "العلامة (صلى) للوصل أَولى تدلّ على..." },
-    arabicText: "الْحَمْدُ",
+    arabicText: "ٱلْحَمْدُ",
     englishGloss: "all praise",
     options: [
       { id: "opt-a", label: { en: "Continuing is BETTER, but stopping is permissible", ar: "الوصل أَولى من الوقف مع جواز الوقف" } },
@@ -264,14 +257,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "صلى (Al-Wasl Awla): continuing is BETTER; stopping is permissible.", ar: "(صلى): الوصل أَولى من الوقف مع جواز الوقف.", lessonAnchor: "wasl-aula" },
-    source: { surah: 1, ayah: 2, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 2 },
   },
   {
     id: "waqf-medium-aula-vs-jaiz",
     moduleId: "waqf",
     difficulty: "medium",
     prompt: { en: "What is the difference between Waqf Jaiz (ج) and Al-Waqf Awla (قلى)?", ar: "ما الفرق بين الوقف الجائز (ج) والوقف الأَولى (قلى)؟" },
-    arabicText: "الرَّحْمَنِ",
+    arabicText: "ٱلرَّحْمَـٰنِ",
     englishGloss: "the Most Gracious",
     options: [
       { id: "opt-a", label: { en: "Jaiz: stopping and continuing are equal. Awla: stopping is BETTER.", ar: "الجائز: الوقف والوصل سواء. والأَولى: الوقف أَولى" } },
@@ -281,14 +274,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Jaiz puts stopping and continuing on equal footing. Awla expresses a preference for stopping (or continuing, in the case of صلى).", ar: "الجائز يساوي بين الوقف والوصل. والأَولى يُبدي ترجيحا للوقف (أو للوصل في حالة صلى).", lessonAnchor: "waqf-jaiz" },
-    source: { surah: 1, ayah: 3, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 3 },
   },
   {
     id: "waqf-medium-saktah-no-breath",
     moduleId: "waqf",
     difficulty: "medium",
     prompt: { en: "The key feature distinguishing a Saktah from a regular stop is...", ar: "ما المميّز للسكتة عن الوقف العادي؟" },
-    arabicText: "النَّاسِ",
+    arabicText: "ٱلنَّاسِ",
     englishGloss: "the people",
     options: [
       { id: "opt-a", label: { en: "No breath is taken: the pause is silent but breathing continues across it", ar: "لا تنفّس فيها: السكوت مع استمرار حبس النفس" } },
@@ -298,14 +291,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Saktah = silence WITHOUT breathing. A regular waqf permits taking a breath. The lesson defines Saktah explicitly as 'pause briefly without taking a breath'.", ar: "السكتة سكوت بلا تنفّس. أمّا الوقف فيُسمح فيه بالتنفّس. ونصّ الدرس على أنّ السكتة 'سكتة لطيفة دون تنفّس'.", lessonAnchor: "saktah" },
-    source: { surah: 114, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 114, ayah: 1 },
   },
   {
     id: "waqf-medium-saktah-positions",
     moduleId: "waqf",
     difficulty: "medium",
     prompt: { en: "How many mandatory Saktah positions exist in Hafs?", ar: "كم موضعا للسكتة الواجبة في رواية حفص؟" },
-    arabicText: "النَّاسِ",
+    arabicText: "ٱلنَّاسِ",
     englishGloss: "the people",
     options: [
       { id: "opt-a", label: { en: "4", ar: "أربعة" } },
@@ -315,14 +308,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The lesson states there are 4 mandatory Saktah positions in Hafs.", ar: "نصّ الدرس على أنّ في رواية حفص أربعة مواضع للسكتة الواجبة.", lessonAnchor: "saktah" },
-    source: { surah: 114, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 114, ayah: 1 },
   },
   {
     id: "waqf-medium-stop-effects-sukoon",
     moduleId: "waqf",
     difficulty: "medium",
     prompt: { en: "When stopping, the last letter of the word receives...", ar: "عند الوقف، يتلقّى آخر حرف في الكلمة:" },
-    arabicText: "الْفَلَقِ",
+    arabicText: "ٱلْفَلَقِ",
     englishGloss: "the daybreak",
     options: [
       { id: "opt-a", label: { en: "Sukoon: the vowel/tanween drops", ar: "سكون: تسقط الحركة أو التنوين" } },
@@ -332,14 +325,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Stopping replaces the final vowel/tanween with sukoon. This is the third stopping effect.", ar: "الوقف يُسكّن آخر حرف في الكلمة، فتسقط الحركة أو التنوين. وهو الأثر الثالث من آثار الوقف.", lessonAnchor: "stopping-effects" },
-    source: { surah: 113, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 113, ayah: 1 },
   },
   {
     id: "waqf-medium-stop-qalqalah-emerges",
     moduleId: "waqf",
     difficulty: "medium",
     prompt: { en: "Stopping on a word ending with a qalqalah letter triggers...", ar: "الوقف على كلمة آخرها حرف من حروف القلقلة يستوجب:" },
-    arabicText: "الْفَلَقِ",
+    arabicText: "ٱلْفَلَقِ",
     englishGloss: "the daybreak",
     options: [
       { id: "opt-a", label: { en: "Qalqalah Kubra: the strongest echoing", ar: "قلقلة كبرى: أقوى القلقلات" } },
@@ -349,14 +342,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Stopping creates a temporary sukoon on the qalqalah letter at the end of the word, triggering Qalqalah Kubra (the strongest level).", ar: "الوقف يُسكّن حرف القلقلة في آخر الكلمة، فتقع عليه القلقلة الكبرى (أقوى المراتب).", lessonAnchor: "stopping-effects" },
-    source: { surah: 113, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 113, ayah: 1 },
   },
   {
     id: "waqf-medium-stop-madd-arid",
     moduleId: "waqf",
     difficulty: "medium",
     prompt: { en: "Stopping on a word that ends with a madd letter followed by what was an open vowel triggers...", ar: "الوقف على كلمة آخرها حرف مدّ بعده حركة (تتحوّل بالوقف إلى سكون عارض) يستوجب:" },
-    arabicText: "الْعَالَمِينَ",
+    arabicText: "ٱلْعَـٰلَمِينَ",
     englishGloss: "the worlds",
     options: [
       { id: "opt-a", label: { en: "Madd 'Arid lil-Sukoon (2/4/6 beats)", ar: "المدّ العارض للسكون (حركتان أو أربع أو ستّ)" } },
@@ -366,14 +359,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "When stopping creates a temporary sukoon after a madd letter, Madd 'Arid lil-Sukoon applies (2/4/6 beats by reciter's choice). Listed as the fifth stopping effect.", ar: "عند الوقف يحدث سكون عارض بعد حرف المدّ، فيُطبَّق المدّ العارض للسكون (حركتان أو أربع أو ستّ بالتخيير). وهو الأثر الخامس من آثار الوقف.", lessonAnchor: "stopping-effects" },
-    source: { surah: 1, ayah: 2, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 2 },
   },
   {
     id: "waqf-medium-symbols-priority",
     moduleId: "waqf",
     difficulty: "medium",
     prompt: { en: "Which waqf is the STRONGEST in obligation?", ar: "أيّ الوقوف أشدّها وجوبا؟" },
-    arabicText: "الْحَمْدُ",
+    arabicText: "ٱلْحَمْدُ",
     englishGloss: "all praise",
     options: [
       { id: "opt-a", label: { en: "Waqf Lazim (مـ): must stop", ar: "الوقف اللازم (مـ): وجوب الوقف" } },
@@ -383,16 +376,16 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Waqf Lazim is the strongest: you MUST stop, because continuing would change or distort the meaning.", ar: "الوقف اللازم أشدّها وجوبا، إذ يجب الوقف لأنّ الوصل يُخلّ بالمعنى أو يُغيّره.", lessonAnchor: "waqf-lazim" },
-    source: { surah: 1, ayah: 2, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 2 },
   },
 
-  // ---------- HARD (8) ----------
+  // Hard
   {
     id: "waqf-hard-lazim-meaning-change",
     moduleId: "waqf",
     difficulty: "hard",
     prompt: { en: "Why is Waqf Lazim mandatory?", ar: "لماذا الوقف اللازم واجب؟" },
-    arabicText: "الْحَمْدُ",
+    arabicText: "ٱلْحَمْدُ",
     englishGloss: "all praise",
     options: [
       { id: "opt-a", label: { en: "Continuing past it would change or distort the meaning", ar: "لأنّ الوصل يُخلّ بالمعنى أو يُغيّره" } },
@@ -402,14 +395,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The lesson defines Waqf Lazim by its consequence: continuing past it would change or distort the meaning, hence it's mandatory.", ar: "عرّف الدرس الوقف اللازم بأثره: 'لأنّ الوصل يُخلّ بالمعنى أو يُغيّره'، فمن هنا وجب الوقف.", lessonAnchor: "waqf-lazim" },
-    source: { surah: 1, ayah: 2, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 2 },
   },
   {
     id: "waqf-hard-mu-anaqah-both",
     moduleId: "waqf",
     difficulty: "hard",
     prompt: { en: "If a reciter stops at BOTH markers of a Mu'anaqah, this is...", ar: "إذا وقف القارئ عند كلتي علامتي المعانقة، فهذا..." },
-    arabicText: "النَّاسِ",
+    arabicText: "ٱلنَّاسِ",
     englishGloss: "the people",
     options: [
       { id: "opt-a", label: { en: "A mistake: stopping at both breaks the meaning", ar: "خطأ: الجمع بين الوقفين يُخلّ بالمعنى" } },
@@ -419,7 +412,7 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The lesson states: 'Stopping at both would break the meaning.' If a stop is made, it is at one of the two markers, not both.", ar: "نصّ الدرس على أنّ 'الجمع بين الوقفين يُخلّ بالمعنى'. ويُختار أحد الموضعين دون الآخر.", lessonAnchor: "mu-anaqah" },
-    source: { surah: 114, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 114, ayah: 1 },
   },
   {
     id: "waqf-hard-stop-tanween-detail",
@@ -436,14 +429,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Two effects combine: Tanween drops (effect 1), the Daal becomes sakin (effect 3), and qalqalah on Daal triggers (effect 4) since Daal is a qalqalah letter.", ar: "تجتمع آثار: يسقط التنوين (الأثر الأوّل)، وتُسكّن الدال (الأثر الثالث)، وتقع عليها القلقلة (الأثر الرابع) لكونها من حروف القلقلة.", lessonAnchor: "stopping-effects" },
-    source: { surah: 112, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 112, ayah: 1 },
   },
   {
     id: "waqf-hard-effects-count",
     moduleId: "waqf",
     difficulty: "hard",
     prompt: { en: "The lesson lists how many distinct effects of stopping?", ar: "كم أثرا للوقف ذكره الدرس؟" },
-    arabicText: "الْفَلَقِ",
+    arabicText: "ٱلْفَلَقِ",
     englishGloss: "the daybreak",
     options: [
       { id: "opt-a", label: { en: "5: Tanween drop, Ta Marbuta→Ha, sukoon, qalqalah, possible Madd 'Arid", ar: "خمسة: سقوط التنوين، وقلب التاء المربوطة هاء، والسكون، والقلقلة، واحتمال المدّ العارض" } },
@@ -453,14 +446,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "5 effects listed: (1) Tanween silent, (2) Ta Marbuta becomes Haa, (3) last letter receives sukoon, (4) qalqalah letters echo, (5) Madd 'Arid lil-Sukoon may apply.", ar: "خمسة آثار في الدرس: ١) سقوط التنوين، ٢) قلب التاء المربوطة هاء، ٣) تسكين آخر الكلمة، ٤) ظهور القلقلة، ٥) احتمال المدّ العارض للسكون.", lessonAnchor: "stopping-effects" },
-    source: { surah: 113, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 113, ayah: 1 },
   },
   {
     id: "waqf-hard-symbols-purpose",
     moduleId: "waqf",
     difficulty: "hard",
     prompt: { en: "Why are these stopping symbols PEDAGOGICAL rather than SCRIPTURAL?", ar: "لماذا تُعدّ هذه العلامات تعليمية لا قرآنية؟" },
-    arabicText: "الرَّحْمَنِ",
+    arabicText: "ٱلرَّحْمَـٰنِ",
     englishGloss: "the Most Gracious",
     options: [
       { id: "opt-a", label: { en: "They were added by scholars after the revelation to assist recitation; they are not part of the Quranic text", ar: "أضافها العلماء بعد التنزيل لإعانة القارئ، وليست من النصّ القرآني" } },
@@ -470,14 +463,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The lesson opens with this exact distinction: 'These are not part of the Quran itself but were added by scholars to assist recitation.' Treating them as authoritative guides to recitation, while not as Qur'anic text.", ar: "افتتح الدرس بهذا التمييز نفسه: 'وهذه الرموز ليست من القرآن ذاته، بل أضافها العلماء لإعانة القارئ على حسن الأداء'. فهي إرشادية للأداء لا من نصّ القرآن.", lessonAnchor: "waqf-overview" },
-    source: { surah: 1, ayah: 3, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 3 },
   },
   {
     id: "waqf-hard-saktah-vs-waqf",
     moduleId: "waqf",
     difficulty: "hard",
     prompt: { en: "Treating a Saktah (سـ) as a regular waqf (taking a breath) is...", ar: "معاملة السكتة (سـ) كأنّها وقف عادي مع التنفّس..." },
-    arabicText: "النَّاسِ",
+    arabicText: "ٱلنَّاسِ",
     englishGloss: "the people",
     options: [
       { id: "opt-a", label: { en: "A mistake: Saktah requires holding the breath, NOT breathing", ar: "خطأ: السكتة بحبس النفس لا التنفّس" } },
@@ -487,14 +480,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Saktah explicitly requires NO breathing during the pause. Breathing converts it into a regular stop, which is a different waqf with different connotations.", ar: "السكتة بحبس النفس بنصّ الدرس. والتنفّس يُحوّلها إلى وقف عادي، وهو حكم آخر بمعنى آخر.", lessonAnchor: "saktah" },
-    source: { surah: 114, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 114, ayah: 1 },
   },
   {
     id: "waqf-hard-mutlaq-vs-lazim",
     moduleId: "waqf",
     difficulty: "hard",
     prompt: { en: "What distinguishes Waqf Mutlaq (ط) from Waqf Lazim (مـ)?", ar: "ما الفرق بين الوقف المطلق (ط) والوقف اللازم (مـ)؟" },
-    arabicText: "الرَّحْمَنِ",
+    arabicText: "ٱلرَّحْمَـٰنِ",
     englishGloss: "the Most Gracious",
     options: [
       { id: "opt-a", label: { en: "Mutlaq: BETTER to stop (meaning is complete). Lazim: MUST stop (continuing distorts meaning).", ar: "المطلق: الوقف أَولى لأنّ المعنى تامّ. واللازم: يجب الوقف لأنّ الوصل يُخلّ بالمعنى." } },
@@ -504,14 +497,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Mutlaq is a STRONG PREFERENCE based on completeness of meaning. Lazim is an OBLIGATION based on the risk of meaning change. Both come at points of completed meaning, but Lazim adds the risk-of-distortion criterion.", ar: "المطلق ترجيح للوقف لتمام المعنى. واللازم وجوب للوقف لخطر تغيّر المعنى بالوصل. كلاهما عند تمام المعنى، لكنّ اللازم يضيف خطر الإخلال بالمعنى.", lessonAnchor: "waqf-mutlaq" },
-    source: { surah: 1, ayah: 3, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 3 },
   },
   {
     id: "waqf-hard-license-philosophy",
     moduleId: "waqf",
     difficulty: "hard",
     prompt: { en: "Why does the symbol Waqf Murakhkhas (ص), meaning 'licensed', exist?", ar: "ما الحكمة من وجود علامة الوقف المرخص (ص)؟" },
-    arabicText: "الصِّرَاطَ",
+    arabicText: "ٱلصِّرَٰطَ",
     englishGloss: "the path",
     options: [
       { id: "opt-a", label: { en: "To allow stopping out of necessity (e.g., breath running out) where one would normally continue", ar: "للسماح بالوقف عند الحاجة (كانقطاع النفَس) في موضع الأصل فيه الوصل" } },
@@ -521,6 +514,6 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The 'rukhsah' (license) is the key concept. The natural choice is to continue, but if breath runs out the reciter has license to stop. The lesson defines it precisely as this.", ar: "الرخصة هي مفتاح المعنى. الأصل الوصل، لكن إذا انقطع النفَس رُخّص للقارئ الوقف. وقد عرّفه الدرس تحديدا بهذا.", lessonAnchor: "waqf-murakhkhas" },
-    source: { surah: 1, ayah: 6, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 6 },
   },
 ];
