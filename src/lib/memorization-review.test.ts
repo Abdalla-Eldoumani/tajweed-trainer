@@ -2,18 +2,8 @@ import { describe, it, expect } from "vitest";
 import { getMemorizationReviewStats } from "@/lib/memorization-review";
 import type { Sm2State } from "@/lib/types";
 
-// Migrated from scripts/verify-memorization-review.mjs. The shipped
-// getMemorizationReviewStats reuses getDueFromUniverse from spaced-repetition.ts,
-// which value-imports ./storage and so could not load under bare Node; under
-// jsdom (storage gates on `typeof window`) it loads, so this calls the REAL
-// export. The load-bearing case is landmine G: a memorized verse with no review
-// entry has never been self-tested, so stats taken over the memorized UNIVERSE
-// must count it as due and toward total, and a review entry for an unmemorized
-// verse is ignored. The stats are never re-derived here.
-//
-// memorizationReviews is SM-2 (Sm2State), so the helper builds an Sm2State and
-// "mastered" is intervalDays >= 21, not box === 5. A verse with no entry is due
-// and counted.
+// A memorized verse with no review entry is due and counted. "Mastered" means an
+// interval of 21 days or more.
 
 // A local-noon `now` keeps toIsoDate (which the source computes in local time)
 // stable across timezones; PAST/FUTURE sit far from any local date either way.
