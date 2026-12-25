@@ -59,6 +59,7 @@ export function MushafPage({ data, memorizationMode = false, coverPageMode = fal
     if (el) el.scrollIntoView({ block: "center", behavior: prefersReducedMotion() ? "auto" : "smooth" });
   }, [targetVerseKey, data.pageNumber]);
 
+  const num = (n: number) => (isAr ? toArabicIndic(n) : String(n));
   const reveal = (verseKey: string) => setRevealed((prev) => new Set(prev).add(verseKey));
 
   return (
@@ -154,12 +155,12 @@ export function MushafPage({ data, memorizationMode = false, coverPageMode = fal
         })}
       </article>
 
-      <footer className="mt-6 pt-4 flex items-center justify-between text-xs text-text-muted font-arabic" dir="rtl">
+      <footer className="mt-6 pt-4 flex items-center justify-between text-xs text-text-muted">
         <span>
-          {t("mushaf.juz")} {toArabicIndic(data.juzNumber)}
+          {t("mushaf.juz")} {num(data.juzNumber)}
         </span>
         <span>
-          {toArabicIndic(data.pageNumber)} / {toArabicIndic(604)}
+          {num(data.pageNumber)} / {num(604)}
         </span>
       </footer>
     </MushafFrame>
