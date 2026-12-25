@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { TajweedText } from "@/components/ui/TajweedText";
-import { TajweedFollowText } from "@/components/ui/TajweedFollowText";
 import { ArabicText } from "@/components/ui/ArabicText";
 import { useMemorization } from "@/hooks/useMemorization";
 import { useMemorizationReviews } from "@/hooks/useMemorizationReviews";
@@ -14,97 +13,32 @@ import { usePlayer } from "@/hooks/usePlayer";
 import { useTranslation } from "@/lib/i18n";
 import { getVerseSnapshotByKey } from "@/lib/verse-snapshots";
 import { getTajweedSurah, getBundledChaptersIndex, getWordsForChapter } from "@/lib/quran-api";
-import { canAlign } from "@/lib/follow-along";
 import { resolveRevisionReciter } from "@/lib/revision-reciter";
-import { sanitizeTajweedHtml } from "@/lib/sanitize";
 import { wordsMatch } from "@/lib/word-compare";
 import { toArabicIndic, cn } from "@/lib/utils";
+import { WordWindow } from "./WordWindow";
 import type { RecallGrade, VerseWord } from "@/lib/types";
 
-// Surah headers from the bundled index (READ ONLY) so a verse can show its surah
-// name without a network round-trip; never edits or generates.
 const SURAHS = getBundledChaptersIndex();
 const SURAH_BY_NUMBER = new Map(SURAHS.map((s) => [s.number, s]));
 
-// The manuscript-token bordered box the growing prefix renders inside, matching
-// the other drills' verse frames.
 const VERSE_BOX =
   "rounded-xl border border-gold-light/30 bg-bg-subtle/30 p-4 text-center dark:border-gold-dark/20 dark:bg-bg-subtle-dark/30";
 
 const SELECT_CLASS =
   "w-full text-small bg-bg-card dark:bg-bg-card-dark border border-gold-light/40 dark:border-gold-dark/30 rounded-lg px-2 py-2 min-h-[44px]";
 
-// The typing input: RTL Arabic entry on the same manuscript tokens as the picker
-// select, sized for touch. dir="rtl" lang="ar" so the learner types Arabic in the
-// correct direction with the Arabic font.
 const INPUT_CLASS =
   "w-full font-arabic text-arabic-md bg-bg-card dark:bg-bg-card-dark border border-gold-light/40 dark:border-gold-dark/30 rounded-lg px-3 py-2 min-h-[52px] text-center";
 
-// Sort verseKeys ("s:a") numerically by surah then ayah, so the picker reads in
-// mushaf order rather than string order (which mis-sorts 10 before 2).
+// By number, so 2:10 comes after 2:9.
 function compareVerseKeys(a: string, b: string): number {
   const [sa, aa] = a.split(":").map(Number);
   const [sb, ab] = b.split(":").map(Number);
   return sa - sb || aa - ab;
 }
 
-// A CONSERVATIVE visual-word count of the tajweed HTML: drop the trailing
-// ayah-number <span class="end">…</span>, strip the remaining tags, and split the
-// text on whitespace. Identical to SegmentDrill's tier probe — always >= the
-// renderer's group count, so it can only PREFER the safe Tier 2 plain fallback,
-// never leak the hidden target through a mis-aligned Tier 1. READ-ONLY over the
-// SAME sanitized markup — no edit, no recolor.
-function visualWordCount(tajweedHtml: string): number {
-  const safe = sanitizeTajweedHtml(tajweedHtml);
-  const withoutEnd = safe.replace(/<span class="end">[\s\S]*?<\/span>/g, " ");
-  const text = withoutEnd.replace(/<[^>]+>/g, " ");
-  return text.trim().split(/\s+/).filter(Boolean).length;
-}
-
-// The growing-prefix reveal frame. Tier 1 renders the FULL verse tajweed through
-// TajweedFollowText with a revealRange window (blurring every word outside
-// [start..end]) so color is preserved and the markup is never edited; end === -1
-// (word 0) blurs the whole verse. Tier 2 (canAlign mismatch) falls back to the
-// verified word text of the revealed window joined plainly via ArabicText, so the
-// prefix is ALWAYS shown without ever exposing the hidden target. Copied verbatim
-// from SegmentDrill's ChunkReveal.
-function PrefixReveal({
-  session,
-  range,
-}: {
-  session: DrillSession;
-  range: { start: number; end: number };
-}) {
-  const inner =
-    session.tier === 1 ? (
-      <TajweedFollowText
-        tajweedHtml={session.tajweedHtml}
-        activeIdx={-1}
-        segmentCount={session.realWordCount}
-        revealRange={range}
-        size="lg"
-        className="block"
-      />
-    ) : (
-      <ArabicText
-        text={session.realWords
-          .slice(range.start, range.end + 1)
-          .map((w) => w.textUthmani)
-          .join(" ")}
-        quran
-        size="lg"
-        className="block"
-      />
-    );
-  return <div className={VERSE_BOX}>{inner}</div>;
-}
-
-// The frozen per-verse snapshot captured once when the learner starts a drill.
-// realWords / realWordCount are the end-marker-filtered word list, the
-// exact-match typing target (VerseWord.textUthmani carries tashkeel). tier decides
-// the reveal path. Mid-session memorization changes never re-seed this (mirrors
-// the other drills' snapshot-once invariant); the picker's effectiveKey fallback
-// keeps an unmemorized mid-session pick from ever seeding a new one.
+// Taken once when the drill starts, so unmarking a verse halfway through doesn't disturb it.
 interface DrillSession {
   verseKey: string;
   surah: number;
@@ -114,27 +48,13 @@ interface DrillSession {
   realWords: VerseWord[];
   realWordCount: number;
   tajweedHtml: string;
-  tier: 1 | 2;
 }
 
 type Phase = "picker" | "loading" | "error" | "typing" | "grade";
 type Feedback = "none" | "wrong" | "correct";
 
-// The typing-recall drill: the FOURTH keyboard drill on /progress. Pick a
-// memorized verse, then type its words one at a time from memory. Each submission
-// is checked by wordsMatch against the stored verified textUthmani: exact by
-// default, diacritic-insensitive when settings.diacriticInsensitive is on. A
-// match advances and grows the revealed prefix; a mismatch shows
-// feedback and offers Retry or Reveal-this-word (both count as a mistake, neither
-// writes). At verse end the four SM-2 grade buttons record ONE recordReview per
-// verse (the ONLY write; the comparison strips copies and no path
-// rewrites verse text). It reuses SegmentDrill's session skeleton verbatim — the
-// DrillSession snapshot, loadSeq guard, tier probe, PrefixReveal, the
-// rootRef.contains + INPUT/TEXTAREA keydown guard (grade phase ONLY), and the
-// focus loop — so the typing input needs no new keyboard guard: the other drills'
-// keys-1-4 handlers already early-return on a focused INPUT, and this drill's own
-// grade-key listener is live only at the grade phase. Distinct typing.* labels +
-// role="region" keep its /progress locators unambiguous.
+// Pick a memorized verse and type it back one word after another, then grade the whole verse.
+// Nothing typed is ever saved.
 export function TypingRecall() {
   const { t, isAr } = useTranslation();
   const { memorized, mounted } = useMemorization();
@@ -148,15 +68,13 @@ export function TypingRecall() {
   const [typed, setTyped] = useState("");
   const [feedback, setFeedback] = useState<Feedback>("none");
   const [mistakeCount, setMistakeCount] = useState(0);
-  // Whether the current target word has been revealed as an assist (a mistake);
-  // when true the input is replaced by the word plus a Next control to advance.
   const [revealed, setRevealed] = useState(false);
 
   const continueRef = useRef<HTMLButtonElement | null>(null);
   const nextWordRef = useRef<HTMLButtonElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const rootRef = useRef<HTMLDivElement | null>(null);
-  // Guards against a slow start() load being applied after a newer start/reset.
+  // So a slow load can't replace a newer one.
   const loadSeq = useRef(0);
 
   const num = (n: number) => (isAr ? toArabicIndic(n) : String(n));
@@ -172,10 +90,7 @@ export function TypingRecall() {
     [isAr],
   );
 
-  // The memorized verses in mushaf order for the picker; the effective selection
-  // falls back to the first verse when nothing is chosen or the choice was
-  // unmemorized between renders (reconcile-in-render, so a mid-session unmark of
-  // the picker choice never seeds a broken session).
+  // Falls back to the first verse when the chosen one is no longer memorized.
   const memorizedList = useMemo(
     () => Array.from(memorized).sort(compareVerseKeys),
     [memorized],
@@ -184,8 +99,6 @@ export function TypingRecall() {
     ? selectedKey
     : memorizedList[0] ?? "";
 
-  // Return to the pre-start picker; invalidates any in-flight load so a late
-  // resolve cannot revive a stale session.
   const reset = useCallback(() => {
     loadSeq.current += 1;
     setPhase("picker");
@@ -197,10 +110,6 @@ export function TypingRecall() {
     setRevealed(false);
   }, []);
 
-  // Resolve the chosen verse's REAL word list (end marker filtered), the exact-match
-  // typing target — and its tajweed HTML (snapshot-first, else the cached surah
-  // fetch) for the growing-prefix reveal, then snapshot them. No audio segments:
-  // typing is compared against textUthmani, not word timing.
   const start = useCallback(async () => {
     const key = effectiveKey;
     if (!key) return;
@@ -230,9 +139,6 @@ export function TypingRecall() {
         setPhase("error");
         return;
       }
-      // Tier 1 when the whitespace-derived visual-word count matches the real-word
-      // count (TajweedFollowText's own canAlign will then engage); else Tier 2.
-      const tier: 1 | 2 = canAlign(realWordCount, visualWordCount(tajweedHtml)) ? 1 : 2;
       const meta = verseMeta(key);
       setSession({
         verseKey: key,
@@ -243,7 +149,6 @@ export function TypingRecall() {
         realWords,
         realWordCount,
         tajweedHtml,
-        tier,
       });
       setPhase("typing");
     } catch {
@@ -251,15 +156,8 @@ export function TypingRecall() {
     }
   }, [effectiveKey, verseMeta]);
 
-  // The revision reciter: resolveRevisionReciter picks
-  // settings.revisionReciter when set, else the browse settings.reciter. Passed as
-  // opts.reciter so the typing drill's optional assist-play matches the other
-  // revision surfaces; the browse reader keeps settings.reciter.
   const revisionReciter = resolveRevisionReciter(settings);
 
-  // Play the whole verse (optional assist), through the ONE player engine — no
-  // second <audio> element, and no sub-verse loop (typing is word-by-word from
-  // memory, not audio-timed).
   const playVerse = useCallback(() => {
     if (!session) return;
     usePlayer.getState().playVerse(session.surah, session.ayah, {
@@ -269,10 +167,6 @@ export function TypingRecall() {
     });
   }, [session, revisionReciter, settings.playbackSpeed]);
 
-  // Advance to the next word after a match or a reveal: clear the input and the
-  // per-word feedback/reveal state, then either move to the next word or, once the
-  // last word is done, to the single end-of-verse grade. NEVER writes storage or
-  // content — advancing is pure UI state.
   const advanceWord = useCallback(() => {
     if (!session) return;
     const next = wordIndex + 1;
@@ -283,21 +177,16 @@ export function TypingRecall() {
     else setWordIndex(next);
   }, [session, wordIndex]);
 
-  // Check the typed word against the stored verified textUthmani. Comparison-only:
-  // wordsMatch strips COPIES; a mismatch shows feedback and records NOTHING (no
-  // storage write, no content rewrite). A match advances the prefix.
   const check = useCallback(() => {
     if (!session) return;
-    // A stray empty/whitespace submit (e.g. Enter on the auto-focused input) is a
-    // no-op, NOT a mistake — otherwise it would wrongly cap a fully-recalled verse.
+    // Pressing Enter on an empty box isn't a mistake.
     if (!typed.trim()) return;
     const target = session.realWords[wordIndex]?.textUthmani ?? "";
     const ok = wordsMatch(typed, target, {
       diacriticInsensitive: settings.diacriticInsensitive ?? false,
     });
     if (ok) {
-      // advanceWord resets feedback to "none"; set "correct" after so the aria-live
-      // region announces the match to screen readers (cleared on the next keystroke).
+      // advanceWord clears the feedback, so set it after. Screen readers announce it.
       advanceWord();
       setFeedback("correct");
     } else {
@@ -306,24 +195,17 @@ export function TypingRecall() {
     }
   }, [session, wordIndex, typed, settings.diacriticInsensitive, advanceWord]);
 
-  // Reveal the current word as an assist (counts as a mistake); the learner then
-  // advances with the Next control. Shows the verified word via ArabicText — never
-  // rewrites it.
   const revealWord = useCallback(() => {
     setFeedback("none");
     setRevealed(true);
     setMistakeCount((c) => c + 1);
   }, []);
 
-  // Clear the wrong attempt and let the learner retype the same word.
   const retry = useCallback(() => {
     setTyped("");
     setFeedback("none");
   }, []);
 
-  // The single end-of-verse grade (the ONLY storage write in this
-  // component). Records ONCE through the shared memorizationReviews SM-2 keyspace,
-  // then returns to the picker. No per-word grade; recall-scheduler UNCHANGED.
   const submitGrade = useCallback(
     (g: RecallGrade) => {
       if (!session) return;
@@ -333,10 +215,7 @@ export function TypingRecall() {
     [session, recordReview, reset],
   );
 
-  // Keep the keyboard loop closed. While typing, focus the input (so Enter submits
-  // and 1-4 land in the field, never on a drill's grade listener); after a reveal,
-  // focus the Next control; at the grade phase focus the primary grade button.
-  // Skipped on picker/loading/error, which own their own controls.
+  // Keep the focus on whatever comes next: the box, the Next button, then the grades.
   useEffect(() => {
     if (phase === "typing") {
       if (revealed) nextWordRef.current?.focus();
@@ -346,13 +225,8 @@ export function TypingRecall() {
     }
   }, [phase, revealed, wordIndex, feedback]);
 
-  // Keys 1-4 grade the whole verse (again/hard/good/easy), matching the button
-  // order — LIVE ONLY at the grade phase, the smallest possible cross-fire surface.
-  // Scoped to the focused drill: /progress shows four keyboard drills at once, so
-  // without the rootRef.contains(activeElement) guard one keypress would grade more
-  // than one and corrupt the shared SM-2 schedule. The INPUT/TEXTAREA guard is kept
-  // verbatim from SegmentDrill even though the input is unmounted at grade, so a
-  // future edit cannot regress. Copied verbatim from SegmentDrill.
+  // Keys 1 to 4 grade. /progress shows several drills together, so only the one holding the focus
+  // listens.
   useEffect(() => {
     if (phase !== "grade" || !session) return;
     const KEY_TO_GRADE: Record<string, RecallGrade> = {
@@ -375,8 +249,7 @@ export function TypingRecall() {
     return () => document.removeEventListener("keydown", onKey);
   }, [phase, session, submitGrade]);
 
-  // Gate the whole surface on the memorization mounted flag so the server and first
-  // client paint agree (the /progress page also gates on mount + count).
+  // The server doesn't know what's memorized.
   if (!mounted) return null;
 
   if (phase === "picker") {
@@ -439,12 +312,8 @@ export function TypingRecall() {
     );
   }
 
-  // The effective next interval each rating would schedule for the whole verse,
-  // shown under each grade button (only rendered at the grade phase).
   const intervals = preview(session.verseKey);
-  // The post-reveal focus target lands on "hard" when the learner needed help this
-  // verse (so an honest lower grade is one keystroke away) and on "good" otherwise
-  // — a gentle nudge, never an auto-write. Mirrors MemorizedReview's peeked focus.
+  // After a mistake the focus lands on Hard, so an honest grade is one key away.
   const focusGrade: RecallGrade = mistakeCount > 0 ? "hard" : "good";
   const gradeButtons: {
     grade: RecallGrade;
@@ -486,9 +355,12 @@ export function TypingRecall() {
           <p className="text-center text-sm font-heading font-semibold">
             {t("typing.progress").replace("{n}", num(wordIndex + 1)).replace("{total}", num(session.realWordCount))}
           </p>
-          {/* Growing prefix: words 0..wordIndex-1 shown, the current target and the
-              rest hidden. end === -1 (word 0) hides the whole verse. */}
-          <PrefixReveal session={session} range={{ start: 0, end: wordIndex - 1 }} />
+          <WordWindow
+            tajweedHtml={session.tajweedHtml}
+            words={session.realWords}
+            start={0}
+            end={wordIndex - 1}
+          />
 
           {!revealed ? (
             <>
@@ -520,10 +392,6 @@ export function TypingRecall() {
                   {t("typing.submit")}
                 </Button>
               </form>
-              {/* The mismatch feedback + escape hatches. aria-live announces the
-                  "not quite" line for screen readers; the attempt itself stays in
-                  the input above (no separate echo, no markup). Neither control
-                  writes anything — Retry clears, Reveal shows the verified word. */}
               <div aria-live="polite" className="min-h-[1.5rem] text-center">
                 {feedback === "wrong" && (
                   <p className="text-sm font-medium text-accent">{t("typing.wrong")}</p>
@@ -545,7 +413,6 @@ export function TypingRecall() {
             </>
           ) : (
             <div className="space-y-3 text-center">
-              {/* The revealed word, verified text via ArabicText — never rewritten. */}
               <div className={VERSE_BOX}>
                 <ArabicText text={session.realWords[wordIndex].textUthmani} quran size="lg" className="block" />
               </div>
@@ -559,7 +426,12 @@ export function TypingRecall() {
 
       {phase === "grade" && (
         <>
-          <PrefixReveal session={session} range={{ start: 0, end: session.realWordCount - 1 }} />
+          <WordWindow
+            tajweedHtml={session.tajweedHtml}
+            words={session.realWords}
+            start={0}
+            end={session.realWordCount - 1}
+          />
           <p className="text-center text-sm font-heading font-semibold">{t("typing.gradePrompt")}</p>
           {mistakeCount > 0 && (
             <p className="text-center text-xs text-text-muted">{t("typing.mistakesNote")}</p>
