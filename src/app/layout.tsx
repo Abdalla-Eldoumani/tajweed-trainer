@@ -1,14 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Alegreya_Sans, Spectral, JetBrains_Mono, Amiri, Amiri_Quran } from "next/font/google";
+import { Alegreya_Sans, Amiri, Amiri_Quran } from "next/font/google";
 import localFont from "next/font/local";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { Header } from "@/components/layout/Header";
 import { RouteTransition } from "@/components/layout/RouteTransition";
 import { AppProvider } from "@/components/layout/AppProvider";
+import { Footer } from "@/components/layout/Footer";
 import "./globals.css";
 
-// Humanist sans for body text. Its calligraphic stroke sits with Spectral and
-// Amiri, where a neutral grotesque would read as a different document.
 const alegreyaSans = Alegreya_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "700"],
@@ -16,28 +15,7 @@ const alegreyaSans = Alegreya_Sans({
   display: "swap",
 });
 
-// Display serif for headings. Spectral's moderate stroke contrast sits well
-// beside Amiri's Naskh and stays legible at card-heading sizes, which is what
-// retired the previous geometric sans here.
-const spectral = Spectral({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-heading",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  display: "swap",
-});
-
-// Arabic fonts, self-hosted via next/font (build-time download) so there is no
-// render-blocking <link> to Google Fonts and no runtime font origin in the CSP.
 const amiri = Amiri({
-  // Arabic-only: every font-arabic consumer renders pure Arabic (rule and
-  // letter names, the bilingual title's Arabic line), so the Latin subset was
-  // dead weight.
   subsets: ["arabic"],
   weight: ["400", "700"],
   variable: "--font-amiri",
@@ -65,7 +43,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F5F1E8" },
+    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
     { media: "(prefers-color-scheme: dark)", color: "#0A0F1C" },
   ],
 };
@@ -73,7 +51,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: "Tajweed Trainer | تجويد القرآن",
   description:
-    "Learn Tajweed rules for proper Quran recitation through interactive lessons, color-coded text, and audio examples.",
+    "Learn the rules of reciting the Quran, in English and Arabic: nine lessons with quizzes, and all 604 pages of the mushaf with the tajweed rules in colour.",
   applicationName: "Tajweed Trainer",
   appleWebApp: { capable: true, statusBarStyle: "default", title: "Tajweed" },
   icons: {
@@ -97,16 +75,17 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${alegreyaSans.variable} ${spectral.variable} ${jetbrainsMono.variable} ${amiri.variable} ${amiriQuran.variable} ${smallAlif.variable} font-body bg-bg text-text dark:bg-bg-dark dark:text-text-dark antialiased`}
+        className={`${alegreyaSans.variable} ${amiri.variable} ${amiriQuran.variable} ${smallAlif.variable} font-body bg-bg text-text dark:bg-bg-dark dark:text-text-dark antialiased`}
       >
         <AppProvider>
           <div className="flex min-h-screen">
             <Sidebar />
             <div className="flex-1 min-w-0 md:ms-[260px]">
               <Header />
-              <main className="max-w-4xl mx-auto px-4 py-6 pb-24 md:pb-6 safe-bottom">
+              <main id="content" tabIndex={-1} className="max-w-4xl mx-auto px-4 pt-6 pb-16 focus:outline-none">
                 <RouteTransition>{children}</RouteTransition>
               </main>
+              <Footer />
             </div>
           </div>
         </AppProvider>
