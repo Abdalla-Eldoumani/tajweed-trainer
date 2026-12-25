@@ -12,8 +12,6 @@ interface LessonNavigationProps {
   nextLabel?: LocaleLabel;
   onMarkComplete?: () => void;
   isComplete?: boolean;
-  // When set, renders a "Practice this module" CTA below the row that links to
-  // /practice/<id>.
   practiceModuleId?: string;
 }
 
@@ -23,15 +21,14 @@ function pickLabel(label: LocaleLabel | undefined, isAr: boolean): string | unde
   return isAr && label.ar ? label.ar : label.en;
 }
 
-const ChevronStartIcon = ({ className }: { className?: string }) => (
-  // Points start (visually back). In RTL, rotates so it still points back.
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className} aria-hidden="true">
+const ChevronStartIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="rtl:-scale-x-100" aria-hidden="true">
     <polyline points="15 18 9 12 15 6" />
   </svg>
 );
 
-const ChevronEndIcon = ({ className }: { className?: string }) => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className} aria-hidden="true">
+const ChevronEndIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="rtl:-scale-x-100" aria-hidden="true">
     <polyline points="9 18 15 12 9 6" />
   </svg>
 );
@@ -46,52 +43,35 @@ export function LessonNavigation({
   practiceModuleId,
 }: LessonNavigationProps) {
   const { t, isAr } = useTranslation();
-  const showPracticeCta = !!practiceModuleId;
-
   const prevText = pickLabel(prevLabel, isAr) ?? t("common.previous");
   const nextText = pickLabel(nextLabel, isAr) ?? t("common.next");
 
   return (
-    <div className="mt-6 space-y-4">
-      <div className="gold-divider" />
-      <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="w-full sm:w-auto">
-          {prevHref && (
-            <ButtonLink href={prevHref} variant="ghost" size="sm" className="w-full sm:w-auto min-h-[44px] gap-2">
-              <ChevronStartIcon />
-              {prevText}
-            </ButtonLink>
-          )}
-        </div>
-
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-          {onMarkComplete && (
-            <Button
-              variant={isComplete ? "secondary" : "primary"}
-              size="sm"
-              onClick={onMarkComplete}
-              disabled={isComplete}
-              className="w-full sm:w-auto min-h-[44px]"
-            >
-              {isComplete ? t("common.completed") : t("common.markComplete")}
-            </Button>
-          )}
-
-          {nextHref && (
-            <ButtonLink href={nextHref} variant="outline" size="sm" className="w-full sm:w-auto min-h-[44px] gap-2">
-              {nextText}
-              <ChevronEndIcon />
-            </ButtonLink>
-          )}
-        </div>
+    <div className="space-y-6 border-t border-border pt-6">
+      <div className="flex flex-wrap gap-3">
+        {practiceModuleId && (
+          <ButtonLink href={`/practice/${practiceModuleId}`}>{t("learn.practiceThisModule")}</ButtonLink>
+        )}
+        {onMarkComplete && (
+          <Button variant="outline" onClick={onMarkComplete} disabled={isComplete}>
+            {isComplete ? t("common.completed") : t("common.markComplete")}
+          </Button>
+        )}
       </div>
-
-      {showPracticeCta && (
-        <ButtonLink href={`/practice/${practiceModuleId}`} variant="primary" size="md" className="w-full min-h-[44px] gap-2">
-          {t("learn.practiceThisModule")}
-          <ChevronEndIcon />
-        </ButtonLink>
-      )}
+      <div className="flex flex-wrap justify-between gap-3">
+        {prevHref && (
+          <ButtonLink href={prevHref} variant="ghost" className="gap-2 px-0">
+            <ChevronStartIcon />
+            {prevText}
+          </ButtonLink>
+        )}
+        {nextHref && (
+          <ButtonLink href={nextHref} variant="ghost" className="ms-auto gap-2 px-0">
+            {nextText}
+            <ChevronEndIcon />
+          </ButtonLink>
+        )}
+      </div>
     </div>
   );
 }
