@@ -1,16 +1,7 @@
 import type { Question } from "@/lib/types";
 
-// Provenance note. Every Arabic and English string in this file is reused
-// verbatim from src/data/content/qalqalah.json examples, the maintainer's
-// pre-verified content. No verse text was authored from memory or pulled from
-// the API for this module; reuse covered all 30 questions. translationEditionId
-// is null because the existing translations were authored by the maintainer,
-// not pulled from a numbered Quran.com edition. Lesson anchors target ids on
-// src/app/learn/qalqalah/page.tsx.
-const PROVENANCE = "src/data/content/qalqalah.json";
-
 export const questions: Question[] = [
-  // EASY (10): definitions, basic identification.
+  // Easy
   {
     id: "qalqalah-easy-letters-count",
     moduleId: "qalqalah",
@@ -33,7 +24,7 @@ export const questions: Question[] = [
       ar: "حروف القلقلة خمسة: ق ط ب ج د. وضابطها: قُطْبُ جَدٍّ.",
       lessonAnchor: "qalqalah-letters",
     },
-    source: { surah: 2, ayah: 27, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 27 },
   },
   {
     id: "qalqalah-easy-sughra-strength",
@@ -57,7 +48,7 @@ export const questions: Question[] = [
       ar: "القلقلة الصغرى هي أخفّ المراتب لأن الحرف يقع في وسط الكلمة، فتكون القلقلة فيها خفيفة سريعة.",
       lessonAnchor: "qalqalah-sughra",
     },
-    source: { surah: 2, ayah: 27, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 27 },
   },
   {
     id: "qalqalah-easy-pure-bounce",
@@ -81,7 +72,7 @@ export const questions: Question[] = [
       ar: "يجب أن تكون القلقلة نبرة خالصة. إلحاق حركة بها كالفتحة أو الكسرة أو الضمّة من الأخطاء الشائعة.",
       lessonAnchor: "qalqalah-mistakes",
     },
-    source: { surah: 2, ayah: 19, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 19 },
   },
   {
     id: "qalqalah-easy-sughra-echo",
@@ -105,7 +96,7 @@ export const questions: Question[] = [
       ar: "تعلّم القلقلة الصغرى بأنها خفيفة سريعة. والمبالغة فيها من الأخطاء الشائعة.",
       lessonAnchor: "qalqalah-sughra",
     },
-    source: { surah: 2, ayah: 19, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 19 },
   },
   {
     id: "qalqalah-easy-levels-count",
@@ -129,7 +120,7 @@ export const questions: Question[] = [
       ar: "ثلاث مراتب: الصغرى، والوسطى، والكبرى.",
       lessonAnchor: "qalqalah-sughra",
     },
-    source: { surah: 112, ayah: 3, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 112, ayah: 3 },
   },
   {
     id: "qalqalah-easy-wusta-strength",
@@ -153,7 +144,7 @@ export const questions: Question[] = [
       ar: "القلقلة الوسطى متوسّطة بين الصغرى والكبرى.",
       lessonAnchor: "qalqalah-wusta",
     },
-    source: { surah: 112, ayah: 3, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 112, ayah: 3 },
   },
   {
     id: "qalqalah-easy-kubra-strength",
@@ -163,7 +154,7 @@ export const questions: Question[] = [
       en: "Qalqalah Kubra has...",
       ar: "القلقلة الكبرى...",
     },
-    arabicText: "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ",
+    arabicText: "قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ",
     englishGloss: "Say: I seek refuge in the Lord of daybreak",
     options: [
       { id: "opt-a", label: { en: "The strongest, most pronounced echo", ar: "أقوى وأظهر القلقلات" } },
@@ -177,7 +168,7 @@ export const questions: Question[] = [
       ar: "القلقلة الكبرى أقوى وأظهر ما تكون. وضعفها من الأخطاء الشائعة.",
       lessonAnchor: "qalqalah-kubra",
     },
-    source: { surah: 113, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 113, ayah: 1 },
   },
   {
     id: "qalqalah-easy-kubra-position",
@@ -187,7 +178,7 @@ export const questions: Question[] = [
       en: "Qalqalah Kubra applies when the qalqalah letter is...",
       ar: "تقع القلقلة الكبرى عندما يكون حرف القلقلة...",
     },
-    arabicText: "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ",
+    arabicText: "قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ",
     englishGloss: "Say: I seek refuge in the Lord of daybreak",
     options: [
       { id: "opt-a", label: { en: "The last letter of an ayah, or you stop on a word ending with one", ar: "آخر حرف في الآية، أو يُوقف على كلمة تنتهي به" } },
@@ -201,7 +192,7 @@ export const questions: Question[] = [
       ar: "تقع القلقلة الكبرى إذا كان حرف القلقلة آخر حرف في الآية أو وُقف على كلمة تنتهي بحرف من حروف القلقلة.",
       lessonAnchor: "qalqalah-kubra",
     },
-    source: { surah: 113, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 113, ayah: 1 },
   },
   {
     id: "qalqalah-easy-non-qalqalah-letter",
@@ -211,7 +202,7 @@ export const questions: Question[] = [
       en: "Which of these letters is NOT a qalqalah letter?",
       ar: "أيّ هذه الحروف ليس من حروف القلقلة؟",
     },
-    arabicText: "تَبَّتْ يَدَا أَبِي لَهَبٍ وَتَبَّ",
+    arabicText: "تَبَّتْ يَدَآ أَبِى لَهَبٍ وَتَبَّ",
     englishGloss: "May the hands of Abu Lahab perish, and may he perish",
     options: [
       { id: "opt-a", label: { en: "ق", ar: "ق" } },
@@ -225,7 +216,7 @@ export const questions: Question[] = [
       ar: "حروف القلقلة خمسة: ق ط ب ج د (وضابطها قُطْبُ جَدٍّ). والسين ليست منها.",
       lessonAnchor: "qalqalah-letters",
     },
-    source: { surah: 111, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 111, ayah: 1 },
   },
   {
     id: "qalqalah-easy-trigger-sukoon",
@@ -235,7 +226,7 @@ export const questions: Question[] = [
       en: "Qalqalah is triggered when the qalqalah letter has...",
       ar: "تجب القلقلة على الحرف عندما يكون عليه...",
     },
-    arabicText: "تَبَّتْ يَدَا أَبِي لَهَبٍ وَتَبَّ",
+    arabicText: "تَبَّتْ يَدَآ أَبِى لَهَبٍ وَتَبَّ",
     englishGloss: "May the hands of Abu Lahab perish, and may he perish",
     options: [
       { id: "opt-a", label: { en: "Sukoon", ar: "سكون" } },
@@ -249,10 +240,10 @@ export const questions: Question[] = [
       ar: "لا تقع القلقلة إلا على الحرف الساكن من حروفها. أمّا مع الحركة فلا قلقلة.",
       lessonAnchor: "qalqalah-letters",
     },
-    source: { surah: 111, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 111, ayah: 1 },
   },
 
-  // MEDIUM (12): identification within examples, two-step reasoning.
+  // Medium
   {
     id: "qalqalah-medium-yaqtaoon-level",
     moduleId: "qalqalah",
@@ -275,7 +266,7 @@ export const questions: Question[] = [
       ar: "القاف ساكنة في وسط كلمة يَقْطَعُونَ، وهذا شرط القلقلة الصغرى.",
       lessonAnchor: "qalqalah-sughra",
     },
-    source: { surah: 2, ayah: 27, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 27 },
   },
   {
     id: "qalqalah-medium-yaqtaoon-letter",
@@ -299,7 +290,7 @@ export const questions: Question[] = [
       ar: "القاف من حروف القلقلة الخمسة وهي ساكنة هنا. أمّا الطاء فهي وإن كانت من حروف القلقلة إلا أنها متحرّكة بالفتح في هذه الكلمة فلا تُقلقل.",
       lessonAnchor: "qalqalah-letters",
     },
-    source: { surah: 2, ayah: 27, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 27 },
   },
   {
     id: "qalqalah-medium-yajaloon-level",
@@ -323,7 +314,7 @@ export const questions: Question[] = [
       ar: "الجيم ساكنة في وسط كلمة يَجْعَلُونَ، وهذا شرط القلقلة الصغرى.",
       lessonAnchor: "qalqalah-sughra",
     },
-    source: { surah: 2, ayah: 19, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 19 },
   },
   {
     id: "qalqalah-medium-yajaloon-letter",
@@ -347,7 +338,7 @@ export const questions: Question[] = [
       ar: "الجيم من حروف القلقلة الخمسة وهي ساكنة في هذه الكلمة.",
       lessonAnchor: "qalqalah-letters",
     },
-    source: { surah: 2, ayah: 19, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 19 },
   },
   {
     id: "qalqalah-medium-yalid-level",
@@ -371,7 +362,7 @@ export const questions: Question[] = [
       ar: "الدال ساكنة في آخر كلمة يَلِدْ، وهي في وسط الآية لا في آخرها. وسكون الحرف في آخر الكلمة في وسط الآية هو شرط القلقلة الوسطى.",
       lessonAnchor: "qalqalah-wusta",
     },
-    source: { surah: 112, ayah: 3, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 112, ayah: 3 },
   },
   {
     id: "qalqalah-medium-yalid-why-wusta",
@@ -410,7 +401,7 @@ export const questions: Question[] = [
       ar: "تقع القلقلة الوسطى عند سكون حرف القلقلة في آخر الكلمة في وسط الآية. والدال هنا تختم يَلِدْ لكنّ الآية مستمرّة بقوله وَلَمْ يُولَدْ.",
       lessonAnchor: "qalqalah-wusta",
     },
-    source: { surah: 112, ayah: 3, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 112, ayah: 3 },
   },
   {
     id: "qalqalah-medium-yalid-letter",
@@ -434,7 +425,7 @@ export const questions: Question[] = [
       ar: "الدال من حروف القلقلة الخمسة وهي ساكنة في آخر يَلِدْ.",
       lessonAnchor: "qalqalah-letters",
     },
-    source: { surah: 112, ayah: 3, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 112, ayah: 3 },
   },
   {
     id: "qalqalah-medium-falaq-level",
@@ -444,7 +435,7 @@ export const questions: Question[] = [
       en: "When stopping on الْفَلَقِ at the end of 113:1, which qalqalah level applies?",
       ar: "عند الوقف على الْفَلَقِ في آخر آية الفلق الأولى، أيّ مرتبة من القلقلة تنطبق؟",
     },
-    arabicText: "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ",
+    arabicText: "قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ",
     englishGloss: "Say: I seek refuge in the Lord of daybreak",
     options: [
       { id: "opt-a", label: { en: "Sughra (Minor)", ar: "الصغرى" } },
@@ -458,7 +449,7 @@ export const questions: Question[] = [
       ar: "القاف آخر حرف في الآية، فبالوقف تسكن وتقع عليها القلقلة الكبرى وهي أقوى المراتب.",
       lessonAnchor: "qalqalah-kubra",
     },
-    source: { surah: 113, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 113, ayah: 1 },
   },
   {
     id: "qalqalah-medium-falaq-why-kubra",
@@ -468,7 +459,7 @@ export const questions: Question[] = [
       en: "Why is the qalqalah on الْفَلَقِ Kubra when stopping on it?",
       ar: "لماذا تكون قلقلة القاف في الْفَلَقِ كبرى عند الوقف عليها؟",
     },
-    arabicText: "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ",
+    arabicText: "قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ",
     englishGloss: "Say: I seek refuge in the Lord of daybreak",
     options: [
       { id: "opt-a", label: { en: "Qaaf is the last letter of the ayah", ar: "القاف آخر حرف في الآية" } },
@@ -482,7 +473,7 @@ export const questions: Question[] = [
       ar: "تقع القلقلة الكبرى لكون حرف القلقلة آخر حرف في الآية أو الوقف عليه، وهذا تعريفها في الدرس.",
       lessonAnchor: "qalqalah-kubra",
     },
-    source: { surah: 113, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 113, ayah: 1 },
   },
   {
     id: "qalqalah-medium-mnemonic",
@@ -492,7 +483,7 @@ export const questions: Question[] = [
       en: "What is the traditional mnemonic for the qalqalah letters?",
       ar: "ما الضابط المشهور لحروف القلقلة؟",
     },
-    arabicText: "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ",
+    arabicText: "قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ",
     englishGloss: "Say: I seek refuge in the Lord of daybreak",
     options: [
       { id: "opt-a", label: { en: "حُرُوفُ المَدّ", ar: "حُرُوفُ المَدّ" } },
@@ -506,7 +497,7 @@ export const questions: Question[] = [
       ar: "قُطْبُ جَدٍّ تحوي حروف القلقلة الخمسة بعينها: ق ط ب ج د. والباقي ضوابط لأحكام أخرى (المد، التفخيم، الإدغام).",
       lessonAnchor: "qalqalah-mnemonic",
     },
-    source: { surah: 113, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 113, ayah: 1 },
   },
   {
     id: "qalqalah-medium-tabb-level",
@@ -516,7 +507,7 @@ export const questions: Question[] = [
       en: "On وَتَبَّ at the end of 111:1, which qalqalah level applies?",
       ar: "في وَتَبَّ في آخر الآية الأولى من سورة المسد، أيّ مرتبة من القلقلة تنطبق؟",
     },
-    arabicText: "تَبَّتْ يَدَا أَبِي لَهَبٍ وَتَبَّ",
+    arabicText: "تَبَّتْ يَدَآ أَبِى لَهَبٍ وَتَبَّ",
     englishGloss: "May the hands of Abu Lahab perish, and may he perish",
     options: [
       { id: "opt-a", label: { en: "Sughra (Minor)", ar: "الصغرى" } },
@@ -530,7 +521,7 @@ export const questions: Question[] = [
       ar: "الباء آخر حرف في الآية فتقع عليها القلقلة الكبرى، والشدّة عليها تزيدها قوّة.",
       lessonAnchor: "qalqalah-kubra",
     },
-    source: { surah: 111, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 111, ayah: 1 },
   },
   {
     id: "qalqalah-medium-tabb-letter",
@@ -540,7 +531,7 @@ export const questions: Question[] = [
       en: "Which letter is producing the qalqalah in وَتَبَّ?",
       ar: "أيّ حرف يحدث له القلقلة في وَتَبَّ؟",
     },
-    arabicText: "تَبَّتْ يَدَا أَبِي لَهَبٍ وَتَبَّ",
+    arabicText: "تَبَّتْ يَدَآ أَبِى لَهَبٍ وَتَبَّ",
     englishGloss: "May the hands of Abu Lahab perish, and may he perish",
     options: [
       { id: "opt-a", label: { en: "و", ar: "و" } },
@@ -554,10 +545,10 @@ export const questions: Question[] = [
       ar: "الباء من حروف القلقلة الخمسة وهي آخر حرف في الآية هنا، والشدّة تزيد القلقلة قوّة.",
       lessonAnchor: "qalqalah-letters",
     },
-    source: { surah: 111, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 111, ayah: 1 },
   },
 
-  // HARD (8): edge cases, exceptions, multi-rule reasoning.
+  // Hard
   {
     id: "qalqalah-hard-qaf-with-vowel",
     moduleId: "qalqalah",
@@ -580,7 +571,7 @@ export const questions: Question[] = [
       ar: "تنصّ تعريفات الدرس على أنّ القلقلة لا تقع إلا على حرف من حروفها وهو ساكن. أمّا مع الحركة فلا قلقلة.",
       lessonAnchor: "qalqalah-letters",
     },
-    source: { surah: 2, ayah: 27, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 27 },
   },
   {
     id: "qalqalah-hard-vowel-sound-mistake",
@@ -604,7 +595,7 @@ export const questions: Question[] = [
       ar: "ذكر الدرس في الأخطاء الشائعة إلحاق حركة بالقلقلة، وقرّر أنها يجب أن تكون نبرة خالصة لا تشبه الفتحة أو الكسرة أو الضمّة.",
       lessonAnchor: "qalqalah-mistakes",
     },
-    source: { surah: 2, ayah: 19, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 19 },
   },
   {
     id: "qalqalah-hard-levels-distinguished-by",
@@ -634,7 +625,7 @@ export const questions: Question[] = [
       ar: "عرّف الدرس كل مرتبة بموضع الحرف: الصغرى في وسط الكلمة، والوسطى في آخر الكلمة في وسط الآية، والكبرى في آخر الآية أو الوقف على الحرف.",
       lessonAnchor: "qalqalah-sughra",
     },
-    source: { surah: 112, ayah: 3, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 112, ayah: 3 },
   },
   {
     id: "qalqalah-hard-jahr-shiddah",
@@ -676,7 +667,7 @@ export const questions: Question[] = [
       ar: "تذكر المقدّمة أنّ حروف القلقلة الخمسة تجمع بين صفتي الجهر والشدّة، ولولا القلقلة لانقطع صوتها فجأة.",
       lessonAnchor: "qalqalah-letters",
     },
-    source: { surah: 112, ayah: 3, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 112, ayah: 3 },
   },
   {
     id: "qalqalah-hard-shaddah-on-baa",
@@ -686,7 +677,7 @@ export const questions: Question[] = [
       en: "The Baa in وَتَبَّ at the end of 111:1 carries a shaddah. According to the lesson, this makes the Kubra qalqalah...",
       ar: "الباء في وَتَبَّ آخر آية المسد الأولى عليها شدّة. وفق الدرس، فإنّ ذلك يجعل القلقلة الكبرى عليها...",
     },
-    arabicText: "تَبَّتْ يَدَا أَبِي لَهَبٍ وَتَبَّ",
+    arabicText: "تَبَّتْ يَدَآ أَبِى لَهَبٍ وَتَبَّ",
     englishGloss: "May the hands of Abu Lahab perish, and may he perish",
     options: [
       { id: "opt-a", label: { en: "Even stronger than usual", ar: "أقوى وأظهر" } },
@@ -700,7 +691,7 @@ export const questions: Question[] = [
       ar: "نصّ الدرس على أنّ الشدّة على الباء في وَتَبَّ تجعل القلقلة الكبرى أقوى مما هي.",
       lessonAnchor: "qalqalah-kubra",
     },
-    source: { surah: 111, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 111, ayah: 1 },
   },
   {
     id: "qalqalah-hard-non-five-letters",
@@ -710,7 +701,7 @@ export const questions: Question[] = [
       en: "A reciter applies a small bounce to a sakin Kaaf (ك) thinking it is qalqalah. This is...",
       ar: "أعطى قارئ نبرة قلقلة لكاف ساكنة ظنّا منه أنها من حروف القلقلة. هذا...",
     },
-    arabicText: "تَبَّتْ يَدَا أَبِي لَهَبٍ وَتَبَّ",
+    arabicText: "تَبَّتْ يَدَآ أَبِى لَهَبٍ وَتَبَّ",
     englishGloss: "May the hands of Abu Lahab perish, and may he perish",
     options: [
       { id: "opt-a", label: { en: "Correct: Kaaf shares Qaaf's bounce", ar: "صواب، الكاف كالقاف في القلقلة" } },
@@ -730,7 +721,7 @@ export const questions: Question[] = [
       ar: "ذكر الدرس من الأخطاء الشائعة تطبيق القلقلة على غير حروفها الخمسة. وحروف القلقلة محصورة في قطبجد.",
       lessonAnchor: "qalqalah-mistakes",
     },
-    source: { surah: 111, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 111, ayah: 1 },
   },
   {
     id: "qalqalah-hard-sughra-too-strong",
@@ -760,7 +751,7 @@ export const questions: Question[] = [
       ar: "ذكر الدرس من الأخطاء الشائعة المبالغة في القلقلة الصغرى، وقرّر أنّها يجب أن تكون خفيفة، وأنّ القوّة إنّما تظهر في الكبرى.",
       lessonAnchor: "qalqalah-mistakes",
     },
-    source: { surah: 2, ayah: 27, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 27 },
   },
   {
     id: "qalqalah-hard-kubra-too-weak",
@@ -770,7 +761,7 @@ export const questions: Question[] = [
       en: "Stopping on الْفَلَقِ at the end of 113:1 with a barely audible bounce is...",
       ar: "الوقف على الْفَلَقِ في آخر آية الفلق الأولى بقلقلة خفيّة بالكاد تُسمع...",
     },
-    arabicText: "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ",
+    arabicText: "قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ",
     englishGloss: "Say: I seek refuge in the Lord of daybreak",
     options: [
       {
@@ -793,7 +784,7 @@ export const questions: Question[] = [
       ar: "ذكر الدرس من الأخطاء الشائعة ضعف القلقلة الكبرى، وقرّر أنها يجب أن تكون واضحة قويّة.",
       lessonAnchor: "qalqalah-mistakes",
     },
-    source: { surah: 113, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 113, ayah: 1 },
   },
   {
     id: "qalqalah-new-falaq-kubra-vs-sughra",
@@ -803,7 +794,7 @@ export const questions: Question[] = [
       en: "The same letter ق gives Sughra mid-word but a stronger echo on الْفَلَقِ (113:1). Which level is it here, and why?",
       ar: "القاف نفسها تُعطي الصغرى في وسط الكلمة، وقلقلةً أقوى في الْفَلَقِ (١١٣:١). فأيّ مرتبة هنا، ولماذا؟",
     },
-    arabicText: "الْفَلَقِ",
+    arabicText: "ٱلْفَلَقِ",
     englishGloss: "the daybreak",
     options: [
       { id: "opt-a", label: { en: "Sughra: ق always gives the minor level", ar: "الصغرى: القاف تعطي المرتبة الصغرى دائما" } },
@@ -817,6 +808,6 @@ export const questions: Question[] = [
       ar: "حرف القلقلة متحرّك في وسط الكلمة (صغرى)، لكنّ الوقف في آخر الآية يُسكِّن القاف الأخيرة فتقع القلقلة الكبرى أقوى المراتب. والسكون العارض بالوقف معتبر لا الأصليّ وحده.",
       lessonAnchor: "qalqalah-kubra",
     },
-    source: { surah: 113, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 113, ayah: 1 },
   },
 ];
