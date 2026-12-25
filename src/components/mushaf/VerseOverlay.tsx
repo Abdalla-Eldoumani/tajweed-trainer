@@ -189,7 +189,7 @@ function TransportRow({
   );
 }
 
-function ErrorLine({ error }: { error: string }) {
+export function ErrorLine({ error }: { error: string }) {
   const { t } = useTranslation();
   const retry = () => {
     const s = usePlayer.getState();
