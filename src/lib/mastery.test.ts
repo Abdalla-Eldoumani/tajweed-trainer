@@ -2,11 +2,6 @@ import { describe, it, expect } from "vitest";
 import { getModuleMastery } from "@/lib/mastery";
 import type { ModuleProgress, ReviewBox, ReviewState, TajweedProgress } from "@/lib/types";
 
-// Migrated from scripts/verify-mastery.mjs. These call the REAL getModuleMastery
-// so a regression in the aggregation or the level thresholds fails the suite; no
-// arithmetic is re-derived here. The question-to-module map is passed as an
-// argument (the function takes it so it stays content/storage free).
-
 const today = "2026-06-13";
 
 // getModuleMastery reads only `modules` and `reviews`; the rest of the
