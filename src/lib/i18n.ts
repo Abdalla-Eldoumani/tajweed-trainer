@@ -9,7 +9,6 @@ const translations: Record<string, { en: string; ar: string }> = {
   "app.titleAr": { en: "تجويد القرآن", ar: "تجويد القرآن" },
 
   // Navigation
-  "nav.practice": { en: "Practice", ar: "تدريب" },
   "nav.allModules": { en: "All Modules", ar: "جميع الوحدات" },
   "nav.closeMenu": { en: "Close menu", ar: "إغلاق القائمة" },
   "nav.toggleMenu": { en: "Toggle menu", ar: "فتح القائمة" },
@@ -251,16 +250,11 @@ const translations: Record<string, { en: string; ar: string }> = {
     en: "Choose how the app looks. Your choice is saved on this device.",
     ar: "اختر مظهر التطبيق. يُحفظ اختيارك على هذا الجهاز.",
   },
-  "settings.themeVellum": { en: "Vellum (warm light)", ar: "رَقّ (فاتح دافئ)" },
+  "settings.themeVellum": { en: "Paper (white)", ar: "ورق (أبيض)" },
   "settings.themePearl": { en: "Pearl (cool light)", ar: "لؤلؤ (فاتح بارد)" },
   "settings.themeNight": { en: "Night (deep navy)", ar: "ليل (كحلي غامق)" },
   "settings.themeSepia": { en: "Sepia (warm dim)", ar: "بنّي (داكن دافئ)" },
   "settings.themeMihrab": { en: "Mihrab (emerald)", ar: "محراب (أخضر زمردي)" },
-  "settings.onboardingTour": { en: "Show the welcome tour", ar: "عرض جولة الترحيب" },
-  "settings.onboardingTourHelp": {
-    en: "Turn this on to see the short tour of the app again. Turning it off hides it.",
-    ar: "شغّل هذا لرؤية جولة التطبيق القصيرة مرة أخرى. وإيقافه يخفيها.",
-  },
   "settings.reviewIntervalModifier": { en: "Review spacing", ar: "تباعد المراجعة" },
   "settings.reviewIntervalModifierHelp": {
     en: "Higher spacing means longer gaps between memorized-verse reviews.",
@@ -454,7 +448,6 @@ const translations: Record<string, { en: string; ar: string }> = {
   "mushaf.previousPage": { en: "Previous page", ar: "الصفحة السابقة" },
   "mushaf.nextPage": { en: "Next page", ar: "الصفحة التالية" },
   "mushaf.juz": { en: "Juz", ar: "الجزء" },
-  "mushaf.surah": { en: "Surah", ar: "سورة" },
   "mushaf.versesCount": { en: "{count} verses", ar: "{count} آية" },
   "mushaf.revealedIn.makkah": { en: "Makki", ar: "مكية" },
   "mushaf.revealedIn.madinah": { en: "Madani", ar: "مدنية" },
@@ -1092,37 +1085,6 @@ const translations: Record<string, { en: string; ar: string }> = {
   "certificate.dateLabel": { en: "Completed {date}", ar: "أُتمّ في {date}" },
   "certificate.appName": { en: "Tajweed Trainer", ar: "معلّم التجويد" },
 
-  // Onboarding
-  "onboarding.title": { en: "Welcome to Tajweed Trainer", ar: "مرحباً بك في مدرّب التجويد" },
-  "onboarding.skip": { en: "Skip", ar: "تخطّي" },
-  "onboarding.back": { en: "Back", ar: "رجوع" },
-  "onboarding.done": { en: "Got it", ar: "تمّ" },
-  "onboarding.stepOf": { en: "{current} / {total}", ar: "{current} / {total}" },
-  "onboarding.step.mushaf.title": { en: "Read and listen", ar: "اقرأ واستمع" },
-  "onboarding.step.mushaf.body": {
-    en: "Open the mushaf and tap any verse. A focused panel opens (a centered panel on desktop, a bottom sheet on your phone) where you play that verse, play on from there, mark it memorized, bookmark it, add a private note, and read its translation and tafsir.",
-    ar: "افتح المصحف وانقر أي آية. تنفتح لوحة مركّزة (وسطية على الحاسوب، وورقة سفلية على الهاتف) حيث تشغّل تلك الآية، أو تتابع منها، وتحدّدها محفوظة، وتضيف إشارة مرجعية، وتكتب ملاحظة خاصة، وتقرأ ترجمتها وتفسيرها.",
-  },
-  "onboarding.step.themes.title": { en: "Make it yours", ar: "اجعله بأسلوبك" },
-  "onboarding.step.themes.body": {
-    en: "Choose from five curated themes (two light, three dark) in Settings. Your choice is saved on this device.",
-    ar: "اختر من بين خمسة مظاهر منسّقة (اثنان فاتحان وثلاثة داكنة) من الإعدادات. ويُحفظ اختيارك على هذا الجهاز.",
-  },
-  "onboarding.step.followAlong.title": { en: "Follow along", ar: "تابع التلاوة" },
-  "onboarding.step.followAlong.body": {
-    en: "With a reciter that has word timing, each word lights up as it is recited. In recall, reveal-as-recited uncovers a memorized verse word by word as you go.",
-    ar: "مع قارئ لديه توقيت للكلمات، تُضاء كل كلمة وهي تُتلى. وفي الاستذكار، يكشف وضع الكشف-مع-التلاوة الآية المحفوظة كلمةً كلمةً أثناء تقدّمك.",
-  },
-  "onboarding.step.tracker.title": { en: "Track your hifz", ar: "تابع حفظك" },
-  "onboarding.step.tracker.body": {
-    en: "Mark verses, whole surahs, or a juz as memorized. Your progress page shows your share of the Quran and what is due for review, and recall blurs memorized verses so you recite from memory.",
-    ar: "حدّد آيات أو سورة كاملة أو جزءًا كمحفوظ. تعرض صفحة التقدّم نصيبك من القرآن وما حان وقت مراجعته، ويُخفي الاستذكار الآيات المحفوظة لتتلوها من ذاكرتك.",
-  },
-
-  // Warsh "different narration" surface. Operational copy only: it
-  // states what the app shows and how this entry behaves, and links out to an
-  // external reference. It must never explain what the Warsh narration is or
-  // describe its rules. The AR side is a translation of this operational copy.
   "warsh.entryTitle": { en: "Listen in another narration (Warsh ‘an Nāfi‘)", ar: "الاستماع برواية أخرى (ورش عن نافع)" },
   "warsh.entrySubtitle": {
     en: "Per surah only. For this narration, per-verse playback is not available. The lessons in this app teach Hafs an Asim.",
