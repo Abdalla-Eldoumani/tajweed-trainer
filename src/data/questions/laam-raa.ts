@@ -1,20 +1,13 @@
 import type { Question } from "@/lib/types";
 
-// Each question's arabicText is drawn from the word's cited `source` surah:ayah
-// in the authenticated Quran text, not from the lesson JSON. Many of these words
-// are also taught in the laam-raa lesson, but the cited verse is the anchor and
-// the only thing that can be verified. verify-content.mjs checks every arabicText
-// against the Uthmani text of its cited verse in verse-snapshots.json.
-const PROVENANCE = "cited source surah:ayah (authenticated Quran text)";
-
 export const questions: Question[] = [
-  // ---------- EASY (10) ----------
+  // Easy
   {
     id: "laam-easy-qamariyyah-count",
     moduleId: "laam-raa",
     difficulty: "easy",
     prompt: { en: "How many Qamariyyah (moon) letters are there?", ar: "كم حرفا قمريا؟" },
-    arabicText: "الْحَمْدُ",
+    arabicText: "ٱلْحَمْدُ",
     englishGloss: "all praise",
     options: [
       { id: "opt-a", label: { en: "14", ar: "١٤" } },
@@ -24,14 +17,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "14 Qamariyyah (moon) letters: ا ب ج ح خ ع غ ف ق ك م و هـ ي. Mnemonic: ابغ حجك وخف عقيمه.", ar: "أربعة عشر حرفا قمريا: ا ب ج ح خ ع غ ف ق ك م و هـ ي. وضابطها: ابغ حجك وخف عقيمه.", lessonAnchor: "laam-shamsiyyah-qamariyyah" },
-    source: { surah: 1, ayah: 2, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 2 },
   },
   {
     id: "laam-easy-shamsiyyah-count",
     moduleId: "laam-raa",
     difficulty: "easy",
     prompt: { en: "How many Shamsiyyah (sun) letters are there?", ar: "كم حرفا شمسيا؟" },
-    arabicText: "الرَّحْمَنِ",
+    arabicText: "ٱلرَّحْمَـٰنِ",
     englishGloss: "the Most Gracious",
     options: [
       { id: "opt-a", label: { en: "14", ar: "١٤" } },
@@ -41,14 +34,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "14 Shamsiyyah (sun) letters: ت ث د ذ ر ز س ش ص ض ط ظ ل ن. Together with the 14 Qamariyyah, they cover all 28 Arabic letters.", ar: "أربعة عشر حرفا شمسيا: ت ث د ذ ر ز س ش ص ض ط ظ ل ن. ومع القمرية الأربعة عشر تشمل جميع الحروف الثمانية والعشرين.", lessonAnchor: "laam-shamsiyyah-qamariyyah" },
-    source: { surah: 1, ayah: 3, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 3 },
   },
   {
     id: "laam-easy-qamariyyah-pronounced",
     moduleId: "laam-raa",
     difficulty: "easy",
     prompt: { en: "How is the Laam in 'Al-' pronounced before a Qamariyyah letter?", ar: "كيف تُنطق لام التعريف قبل حرف قمري؟" },
-    arabicText: "الْحَمْدُ",
+    arabicText: "ٱلْحَمْدُ",
     englishGloss: "all praise",
     options: [
       { id: "opt-a", label: { en: "Pronounced clearly with sukoon", ar: "تُنطق نطقا واضحا ساكنة" } },
@@ -58,14 +51,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Before Qamariyyah letters, the Laam of Al- is pronounced clearly (ال). The article carries a sukoon and remains audible.", ar: "قبل الحروف القمرية تُنطق لام التعريف نطقا واضحا ساكنة (الْ).", lessonAnchor: "laam-qamariyyah" },
-    source: { surah: 1, ayah: 2, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 2 },
   },
   {
     id: "laam-easy-shamsiyyah-pronounced",
     moduleId: "laam-raa",
     difficulty: "easy",
     prompt: { en: "How is the Laam in 'Al-' handled before a Shamsiyyah letter?", ar: "كيف تُعامَل لام التعريف قبل حرف شمسي؟" },
-    arabicText: "الرَّحْمَنِ",
+    arabicText: "ٱلرَّحْمَـٰنِ",
     englishGloss: "the Most Gracious",
     options: [
       { id: "opt-a", label: { en: "Silent: merged (Idgham) into the following letter, which gets shaddah", ar: "تُدغم في الحرف التالي فيُشدَّد، ولا تُنطق اللام" } },
@@ -75,14 +68,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Before Shamsiyyah letters, the Laam is silent and merges into the following letter, which receives a shaddah (e.g., الرَّحْمَنِ, where the Laam is silent and the Raa has shaddah).", ar: "قبل الحروف الشمسية تُدغم اللام في الحرف الذي يليها فيُشدَّد، ولا تُنطق اللام (كالرَّحْمَنِ: اللام مدغمة والراء مشدّدة).", lessonAnchor: "laam-shamsiyyah" },
-    source: { surah: 1, ayah: 3, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 3 },
   },
   {
     id: "laam-easy-qamariyyah-mnemonic",
     moduleId: "laam-raa",
     difficulty: "easy",
     prompt: { en: "What is the mnemonic for the Qamariyyah letters?", ar: "ما ضابط الحروف القمرية؟" },
-    arabicText: "الْحَمْدُ",
+    arabicText: "ٱلْحَمْدُ",
     englishGloss: "all praise",
     options: [
       { id: "opt-a", label: { en: "ابْغ حَجَّك وَخَف عَقِيمَه", ar: "ابْغ حَجَّك وَخَف عَقِيمَه" } },
@@ -92,14 +85,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The lesson lists 'ابغ حجك وخف عقيمه' as the Qamariyyah mnemonic. Its letters spell out the 14 moon letters.", ar: "ذكر الدرس ضابط الحروف القمرية: 'ابغ حجك وخف عقيمه'، وتجد حروف القمرية في حروف هذه العبارة.", lessonAnchor: "laam-qamariyyah" },
-    source: { surah: 1, ayah: 2, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 2 },
   },
   {
     id: "laam-easy-allah-tafkheem",
     moduleId: "laam-raa",
     difficulty: "easy",
     prompt: { en: "When is the Laam in الله pronounced heavy (Tafkheem)?", ar: "متى تكون لام لفظ الجلالة مفخّمة؟" },
-    arabicText: "بِسْمِ اللَّهِ",
+    arabicText: "بِسْمِ ٱللَّهِ",
     englishGloss: "in the name of Allah",
     options: [
       { id: "opt-a", label: { en: "When preceded by Fathah or Dammah", ar: "إذا سبقتها فتحة أو ضمّة" } },
@@ -109,14 +102,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The Laam in Allah is heavy after Fathah or Dammah (e.g., قَالَ اللَّهُ, رَسُولُ اللَّهِ).", ar: "تُفخَّم لام الجلالة إذا سبقها فتح أو ضمّ (نحو قَالَ اللَّهُ، ورَسُولُ اللَّهِ).", lessonAnchor: "laam-lafzul-jalalah" },
-    source: { surah: 1, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 1 },
   },
   {
     id: "laam-easy-allah-tarqeeq",
     moduleId: "laam-raa",
     difficulty: "easy",
     prompt: { en: "When is the Laam in الله pronounced light (Tarqeeq)?", ar: "متى تكون لام الجلالة مرقّقة؟" },
-    arabicText: "بِسْمِ اللَّهِ",
+    arabicText: "بِسْمِ ٱللَّهِ",
     englishGloss: "in the name of Allah",
     options: [
       { id: "opt-a", label: { en: "When preceded by Kasrah (e.g., بِسْمِ اللَّهِ)", ar: "إذا سبقتها كسرة (كبِسْمِ اللَّهِ)" } },
@@ -126,14 +119,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Kasrah before Allah's name lightens the Laam (e.g., بِسْمِ اللَّهِ, لِلَّهِ).", ar: "تُرقّق لام الجلالة بعد الكسرة (كبِسْمِ اللَّهِ، ولِلَّهِ).", lessonAnchor: "laam-lafzul-jalalah" },
-    source: { surah: 1, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 1 },
   },
   {
     id: "laam-easy-raa-fathah",
     moduleId: "laam-raa",
     difficulty: "easy",
     prompt: { en: "Raa with Fathah is...", ar: "الراء المفتوحة..." },
-    arabicText: "الرَّحْمَنِ",
+    arabicText: "ٱلرَّحْمَـٰنِ",
     englishGloss: "the Most Gracious",
     options: [
       { id: "opt-a", label: { en: "Always heavy (Tafkheem)", ar: "مفخّمة دائما" } },
@@ -143,14 +136,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Raa with Fathah is always heavy (Tafkheem). The Raa in الرَّحْمَنِ is heavy because it has a Fathah.", ar: "الراء المفتوحة مفخّمة دائما. والراء في الرَّحْمَنِ مفخّمة لأنّها مفتوحة.", lessonAnchor: "raa-rules" },
-    source: { surah: 1, ayah: 3, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 3 },
   },
   {
     id: "laam-easy-raa-kasrah",
     moduleId: "laam-raa",
     difficulty: "easy",
     prompt: { en: "Raa with Kasrah is...", ar: "الراء المكسورة..." },
-    arabicText: "الْحَمْدُ",
+    arabicText: "ٱلْحَمْدُ",
     englishGloss: "all praise",
     options: [
       { id: "opt-a", label: { en: "Always light (Tarqeeq)", ar: "مرقّقة دائما" } },
@@ -160,14 +153,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Raa with Kasrah is always light (Tarqeeq).", ar: "الراء المكسورة مرقّقة دائما.", lessonAnchor: "raa-rules" },
-    source: { surah: 1, ayah: 2, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 2 },
   },
   {
     id: "laam-easy-raa-dammah",
     moduleId: "laam-raa",
     difficulty: "easy",
     prompt: { en: "Raa with Dammah is...", ar: "الراء المضمومة..." },
-    arabicText: "الرَّحْمَنِ",
+    arabicText: "ٱلرَّحْمَـٰنِ",
     englishGloss: "the Most Gracious",
     options: [
       { id: "opt-a", label: { en: "Always heavy (Tafkheem)", ar: "مفخّمة دائما" } },
@@ -177,16 +170,16 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Raa with Dammah is always heavy.", ar: "الراء المضمومة مفخّمة دائما.", lessonAnchor: "raa-rules" },
-    source: { surah: 1, ayah: 3, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 3 },
   },
 
-  // ---------- MEDIUM (12) ----------
+  // Medium
   {
     id: "laam-medium-alhamdu-rule",
     moduleId: "laam-raa",
     difficulty: "medium",
     prompt: { en: "Which Laam rule applies in الْحَمْدُ?", ar: "أيّ حكم لاميّ في الْحَمْدُ؟" },
-    arabicText: "الْحَمْدُ",
+    arabicText: "ٱلْحَمْدُ",
     englishGloss: "all praise",
     options: [
       { id: "opt-a", label: { en: "Laam Qamariyyah: followed by Haa (ح), a moon letter", ar: "لام قمرية: قبل الحاء (ح) وهي قمرية" } },
@@ -196,14 +189,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Haa (ح) is a Qamariyyah letter, so the Laam is pronounced clearly (Qamariyyah).", ar: "الحاء (ح) من الحروف القمرية، فاللام تُنطق واضحة (قمرية).", lessonAnchor: "laam-qamariyyah" },
-    source: { surah: 1, ayah: 2, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 2 },
   },
   {
     id: "laam-medium-arrahman-rule",
     moduleId: "laam-raa",
     difficulty: "medium",
     prompt: { en: "Which Laam rule applies in الرَّحْمَنِ?", ar: "أيّ حكم لاميّ في الرَّحْمَنِ؟" },
-    arabicText: "الرَّحْمَنِ",
+    arabicText: "ٱلرَّحْمَـٰنِ",
     englishGloss: "the Most Gracious",
     options: [
       { id: "opt-a", label: { en: "Laam Shamsiyyah: Laam silent, merged into Raa (which is shamsiyyah)", ar: "لام شمسية: اللام مدغمة في الراء (الشمسية)" } },
@@ -213,14 +206,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Raa is a Shamsiyyah letter, so the Laam is silent and the Raa receives a shaddah.", ar: "الراء من الحروف الشمسية، فتُدغَم اللام في الراء وتُشدَّد.", lessonAnchor: "laam-shamsiyyah" },
-    source: { surah: 1, ayah: 3, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 3 },
   },
   {
     id: "laam-medium-allah-fatihah-rule",
     moduleId: "laam-raa",
     difficulty: "medium",
     prompt: { en: "Is the Laam of الله in بِسْمِ اللَّهِ heavy or light?", ar: "هل لام الجلالة في بِسْمِ اللَّهِ مفخّمة أم مرقّقة؟" },
-    arabicText: "بِسْمِ اللَّهِ",
+    arabicText: "بِسْمِ ٱللَّهِ",
     englishGloss: "in the name of Allah",
     options: [
       { id: "opt-a", label: { en: "Light: preceded by Kasrah (مِ)", ar: "مرقّقة: مسبوقة بكسرة (مِ)" } },
@@ -230,7 +223,7 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "بِسْمِ ends in Kasrah, so the Laam in اللَّهِ is light (Tarqeeq).", ar: "بِسْمِ تنتهي بكسرة، فلام الجلالة في اللَّهِ مرقّقة.", lessonAnchor: "laam-lafzul-jalalah" },
-    source: { surah: 1, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 1 },
   },
   {
     id: "laam-medium-firaown-rule",
@@ -247,14 +240,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Raa Sakinah preceded by an ORIGINAL kasrah is light. (Compare to the temporary kasrah on Hamzat Al-Wasl, which keeps the Raa heavy.)", ar: "الراء الساكنة بعد كسرة أصلية مرقّقة. (بخلاف الكسرة العارضة على همزة الوصل، فإنّ الراء معها مفخّمة.)", lessonAnchor: "raa-rules" },
-    source: { surah: 79, ayah: 17, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 79, ayah: 17 },
   },
   {
     id: "laam-medium-quran-rule",
     moduleId: "laam-raa",
     difficulty: "medium",
     prompt: { en: "Why is the Raa Sakinah in الْقُرْآنَ heavy?", ar: "لماذا الراء الساكنة في الْقُرْآنَ مفخّمة؟" },
-    arabicText: "الْقُرْآنَ",
+    arabicText: "ٱلْقُرْءَانَ",
     englishGloss: "the Quran",
     options: [
       { id: "opt-a", label: { en: "Sakinah preceded by Dammah", ar: "ساكنة بعد ضمّة" } },
@@ -264,14 +257,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Raa Sakinah preceded by Dammah is heavy.", ar: "الراء الساكنة بعد ضمّة مفخّمة.", lessonAnchor: "raa-rules" },
-    source: { surah: 4, ayah: 82, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 4, ayah: 82 },
   },
   {
     id: "laam-medium-rabb-rule",
     moduleId: "laam-raa",
     difficulty: "medium",
     prompt: { en: "Is the Raa in رَبِّ heavy or light?", ar: "هل الراء في رَبِّ مفخّمة أم مرقّقة؟" },
-    arabicText: "رَبِّ",
+    arabicText: "رَبِّ",
     englishGloss: "Lord",
     options: [
       { id: "opt-a", label: { en: "Heavy: Raa with Fathah is always heavy", ar: "مفخّمة: الراء المفتوحة مفخّمة دائما" } },
@@ -281,14 +274,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Raa carries Fathah here → always heavy.", ar: "الراء مفتوحة هنا → مفخّمة دائما.", lessonAnchor: "raa-rules" },
-    source: { surah: 1, ayah: 2, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 2 },
   },
   {
     id: "laam-medium-naas-shamsiyyah",
     moduleId: "laam-raa",
     difficulty: "medium",
     prompt: { en: "Which Laam rule applies in النَّاسِ?", ar: "أيّ حكم لاميّ في النَّاسِ؟" },
-    arabicText: "النَّاسِ",
+    arabicText: "ٱلنَّاسِ",
     englishGloss: "the people",
     options: [
       { id: "opt-a", label: { en: "Laam Shamsiyyah: followed by Noon (a sun letter)", ar: "لام شمسية: قبل النون (شمسية)" } },
@@ -298,14 +291,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Noon is one of the 14 sun letters. The Laam is silent; the Noon receives shaddah (نَّ).", ar: "النون من الشمسية الأربع عشرة. تُدغَم اللام، وتُشدَّد النون (نَّ).", lessonAnchor: "laam-shamsiyyah" },
-    source: { surah: 114, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 114, ayah: 1 },
   },
   {
     id: "laam-medium-alfajr-rule",
     moduleId: "laam-raa",
     difficulty: "medium",
     prompt: { en: "When stopping on الْفَجْرِ, which Raa rule applies?", ar: "عند الوقف على الْفَجْرِ، أيّ حكم للراء؟" },
-    arabicText: "الْفَجْرِ",
+    arabicText: "ٱلْفَجْرِ",
     englishGloss: "the dawn",
     options: [
       { id: "opt-a", label: { en: "Heavy: Sakinah preceded by Sukoon, with the Sukoon's letter preceded by Fathah/Dammah", ar: "مفخّمة: ساكنة بعد ساكن مسبوق بفتحة أو ضمّة" } },
@@ -315,7 +308,7 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "When stopping on الْفَجْرِ, the Raa receives a temporary sukoon. It is preceded by a sakin Jeem, which itself is preceded by Fathah → Raa is heavy.", ar: "عند الوقف على الْفَجْرِ تسكن الراء، وقبلها جيم ساكنة، وقبل الجيم فتحة → الراء مفخّمة.", lessonAnchor: "raa-rules" },
-    source: { surah: 89, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 89, ayah: 1 },
   },
   {
     id: "laam-medium-mariam-rule",
@@ -332,14 +325,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Raa Sakinah preceded by Fathah → heavy.", ar: "الراء الساكنة بعد فتحة → مفخّمة.", lessonAnchor: "raa-rules" },
-    source: { surah: 19, ayah: 16, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 19, ayah: 16 },
   },
   {
     id: "laam-medium-shamsiyyah-shaddah",
     moduleId: "laam-raa",
     difficulty: "medium",
     prompt: { en: "After the silent Laam Shamsiyyah, what mark does the next letter receive?", ar: "ما العلامة التي يحملها الحرف الذي يلي اللام الشمسية المدغمة؟" },
-    arabicText: "الرَّحْمَنِ",
+    arabicText: "ٱلرَّحْمَـٰنِ",
     englishGloss: "the Most Gracious",
     options: [
       { id: "opt-a", label: { en: "Shaddah", ar: "شدّة" } },
@@ -349,14 +342,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "When Laam merges into a sun letter, the merged letter receives a shaddah (e.g., ر in الرَّحْمَنِ becomes رَّ).", ar: "عند إدغام اللام في حرف شمسي، يحمل الحرف الناتج شدّة (مثل ر في الرَّحْمَنِ تصبح رَّ).", lessonAnchor: "laam-shamsiyyah" },
-    source: { surah: 1, ayah: 3, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 3 },
   },
   {
     id: "laam-medium-malik-rule",
     moduleId: "laam-raa",
     difficulty: "medium",
     prompt: { en: "Is the Laam in مَالِكِ (in 1:4) heavy or light?", ar: "هل اللام في مَالِكِ (في الفاتحة ١:٤) مفخّمة أم مرقّقة؟" },
-    arabicText: "مَالِكِ",
+    arabicText: "مَـٰلِكِ",
     englishGloss: "Master",
     options: [
       { id: "opt-a", label: { en: "Light: Laam is always light EXCEPT in الله after Fathah/Dammah", ar: "مرقّقة: اللام مرقّقة دائما إلا في لفظ الجلالة بعد فتح أو ضمّ" } },
@@ -366,14 +359,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Laam outside الله is always light. Only the Laam in 'Allah' alternates based on the preceding vowel.", ar: "اللام خارج لفظ الجلالة مرقّقة دائما. ولا تتراوح بين التفخيم والترقيق إلا لام الجلالة بحسب حركة ما قبلها.", lessonAnchor: "laam-lafzul-jalalah" },
-    source: { surah: 1, ayah: 4, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 4 },
   },
   {
     id: "laam-medium-arjioo-rule",
     moduleId: "laam-raa",
     difficulty: "medium",
     prompt: { en: "Why is the Raa Sakinah in ارْجِعُوا heavy despite Hamzat Al-Wasl carrying a kasrah?", ar: "لماذا الراء الساكنة في ارْجِعُوا مفخّمة رغم أنّ همزة الوصل قبلها مكسورة؟" },
-    arabicText: "ارْجِعُوا",
+    arabicText: "ٱرْجِعُوٓا۟",
     englishGloss: "go back",
     options: [
       { id: "opt-a", label: { en: "The Kasrah on Hamzat Al-Wasl is TEMPORARY (عارضة), not original. Raa Sakinah preceded by a temporary kasrah is heavy.", ar: "الكسرة على همزة الوصل عارضة لا أصلية، والراء الساكنة بعد كسرة عارضة مفخّمة" } },
@@ -383,16 +376,16 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The lesson explicitly notes: 'Raa Sakinah preceded by Kasrah Aaridah (temporary) is HEAVY because the kasrah on Hamzat Al-Wasl is temporary.'", ar: "نصّ الدرس: 'الراء الساكنة بعد كسرة عارضة مفخّمة، لأنّ الكسرة على همزة الوصل عارضة'.", lessonAnchor: "raa-rules" },
-    source: { surah: 12, ayah: 81, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 12, ayah: 81 },
   },
 
-  // ---------- HARD (8) ----------
+  // Hard
   {
     id: "laam-hard-shams-qamar-coverage",
     moduleId: "laam-raa",
     difficulty: "hard",
     prompt: { en: "How are 28 Arabic letters split between sun and moon?", ar: "كيف تتوزّع الثمانية والعشرون حرفا بين الشمسية والقمرية؟" },
-    arabicText: "الْحَمْدُ",
+    arabicText: "ٱلْحَمْدُ",
     englishGloss: "all praise",
     options: [
       { id: "opt-a", label: { en: "14 sun + 14 moon = 28, so every Arabic letter falls into one category", ar: "أربع عشرة شمسية + أربع عشرة قمرية = ٢٨: كلّ حرف عربي ينتمي إلى إحداهما" } },
@@ -402,14 +395,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The 28 Arabic letters split exactly: 14 sun + 14 moon. Every letter has a defined behavior with the Laam of 'Al-'.", ar: "تنقسم الحروف الثمانية والعشرون إلى أربع عشرة شمسية وأربع عشرة قمرية. ولكلّ حرف حكم محدّد مع لام التعريف.", lessonAnchor: "laam-shamsiyyah-qamariyyah" },
-    source: { surah: 1, ayah: 2, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 2 },
   },
   {
     id: "laam-hard-allah-allahumma-kasrah",
     moduleId: "laam-raa",
     difficulty: "hard",
     prompt: { en: "In قُلِ اللَّهُمَّ, is the Laam of Allah heavy or light?", ar: "في قُلِ اللَّهُمَّ، هل لام الجلالة مفخّمة أم مرقّقة؟" },
-    arabicText: "قُلِ اللَّهُمَّ",
+    arabicText: "قُلِ ٱللَّهُمَّ",
     englishGloss: "Say: O Allah",
     options: [
       { id: "opt-a", label: { en: "Light: preceded by a Kasrah on the Laam of قُلِ", ar: "مرقّقة: مسبوقة بكسرة على اللام في قُلِ" } },
@@ -419,7 +412,7 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The lesson explicitly lists this as a common mistake: making the Laam in 'Allahumma' heavy when preceded by Kasrah (قُلِ اللَّهُمَّ: the Laam is LIGHT here, since it follows a Kasrah).", ar: "ذكر الدرس صراحة من الأخطاء الشائعة تفخيم لام الجلالة في 'اللَّهُمَّ' بعد الكسرة. الصحيح أنها مرقّقة هنا لمجيء الكسرة قبلها.", lessonAnchor: "laam-lafzul-jalalah" },
-    source: { surah: 3, ayah: 26, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 3, ayah: 26 },
   },
   {
     id: "laam-hard-asliyyah-vs-aaridah",
@@ -436,14 +429,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The lesson uses فِرْعَوْنَ (kasrah is original → light Raa) versus ارْجِعُوا (kasrah is on Hamzat Al-Wasl, so temporary → heavy Raa). The asliyyah-vs-aaridah distinction is the key driver.", ar: "يستخدم الدرس فِرْعَوْنَ (الكسرة أصلية → راء مرقّقة) في مقابل ارْجِعُوا (الكسرة على همزة الوصل عارضة → راء مفخّمة). والمحرّك الأساسي هو التمييز بين الأصلية والعارضة.", lessonAnchor: "raa-rules" },
-    source: { surah: 79, ayah: 17, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 79, ayah: 17 },
   },
   {
     id: "laam-hard-mistakes-tongue",
     moduleId: "laam-raa",
     difficulty: "hard",
     prompt: { en: "Pronouncing the Laam in بِسْمِ اللَّهِ heavily is...", ar: "تفخيم لام الجلالة في بِسْمِ اللَّهِ..." },
-    arabicText: "بِسْمِ اللَّهِ",
+    arabicText: "بِسْمِ ٱللَّهِ",
     englishGloss: "in the name of Allah",
     options: [
       { id: "opt-a", label: { en: "A common mistake: Kasrah preceding lightens the Laam", ar: "خطأ شائع: الكسرة قبلها تُرقّقها" } },
@@ -453,7 +446,7 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "After Kasrah the Laam of Allah is LIGHT. Heavy pronunciation is a mistake.", ar: "لام الجلالة بعد الكسرة مرقّقة، وتفخيمها خطأ.", lessonAnchor: "laam-lafzul-jalalah" },
-    source: { surah: 1, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 1 },
   },
   {
     id: "laam-hard-yaa-maddiyyah",
@@ -470,14 +463,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The lesson lists 'Raa Sakinah preceded by Yaa Maddiyyah → light'. Stopping on قَدِيرٌ creates a sakin Raa preceded by a madd Yaa, so the Raa is light.", ar: "ذكر الدرس أنّ الراء الساكنة بعد ياء مدّيّة مرقّقة. والوقف على قَدِيرٌ يُسكّن الراء وقبلها ياء مدّيّة، فترقّق.", lessonAnchor: "raa-rules" },
-    source: { surah: 67, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 67, ayah: 1 },
   },
   {
     id: "laam-hard-shamsiyyah-spelled-not-pronounced",
     moduleId: "laam-raa",
     difficulty: "hard",
     prompt: { en: "Although the Laam Shamsiyyah is silent, why is it still WRITTEN in the mushaf?", ar: "رغم أنّ اللام الشمسية لا تُنطق، لماذا تظلّ مكتوبة في المصحف؟" },
-    arabicText: "النَّاسِ",
+    arabicText: "ٱلنَّاسِ",
     englishGloss: "the people",
     options: [
       { id: "opt-a", label: { en: "Because it is the definite article 'Al-' graphically; the Idgham is a phonetic rule, not a spelling change", ar: "لأنّها أداة التعريف 'الـ' كتابة، والإدغام حكم نطقي لا تغيير إملائي" } },
@@ -487,7 +480,7 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The lesson states explicitly: 'The Laam is SILENT: written but not pronounced. It merges (Idgham) into the following letter.' Spelling preserves the morpheme; pronunciation applies the merge.", ar: "نصّ الدرس: 'تُكتب اللام ولا تُنطق: تُدغم في الحرف الذي يليها'. فالكتابة تحفظ بنية الكلمة (أداة التعريف)، والنطق يطبّق الإدغام.", lessonAnchor: "laam-shamsiyyah" },
-    source: { surah: 114, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 114, ayah: 1 },
   },
   {
     id: "laam-hard-raa-sukoon-summary",
@@ -504,14 +497,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The lesson lists these Tarqeeq cases for sakin Raa: (1) preceded by Kasrah Asliyyah with no Isti'la letter after it in the same word (e.g., فِرْعَوْنَ); (2) preceded by Yaa Maddiyyah, when stopping (e.g., قَدِيرٌ); (3) preceded by another sakin letter that follows a Kasrah, when stopping (e.g., ٱلذِّكْرِ). A sakin letter other than Yaa that follows a Fathah or Dammah gives a heavy Raa when stopping, as in الْفَجْرِ.", ar: "ذكر الدرس هذه الحالات لترقيق الراء الساكنة: ١) بعد كسرة أصلية ولا يليها حرف استعلاء في الكلمة نفسها (كفِرْعَوْنَ)، ٢) بعد ياء مدّيّة عند الوقف (كقَدِيرٌ)، ٣) بعد حرف ساكن قبله كسرة عند الوقف (كٱلذِّكْرِ). أما الحرف الساكن (غير الياء) الذي قبله فتحة أو ضمّة فتكون الراء بعده مفخّمة عند الوقف، كما في الْفَجْرِ.", lessonAnchor: "raa-rules" },
-    source: { surah: 79, ayah: 17, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 79, ayah: 17 },
   },
   {
     id: "laam-hard-allah-not-allahumma",
     moduleId: "laam-raa",
     difficulty: "hard",
     prompt: { en: "The Allah-Laam rule (Tafkheem after Fathah/Dammah; Tarqeeq after Kasrah) applies to which form?", ar: "حكم لام الجلالة (تفخيم بعد فتح أو ضمّ، ترقيق بعد كسر) يطبَّق على:" },
-    arabicText: "بِسْمِ اللَّهِ",
+    arabicText: "بِسْمِ ٱللَّهِ",
     englishGloss: "in the name of Allah",
     options: [
       { id: "opt-a", label: { en: "Both اللَّهُ and اللَّهُمَّ: same rule based on the preceding vowel", ar: "اللَّهُ واللَّهُمَّ كلتاهما: الحكم بحسب الحركة قبلها" } },
@@ -521,7 +514,7 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The vocative form اللَّهُمَّ inherits the Allah-Laam rule. The lesson's listed common mistake (تفخيم في قُلِ اللَّهُمَّ) confirms that the same rule governs اللَّهُمَّ.", ar: "صيغة النداء اللَّهُمَّ تتبع نفس حكم لام الجلالة. والخطأ الشائع المذكور (تفخيم اللام في قُلِ اللَّهُمَّ) دليل أنّ الحكم نفسه يطبَّق عليها.", lessonAnchor: "laam-lafzul-jalalah" },
-    source: { surah: 1, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 1 },
   },
   {
     id: "laam-new-firaown-heavy-or-light",
@@ -542,14 +535,14 @@ export const questions: Question[] = [
       ar: "الراء الساكنة بعد كسرة أصلية مرقّقة، وتفخيمها خطأ ظاهر.",
       lessonAnchor: "raa-rules",
     },
-    source: { surah: 79, ayah: 17, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 79, ayah: 17 },
   },
   {
     id: "laam-new-arjioo-heavy-or-light",
     moduleId: "laam-raa",
     difficulty: "medium",
     prompt: { en: "Is the Raa in ارْجِعُوا (12:81) heavy or light?", ar: "هل الراء في ارْجِعُوا (١٢:٨١) مفخّمة أم مرقّقة؟" },
-    arabicText: "ارْجِعُوا",
+    arabicText: "ٱرْجِعُوٓا۟",
     englishGloss: "go back",
     options: [
       { id: "opt-a", label: { en: "Light: there is a Kasrah before it", ar: "مرقّقة: لوجود كسرة قبلها" } },
@@ -563,6 +556,6 @@ export const questions: Question[] = [
       ar: "الكسرة هنا على همزة الوصل وهي عارضة، فلا ترقّق الراء، فتبقى الراء الساكنة مفخّمة.",
       lessonAnchor: "raa-rules",
     },
-    source: { surah: 12, ayah: 81, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 12, ayah: 81 },
   },
 ];
