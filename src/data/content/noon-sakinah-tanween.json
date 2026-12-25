@@ -113,8 +113,7 @@
         "إضافة الغنّة: الإظهار يجب أن يكون واضحا تامّا بلا أي غنّة",
         "إدغام صوت النون في الحرف الذي بعدها",
         "عدم التمييز بين الحاء (ح) والهاء (هـ): كلاهما يستوجب الإظهار لكن مخرجاهما مختلفان"
-      ],
-      "verified": true
+      ]
     },
     {
       "id": "idgham",
@@ -168,13 +167,13 @@
               "surah_name_ar": "البقرة"
             },
             {
-              "arabic": "مِن وَلِيٍّ",
+              "arabic": "مِن وَلِىٍّ",
               "transliteration": "miw-waliyy",
               "translation": "of a protector",
               "surah": 42,
               "ayah": 31,
               "surah_name_en": "Ash-Shura",
-              "highlight_word": "مِن وَلِيٍّ",
+              "highlight_word": "مِن وَلِىٍّ",
               "rule_applied": "Idgham with Ghunnah: Noon Sakinah followed by Waw (و)",
               "rule_applied_ar": "إدغام بغنّة: نون ساكنة قبل الواو (و)",
               "surah_name_ar": "الشورى"
@@ -201,25 +200,25 @@
           "description_ar": "تُدغَم النون الساكنة أو التنوين في الحرف الذي بعدها إدغاما تامّا بلا غنّة، فيختفي صوت النون كلّيّا.",
           "examples": [
             {
-              "arabic": "مِن رَّبِّهِمْ",
+              "arabic": "مِّن رَّبِّهِمْ",
               "transliteration": "mir-rabbihim",
               "translation": "from their Lord",
               "surah": 2,
               "ayah": 5,
               "surah_name_en": "Al-Baqarah",
-              "highlight_word": "مِن رَّبِّهِمْ",
+              "highlight_word": "مِّن رَّبِّهِمْ",
               "rule_applied": "Idgham without Ghunnah: Noon Sakinah followed by Raa (ر)",
               "rule_applied_ar": "إدغام بلا غنّة: نون ساكنة قبل الراء (ر)",
               "surah_name_ar": "البقرة"
             },
             {
-              "arabic": "مِن لَّدُنْهُ",
+              "arabic": "مِّن لَّدُنْهُ",
               "transliteration": "mil-ladunhu",
               "translation": "from Himself",
               "surah": 18,
               "ayah": 2,
               "surah_name_en": "Al-Kahf",
-              "highlight_word": "مِن لَّدُنْهُ",
+              "highlight_word": "مِّن لَّدُنْهُ",
               "rule_applied": "Idgham without Ghunnah: Noon Sakinah followed by Laam (ل)",
               "rule_applied_ar": "إدغام بلا غنّة: نون ساكنة قبل اللام (ل)",
               "surah_name_ar": "الكهف"
@@ -240,8 +239,7 @@
         "تطبيق الإدغام في كلمة واحدة (مثل: قراءة دُنْيَا بالإدغام: وهذا خطأ)",
         "إضافة الغنّة مع اللام والراء: وكلاهما إدغام بلا غنّة",
         "عدم استكمال الإدغام: يجب أن يختفي صوت النون كلّيّا"
-      ],
-      "verified": true
+      ]
     },
     {
       "id": "iqlab",
@@ -274,25 +272,25 @@
           "surah_name_ar": "البقرة"
         },
         {
-          "arabic": "سَمِيعٌۢ بَصِيرٌ",
+          "arabic": "سَمِيعُۢ بَصِيرٌ",
           "transliteration": "samee'um baseer",
           "translation": "All-Hearing, All-Seeing",
           "surah": 22,
           "ayah": 61,
           "surah_name_en": "Al-Hajj",
-          "highlight_word": "سَمِيعٌۢ بَصِيرٌ",
+          "highlight_word": "سَمِيعُۢ بَصِيرٌ",
           "rule_applied": "Iqlab: Tanween followed by Baa (ب)",
           "rule_applied_ar": "إقلاب: تنوين قبل الباء (ب)",
           "surah_name_ar": "الحج"
         },
         {
-          "arabic": "أَنۢبِئْهُمْ",
+          "arabic": "أَنۢبِئْهُم",
           "transliteration": "ambi'hum",
           "translation": "inform them",
           "surah": 2,
           "ayah": 33,
           "surah_name_en": "Al-Baqarah",
-          "highlight_word": "أَنۢبِئْهُمْ",
+          "highlight_word": "أَنۢبِئْهُم",
           "rule_applied": "Iqlab: Noon Sakinah followed by Baa (ب) within one word",
           "rule_applied_ar": "إقلاب: نون ساكنة قبل الباء (ب) في كلمة واحدة",
           "surah_name_ar": "البقرة"
@@ -307,8 +305,7 @@
         "نطق الميم نطقا تامّا واضحا بدلا من إخفائها",
         "إطباق الشفتين تماما: الشفتان تتقاربان فحسب ولا تنغلقان",
         "إغفال الغنّة: يجب الحفاظ عليها بمقدار حركتين"
-      ],
-      "verified": true
+      ]
     },
     {
       "id": "ikhfaa",
@@ -399,49 +396,49 @@
       "description_detailed_ar": "الإخفاء أكثر أحكام النون الساكنة والتنوين ورودا في القرآن. وتتغيّر صفة الغنّة تفخيما أو ترقيقا بحسب الحرف الذي يأتي بعدها: فإذا كان مفخّما (كالطاء) كانت الغنّة أثقل، وإذا كان مرقّقا (كالتاء) كانت أرقّ.",
       "examples": [
         {
-          "arabic": "مِنْ قَبْلُ",
+          "arabic": "مِن قَبْلُ",
           "transliteration": "min qabl",
           "translation": "before",
           "surah": 30,
           "ayah": 4,
           "surah_name_en": "Ar-Rum",
-          "highlight_word": "مِنْ قَبْلُ",
+          "highlight_word": "مِن قَبْلُ",
           "rule_applied": "Ikhfaa: Noon Sakinah followed by Qaaf (ق)",
           "rule_applied_ar": "إخفاء: نون ساكنة قبل القاف (ق)",
           "surah_name_ar": "الروم"
         },
         {
-          "arabic": "أَنْتُمْ",
+          "arabic": "أَنتُمْ",
           "transliteration": "antum",
           "translation": "you (plural)",
           "surah": 2,
           "ayah": 85,
           "surah_name_en": "Al-Baqarah",
-          "highlight_word": "أَنْتُمْ",
+          "highlight_word": "أَنتُمْ",
           "rule_applied": "Ikhfaa: Noon Sakinah followed by Taa (ت) within one word",
           "rule_applied_ar": "إخفاء: نون ساكنة قبل التاء (ت) في كلمة واحدة",
           "surah_name_ar": "البقرة"
         },
         {
-          "arabic": "مَنْصُورًا",
+          "arabic": "مَنصُورًا",
           "transliteration": "mansoora",
           "translation": "aided/victorious",
           "surah": 17,
           "ayah": 33,
           "surah_name_en": "Al-Isra",
-          "highlight_word": "مَنْصُورًا",
+          "highlight_word": "مَنصُورًا",
           "rule_applied": "Ikhfaa: Noon Sakinah followed by Saad (ص) within one word",
           "rule_applied_ar": "إخفاء: نون ساكنة قبل الصاد (ص) في كلمة واحدة",
           "surah_name_ar": "الإسراء"
         },
         {
-          "arabic": "مِنْ ظَهِيرٍ",
+          "arabic": "مِّن ظَهِيرٍ",
           "transliteration": "min ẓaheer",
           "translation": "of a helper",
           "surah": 34,
           "ayah": 22,
           "surah_name_en": "Saba",
-          "highlight_word": "مِنْ ظَهِيرٍ",
+          "highlight_word": "مِّن ظَهِيرٍ",
           "rule_applied": "Ikhfaa: Noon Sakinah followed by Dhaa (ظ)",
           "rule_applied_ar": "إخفاء: نون ساكنة قبل الظاء (ظ)",
           "surah_name_ar": "سبإ"
@@ -458,8 +455,7 @@
         "الإدغام التامّ (كالإدغام): صوت النون يجب أن يبقى موجودا خفيّا",
         "عدم تعديل صفة الغنّة بحسب تفخيم أو ترقيق الحرف الذي بعدها",
         "تلامس اللسان مع مخرج النون: بل ينبغي أن يكون قريبا من مخرج الحرف الذي بعدها"
-      ],
-      "verified": true
+      ]
     }
   ],
   "summary_table": {
@@ -475,6 +471,5 @@
     "ikhfaa_letters": "ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك",
     "ikhfaa_count": 15,
     "total_arabic_letters_covered": 28
-  },
-  "verified": true
+  }
 }
