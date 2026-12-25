@@ -387,6 +387,10 @@ const translations: Record<string, { en: string; ar: string }> = {
     en: "This reciter has no audio for this verse.",
     ar: "لا يتوفّر تسجيل لهذا القارئ في هذه الآية.",
   },
+  "audio.failed": {
+    en: "Couldn't load the audio. Check your connection.",
+    ar: "تعذّر تحميل الصوت. تحقّق من اتصالك بالإنترنت.",
+  },
   "audio.changeReciter": { en: "Change reciter", ar: "تغيير القارئ" },
   "lesson.openInReader": { en: "Open in reader", ar: "افتح في المصحف" },
 
