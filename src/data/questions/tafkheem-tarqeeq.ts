@@ -1,21 +1,13 @@
 import type { Question } from "@/lib/types";
 
-// Each question's arabicText is drawn from the word's cited `source` surah:ayah
-// in the authenticated Quran text (Al-Fatihah and Juz 30), not from the lesson
-// JSON, since several of these words illustrate a heavy/light letter that the lesson
-// describes but does not embed as a verse example. verify-content.mjs checks
-// every arabicText against the Uthmani text of its cited verse in
-// verse-snapshots.json.
-const PROVENANCE = "cited source surah:ayah (authenticated Quran text)";
-
 export const questions: Question[] = [
-  // ---------- EASY (10) ----------
+  // Easy
   {
     id: "tafkheem-easy-heavy-count",
     moduleId: "tafkheem-tarqeeq",
     difficulty: "easy",
     prompt: { en: "How many letters are ALWAYS heavy (Huroof Al-Isti'laa)?", ar: "كم حرفا من حروف الاستعلاء (المفخّمة دائما)؟" },
-    arabicText: "الْفَجْرِ",
+    arabicText: "ٱلْفَجْرِ",
     englishGloss: "the dawn",
     options: [
       { id: "opt-a", label: { en: "7", ar: "٧" } },
@@ -25,14 +17,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "7 always-heavy letters: خ ص ض غ ط ق ظ. Mnemonic: خُصَّ ضَغْطٍ قِظْ.", ar: "حروف الاستعلاء سبعة: خ ص ض غ ط ق ظ. وضابطها: خُصَّ ضَغْطٍ قِظْ.", lessonAnchor: "always-heavy" },
-    source: { surah: 89, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 89, ayah: 1 },
   },
   {
     id: "tafkheem-easy-mnemonic",
     moduleId: "tafkheem-tarqeeq",
     difficulty: "easy",
     prompt: { en: "What is the mnemonic for the always-heavy letters?", ar: "ما الضابط لحروف الاستعلاء؟" },
-    arabicText: "الْفَجْرِ",
+    arabicText: "ٱلْفَجْرِ",
     englishGloss: "the dawn",
     options: [
       { id: "opt-a", label: { en: "خُصَّ ضَغْطٍ قِظْ", ar: "خُصَّ ضَغْطٍ قِظْ" } },
@@ -42,14 +34,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "خُصَّ ضَغْطٍ قِظْ contains exactly the 7 always-heavy letters: خ ص ض غ ط ق ظ.", ar: "خُصَّ ضَغْطٍ قِظْ تحوي حروف الاستعلاء السبعة: خ ص ض غ ط ق ظ.", lessonAnchor: "always-heavy" },
-    source: { surah: 89, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 89, ayah: 1 },
   },
   {
     id: "tafkheem-easy-tafkheem-meaning",
     moduleId: "tafkheem-tarqeeq",
     difficulty: "easy",
     prompt: { en: "What does Tafkheem mean?", ar: "ما معنى التفخيم؟" },
-    arabicText: "الصِّرَاطَ",
+    arabicText: "ٱلصِّرَٰطَ",
     englishGloss: "the path",
     options: [
       { id: "opt-a", label: { en: "Heaviness: a full, thick sound with the back of the tongue raised", ar: "تسمين الحرف بحيث يمتلئ الفم بصداه مع رفع مؤخّر اللسان" } },
@@ -59,7 +51,7 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Tafkheem means making the letter heavy/thick. The mouth fills with its sound, with the back of the tongue raised.", ar: "التفخيم تسمين الحرف بحيث يمتلئ الفم بصداه، مع رفع مؤخّر اللسان.", lessonAnchor: "always-heavy" },
-    source: { surah: 1, ayah: 6, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 6 },
   },
   {
     id: "tafkheem-easy-tarqeeq-meaning",
@@ -76,14 +68,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Tarqeeq means making the letter light/thin, with a thin, soft sound.", ar: "الترقيق تنحيف الحرف فيخرج صوتا رقيقا.", lessonAnchor: "always-light" },
-    source: { surah: 1, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 1 },
   },
   {
     id: "tafkheem-easy-variable-letters",
     moduleId: "tafkheem-tarqeeq",
     difficulty: "easy",
     prompt: { en: "Which three letters are 'variable' (sometimes heavy, sometimes light)?", ar: "أيّ ثلاثة حروف متردّدة بين التفخيم والترقيق؟" },
-    arabicText: "الرَّحْمَنِ",
+    arabicText: "ٱلرَّحْمَـٰنِ",
     englishGloss: "the Most Gracious",
     options: [
       { id: "opt-a", label: { en: "Alif (ا), Laam (ل), Raa (ر)", ar: "الألف، واللام، والراء" } },
@@ -93,7 +85,7 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Three variable letters: Alif (follows the preceding letter), Laam (heavy in Allah after Fathah/Dammah), Raa (depends on vowel and context).", ar: "ثلاثة حروف متردّدة: الألف (تتبع الحرف الذي قبلها)، واللام (مفخّمة في الجلالة بعد الفتح والضمّ)، والراء (تتراوح بحسب حركتها والسياق).", lessonAnchor: "variable-letters" },
-    source: { surah: 1, ayah: 3, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 3 },
   },
   {
     id: "tafkheem-easy-alif-rule",
@@ -110,7 +102,7 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Alif follows the preceding letter. In صَالِحَات the Alif after Saad (heavy) is heavy; in مَالِك the Alif after Meem (light) is light.", ar: "تتبع الألف الحرف الذي قبلها. ففي صَالِحَات الألف بعد الصاد (مفخّمة) فُخّمت، وفي مَالِك الألف بعد الميم (مرقّقة) رُقّقت.", lessonAnchor: "variable-letters" },
-    source: { surah: 2, ayah: 30, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 30 },
   },
   {
     id: "tafkheem-easy-light-letters",
@@ -127,7 +119,7 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "All Arabic letters EXCEPT the 7 always-heavy and the 3 variable (ا ل ر) are always light. The lesson lists them: ب ت ث ج ح د ذ ز س ش ع ف ك م ن هـ و ي.", ar: "جميع الحروف العربية مرقّقة دائما إلا حروف الاستعلاء السبعة والمتردّدة الثلاثة. وأمثلتها في الدرس: ب ت ث ج ح د ذ ز س ش ع ف ك م ن هـ و ي.", lessonAnchor: "always-light" },
-    source: { surah: 1, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 1 },
   },
   {
     id: "tafkheem-easy-levels-count",
@@ -144,7 +136,7 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "5 levels, strongest to lightest: Fathah+Alif, Fathah only, Dammah, Sukoon, Kasrah.", ar: "خمس مراتب من الأقوى إلى الأدنى: مفتوح بعده ألف، مفتوح بدون ألف، مضموم، ساكن، مكسور.", lessonAnchor: "always-heavy" },
-    source: { surah: 2, ayah: 30, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 30 },
   },
   {
     id: "tafkheem-easy-strongest-level",
@@ -161,7 +153,7 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Level 1 (strongest): heavy letter with Fathah followed by Alif (e.g., قَالَ).", ar: "المرتبة الأولى (الأقوى): مفتوح بعده ألف (كقَالَ).", lessonAnchor: "always-heavy" },
-    source: { surah: 2, ayah: 30, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 30 },
   },
   {
     id: "tafkheem-easy-lightest-level",
@@ -178,10 +170,10 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Level 5 (lightest heavy): heavy letter with Kasrah (e.g., طِبَاقًا). The heaviness is least pronounced.", ar: "المرتبة الخامسة (أدناها): مكسور (كطِبَاقًا). والتفخيم فيها أدنى ما يكون.", lessonAnchor: "always-heavy" },
-    source: { surah: 71, ayah: 15, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 71, ayah: 15 },
   },
 
-  // ---------- MEDIUM (12) ----------
+  // Medium
   {
     id: "tafkheem-medium-qaala-level",
     moduleId: "tafkheem-tarqeeq",
@@ -197,7 +189,7 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Qaaf is one of the 7 heavy letters. Here it carries Fathah followed by Alif → strongest level (Level 1).", ar: "القاف من حروف الاستعلاء السبعة. وهي هنا مفتوحة بعدها ألف → المرتبة الأولى (الأقوى).", lessonAnchor: "always-heavy" },
-    source: { surah: 2, ayah: 30, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 30 },
   },
   {
     id: "tafkheem-medium-qabl-level",
@@ -214,14 +206,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Heavy letter with Fathah but NO Alif following → Level 2.", ar: "حرف مفخّم بفتحة دون ألف → المرتبة الثانية.", lessonAnchor: "always-heavy" },
-    source: { surah: 30, ayah: 4, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 30, ayah: 4 },
   },
   {
     id: "tafkheem-medium-tooba-level",
     moduleId: "tafkheem-tarqeeq",
     difficulty: "medium",
     prompt: { en: "On the Taa in طُوبَى (Dammah), which tafkheem level applies?", ar: "على الطاء في طُوبَى (مضمومة)، أيّ مرتبة؟" },
-    arabicText: "طُوبَى",
+    arabicText: "طُوبَىٰ",
     englishGloss: "blessedness",
     options: [
       { id: "opt-a", label: { en: "Level 3: Dammah", ar: "الثالثة: مضموم" } },
@@ -231,7 +223,7 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Heavy letter with Dammah → Level 3.", ar: "حرف مفخّم بضمّة → المرتبة الثالثة.", lessonAnchor: "always-heavy" },
-    source: { surah: 13, ayah: 29, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 13, ayah: 29 },
   },
   {
     id: "tafkheem-medium-yaqtaoon-level",
@@ -248,7 +240,7 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Heavy letter with Sukoon → Level 4. Note: this same Qaaf also triggers Qalqalah Sughra.", ar: "حرف مفخّم ساكن → المرتبة الرابعة. وعلى نفس القاف قلقلة صغرى أيضا.", lessonAnchor: "always-heavy" },
-    source: { surah: 2, ayah: 27, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 27 },
   },
   {
     id: "tafkheem-medium-tibaaqan-level",
@@ -265,14 +257,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Heavy letter with Kasrah is still HEAVY but at the lightest level (5). The Taa remains heavy because it's an isti'laa letter, just minimally so.", ar: "حرف مفخّم بكسرة يبقى مفخّما لكن في أدنى المراتب (الخامسة). والطاء تبقى مفخّمة لكونها من الاستعلاء، وإن خفّ تفخيمها.", lessonAnchor: "always-heavy" },
-    source: { surah: 71, ayah: 15, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 71, ayah: 15 },
   },
   {
     id: "tafkheem-medium-allah-fathah",
     moduleId: "tafkheem-tarqeeq",
     difficulty: "medium",
     prompt: { en: "Is the Laam in قَالَ اللَّهُ heavy or light?", ar: "هل اللام في قَالَ اللَّهُ مفخّمة أم مرقّقة؟" },
-    arabicText: "قَالَ اللَّهُ",
+    arabicText: "قَالَ ٱللَّهُ",
     englishGloss: "Allah said",
     options: [
       { id: "opt-a", label: { en: "Heavy: preceded by Fathah", ar: "مفخّمة: مسبوقة بفتحة" } },
@@ -282,14 +274,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The Laam in الله (Allah) is heavy after Fathah or Dammah. Here قَالَ ends in Fathah → heavy Laam.", ar: "لام الجلالة مفخّمة بعد الفتحة أو الضمّة. وقَالَ تنتهي بفتحة → اللام مفخّمة.", lessonAnchor: "variable-letters" },
-    source: { surah: 3, ayah: 55, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 3, ayah: 55 },
   },
   {
     id: "tafkheem-medium-allah-kasrah",
     moduleId: "tafkheem-tarqeeq",
     difficulty: "medium",
     prompt: { en: "Is the Laam in بِسْمِ اللَّهِ heavy or light?", ar: "هل اللام في بِسْمِ اللَّهِ مفخّمة أم مرقّقة؟" },
-    arabicText: "بِسْمِ اللَّهِ",
+    arabicText: "بِسْمِ ٱللَّهِ",
     englishGloss: "in the name of Allah",
     options: [
       { id: "opt-a", label: { en: "Light: preceded by Kasrah", ar: "مرقّقة: مسبوقة بكسرة" } },
@@ -299,14 +291,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Laam in الله is light when preceded by Kasrah. بِسْمِ ends in Kasrah → light Laam.", ar: "لام الجلالة مرقّقة بعد الكسرة. وبِسْمِ تنتهي بكسرة → اللام مرقّقة.", lessonAnchor: "variable-letters" },
-    source: { surah: 1, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 1 },
   },
   {
     id: "tafkheem-medium-saalihaat-alif",
     moduleId: "tafkheem-tarqeeq",
     difficulty: "medium",
     prompt: { en: "Is the Alif after Saad in صَالِحَات heavy or light?", ar: "هل الألف بعد الصاد في صَالِحَات مفخّمة أم مرقّقة؟" },
-    arabicText: "صَالِحَات",
+    arabicText: "ٱلصَّـٰلِحَـٰتِ",
     englishGloss: "good deeds",
     options: [
       { id: "opt-a", label: { en: "Heavy: Saad is heavy, so the Alif following it is heavy too", ar: "مفخّمة: الصاد مفخّمة، فالألف بعدها مفخّمة" } },
@@ -316,14 +308,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Alif follows the preceding letter. After heavy Saad → heavy Alif.", ar: "الألف تتبع الحرف الذي قبلها. وبعد الصاد المفخّمة تكون الألف مفخّمة.", lessonAnchor: "variable-letters" },
-    source: { surah: 95, ayah: 6, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 95, ayah: 6 },
   },
   {
     id: "tafkheem-medium-malik-alif",
     moduleId: "tafkheem-tarqeeq",
     difficulty: "medium",
     prompt: { en: "Is the Alif after Meem in مَالِك heavy or light?", ar: "هل الألف بعد الميم في مَالِك مفخّمة أم مرقّقة؟" },
-    arabicText: "مَالِك",
+    arabicText: "مَـٰلِكِ",
     englishGloss: "Master",
     options: [
       { id: "opt-a", label: { en: "Light: Meem is light, so the Alif is light", ar: "مرقّقة: الميم مرقّقة، فالألف مرقّقة" } },
@@ -333,14 +325,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Alif follows the preceding letter. After light Meem → light Alif.", ar: "الألف تتبع الحرف الذي قبلها. وبعد الميم المرقّقة تكون الألف مرقّقة.", lessonAnchor: "variable-letters" },
-    source: { surah: 1, ayah: 4, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 4 },
   },
   {
     id: "tafkheem-medium-saad-strongest",
     moduleId: "tafkheem-tarqeeq",
     difficulty: "medium",
     prompt: { en: "Using the five levels in this lesson, which Saad shows the STRONGEST tafkheem: in صَالِحَات, in صَدَقَ, in صُورَة, in صِيَام, or in الصِّرَاطَ?", ar: "بحسب المراتب الخمس في هذا الدرس، أيّ صاد فيها أقوى تفخيم: في صَالِحَات أم صَدَقَ أم صُورَة أم صِيَام أم الصِّرَاطَ؟" },
-    arabicText: "صَالِحَات",
+    arabicText: "ٱلصَّـٰلِحَـٰتِ",
     englishGloss: "good deeds",
     options: [
       { id: "opt-a", label: { en: "صَالِحَات: Fathah + Alif (Level 1)", ar: "صَالِحَات: فتحة بعدها ألف (المرتبة الأولى)" } },
@@ -350,14 +342,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Level 1 is the strongest. Saad with Fathah followed by Alif (صَالِحَات) is at this level.", ar: "المرتبة الأولى أقوى المراتب، وفيها الصاد المفتوحة بعدها ألف (صَالِحَات).", lessonAnchor: "always-heavy" },
-    source: { surah: 95, ayah: 6, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 95, ayah: 6 },
   },
   {
     id: "tafkheem-medium-laam-not-allah",
     moduleId: "tafkheem-tarqeeq",
     difficulty: "medium",
     prompt: { en: "Outside the name الله, the Laam is...", ar: "خارج لفظ الجلالة، اللام:" },
-    arabicText: "اللَّيْلِ",
+    arabicText: "ٱلَّيْلِ",
     englishGloss: "the night",
     options: [
       { id: "opt-a", label: { en: "Always light (Tarqeeq)", ar: "مرقّقة دائما" } },
@@ -367,7 +359,7 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The Laam is always light EXCEPT in الله after Fathah or Dammah.", ar: "اللام مرقّقة دائما إلا في لفظ الجلالة بعد الفتحة أو الضمّة.", lessonAnchor: "variable-letters" },
-    source: { surah: 92, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 92, ayah: 1 },
   },
   {
     id: "tafkheem-medium-light-letter-list",
@@ -384,10 +376,10 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "ع is always light. ص ط ق are all in خُصَّ ضَغْطٍ قِظْ (always heavy).", ar: "ع مرقّقة دائما. أمّا ص ط ق فجميعها في خُصَّ ضَغْطٍ قِظْ (مفخّمة دائما).", lessonAnchor: "always-light" },
-    source: { surah: 1, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 1 },
   },
 
-  // ---------- HARD (8) ----------
+  // Hard
   {
     id: "tafkheem-hard-taa-vs-taa",
     moduleId: "tafkheem-tarqeeq",
@@ -403,7 +395,7 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The lesson lists 'Making ت heavy like ط' as a common mistake. They share the same makhraj (broad tongue tip + upper teeth) but differ in attribute: ط is heavy, ت is light.", ar: "ذكر الدرس أنّ تفخيم التاء كالطاء من الأخطاء الشائعة. ويشتركان في المخرج (ظهر طرف اللسان مع أصول الثنايا العليا) ويختلفان في الصفة: الطاء مفخّمة والتاء مرقّقة.", lessonAnchor: "always-light" },
-    source: { surah: 1, ayah: 5, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 5 },
   },
   {
     id: "tafkheem-hard-seen-vs-saad",
@@ -420,14 +412,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The lesson lists 'Making س heavy like ص' as a common mistake. Although both are whistling letters with the same makhraj, ص is one of the 7 always-heavy letters and س is light.", ar: "ذكر الدرس أنّ تفخيم السين كالصاد من الأخطاء الشائعة. رغم أنّهما من حروف الصفير ومخرجهما واحد، فإنّ الصاد من الاستعلاء السبعة والسين مرقّقة.", lessonAnchor: "always-light" },
-    source: { surah: 1, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 1 },
   },
   {
     id: "tafkheem-hard-dhaal-vs-dhaa",
     moduleId: "tafkheem-tarqeeq",
     difficulty: "hard",
     prompt: { en: "Confusing ذ (Dhaal) with ظ (Dhaa) is...", ar: "الخلط بين الذال (ذ) والظاء (ظ)..." },
-    arabicText: "الَّذِينَ",
+    arabicText: "ٱلَّذِينَ",
     englishGloss: "those who",
     options: [
       { id: "opt-a", label: { en: "A common mistake: ذ is light, ظ is heavy", ar: "خطأ شائع: الذال مرقّقة والظاء مفخّمة" } },
@@ -437,14 +429,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The lesson lists not distinguishing ذ (light Dhaal) from ظ (heavy Dhaa) as a common mistake. They share the makhraj (tip of tongue, edge of upper teeth) but differ sharply in heaviness.", ar: "ذكر الدرس أنّ عدم التمييز بين الذال المرقّقة والظاء المفخّمة من الأخطاء الشائعة. ويشتركان في المخرج (طرف اللسان مع أطراف الثنايا العليا) ويختلفان في التفخيم.", lessonAnchor: "always-light" },
-    source: { surah: 1, ayah: 7, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 7 },
   },
   {
     id: "tafkheem-hard-laam-allahumma",
     moduleId: "tafkheem-tarqeeq",
     difficulty: "hard",
     prompt: { en: "In قُلِ اللَّهُمَّ, the Laam of اللهم is...", ar: "في قُلِ اللَّهُمَّ، لام اللهم..." },
-    arabicText: "قُلِ اللَّهُمَّ",
+    arabicText: "قُلِ ٱللَّهُمَّ",
     englishGloss: "Say: O Allah",
     options: [
       { id: "opt-a", label: { en: "Light: preceded by Kasrah on the Laam of قُلِ", ar: "مرقّقة: مسبوقة بكسرة على اللام في قُلِ" } },
@@ -454,14 +446,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The lesson lists THIS exact case as a common mistake: making the Laam of اللهم heavy when preceded by Kasrah (قُلِ ends in Kasrah on the Laam). The correct pronunciation is LIGHT.", ar: "هذا تحديدا ذكره الدرس من الأخطاء الشائعة: تفخيم لام اللهم بعد الكسرة (قُلِ تنتهي بكسرة على اللام). والصواب أنها مرقّقة.", lessonAnchor: "always-light" },
-    source: { surah: 3, ayah: 26, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 3, ayah: 26 },
   },
   {
     id: "tafkheem-hard-isti-laa-meaning",
     moduleId: "tafkheem-tarqeeq",
     difficulty: "hard",
     prompt: { en: "What does 'Isti'laa' literally describe about the seven heavy letters?", ar: "ماذا يصف مصطلح الاستعلاء في حروف التفخيم السبعة؟" },
-    arabicText: "الْفَجْرِ",
+    arabicText: "ٱلْفَجْرِ",
     englishGloss: "the dawn",
     options: [
       { id: "opt-a", label: { en: "The back of the tongue rises (يستعلي) toward the upper palate when producing them", ar: "ارتفاع مؤخّر اللسان (الاستعلاء) إلى الحنك الأعلى عند نطقها" } },
@@ -471,7 +463,7 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Isti'laa = rising. The lesson defines tafkheem as a thick sound 'with the back of the tongue raised'. The seven letters are named for this physical rising of the tongue.", ar: "الاستعلاء معناه الارتفاع. وعرّف الدرس التفخيم بأنّه يكون 'مع رفع مؤخّر اللسان'. وسُمّيت الحروف السبعة بحروف الاستعلاء لذلك.", lessonAnchor: "always-heavy" },
-    source: { surah: 89, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 89, ayah: 1 },
   },
   {
     id: "tafkheem-hard-counts-balance",
@@ -488,14 +480,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "7 + 18 + 3 = 28. The lesson lists 18 always-light letters (ب ت ث ج ح د ذ ز س ش ع ف ك م ن هـ و ي), 7 always-heavy (خُصَّ ضَغْطٍ قِظْ), and 3 variable (ا ل ر). Total covers the full Arabic alphabet.", ar: "٧ + ١٨ + ٣ = ٢٨. ذكر الدرس ١٨ حرفا مرقّقا دائما (ب ت ث ج ح د ذ ز س ش ع ف ك م ن هـ و ي)، و٧ من الاستعلاء (خُصَّ ضَغْطٍ قِظْ)، و٣ متردّدة (ا ل ر). والمجموع يشمل جميع الحروف.", lessonAnchor: "always-light" },
-    source: { surah: 1, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 1 },
   },
   {
     id: "tafkheem-hard-raa-deferred",
     moduleId: "tafkheem-tarqeeq",
     difficulty: "hard",
     prompt: { en: "For the Raa (ر), this lesson notes the basic principle. Where are the detailed Raa rules taught?", ar: "للراء (ر) ذُكر في هذا الدرس المبدأ العامّ. أين تُدرس أحكام الراء التفصيلية؟" },
-    arabicText: "الرَّحْمَنِ",
+    arabicText: "ٱلرَّحْمَـٰنِ",
     englishGloss: "the Most Gracious",
     options: [
       { id: "opt-a", label: { en: "In the Laam & Raa rules module (laam-raa)", ar: "في درس أحكام اللام والراء (laam-raa)" } },
@@ -505,14 +497,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The lesson states: 'With Sukoon, depends on context (see Raa rules).' Detailed Raa rules are in the Laam & Raa module.", ar: "نصّ الدرس: 'وأمّا الراء الساكنة فتُحدَّد بحسب السياق (انظر أحكام الراء)'. والأحكام التفصيلية في درس أحكام اللام والراء.", lessonAnchor: "variable-letters" },
-    source: { surah: 1, ayah: 3, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 3 },
   },
   {
     id: "tafkheem-hard-letter-vs-attribute",
     moduleId: "tafkheem-tarqeeq",
     difficulty: "hard",
     prompt: { en: "Tafkheem and Tarqeeq are SIFAH (attributes), not MAKHARIJ (articulation points). What does this mean for letters that share a makhraj?", ar: "التفخيم والترقيق صفتان لا مخرجان. فما معنى ذلك لحروف تشترك في المخرج؟" },
-    arabicText: "الصِّرَاطَ",
+    arabicText: "ٱلصِّرَٰطَ",
     englishGloss: "the path",
     options: [
       { id: "opt-a", label: { en: "Letters can share a makhraj but differ in heaviness, e.g., ت/ط, س/ص, ذ/ظ", ar: "قد تشترك حروف في المخرج وتختلف في التفخيم: كت/ط، وس/ص، وذ/ظ" } },
@@ -522,14 +514,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The makhraj defines WHERE the letter is produced. Sifah (attributes) like tafkheem/tarqeeq define HOW. Hence pairs like ت/ط share the makhraj but differ in attributes: ط has Isti'laa, ت does not. This is why mixing them up is a common pronunciation mistake.", ar: "المخرج يحدّد موضع الحرف، والصفات (كالتفخيم والترقيق) تحدّد كيفيته. ولذا تشترك أزواج كت/ط في المخرج وتختلف في الصفات: الطاء فيها استعلاء والتاء لا. ومن هنا كان الخلط بينها من الأخطاء الشائعة.", lessonAnchor: "always-heavy" },
-    source: { surah: 1, ayah: 6, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 6 },
   },
   {
     id: "tafkheem-new-allah-laam-determiner",
     moduleId: "tafkheem-tarqeeq",
     difficulty: "medium",
     prompt: { en: "The Laam of the name Allah is heavy in قَالَ اللَّهُ but light in بِسْمِ اللَّهِ. What single factor decides which?", ar: "لام لفظ الجلالة مفخّمة في قَالَ اللَّهُ ومرقّقة في بِسْمِ اللَّهِ. فما العامل الواحد الذي يحدّد ذلك؟" },
-    arabicText: "بِسْمِ اللَّهِ",
+    arabicText: "بِسْمِ ٱللَّهِ",
     englishGloss: "in the name of Allah",
     options: [
       { id: "opt-a", label: { en: "The position of the word in the ayah", ar: "موضع الكلمة في الآية" } },
@@ -543,6 +535,6 @@ export const questions: Question[] = [
       ar: "لام لفظ الجلالة مفخّمة إذا سبقها فتح أو ضمّ، ومرقّقة إذا سبقها كسر. ففي بِسْمِ تسبقها كسرة الميم فترقّق، وفي قَالَ تسبقها فتحة فتفخّم.",
       lessonAnchor: "variable-letters",
     },
-    source: { surah: 1, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 1 },
   },
 ];
