@@ -1,289 +1,126 @@
 #!/usr/bin/env node
-// Static, fully offline validator over the authored practice question pool
-// (src/data/questions/*.ts) and the verified verse text it cites
-// (src/data/verse-snapshots.json). No network, no Quran API, no browser; this is
-// the counterpart to the Playwright verify-questions.mjs (which drives the live
-// UI).
-//
-// Structural checks (hard FAIL -> exit 1):
-//   1. Every question's moduleId is one of the nine real module ids and matches
-//      the file it lives in.
-//   2. Exactly one correctOptionId, naming a real option in that question.
-//   3. Option count is consistent within a module and equals 4.
-//   4. Question ids are unique across the whole pool.
-//
-// Content provenance check:
-//   5. Real-verse membership. Every question's arabicText, after orthography
-//      normalization, must appear as a normalized substring of the authenticated
-//      `arabic` text of its cited `source` verse in verse-snapshots.json. This is
-//      the honest provenance gate: the modules that cite verses (makharij, waqf,
-//      tafkheem-tarqeeq, parts of laam-raa, ...) draw their Arabic from the cited
-//      surah:ayah, not from the lesson JSON, so the question text is checked
-//      against the verified Quran text it claims to come from. Two sub-cases are
-//      reported separately:
-//        5a. the cited verse is NOT in the snapshot set  -> cannot verify offline.
-//        5b. the cited verse IS in the snapshot set but arabicText is not a
-//            fragment of it -> a real provenance mismatch for a maintainer to fix
-//            (wrong surah:ayah, wrong inflection, or non-contiguous words).
-//
-// 5b fails the run: a question that shows Arabic its cited verse does not
-// contain would present a wrong Qur'an reference to learners. The fix is an
-// editorial one (correct the citation or remove the question), never automatic.
-// 5a stays a warning because it only means the verse has no offline snapshot.
-//
-// The normalization folds the orthographic differences between the Uthmani text in
-// the snapshots (alif-wasla, superscript dagger alif, shadda, quranic pause marks)
-// and the simplified imla'i spelling the questions use (plain written-out alif and
-// doubled sun letters). After folding, the SAME Quranic word compares equal across
-// the two scripts; genuinely different words (a wrong inflection or a different
-// verse) still do not match, which is what makes the membership signal meaningful.
+// Checks the quiz questions and the lesson examples against the stored verses.
+// Runs offline.
 
 import { readFileSync, readdirSync } from "node:fs";
-import { fileURLToPath, pathToFileURL } from "node:url";
-import { dirname, join } from "node:path";
-import vm from "node:vm";
+import { locateWords } from "../src/lib/verse-words.ts";
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const root = join(__dirname, "..");
-const questionsDir = join(root, "src", "data", "questions");
+const data = new URL("../src/data/", import.meta.url);
+const json = (path) => JSON.parse(readFileSync(new URL(path, data), "utf8"));
 
-const results = [];
-const warnings = [];
-function record(name, ok, details = "") {
-  results.push({ name, ok, details });
-  console.log(`${ok ? "PASS" : "FAIL"}: ${name}${details ? ": " + details : ""}`);
-}
-function warn(name, details = "") {
-  warnings.push({ name, details });
-  console.log(`WARN: ${name}${details ? ": " + details : ""}`);
+let failed = 0;
+function check(name, problems) {
+  if (problems.length) failed++;
+  console.log(`${problems.length ? "FAIL" : "PASS"}: ${name}`);
+  for (const problem of problems) console.log(`  ${problem}`);
 }
 
-// The nine real module ids (the learn modules; same set nav-data.tsx exposes).
-// The question file stem equals its moduleId for every module.
-const VALID_MODULE_IDS = new Set([
-  "makharij",
-  "noon-sakinah",
-  "meem-sakinah",
-  "ghunnah",
-  "qalqalah",
-  "madd",
-  "laam-raa",
-  "tafkheem-tarqeeq",
-  "waqf",
+const verses = json("verse-snapshots.json");
+const modules = json("content/learning-path.json").modules.map((m) => m.id);
+const lessons = readdirSync(new URL("content/", data))
+  .filter((f) => f.endsWith(".json") && f !== "surah-index.json" && f !== "learning-path.json")
+  .map((f) => [f.replace(".json", ""), json(`content/${f}`)]);
+
+// Questions
+
+const pools = [];
+for (const id of modules) {
+  const { questions } = await import(new URL(`questions/${id}.ts`, data));
+  pools.push([id, questions]);
+}
+const questions = pools.flatMap(([, pool]) => pool);
+
+const ids = new Set();
+const broken = [];
+for (const [module, pool] of pools) {
+  for (const q of pool) {
+    if (ids.has(q.id)) broken.push(`${q.id}: used twice`);
+    ids.add(q.id);
+    if (q.moduleId !== module) broken.push(`${q.id}: says ${q.moduleId}, but it's in ${module}.ts`);
+    if (q.options.length !== 4) broken.push(`${q.id}: ${q.options.length} options`);
+    if (q.options.filter((o) => o.id === q.correctOptionId).length !== 1) {
+      broken.push(`${q.id}: no single right answer`);
+    }
+  }
+}
+check(`${questions.length} questions have an id of their own, four options and one right answer`, broken);
+
+// Quoted verses
+
+const quotes = questions.map((q) => ({
+  from: q.id,
+  verse: `${q.source.surah}:${q.source.ayah}`,
+  text: q.arabicText,
+}));
+let examples = 0;
+for (const [file, lesson] of lessons) {
+  for (const e of examplesIn(lesson)) {
+    examples++;
+    const verse = `${e.surah}:${e.ayah}`;
+    quotes.push({ from: `${file} ${verse}`, verse, text: e.arabic });
+    quotes.push({ from: `${file} ${verse}, marked word`, verse, text: e.highlight_word });
+  }
+}
+
+function examplesIn(node) {
+  if (Array.isArray(node)) return node.flatMap(examplesIn);
+  if (node === null || typeof node !== "object") return [];
+  return typeof node.surah === "number" ? [node] : Object.values(node).flatMap(examplesIn);
+}
+
+const wrong = new Map();
+for (const { from, verse, text } of quotes) {
+  if (verses[verse] && locateWords(verses[verse].arabic, text)) continue;
+  const key = verses[verse] ? `${verse} doesn't read "${text}"` : `${verse} has no stored text`;
+  wrong.set(key, [...(wrong.get(key) ?? []), from]);
+}
+check(
+  `${questions.length} questions and ${examples} lesson examples quote their verse letter for letter, vowels included`,
+  [...wrong].map(([key, from]) => `${key} (${from.length > 1 ? `${from.length} times, first in ` : ""}${from[0]})`),
+);
+
+check(
+  "The opening basmala is the stored text of 1:1",
+  json("basmala.json").text === verses["1:1"].arabic ? [] : ["basmala.json differs"],
+);
+
+// Readings
+
+const { entries } = json("content-review.json");
+const lessonEntries = lessons.flatMap(([file, lesson]) => [
+  file,
+  ...Object.values(lesson)
+    .filter(Array.isArray)
+    .flat()
+    .filter((item) => item?.id)
+    .map((item) => `${file}/${item.id}`),
 ]);
-const EXPECTED_OPTION_COUNT = 4;
+const readings = Object.entries(entries).filter(([, reading]) => reading);
+check("Every lesson entry has a line in content-review.json", [
+  ...lessonEntries.filter((id) => !(id in entries)).map((id) => `${id}: no line`),
+  ...Object.keys(entries).filter((id) => !lessonEntries.includes(id)).map((id) => `${id}: no such entry`),
+  ...readings
+    .filter(([, r]) => !r.reader || !r.book || !/^\d{4}-\d{2}-\d{2}$/.test(r.date))
+    .map(([id]) => `${id}: needs a reader, a book and a date`),
+]);
+console.log(`  ${readings.length} of ${lessonEntries.length} read against a book so far`);
 
-// Load one questions/*.ts file. Node 24 strips TypeScript types natively and the
-// file's only import is `import type ... from "@/lib/types"`, which erases to
-// nothing at runtime (no real @/ resolution needed), so a dynamic import is the
-// clean path. If that ever fails (older Node, a future non-type import), fall
-// back to a tolerant text parse: drop the type-only import, neutralize the
-// `: Question[]` annotation, and evaluate the array literal in a vm sandbox.
-async function loadQuestions(file) {
-  try {
-    const mod = await import(pathToFileURL(file).href);
-    if (Array.isArray(mod.questions)) return { questions: mod.questions, via: "import" };
-  } catch {
-    // fall through to the text parse
-  }
-  let src = readFileSync(file, "utf8");
-  src = src
-    .replace(/^\s*import\s+type[^;]*;\s*$/m, "")
-    .replace(/export\s+const\s+questions\s*:\s*[^=]*=/, "__sandbox.questions =");
-  const sandbox = { __sandbox: {} };
-  vm.createContext(sandbox);
-  vm.runInContext(src, sandbox, { filename: file });
-  if (!Array.isArray(sandbox.__sandbox.questions)) {
-    throw new Error(`could not load questions from ${file}`);
-  }
-  return { questions: sandbox.__sandbox.questions, via: "vm" };
+// Answer lengths
+
+const longest = (pool, lang) =>
+  pool.filter((q) => {
+    const length = (o) => o.label[lang].length;
+    const right = q.options.find((o) => o.id === q.correctOptionId);
+    return q.options.every((o) => o === right || length(o) < length(right));
+  }).length;
+const share = (pool, lang) => Math.round((100 * longest(pool, lang)) / pool.length);
+
+console.log("\nHow often the right answer is the longest one (English, Arabic). Above 40% it gives itself away.");
+for (const [module, pool] of [...pools, ["all", questions]]) {
+  const en = share(pool, "en");
+  const ar = share(pool, "ar");
+  console.log(`  ${module.padEnd(18)} ${en}%  ${ar}%${Math.max(en, ar) > 40 ? "  WARN" : ""}`);
 }
 
-// Orthography normalization for the real-verse membership check. Folds the
-// Uthmani/imla'i differences that are not content differences so that the SAME
-// Quranic word compares equal across the snapshot (Uthmani) and the question
-// (imla'i) spellings:
-//   - tatweel and zero-width / bidi controls removed;
-//   - every harakat and small quranic mark removed (tanwin, short vowels, sukoon,
-//     shadda, superscript dagger alif, the small high/low pause + recitation
-//     marks);
-//   - every long-a form folded away (plain alif, alif-wasla, madda/hamza alif),
-//     the long-a is written three incompatible ways across the two scripts (full
-//     alif, alif-wasla, dagger alif) or omitted entirely in words like الرحمن، الله,
-//     so the only stable comparison drops it on both sides;
-//   - alif-maksura / farsi ya -> ya; hamza on a waw/ya seat -> the base letter;
-//     bare hamza removed; ta-marbuta -> ha;
-//   - runs of the same letter collapsed to one, so the imla'i written-out sun
-//     letter (الليل) equals the Uthmani shadda form (ٱلَّيْل);
-//   - whitespace collapsed.
-// The result is a skeleton string used only for the substring membership test; it
-// is never written anywhere and never alters the stored Quran text.
-function normalizeArabic(text) {
-  return text
-    .normalize("NFC")
-    .replace(/ـ/g, "") // tatweel
-    .replace(/[​-‏؜]/g, "") // zero-width + bidi controls
-    .replace(/[ً-ٰٟؐ-ؚۖ-ۜ۟-۪ۤۧۨ-ۭ]/g, "") // harakat, shadda, dagger alif, small quranic marks
-    .replace(/[آأإاٱٲٳٵ]/g, "") // long-a forms (madda/hamza/plain/wasla alif)
-    .replace(/[ىی]/g, "ي") // alif-maksura / farsi ya -> ya
-    .replace(/ؤ/g, "و") // hamza-on-waw -> waw
-    .replace(/ئ/g, "ي") // hamza-on-ya -> ya
-    .replace(/ء/g, "") // bare hamza
-    .replace(/ة/g, "ه") // ta-marbuta -> ha
-    .replace(/(.)\1+/g, "$1") // collapse repeated identical letters
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-async function main() {
-  const snapshots = JSON.parse(readFileSync(join(root, "src", "data", "verse-snapshots.json"), "utf8"));
-
-  // The basmala rendered by the surah divider and the home hero lives in
-  // src/data/basmala.json; assert it still equals the authenticated Al-Fatihah
-  // 1:1 snapshot so the sourced copy can never drift from the verified text.
-  const basmala = JSON.parse(readFileSync(join(root, "src", "data", "basmala.json"), "utf8"));
-  record(
-    "basmala.json matches the authenticated Al-Fatihah 1:1 snapshot",
-    snapshots["1:1"] != null && basmala.text === snapshots["1:1"].arabic,
-    snapshots["1:1"] ? "" : "1:1 missing from snapshots",
-  );
-
-  // --- Discover the question files and confirm full coverage of the nine ---
-  const onDisk = readdirSync(questionsDir)
-    .filter((f) => f.endsWith(".ts"))
-    .map((f) => f.replace(/\.ts$/, ""));
-  const missingFiles = [...VALID_MODULE_IDS].filter((id) => !onDisk.includes(id));
-  const extraFiles = onDisk.filter((id) => !VALID_MODULE_IDS.has(id));
-  record(
-    "Every module id has a question file (and no stray files)",
-    missingFiles.length === 0 && extraFiles.length === 0,
-    [missingFiles.length ? `missing: ${missingFiles.join(", ")}` : "", extraFiles.length ? `extra: ${extraFiles.join(", ")}` : ""]
-      .filter(Boolean)
-      .join("; "),
-  );
-
-  // Load every pool. The expected module id is the file stem; check 1 confirms
-  // the in-file moduleId agrees with it.
-  const loaded = new Map();
-  const loaders = new Set();
-  for (const id of onDisk) {
-    if (!VALID_MODULE_IDS.has(id)) continue;
-    const { questions, via } = await loadQuestions(join(questionsDir, `${id}.ts`));
-    loaded.set(id, questions);
-    loaders.add(via);
-  }
-  record("All question pools loaded", loaded.size === VALID_MODULE_IDS.size, `loaded ${loaded.size} modules via ${[...loaders].join("+")}`);
-
-  // Aggregate counters for the final report.
-  let totalQuestions = 0;
-  const idSeen = new Set();
-  let duplicateIds = 0;
-
-  // Check 1: moduleId validity + agreement with the file it lives in.
-  const badModuleId = [];
-  // Check 2: exactly one real correct option.
-  const badCorrect = [];
-  // Check 3: option-count consistency within a module (and == 4).
-  const badOptionCount = [];
-  // Check 5: real-verse membership of arabicText against its cited snapshot verse.
-  let verseChecked = 0; // verse present in snapshots -> membership tested
-  let verseMatched = 0;
-  const verseNotSnapshotted = new Map(); // verseKey -> count (5a)
-  const fragmentMismatches = new Map(); // "key|arabicText" -> { key, txt, ids } (5b)
-
-  for (const [moduleId, questions] of loaded) {
-    // Per-module option-count consistency: every question in the module must
-    // carry the same option count, and that count must be EXPECTED_OPTION_COUNT.
-    const optionCounts = new Set(questions.map((q) => (Array.isArray(q.options) ? q.options.length : -1)));
-    if (optionCounts.size !== 1 || !optionCounts.has(EXPECTED_OPTION_COUNT)) {
-      badOptionCount.push(`${moduleId}: counts {${[...optionCounts].join(", ")}}`);
-    }
-
-    for (const q of questions) {
-      totalQuestions++;
-      if (idSeen.has(q.id)) duplicateIds++;
-      idSeen.add(q.id);
-
-      // 1. moduleId must be real and must match the file it is declared in.
-      if (!VALID_MODULE_IDS.has(q.moduleId) || q.moduleId !== moduleId) {
-        badModuleId.push(`${q.id} (moduleId=${q.moduleId}, file=${moduleId})`);
-      }
-
-      // 2. exactly one correctOptionId, naming a real option.
-      const optionIds = Array.isArray(q.options) ? q.options.map((o) => o.id) : [];
-      const matches = optionIds.filter((oid) => oid === q.correctOptionId);
-      if (typeof q.correctOptionId !== "string" || matches.length !== 1) {
-        badCorrect.push(`${q.id} (correct=${q.correctOptionId}, options=[${optionIds.join(", ")}])`);
-      }
-
-      // 5. real-verse membership of arabicText against the cited source verse.
-      const key = `${q.source?.surah}:${q.source?.ayah}`;
-      const snap = snapshots[key];
-      if (snap && typeof snap.arabic === "string") {
-        verseChecked++;
-        if (isVerseFragment(q.arabicText, snap.arabic)) {
-          verseMatched++;
-        } else {
-          const sig = `${key}|${q.arabicText}`;
-          if (!fragmentMismatches.has(sig)) fragmentMismatches.set(sig, { key, txt: q.arabicText, ids: [] });
-          fragmentMismatches.get(sig).ids.push(q.id);
-        }
-      } else {
-        verseNotSnapshotted.set(key, (verseNotSnapshotted.get(key) || 0) + 1);
-      }
-    }
-  }
-
-  record("Every question's moduleId is real and matches its file", badModuleId.length === 0, badModuleId.slice(0, 12).join(" | "));
-  record("Every question has exactly one valid correctOptionId", badCorrect.length === 0, badCorrect.slice(0, 12).join(" | "));
-  record(`Every module has a consistent option count of ${EXPECTED_OPTION_COUNT}`, badOptionCount.length === 0, badOptionCount.join(" | "));
-  record("Question ids are unique across the pool", duplicateIds === 0, duplicateIds ? `${duplicateIds} duplicate id(s)` : "");
-
-  // 5: report the real-verse membership outcome. Matches are the happy path; the
-  // two miss sub-cases are surfaced as counted warnings.
-  record(
-    "arabicText real-verse membership checked against cited snapshots",
-    true,
-    `${verseMatched}/${verseChecked} confirmed as a fragment of their cited verse`,
-  );
-  if (verseNotSnapshotted.size > 0) {
-    const total = [...verseNotSnapshotted.values()].reduce((a, b) => a + b, 0);
-    warn(
-      "Some cited verses are not in verse-snapshots.json (cannot verify offline)",
-      `${total} question(s) across ${verseNotSnapshotted.size} verse(s): ${[...verseNotSnapshotted.keys()].join(", ")}`,
-    );
-  }
-  if (fragmentMismatches.size > 0) {
-    const totalQ = [...fragmentMismatches.values()].reduce((a, m) => a + m.ids.length, 0);
-    const lines = [...fragmentMismatches.values()].map((m) => `${m.key} ${JSON.stringify(m.txt)} (x${m.ids.length}; e.g. ${m.ids[0]})`);
-    record(
-      "arabicText is a fragment of its cited verse",
-      false,
-      `${fragmentMismatches.size} distinct case(s), ${totalQ} question(s): ${lines.join(" | ")}`,
-    );
-  }
-
-  const failed = results.filter((r) => !r.ok);
-  console.log(`\n${results.length - failed.length}/${results.length} checks passed (${warnings.length} warning${warnings.length === 1 ? "" : "s"}).`);
-  console.log(`Pool: ${totalQuestions} questions across ${loaded.size} modules.`);
-  if (failed.length > 0) {
-    console.log("Failures:");
-    for (const f of failed) console.log(`  - ${f.name}: ${f.details}`);
-    process.exit(1);
-  }
-}
-
-// True when `fragment` (a question's arabicText) is, after orthography
-// normalization, a substring of `verse` (the authenticated Uthmani text of its
-// cited source verse). Folding both sides to the same skeleton lets the same
-// Quranic word match across the Uthmani and imla'i spellings while a genuinely
-// different word or inflection still fails.
-function isVerseFragment(fragment, verse) {
-  if (typeof fragment !== "string" || typeof verse !== "string") return false;
-  return normalizeArabic(verse).includes(normalizeArabic(fragment));
-}
-
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+console.log(failed ? `\n${failed} failed` : "\nAll passed");
+process.exit(failed ? 1 : 0);
