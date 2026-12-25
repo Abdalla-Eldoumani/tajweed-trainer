@@ -2,10 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
-/* One block per theme, stamped on <html data-theme>. The --tajweed-* values
-   come from src/lib/tajweed-colors.ts and scripts/verify-themes.mjs keeps the
-   two equal, so change a rule's colour there first. "gold" is the ornament
-   colour: gold leaf on four of the themes, blue ink on white paper. */
+/* One block per theme, stamped on <html data-theme>. The white theme's rule
+   colours are the published ones in src/lib/tajweed-colors.ts, and the others
+   are shades of those that can be read on their own ground. "gold" is the
+   ornament colour: gold leaf on four of the themes, blue ink on white paper. */
 :root,
 [data-theme="vellum"] {
   --primary: #1E4279;
@@ -36,8 +36,6 @@
   --tajweed-madda_permissible: #F38E02;
   --tajweed-madda_necessary: #A9045C;
   --tajweed-madda_obligatory: #F2007F;
-  --tajweed-madda_obligatory_mottasel: #F2007F;
-  --tajweed-madda_obligatory_monfasel: #F2007F;
   --tajweed-qalaqah: #009EE6;
   --tajweed-ikhafa: #9400A8;
   --tajweed-ikhafa_shafawi: #D500B7;
@@ -45,7 +43,6 @@
   --tajweed-idgham_shafawi: #58B800;
   --tajweed-idgham_ghunnah: #169200;
   --tajweed-idgham_wo_ghunnah: #169200;
-  --tajweed-tafkheem: #006994;
 }
 
 [data-theme="pearl"] {
@@ -77,8 +74,6 @@
   --tajweed-madda_permissible: #C97500;
   --tajweed-madda_necessary: #A9045C;
   --tajweed-madda_obligatory: #D6006F;
-  --tajweed-madda_obligatory_mottasel: #D6006F;
-  --tajweed-madda_obligatory_monfasel: #D6006F;
   --tajweed-qalaqah: #0090D2;
   --tajweed-ikhafa: #9400A8;
   --tajweed-ikhafa_shafawi: #BC00A1;
@@ -86,7 +81,6 @@
   --tajweed-idgham_shafawi: #4A9C00;
   --tajweed-idgham_ghunnah: #169200;
   --tajweed-idgham_wo_ghunnah: #169200;
-  --tajweed-tafkheem: #006994;
 }
 
 [data-theme="night"] {
@@ -118,8 +112,6 @@
   --tajweed-madda_permissible: #FBA53A;
   --tajweed-madda_necessary: #E0529A;
   --tajweed-madda_obligatory: #FF4DA6;
-  --tajweed-madda_obligatory_mottasel: #FF4DA6;
-  --tajweed-madda_obligatory_monfasel: #FF4DA6;
   --tajweed-qalaqah: #38B6F5;
   --tajweed-ikhafa: #C95BDC;
   --tajweed-ikhafa_shafawi: #F45AD8;
@@ -127,7 +119,6 @@
   --tajweed-idgham_shafawi: #7FD63A;
   --tajweed-idgham_ghunnah: #38C21F;
   --tajweed-idgham_wo_ghunnah: #38C21F;
-  --tajweed-tafkheem: #3FA6C9;
 }
 
 [data-theme="sepia"] {
@@ -159,8 +150,6 @@
   --tajweed-madda_permissible: #FFB04A;
   --tajweed-madda_necessary: #EA6AAA;
   --tajweed-madda_obligatory: #FF63B0;
-  --tajweed-madda_obligatory_mottasel: #FF63B0;
-  --tajweed-madda_obligatory_monfasel: #FF63B0;
   --tajweed-qalaqah: #4FC0F7;
   --tajweed-ikhafa: #D26FE2;
   --tajweed-ikhafa_shafawi: #F86FDE;
@@ -168,7 +157,6 @@
   --tajweed-idgham_shafawi: #90DB55;
   --tajweed-idgham_ghunnah: #4ACC34;
   --tajweed-idgham_wo_ghunnah: #4ACC34;
-  --tajweed-tafkheem: #54B2D2;
 }
 
 [data-theme="mihrab"] {
@@ -200,8 +188,6 @@
   --tajweed-madda_permissible: #FCAB42;
   --tajweed-madda_necessary: #E85FA2;
   --tajweed-madda_obligatory: #FF5AAB;
-  --tajweed-madda_obligatory_mottasel: #FF5AAB;
-  --tajweed-madda_obligatory_monfasel: #FF5AAB;
   --tajweed-qalaqah: #45BBF6;
   --tajweed-ikhafa: #CF66DF;
   --tajweed-ikhafa_shafawi: #F766DC;
@@ -209,7 +195,6 @@
   --tajweed-idgham_shafawi: #88D94D;
   --tajweed-idgham_ghunnah: #43C92D;
   --tajweed-idgham_wo_ghunnah: #43C92D;
-  --tajweed-tafkheem: #4BADCE;
 }
 
 :root {
@@ -315,8 +300,6 @@ body {
 .madda_permissible { color: var(--tajweed-madda_permissible); }
 .madda_necessary { color: var(--tajweed-madda_necessary); }
 .madda_obligatory { color: var(--tajweed-madda_obligatory); }
-.madda_obligatory_mottasel { color: var(--tajweed-madda_obligatory_mottasel); }
-.madda_obligatory_monfasel { color: var(--tajweed-madda_obligatory_monfasel); }
 .qalaqah { color: var(--tajweed-qalaqah); }
 .ikhafa { color: var(--tajweed-ikhafa); }
 .ikhafa_shafawi { color: var(--tajweed-ikhafa_shafawi); }
@@ -324,7 +307,6 @@ body {
 .idgham_shafawi { color: var(--tajweed-idgham_shafawi); }
 .idgham_ghunnah { color: var(--tajweed-idgham_ghunnah); }
 .idgham_wo_ghunnah { color: var(--tajweed-idgham_wo_ghunnah); }
-.tafkheem { color: var(--tajweed-tafkheem); }
 
 /* The reader's rule filter: the page goes grey and one rule keeps its colour. */
 [data-tajweed-drill] .tajweed-text,
@@ -354,9 +336,6 @@ body {
 [data-tajweed-drill="madda_permissible"] .tajweed-text .madda_permissible { color: var(--tajweed-madda_permissible); }
 [data-tajweed-drill="madda_necessary"] .tajweed-text .madda_necessary { color: var(--tajweed-madda_necessary); }
 [data-tajweed-drill="madda_obligatory"] .tajweed-text .madda_obligatory { color: var(--tajweed-madda_obligatory); }
-[data-tajweed-drill="madda_obligatory_mottasel"] .tajweed-text .madda_obligatory_mottasel { color: var(--tajweed-madda_obligatory_mottasel); }
-[data-tajweed-drill="madda_obligatory_monfasel"] .tajweed-text .madda_obligatory_monfasel { color: var(--tajweed-madda_obligatory_monfasel); }
-[data-tajweed-drill="tafkheem"] .tajweed-text .tafkheem { color: var(--tajweed-tafkheem); }
 [data-tajweed-drill="ham_wasl"] .tajweed-text .ham_wasl { color: var(--tajweed-ham_wasl); }
 [data-tajweed-drill="slnt"] .tajweed-text .slnt { color: var(--tajweed-slnt); }
 [data-tajweed-drill="laam_shamsiyah"] .tajweed-text .laam_shamsiyah { color: var(--tajweed-laam_shamsiyah); }
