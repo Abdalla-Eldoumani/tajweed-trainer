@@ -1,124 +1,125 @@
 "use client";
 
-import { useState } from "react";
-import { cn } from "@/lib/utils";
+import { useEffect, useState } from "react";
+import { ArabicText } from "@/components/ui/ArabicText";
 import { useTranslation } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
+import makharijData from "@/data/content/makharij.json";
+import { HeadSection, type RegionId } from "./HeadSection";
 
-interface MakhrajDiagramProps {
-  onRegionSelect?: (regionId: string) => void;
-  selectedRegion?: string | null;
+interface Letter {
+  arabic: string;
+  name_en: string;
+  name_ar?: string;
+  condition?: string;
+  condition_ar?: string;
 }
 
-// x and y place the marker; lx and ly place the start of its label. Labels are
-// 5.6 units (6.4 for Arabic), which keeps them above 13px down to a 250px-wide
-// diagram. The lips label sits above its marker instead of beside it: beside it
-// the longer name would run into the Al-Jawf marker.
-const REGIONS = [
-  { id: "al-jawf", label: "Al-Jawf", labelAr: "الجوف", description: "Empty Space / Oral Cavity", y: 42, x: 50, lx: 54.5, ly: 43.7 },
-  { id: "al-halq", label: "Al-Halq", labelAr: "الحلق", description: "The Throat", y: 72, x: 62, lx: 66.5, ly: 73.7 },
-  { id: "al-lisan", label: "Al-Lisan", labelAr: "اللسان", description: "The Tongue", y: 58, x: 38, lx: 42.5, ly: 59.7 },
-  { id: "ash-shafataan", label: "Ash-Shafataan", labelAr: "الشفتان", description: "The Two Lips", y: 45, x: 16, lx: 9, ly: 36.5 },
-  { id: "al-khayshoom", label: "Al-Khayshoom", labelAr: "الخيشوم", description: "The Nasal Cavity", y: 22, x: 38, lx: 42.5, ly: 23.7 },
-];
+interface Point {
+  id: string;
+  title_en: string;
+  title_ar?: string;
+  letters: Letter[];
+  note?: string;
+  note_ar?: string;
+}
 
-export function MakhrajDiagram({ onRegionSelect, selectedRegion }: MakhrajDiagramProps) {
-  const [hoveredRegion, setHoveredRegion] = useState<string | null>(null);
+interface Region {
+  id: RegionId;
+  title_en: string;
+  title_ar: string;
+  description: string;
+  description_ar?: string;
+  letters?: Letter[];
+  sub_points?: Point[];
+}
+
+const REGIONS = makharijData.regions as Region[];
+
+function Letters({ letters }: { letters: Letter[] }) {
   const { isAr } = useTranslation();
+  return (
+    <ul className="flex flex-wrap gap-x-5">
+      {letters.map((l) => {
+        const condition = isAr ? (l.condition_ar ?? l.condition) : l.condition;
+        return (
+          <li key={l.arabic + l.name_en} className="flex items-baseline gap-2">
+            <ArabicText text={l.arabic} size="md" className="!leading-normal" />
+            <span className="text-small">{isAr ? (l.name_ar ?? l.name_en) : l.name_en}</span>
+            {condition && <span className="text-small text-text-muted">{condition}</span>}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+export function MakhrajDiagram() {
+  const { t, isAr } = useTranslation();
+  const [selected, setSelected] = useState<RegionId>("al-jawf");
+
+  // A quiz answer links to one region of this lesson.
+  useEffect(() => {
+    const linked = REGIONS.find((r) => `#${r.id}` === window.location.hash);
+    if (linked) setSelected(linked.id);
+  }, []);
+
+  const title = (r: Region) => (isAr ? r.title_ar : r.title_en);
+  const current = REGIONS.find((r) => r.id === selected)!;
 
   return (
-    <div className="relative w-full max-w-md mx-auto">
-      {/* Decorative visual layer; the labelled button grid below is the
-          accessible control, so the svg markers are mouse affordances only. */}
-      <svg viewBox="0 5 100 87" className="w-full h-auto" style={{ direction: "ltr" }} aria-hidden="true">
-        {/* Head outline - simplified cross-section */}
-        <path
-          d="M 15,10 C 10,10 5,20 5,35 C 5,50 8,60 12,70 C 16,80 18,85 20,90 L 80,90 C 82,85 84,80 85,75 C 88,65 90,55 90,45 C 90,30 85,15 70,10 C 60,7 40,7 15,10 Z"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="0.5"
-          className="text-border"
+    <div className="grid gap-x-10 gap-y-6 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] items-start">
+      <div className="mx-auto w-full max-w-sm md:sticky md:top-6">
+        <HeadSection
+          selected={selected}
+          onSelect={setSelected}
+          label={t("makharij.diagramAlt").replace("{region}", title(current))}
         />
+      </div>
 
-        {/* Mouth opening */}
-        <path
-          d="M 10,45 C 12,42 15,40 18,42 C 20,44 18,48 15,48 C 12,48 10,47 10,45"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="0.3"
-          className="text-text-muted opacity-70"
-        />
-
-        {/* Interactive regions */}
-        {REGIONS.map((region) => {
-          const isSelected = selectedRegion === region.id;
-          const isHovered = hoveredRegion === region.id;
-
+      <ul className="divide-y divide-border border-y border-border">
+        {REGIONS.map((r) => {
+          const open = r.id === selected;
           return (
-            <g
-              key={region.id}
-              className="cursor-pointer"
-              onClick={() => onRegionSelect?.(region.id)}
-              onMouseEnter={() => setHoveredRegion(region.id)}
-              onMouseLeave={() => setHoveredRegion(null)}
-            >
-              <circle
-                cx={region.x}
-                cy={region.y}
-                r={isSelected || isHovered ? 3.2 : 2.4}
-                className={cn(
-                  "transition-all",
-                  isSelected
-                    ? "fill-primary/30 stroke-primary dark:fill-primary-light/30 dark:stroke-primary-light"
-                    : isHovered
-                    ? "fill-primary/10 stroke-primary/60"
-                    : "fill-gold/40 stroke-gold-deep"
-                )}
-                strokeWidth={isSelected ? "0.8" : "0.5"}
-              />
-              <text
-                x={region.lx}
-                y={region.ly}
-                lang={isAr ? "ar" : "en"}
-                className={cn(
-                  "fill-current select-none [paint-order:stroke] stroke-bg stroke-[0.9]",
-                  isAr ? "font-arabic text-[6.4px]" : "font-medium text-[5.6px]",
-                  isSelected && "fill-primary dark:fill-primary-light font-bold"
-                )}
-              >
-                {isAr ? region.labelAr : region.label}
-              </text>
-            </g>
+            <li key={r.id} id={r.id} className="scroll-mt-20">
+              <h3>
+                <button
+                  type="button"
+                  onClick={() => setSelected(r.id)}
+                  aria-expanded={open}
+                  className="flex w-full flex-wrap items-baseline justify-between gap-x-4 py-3 text-start hover:bg-bg-subtle"
+                >
+                  <span className="flex items-baseline gap-3">
+                    <span
+                      className={cn("size-3 shrink-0 rounded-full border border-[var(--primary)]", open && "bg-[var(--primary)]")}
+                      aria-hidden="true"
+                    />
+                    <span className="font-bold">{title(r)}</span>
+                  </span>
+                  {!isAr && <ArabicText text={r.title_ar} size="sm" className="text-text-muted !leading-normal" />}
+                </button>
+              </h3>
+              {open && (
+                <div className="space-y-3 pb-5">
+                  <p className="text-small text-text-muted">{isAr ? (r.description_ar ?? r.description) : r.description}</p>
+                  {r.letters && <Letters letters={r.letters} />}
+                  {r.sub_points && (
+                    <ul className="space-y-3">
+                      {r.sub_points.map((p) => (
+                        <li key={p.id}>
+                          <Letters letters={p.letters} />
+                          <p className="text-small text-text-muted">{isAr ? (p.title_ar ?? p.title_en) : p.title_en}</p>
+                          {p.note && <p className="text-small text-text-muted">{isAr ? (p.note_ar ?? p.note) : p.note}</p>}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              )}
+            </li>
           );
         })}
-      </svg>
-
-      {/* Region labels below */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-4">
-        {REGIONS.map((region) => (
-          <button
-            key={region.id}
-            onClick={() => onRegionSelect?.(region.id)}
-            className={cn(
-              "text-left px-3 py-3 rounded-lg text-sm transition-colors min-h-[44px]",
-              selectedRegion === region.id
-                ? "bg-primary/10 text-primary dark:bg-primary-light/20 dark:text-primary-light"
-                : "hover:bg-bg-subtle dark:hover:bg-bg-subtle-dark text-text-muted"
-            )}
-          >
-            {isAr ? (
-              <>
-                <p className="font-arabic text-base" dir="rtl" lang="ar">{region.labelAr}</p>
-                <p className="text-xs">{region.label}</p>
-              </>
-            ) : (
-              <>
-                <p className="font-medium">{region.label}</p>
-                <p className="font-arabic text-sm" dir="rtl" lang="ar">{region.labelAr}</p>
-              </>
-            )}
-          </button>
-        ))}
-      </div>
+      </ul>
     </div>
   );
 }
