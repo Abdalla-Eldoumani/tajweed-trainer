@@ -88,10 +88,11 @@ export const EVERYAYAH_FOLDER: Record<string, string> = {
 export const BAD_FILES: [folder: string, surah: number, first: number, last: number][] = [
   // Each of these holds the next verse, and no file holds 14:1.
   ["Khalefa_Al_Tunaiji_64kbps", 14, 1, 50],
+  // The same file as 7:8.
+  ["Fares_Abbad_64kbps", 7, 7, 7],
   // Cut short, nearly empty or damaged.
   ["Ahmed_ibn_Ali_al-Ajamy_128kbps_ketaballah.net", 50, 9, 10],
   ["Ahmed_Neana_128kbps", 18, 63, 63],
-  ["Fares_Abbad_64kbps", 7, 7, 7],
   ["Fares_Abbad_64kbps", 75, 40, 40],
   ["Khalefa_Al_Tunaiji_64kbps", 34, 50, 50],
   ["aziz_alili_128kbps", 4, 17, 17],
