@@ -152,7 +152,7 @@ export function TajweedRulePopover({ target, onClose, onPointerEnter, onPointerL
           style={{ backgroundColor: swatch, borderColor: "var(--gold-hairline)" }}
         />
         <span className="min-w-0">
-          <span className="block text-micro uppercase tracking-[0.08em] text-text-muted">
+          <span className="block text-micro text-text-muted">
             {t("ruleInfo.label")}
           </span>
           <span className="block font-heading text-small font-semibold text-text dark:text-text-dark truncate">
