@@ -2,18 +2,14 @@
 
 import { useEffect } from "react";
 
-// Registers the service worker in production builds. In development we skip
-// registration so HMR doesn't fight a stale precached shell.
+// Only in a production build. A saved copy of an old page would fight the dev server.
 export function PWARegister() {
   useEffect(() => {
     if (process.env.NODE_ENV !== "production") return;
     if (typeof window === "undefined" || !("serviceWorker" in navigator)) return;
 
     const onLoad = () => {
-      navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => {
-        // Registration failure is silent, the app still works without
-        // offline support.
-      });
+      navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => {});
     };
 
     if (document.readyState === "complete") {
@@ -24,9 +20,7 @@ export function PWARegister() {
     }
   }, []);
 
-  // Ask the browser to keep our local data (bookmarks, progress, resume) from
-  // being evicted under storage pressure. Best-effort; a decline is fine and the
-  // manual backup in Settings remains the fallback.
+  // Ask the browser not to throw out bookmarks and progress when the disk fills up.
   useEffect(() => {
     if (typeof navigator === "undefined" || !navigator.storage || typeof navigator.storage.persist !== "function") {
       return;
