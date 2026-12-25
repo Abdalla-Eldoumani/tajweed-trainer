@@ -5,7 +5,6 @@ import dynamic from "next/dynamic";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { ProgressBar } from "@/components/ui/ProgressBar";
-import { Medallion } from "@/components/ui/Medallion";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { MasterySection } from "@/components/progress/MasterySection";
 import { WeakRulesSection } from "@/components/progress/WeakRulesSection";
@@ -105,7 +104,7 @@ export default function ProgressPage() {
   return (
     <div className="space-y-6">
       <div>
-        <SectionHeading as="h2" rule>{t("progress.title")}</SectionHeading>
+        <h1 className="text-h1 font-bold">{t("progress.title")}</h1>
         <p className="text-sm text-text-muted mt-2">{t("progress.description")}</p>
         <p className="text-xs text-text-muted mt-2">{t("progress.localData")}</p>
       </div>
@@ -329,14 +328,16 @@ export default function ProgressPage() {
 
       <div>
         <h2 className="font-heading font-semibold text-h3 mb-3">{t("progress.moduleProgress")}</h2>
-        <ol className="divide-y divide-[color:var(--gold-hairline)] border-y border-[color:var(--gold-hairline)]">
+        <ol className="divide-y divide-border border-y border-border">
           {modules.map((module) => {
             const mp = moduleProgress(module.id);
             const done = mp.lessonsCompleted.length > 0;
 
             return (
               <li key={module.id} className="flex items-center gap-4 py-4 px-2">
-                <Medallion n={module.order} />
+                <span className="w-8 shrink-0 text-center text-h3 font-bold tabular-nums text-text-muted" aria-hidden="true">
+                  {num(module.order)}
+                </span>
                 <div className="flex-1 min-w-0">
                   <h3 className="font-heading font-semibold text-body">
                     {isAr ? module.title_ar : module.title_en}
