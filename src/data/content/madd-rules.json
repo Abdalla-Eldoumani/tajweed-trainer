@@ -66,8 +66,7 @@
           "rule_applied_ar": "مدّ طبيعي: واو بعد ضمّة، حركتان",
           "surah_name_ar": "البقرة"
         }
-      ],
-      "verified": true
+      ]
     },
     {
       "id": "madd-muttasil",
@@ -83,31 +82,30 @@
       "trigger_ar": "حرف مدّ تليه همزة في الكلمة ذاتها",
       "examples": [
         {
-          "arabic": "جَاءَ",
+          "arabic": "جَآءَ",
           "transliteration": "jaa'a",
           "translation": "he came",
           "surah": 110,
           "ayah": 1,
           "surah_name_en": "An-Nasr",
-          "highlight_word": "جَاءَ",
+          "highlight_word": "جَآءَ",
           "rule_applied": "Madd Muttasil: Alif followed by Hamzah in same word, 4-5 beats",
           "rule_applied_ar": "مدّ واجب متّصل: ألف تليها همزة في الكلمة نفسها، أربع أو خمس حركات",
           "surah_name_ar": "النصر"
         },
         {
-          "arabic": "سُوءَ",
+          "arabic": "ٱلسُّوٓءَ",
           "transliteration": "soo'a",
           "translation": "evil",
           "surah": 4,
           "ayah": 17,
           "surah_name_en": "An-Nisa",
-          "highlight_word": "سُوءَ",
+          "highlight_word": "ٱلسُّوٓءَ",
           "rule_applied": "Madd Muttasil: Waw followed by Hamzah in same word, 4-5 beats",
           "rule_applied_ar": "مدّ واجب متّصل: واو تليها همزة في الكلمة نفسها، أربع أو خمس حركات",
           "surah_name_ar": "النساء"
         }
-      ],
-      "verified": true
+      ]
     },
     {
       "id": "madd-munfasil",
@@ -123,31 +121,30 @@
       "trigger_ar": "حرف مدّ في آخر كلمة وهمزة في أوّل الكلمة التي بعدها",
       "examples": [
         {
-          "arabic": "بِمَا أُنْزِلَ",
+          "arabic": "بِمَآ أُنزِلَ",
           "transliteration": "bimaa unzila",
           "translation": "in what was revealed",
           "surah": 2,
           "ayah": 4,
           "surah_name_en": "Al-Baqarah",
-          "highlight_word": "بِمَا أُنْزِلَ",
+          "highlight_word": "بِمَآ أُنزِلَ",
           "rule_applied": "Madd Munfasil: Alif at end of first word, Hamzah at start of second, 4-5 beats",
           "rule_applied_ar": "مدّ جائز منفصل: ألف في آخر الأولى وهمزة في أوّل الثانية، أربع أو خمس حركات",
           "surah_name_ar": "البقرة"
         },
         {
-          "arabic": "قَالُوا آمَنَّا",
+          "arabic": "قَالُوٓاْ ءَامَنَّا",
           "transliteration": "qaaloo aamannaa",
           "translation": "they said: we believe",
           "surah": 2,
           "ayah": 14,
           "surah_name_en": "Al-Baqarah",
-          "highlight_word": "قَالُوا آمَنَّا",
+          "highlight_word": "قَالُوٓاْ ءَامَنَّا",
           "rule_applied": "Madd Munfasil: Waw at end of first word, Hamzah at start of second",
           "rule_applied_ar": "مدّ جائز منفصل: واو في آخر الأولى وهمزة في أوّل الثانية",
           "surah_name_ar": "البقرة"
         }
-      ],
-      "verified": true
+      ]
     },
     {
       "id": "madd-arid",
@@ -163,31 +160,30 @@
       "trigger_ar": "حرف مدّ يليه حرف سُكِّن عارضا للوقف",
       "examples": [
         {
-          "arabic": "الْعَالَمِينَ",
+          "arabic": "ٱلْعَـٰلَمِينَ",
           "transliteration": "al-'aalameen",
           "translation": "the worlds",
           "surah": 1,
           "ayah": 2,
           "surah_name_en": "Al-Fatiha",
-          "highlight_word": "الْعَالَمِينَ",
+          "highlight_word": "ٱلْعَـٰلَمِينَ",
           "rule_applied": "Madd 'Arid: Yaa followed by temporary Sukoon when stopping, 2/4/6 beats",
           "rule_applied_ar": "مدّ عارض للسكون: ياء يليها سكون عارض عند الوقف، حركتان أو أربع أو ستّ",
           "surah_name_ar": "الفاتحة"
         },
         {
-          "arabic": "الْمُفْلِحُونَ",
+          "arabic": "ٱلْمُفْلِحُونَ",
           "transliteration": "al-muflihoon",
           "translation": "the successful",
           "surah": 2,
           "ayah": 5,
           "surah_name_en": "Al-Baqarah",
-          "highlight_word": "الْمُفْلِحُونَ",
+          "highlight_word": "ٱلْمُفْلِحُونَ",
           "rule_applied": "Madd 'Arid: Waw followed by temporary Sukoon when stopping",
           "rule_applied_ar": "مدّ عارض للسكون: واو يليها سكون عارض عند الوقف",
           "surah_name_ar": "البقرة"
         }
-      ],
-      "verified": true
+      ]
     },
     {
       "id": "madd-lazim",
@@ -222,8 +218,7 @@
           "example_surah": 10,
           "example_ayah": 51
         }
-      ],
-      "verified": true
+      ]
     },
     {
       "id": "madd-badal",
@@ -239,31 +234,30 @@
       "trigger_ar": "همزة قبل حرف المدّ",
       "examples": [
         {
-          "arabic": "آمَنُوا",
+          "arabic": "ءَامَنُواْ",
           "transliteration": "aamanoo",
           "translation": "they believed",
           "surah": 2,
           "ayah": 9,
           "surah_name_en": "Al-Baqarah",
-          "highlight_word": "آمَنُوا",
+          "highlight_word": "ءَامَنُواْ",
           "rule_applied": "Madd Badal: Hamzah preceded the Alif, 2 beats",
           "rule_applied_ar": "مدّ بدل: همزة قبل الألف، حركتان",
           "surah_name_ar": "البقرة"
         },
         {
-          "arabic": "إِيمَانًا",
+          "arabic": "إِيمَـٰنًا",
           "transliteration": "eemaanan",
           "translation": "faith",
           "surah": 48,
           "ayah": 4,
           "surah_name_en": "Al-Fath",
-          "highlight_word": "إِيمَانًا",
+          "highlight_word": "إِيمَـٰنًا",
           "rule_applied": "Madd Badal: Hamzah preceded the Yaa, 2 beats",
           "rule_applied_ar": "مدّ بدل: همزة قبل الياء، حركتان",
           "surah_name_ar": "الفتح"
         }
-      ],
-      "verified": true
+      ]
     },
     {
       "id": "madd-leen",
@@ -291,19 +285,18 @@
           "surah_name_ar": "قريش"
         },
         {
-          "arabic": "خَوْفٍ",
+          "arabic": "خَوْفِۭ",
           "transliteration": "khawf",
           "translation": "fear",
           "surah": 106,
           "ayah": 4,
           "surah_name_en": "Quraysh",
-          "highlight_word": "خَوْفٍ",
+          "highlight_word": "خَوْفِۭ",
           "rule_applied": "Madd Leen: Waw Sakinah preceded by Fathah, elongated when stopping",
           "rule_applied_ar": "مدّ لين: واو ساكنة بعد فتحة، تُمدّ عند الوقف",
           "surah_name_ar": "قريش"
         }
-      ],
-      "verified": true
+      ]
     }
   ],
   "summary_table": {
@@ -356,6 +349,5 @@
       "trigger": "و/ي after Fathah, when stopping",
       "trigger_ar": "واو أو ياء بعد فتحة، عند الوقف"
     }
-  },
-  "verified": true
+  }
 }
