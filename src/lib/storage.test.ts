@@ -19,8 +19,6 @@ import {
   getLastRead,
   getLastReadForSurah,
   setLastRead,
-  getOnboardingSeen,
-  setOnboardingSeen,
   shouldRemindBackup,
   hasMeaningfulProgress,
   resetProgress,
@@ -250,20 +248,6 @@ describe("memorizationReviews: lossless Leitner -> SM-2 migration", () => {
       timesCorrect: 4,
       lapses: 0,
     });
-  });
-});
-
-describe("seenOnboarding coercion", () => {
-  it("absent -> false, non-boolean -> false, true -> true", () => {
-    expect(sanitizeProgress({}).seenOnboarding).toBe(false);
-    expect(sanitizeProgress({ seenOnboarding: "yes" }).seenOnboarding).toBe(false);
-    expect(sanitizeProgress({ seenOnboarding: true }).seenOnboarding).toBe(true);
-  });
-
-  it("the getter reflects a persisted flag", () => {
-    expect(getOnboardingSeen()).toBe(false);
-    setOnboardingSeen(true);
-    expect(getOnboardingSeen()).toBe(true);
   });
 });
 
@@ -1219,7 +1203,6 @@ describe("export/import round-trip and resetProgress", () => {
     setVerseNote("2:255", "keep me");
     setTags("2:1", ["alpha", "beta"]);
     toggleVerseBookmark("3:4");
-    setOnboardingSeen(true);
     setLastRead("2:255", 42);
 
     const snapshot = exportProgress(); // stamps lastBackupAt into the store + snapshot
@@ -1230,15 +1213,13 @@ describe("export/import round-trip and resetProgress", () => {
     expect(getProgress()).toEqual(afterExport);
   });
 
-  it("resetProgress clears learner data and re-shows onboarding while keeping settings", () => {
+  it("resetProgress clears learner data and keeps the settings", () => {
     setSettings({ ...getSettings(), playbackSpeed: 0.5 });
     setMemorizedVerses(["1:1"], true);
-    setOnboardingSeen(true);
 
     resetProgress();
 
     expect(getProgress().memorizedVerses).toEqual([]);
-    expect(getOnboardingSeen()).toBe(false);
     expect(getSettings().playbackSpeed).toBe(0.5);
   });
 });
