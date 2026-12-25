@@ -2,11 +2,7 @@ import { describe, it, expect } from "vitest";
 import { wordCount, canAlign, rangeBounds, subVerseLoopDecision } from "@/lib/follow-along";
 import type { WordSegment } from "@/lib/audio-api";
 
-// NEW unit test for the follow-along pure functions. verify-follow-along.mjs only
-// presence-asserts these; this exercises the real arithmetic. These are pure - no
-// DOM, no Audio element, no component render (behavioral follow-along is covered by the e2e specs).
-// A WordSegment is [startWordIdx, endWordIdxExcl, startMs, endMs]; segments are
-// 0-based contiguous (s[i][0] === i, s[i][1] === i + 1).
+// A WordSegment is [startWordIdx, endWordIdxExcl, startMs, endMs], counted from 0 with no gaps.
 const segments: WordSegment[] = [
   [0, 1, 0, 100],
   [1, 2, 100, 250],
