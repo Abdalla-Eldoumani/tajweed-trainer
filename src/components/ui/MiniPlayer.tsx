@@ -17,12 +17,10 @@ import {
   type Viewport,
 } from "@/lib/player-position";
 
-const SPEEDS = [0.75, 1, 1.25] as const;
+const SPEEDS = [0.5, 0.75, 1, 1.25] as const;
 const REPEAT_OPTIONS = [0, 2, 3, 5] as const;
 const SLEEP_MINUTES = [5, 10, 15, 30] as const;
 
-// Margin from the viewport edge for the default dock, so the card never sits
-// flush against the screen border.
 const DOCK_MARGIN = 8;
 
 function fmt(t: number): string {
@@ -32,10 +30,6 @@ function fmt(t: number): string {
   return `${m}:${s.toString().padStart(2, "0")}`;
 }
 
-// The default docked top-left: horizontally centered, sitting just above the
-// reserved bottom strip (the mobile tab bar) like the original docked bar. Pure
-// arithmetic against a measured viewport and player box; the caller clamps the
-// result so it is always on-screen.
 function defaultDock(viewport: Viewport, player: PlayerSize): PlayerPosition {
   const reserved = reservedBottomFor(viewport);
   return {
@@ -94,8 +88,6 @@ const CloseIcon = () => (
   </svg>
 );
 
-// A slashed eye: hide the transport while audio keeps playing. Distinct from the
-// X (which stops and closes) and the chevron (which minimizes to the pill).
 const HideIcon = () => (
   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 10 8 10 8a18.5 18.5 0 0 1-2.16 3.19" />
@@ -126,33 +118,18 @@ const SlidersIcon = () => (
   </svg>
 );
 
-// Persistent transport bar shown whenever something is queued. Mounted once in
-// AppProvider so it stays put across route changes. The expandable study panel
-// holds the repeat and sleep-timer controls (study tools).
+// The player that stays on screen from page to page while something is queued.
 export function MiniPlayer() {
   const { t, isAr } = useTranslation();
   const num = (n: number) => (isAr ? toArabicIndic(n) : String(n));
   const clock = (seconds: number) => (isAr ? toArabicIndic(fmt(seconds)) : fmt(seconds));
   const [mounted, setMounted] = useState(false);
   const [showStudy, setShowStudy] = useState(false);
-  // Collapsed pill state. Minimizing keeps playback and the drag handle; only
-  // the explicit stop control dismisses the player. Restored after mount (the
-  // server render shows nothing) and persisted so it survives navigation.
   const [minimized, setMinimized] = useState(false);
-  // In-memory only: hide the transport without ending playback. It survives
-  // navigation for free (this component is mounted once in AppProvider) but is
-  // deliberately NOT persisted to storage — a reload restarts the app, and the
-  // bar should reappear only when new playback starts, which the reset effect
-  // below keys on the queue head changing.
+  // Hides the player while the sound goes on. Not saved, so a reload brings it back with the next
+  // play.
   const [dismissed, setDismissed] = useState(false);
-  // Below MOBILE_BREAKPOINT (768, the md tab-bar boundary) the player renders as
-  // a minimal docked bar above the tab bar instead of the free-floating card, so
-  // it never overlaps content on touch/narrow. Resolved post-mount (the `mounted`
-  // gate keeps the server paint empty); a resize across 768 swaps the form live.
-  // 768 is the natural boundary here because the docked bar sits above the 64px
-  // tab bar, which only exists below 768, and reservedBottomFor uses the same
-  // boundary for the bottom offset (the reader's 1024 panel/sheet split is a
-  // different concern). reservedBottom is the strip the bar sits above.
+  // Under 768 px there's a tab bar, and the player becomes a bar on top of it.
   const [isNarrow, setIsNarrow] = useState(false);
   const [reservedBottom, setReservedBottom] = useState(0);
   useEffect(() => {
@@ -176,8 +153,7 @@ export function MiniPlayer() {
   }, []);
 
   const toggleMinimized = () => {
-    // Persist beside the setState call, not inside the updater: StrictMode
-    // double-invokes updaters, and the storage write must not run mid-render.
+    // Outside the updater, because React may run an updater twice.
     const next = !minimized;
     setMinimized(next);
     setPlayerMinimized(next);
@@ -185,14 +161,7 @@ export function MiniPlayer() {
 
   const status = usePlayer((s) => s.status);
   const cur = usePlayer((s) => s.queue[s.index] ?? null);
-  // Identity of the queue HEAD (the first item), the signal for "a new playback
-  // session started." Every fresh play action (playVerse/playSurah/playSet/
-  // playRange) replaces the whole queue with a new head; next/prev/onEnded keep
-  // the same queue and only move `index`, so the head is stable across an
-  // advance. Keying the dismissed reset on this (not on loadToken, which also
-  // bumps on advance/nav, and not on idle->active alone, which misses tapping a
-  // new verse while one is already playing) means the bar returns only on a
-  // genuinely new session.
+  // The first verse of the queue. Every new play changes it, and moving to the next verse doesn't.
   const headId = usePlayer((s) => {
     const head = s.queue[0];
     return head ? `${head.surah}:${head.ayah}` : null;
@@ -211,25 +180,16 @@ export function MiniPlayer() {
   const sleepActive = usePlayer((s) => s.sleepDeadline !== null);
   const error = usePlayer((s) => s.error);
 
-  // Range inputs are local; the store owns the active range once "Loop" is hit.
   const [from, setFrom] = useState(1);
   const [to, setTo] = useState(7);
   const [count, setCount] = useState(2);
-  // The sleep <select> value is local because the store holds an absolute
-  // deadline, which doesn't map back to the chosen minutes.
+  // The store only holds the time to stop at, not the choice that set it.
   const [sleepSel, setSleepSel] = useState("");
 
   const visible = mounted && !dismissed && queueLen > 0 && status !== "idle" && cur !== null;
   const playing = status === "playing";
 
-  // Reset `dismissed` only when a NEW playback session starts, detected by the
-  // queue head changing to a new non-null verse. This fires on every fresh play
-  // (including tapping a new verse while another is already playing, a
-  // playing->new-queue transition) but NOT on next/prev/onEnded auto-advance
-  // (same queue, only `index` moves) nor on navigation (the head is unchanged).
-  // prevHeadId starts as the first observed head so the initial mount does not
-  // count as a reset; a null head (no queue yet) is ignored so the bar never
-  // flickers back through a transient null transition.
+  // Playing something new brings a hidden player back.
   const prevHeadId = useRef<string | null>(headId);
   useEffect(() => {
     if (headId !== null && headId !== prevHeadId.current) {
@@ -237,7 +197,7 @@ export function MiniPlayer() {
     }
     prevHeadId.current = headId;
   }, [headId]);
-  const label = surahName ?? (cur ? `Surah ${cur.surah}` : "");
+  const title = cur ? `${surahName ?? `Surah ${cur.surah}`} ${isAr ? toArabicIndic(`${cur.surah}:${cur.ayah}`) : `${cur.surah}:${cur.ayah}`}` : "";
   const canRange = mode === "continuous" && queueLen > 1;
   const maxAyah = Math.max(1, queueLen);
 
@@ -250,30 +210,17 @@ export function MiniPlayer() {
     } else usePlayer.getState().setSleepTimer(Number(value));
   };
 
-  // --- Movable player -------------------------------------------------------
-  // The card is positioned by a fixed top-left corner driven from state and
-  // applied as a transform, never by remounting: the single <audio> lives in
-  // PlayerHost, a sibling mounted once in AppProvider, so moving this DOM never
-  // touches playback. null means "use the computed default dock"; we resolve it
-  // to a concrete point on mount once the box can be measured.
+  // The card's top left corner, or null until it has been measured.
   const cardRef = useRef<HTMLDivElement | null>(null);
-  // The study-options toggle, so Escape inside the expanded panel can collapse
-  // it and hand focus back to the control that opened it.
   const studyToggleRef = useRef<HTMLButtonElement>(null);
   const [pos, setPos] = useState<PlayerPosition | null>(null);
-  // Mirror of pos for the resize listener and the re-clamp effect, so they can
-  // read the latest position without re-subscribing on every move and without
-  // a functional updater (persisting from inside one is a render-phase side
-  // effect that StrictMode double-fires).
+  // For the resize listener, which would otherwise see an old position.
   const posRef = useRef<PlayerPosition | null>(null);
   useEffect(() => {
     posRef.current = pos;
   }, [pos]);
-  // True only while a pointer drag is in flight; used to suppress the position
-  // transition so the 1:1 follow has no easing (the drag must track the pointer exactly).
   const [dragging, setDragging] = useState(false);
-  // Pointer-down offset between the grab point and the card's top-left, so the
-  // card does not jump under the cursor when the drag starts.
+  // Where on the card the drag began, so it doesn't jump under the pointer.
   const grabOffset = useRef({ dx: 0, dy: 0 });
 
   const measure = useCallback((): PlayerSize => {
@@ -288,14 +235,8 @@ export function MiniPlayer() {
     [],
   );
 
-  // Resolve and clamp a candidate position to the live viewport, persist it, and
-  // apply it. Every path (mount restore, drag, resize, keyboard) funnels through
-  // here so nothing can land off-screen or skip persistence.
-  // Visual follow during a drag: clamp and render only. Persisting here would
-  // serialize the whole progress object and notify every useProgress consumer
-  // at pointer-move frequency, usually while audio is playing. posRef is
-  // written synchronously so endDrag can persist the final point even before
-  // the mirroring effect has run.
+  // `move` only draws. Saving on every pointer move would redraw everything that reads the
+  // progress.
   const move = useCallback(
     (next: PlayerPosition) => {
       const clamped = clampPlayerPosition(next, viewport(), measure());
@@ -315,10 +256,7 @@ export function MiniPlayer() {
     [measure, viewport],
   );
 
-  // On mount, restore the stored corner (or fall back to the default dock) and
-  // clamp it to the current viewport, so a value saved on a larger screen can
-  // never strand the card off-screen. Runs after `mounted` so the box has laid
-  // out and window is available.
+  // A corner saved on a bigger screen may be off this one.
   useEffect(() => {
     if (!mounted) return;
     const size = measure();
@@ -326,13 +264,9 @@ export function MiniPlayer() {
     const stored = getPlayerPosition();
     const start = stored ?? defaultDock(vp, size);
     setPos(clampPlayerPosition(start, vp, size));
-    // Intentionally run once after mount; commit/measure are stable.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mounted]);
 
-  // Re-clamp on resize and orientation change (and the mobile URL-bar show/hide
-  // that resizes the visual viewport) so the card stays fully on-screen and
-  // clear of the bottom nav as the available space changes.
   useEffect(() => {
     if (!mounted) return;
     const onResize = () => {
@@ -346,9 +280,7 @@ export function MiniPlayer() {
     };
   }, [mounted, commit, measure, viewport]);
 
-  // Collapsing to the pill (or expanding back) changes the card's size, so the
-  // stored corner may now hang off-screen; re-clamp and persist only when the
-  // position actually moved.
+  // The small and the full card differ in size, so the corner may need to move.
   useEffect(() => {
     if (!mounted) return;
     const prev = posRef.current;
@@ -360,18 +292,15 @@ export function MiniPlayer() {
   }, [minimized, mounted, measure, viewport]);
 
   const onPointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
-    // Only react to the primary button / a touch or pen contact.
     if (e.button !== 0) return;
     const current = pos ?? defaultDock(viewport(), measure());
     grabOffset.current = { dx: e.clientX - current.x, dy: e.clientY - current.y };
-    // Capture so a drag that leaves the handle still tracks (mouse, touch, pen).
     e.currentTarget.setPointerCapture(e.pointerId);
     setDragging(true);
   };
 
   const onPointerMove = (e: React.PointerEvent<HTMLButtonElement>) => {
     if (!dragging) return;
-    // Follow the pointer 1:1; clamp keeps it on-screen every frame.
     move({ x: e.clientX - grabOffset.current.dx, y: e.clientY - grabOffset.current.dy });
   };
 
@@ -381,8 +310,6 @@ export function MiniPlayer() {
     if (e.currentTarget.hasPointerCapture(e.pointerId)) {
       e.currentTarget.releasePointerCapture(e.pointerId);
     }
-    // Persist once at release; moves only render. The stored value is the
-    // final clamped corner of the drag.
     if (posRef.current) setPlayerPosition(posRef.current);
   };
 
@@ -396,19 +323,10 @@ export function MiniPlayer() {
       case "ArrowDown": y += KEYBOARD_STEP; break;
       default: return;
     }
-    // Arrow keys move the card, not the page; stop the default scroll.
     e.preventDefault();
     commit({ x, y });
   };
 
-  // Touch/narrow: a minimal docked bar above the tab bar + safe area. It reserves
-  // its own strip at the bottom (it does not overlap content the way the floating
-  // card could) and carries only the essentials — play/pause, the label and
-  // reference, and the hide and stop controls — no drag handle, seek, speed, or
-  // study panel. `inert` while hidden keeps the still-mounted transport out of
-  // the tab order, like the floating form. It commands the same store, so it
-  // adds no <audio> element. Mirrors the docked-bottom-bar shape used elsewhere
-  // (rounded top, gold hairline, card ground, soft upward shadow).
   if (isNarrow) {
     return (
       <div
@@ -430,15 +348,13 @@ export function MiniPlayer() {
           {status === "loading" ? <LoadingIcon /> : playing ? <PauseIcon /> : <PlayIcon />}
         </button>
         <span
-          className={`min-w-0 flex-1 truncate text-xs ${error ? "text-err" : "text-text-muted"}`}
+          role={error ? "alert" : undefined}
+          className={`min-w-0 flex-1 text-xs ${error ? "text-err" : "truncate text-text-muted"}`}
         >
-          {label}
-          {cur ? ` · ${cur.surah}:${cur.ayah}` : ""}
+          {error ? t(error) : title}
         </span>
         <button
           type="button"
-          // Hide the bar without ending playback; it returns only when new
-          // playback starts (see the dismissed reset effect).
           onClick={() => setDismissed(true)}
           aria-label={t("player.hide")}
           title={t("player.hide")}
@@ -460,29 +376,19 @@ export function MiniPlayer() {
   }
 
   return (
-    // Full-viewport positioning layer that never blocks clicks; the card inside
-    // re-enables pointer events and is placed by a transform from the top-left.
-    // `inert` while hidden removes the still-mounted transport controls from the
-    // tab order and the accessibility tree (aria-hidden alone left them
-    // focusable, the aria-hidden-focus violation).
+    // `inert` keeps the hidden buttons out of the tab order.
     <div inert={!visible} aria-hidden={!visible} className="pointer-events-none fixed inset-0 z-40">
       <div
         ref={cardRef}
-        // Anchor to the physical left edge (not logical `start`): the drag math
-        // is in physical pixels (clientX, innerWidth), so the x-translate origin
-        // must be the left edge in both LTR and RTL or it would flip off-screen.
+        // `left` and not `start`, because the drag is measured from the left in Arabic too.
         className={`pointer-events-auto fixed left-0 top-0 rounded-xl border border-gold-light/30 dark:border-gold-dark/20 bg-bg-card dark:bg-bg-card-dark ${
           minimized ? "w-auto max-w-[260px] px-1.5 py-1" : "w-[calc(100%-1rem)] max-w-4xl px-3 py-2 safe-bottom"
         } ${
-          // No transition while dragging (1:1 follow) and none under reduced
-          // motion; otherwise a short settle on programmatic / keyboard moves.
           dragging ? "" : "transition-transform duration-150 motion-reduce:transition-none"
         } ${visible ? "opacity-100" : "pointer-events-none opacity-0"}`}
         style={{
           boxShadow: "0 8px 24px -12px rgba(16,20,32,0.30)",
-          // Before the mount measurement resolves a position, keep the card off
-          // the initial paint (it matches the server render: nothing visible),
-          // then the transform applies once pos is known.
+          // Off screen until it has been measured.
           transform: pos ? `translate3d(${pos.x}px, ${pos.y}px, 0)` : "translate3d(-9999px, 0, 0)",
           touchAction: "none",
         }}
@@ -584,8 +490,6 @@ export function MiniPlayer() {
           </div>
         )}
 
-        {/* The drag handle appears in both layouts with the same pointer and
-            keyboard wiring, so muscle memory carries across minimize. */}
         {minimized ? (
           <div className="flex items-center gap-0.5">
             <button
@@ -612,8 +516,7 @@ export function MiniPlayer() {
             <span
               className={`max-w-[120px] truncate text-xs px-1 ${error ? "text-err" : "text-text-muted"}`}
             >
-              {label}
-              {cur ? ` · ${cur.surah}:${cur.ayah}` : ""}
+              {title}
             </span>
             <button
               type="button"
@@ -626,7 +529,6 @@ export function MiniPlayer() {
             </button>
             <button
               type="button"
-              // Hide without stopping; mirrors the expanded card's dismiss.
               onClick={() => setDismissed(true)}
               aria-label={t("player.hide")}
               title={t("player.hide")}
@@ -639,9 +541,6 @@ export function MiniPlayer() {
         <div className="flex items-center gap-2">
           <button
             type="button"
-            // Dedicated grab affordance. Pointer events drive the drag; arrow
-            // keys nudge it when focused. Kept out of the transport tab flow's
-            // way: it is just one more focusable control, never a focus trap.
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
             onPointerUp={endDrag}
@@ -683,8 +582,7 @@ export function MiniPlayer() {
           <div className="flex-1 min-w-0">
             <div className="flex items-center justify-between gap-2 text-xs text-text-muted">
               <span className="truncate">
-                {label}
-                {cur ? ` · ${cur.surah}:${cur.ayah}` : ""}
+                {title}
               </span>
               <button
                 type="button"
@@ -705,8 +603,7 @@ export function MiniPlayer() {
               min={0}
               max={Number.isFinite(duration) && duration > 0 ? duration : 0}
               step={0.1}
-              // Keep the thumb value within max: before metadata loads, duration
-              // is 0, so the value pins to 0 instead of jumping past a 0 max.
+              // The length is 0 until the file loads.
               value={Number.isFinite(duration) && duration > 0 ? Math.min(currentTime, duration) : 0}
               onChange={(e) => usePlayer.getState().seek(Number(e.target.value))}
               aria-label={t("player.seek")}
@@ -756,8 +653,6 @@ export function MiniPlayer() {
           </button>
           <button
             type="button"
-            // Hide the bar without ending playback; it returns only when new
-            // playback starts (see the dismissed reset effect).
             onClick={() => setDismissed(true)}
             aria-label={t("player.hide")}
             title={t("player.hide")}
