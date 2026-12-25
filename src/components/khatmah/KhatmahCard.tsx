@@ -4,7 +4,6 @@ import { useId, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { MedallionOrnament } from "@/components/ui/Ornament";
 import { useKhatmah } from "@/hooks/useKhatmah";
 import { useTranslation } from "@/lib/i18n";
 import { computeKhatmahPace, targetDateForDuration } from "@/lib/khatmah";
@@ -137,7 +136,7 @@ export function KhatmahCard() {
         {/* Quiet stat row: daily goal, days left, and the ahead/behind read. */}
         <div className="mt-5 flex flex-wrap gap-x-8 gap-y-3">
           <div>
-            <p className="text-micro font-medium uppercase tracking-wide text-text-muted">
+            <p className="text-micro font-medium text-text-muted">
               {t("khatmah.dailyGoal")}
             </p>
             <p className="mt-0.5 text-body font-medium tabular-nums">
@@ -146,7 +145,7 @@ export function KhatmahCard() {
           </div>
           {!pace.isComplete && (
             <div>
-              <p className="text-micro font-medium uppercase tracking-wide text-text-muted">
+              <p className="text-micro font-medium text-text-muted">
                 {t("khatmah.daysLeft").replace("{n}", num(pace.daysRemaining))}
               </p>
               <p className={`mt-0.5 text-body font-medium ${toneClass}`}>{statusLine.text}</p>
@@ -201,9 +200,8 @@ function KhatmahEmpty({ onStart }: { onStart: () => void }) {
       <SectionHeading as="h2" className="mb-4">
         <span id="khatmah-heading">{t("khatmah.title")}</span>
       </SectionHeading>
-      <div className="relative overflow-hidden rounded-xl border border-border bg-bg-card p-6 sm:p-8 dark:bg-bg-card-dark">
-        <MedallionOrnament className="pointer-events-none absolute -top-6 end-[-1.5rem] h-28 w-28 opacity-20" />
-        <div className="relative max-w-prose">
+      <div className="rounded-xl border border-border bg-bg-card p-6 sm:p-8 dark:bg-bg-card-dark">
+        <div className="max-w-prose">
           <h3 className="font-heading text-h3 font-semibold">{t("khatmah.emptyTitle")}</h3>
           <p className="mt-2 text-body text-text-muted">{t("khatmah.emptyBody")}</p>
           <div className="mt-5">
@@ -277,7 +275,7 @@ function KhatmahSetup({
         </h3>
 
         <fieldset className="mt-5">
-          <legend className="text-micro font-medium uppercase tracking-wide text-text-muted">
+          <legend className="text-micro font-medium text-text-muted">
             {t("khatmah.duration")}
           </legend>
           <div className="mt-2 flex flex-wrap gap-2">
