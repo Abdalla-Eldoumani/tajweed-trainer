@@ -69,7 +69,6 @@ const DEFAULT_PROGRESS: TajweedProgress = {
   lastReadBySurah: {},
   khatmah: null,
   certificates: [],
-  seenOnboarding: false,
   warshNarrationAck: false,
   lastBackupAt: "",
   dailyNewVersesTracking: { date: "", count: 0 },
@@ -836,7 +835,6 @@ export function sanitizeProgress(input: unknown): TajweedProgress {
     lastReadBySurah: sanitizeLastReadBySurah(input.lastReadBySurah),
     khatmah: sanitizeKhatmah(input.khatmah),
     certificates: sanitizeCertificates(input.certificates),
-    seenOnboarding: typeof input.seenOnboarding === "boolean" ? input.seenOnboarding : false,
     warshNarrationAck: typeof input.warshNarrationAck === "boolean" ? input.warshNarrationAck : false,
     lastBackupAt: typeof input.lastBackupAt === "string" && input.lastBackupAt.length <= 32 ? input.lastBackupAt : "",
     dailyNewVersesTracking: sanitizeDailyNewVerses(input.dailyNewVersesTracking),
@@ -902,25 +900,6 @@ export function setPlayerMinimized(minimized: boolean): void {
   setProgress(progress);
 }
 
-// First-launch onboarding seen flag. Lives on the consolidated progress object
-// (not an ad-hoc key) so export / import / reset cover it; the default-false in
-// DEFAULT_PROGRESS makes resetProgress re-show onboarding. The setter writes
-// through setProgress, which fires the change bus.
-export function getOnboardingSeen(): boolean {
-  return getProgress().seenOnboarding ?? false;
-}
-
-export function setOnboardingSeen(value: boolean): void {
-  const progress = getProgress();
-  progress.seenOnboarding = value;
-  setProgress(progress);
-}
-
-// The Warsh "different narration" disclaimer acknowledged flag. Same shape as
-// the onboarding flag: lives on the consolidated progress object (not an ad-hoc
-// key) so export / import / reset cover it; the default-false in DEFAULT_PROGRESS
-// makes resetProgress re-show the disclaimer. The setter writes through
-// setProgress, which fires the change bus.
 export function getWarshDisclaimerAck(): boolean {
   return getProgress().warshNarrationAck ?? false;
 }
