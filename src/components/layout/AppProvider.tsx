@@ -6,6 +6,7 @@ import { SettingsProvider, useSettings } from "@/hooks/useSettings";
 import { PWARegister } from "./PWARegister";
 import { RouteAnalytics } from "./RouteAnalytics";
 import { OfflineNotice } from "./OfflineNotice";
+import { SaveNotice } from "./SaveNotice";
 import { PlayerHost } from "@/components/ui/PlayerHost";
 import { MiniPlayer } from "@/components/ui/MiniPlayer";
 import { RevisionReminder } from "./RevisionReminder";
@@ -43,6 +44,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       <PWARegister />
       <RouteAnalytics />
       <OfflineNotice />
+      <SaveNotice />
       <SettingsSync>{children}</SettingsSync>
       <PlayerHost />
       <GlobalMiniPlayer />
