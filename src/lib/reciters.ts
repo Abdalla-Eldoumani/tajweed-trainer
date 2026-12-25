@@ -91,6 +91,9 @@ export const BAD_FILES: [folder: string, surah: number, first: number, last: num
   // Cut short, nearly empty or damaged.
   ["Ahmed_ibn_Ali_al-Ajamy_128kbps_ketaballah.net", 50, 9, 10],
   ["Ahmed_Neana_128kbps", 18, 63, 63],
+  ["Fares_Abbad_64kbps", 7, 7, 7],
+  ["Fares_Abbad_64kbps", 75, 40, 40],
+  ["Khalefa_Al_Tunaiji_64kbps", 34, 50, 50],
   ["aziz_alili_128kbps", 4, 17, 17],
   ["aziz_alili_128kbps", 4, 80, 84],
   ["aziz_alili_128kbps", 4, 90, 90],
