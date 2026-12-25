@@ -28,7 +28,7 @@ for (const path of PAGES) {
   test(`${path} opens with a heading and nothing in the way`, async ({ page, consoleErrors }) => {
     await page.goto(path);
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
-    await expect(page.locator('[role="dialog"]:not([inert] *)')).toHaveCount(0);
+    await expect(page.locator('[role="dialog"]:not([inert], [inert] *)')).toHaveCount(0);
     await expect(page.getByRole("link", { name: "Abdalla Eldoumani" })).toHaveAttribute("href", "https://abdallaeldoumani.com");
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
     expectNoConsoleErrors(consoleErrors);
