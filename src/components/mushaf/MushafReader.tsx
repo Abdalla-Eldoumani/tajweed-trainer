@@ -232,6 +232,11 @@ export function MushafReader({ page, data, surahs }: MushafReaderProps) {
     if (first) setLastRead(`${first.surah}:${first.ayah}`, page);
   }, [page, data, updateSettings]);
 
+  // Turning a page never loads its address, so ask the service worker to keep it for offline.
+  useEffect(() => {
+    navigator.serviceWorker?.ready.then((r) => r.active?.postMessage({ save: `/mushaf/page/${page}` }));
+  }, [page]);
+
   // The arrow that points the way the pages turn: left is forward in Arabic.
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
