@@ -1,20 +1,13 @@
 import type { Question } from "@/lib/types";
 
-// The makharij lesson classifies articulation points and carries no embedded
-// verse examples, so each question's arabicText is drawn from the word's cited
-// `source` surah:ayah in the authenticated Quran text (Al-Fatihah and Juz 30),
-// NOT from the lesson JSON. verify-content.mjs checks every arabicText against
-// the Uthmani text of its cited verse in verse-snapshots.json.
-const PROVENANCE = "cited source surah:ayah (authenticated Quran text)";
-
 export const questions: Question[] = [
-  // ---------- EASY (10) ----------
+  // Easy
   {
     id: "makharij-easy-regions-count",
     moduleId: "makharij",
     difficulty: "easy",
     prompt: { en: "How many major regions of articulation does Imam Ibn Al-Jazari list?", ar: "كم منطقة رئيسية للمخارج عند الإمام ابن الجزري؟" },
-    arabicText: "الْحَمْدُ",
+    arabicText: "ٱلْحَمْدُ",
     englishGloss: "all praise",
     options: [
       { id: "opt-a", label: { en: "5", ar: "خمس" } },
@@ -24,14 +17,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "5 major regions: Al-Jawf, Al-Halq, Al-Lisan, Ash-Shafataan, Al-Khayshoom.", ar: "خمس مناطق: الجوف، والحلق، واللسان، والشفتان، والخيشوم.", lessonAnchor: "makharij-overview" },
-    source: { surah: 1, ayah: 2, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 2 },
   },
   {
     id: "makharij-easy-points-count",
     moduleId: "makharij",
     difficulty: "easy",
     prompt: { en: "How many specific articulation POINTS make up the 5 regions?", ar: "كم عدد المخارج التفصيلية في المناطق الخمس؟" },
-    arabicText: "الْحَمْدُ",
+    arabicText: "ٱلْحَمْدُ",
     englishGloss: "all praise",
     options: [
       { id: "opt-a", label: { en: "17", ar: "١٧" } },
@@ -41,14 +34,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "17 specific articulation points distributed across the 5 regions.", ar: "سبعة عشر مخرجا تفصيليا تتوزّع على المناطق الخمس.", lessonAnchor: "makharij-overview" },
-    source: { surah: 1, ayah: 2, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 2 },
   },
   {
     id: "makharij-easy-letters-count",
     moduleId: "makharij",
     difficulty: "easy",
     prompt: { en: "How many letters do the 17 makharij produce in total?", ar: "كم حرفا تخرج من المخارج السبعة عشر؟" },
-    arabicText: "الْحَمْدُ",
+    arabicText: "ٱلْحَمْدُ",
     englishGloss: "all praise",
     options: [
       { id: "opt-a", label: { en: "29", ar: "٢٩" } },
@@ -58,7 +51,7 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "29 letters in total: the 28 letters of the alphabet plus Hamzah, counted separately from Alif.", ar: "تسعة وعشرون حرفا: الحروف الثمانية والعشرون مع الهمزة معدودة مستقلّة عن الألف.", lessonAnchor: "makharij-overview" },
-    source: { surah: 1, ayah: 2, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 2 },
   },
   {
     id: "makharij-easy-jawf-letters",
@@ -75,14 +68,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Al-Jawf is the empty space in the mouth/throat. The three madd letters (Alif, Waw Sakinah after Dammah, Yaa Sakinah after Kasrah) emerge from here.", ar: "الجوف هو الفضاء المفتوح داخل الفم والحلق، ومنه تخرج حروف المدّ الثلاثة (الألف، والواو الساكنة بعد ضمّة، والياء الساكنة بعد كسرة).", lessonAnchor: "al-jawf" },
-    source: { surah: 1, ayah: 5, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 5 },
   },
   {
     id: "makharij-easy-halq-points",
     moduleId: "makharij",
     difficulty: "easy",
     prompt: { en: "How many articulation points are in the throat (Al-Halq)?", ar: "كم مخرجا في الحلق؟" },
-    arabicText: "الْحَمْدُ",
+    arabicText: "ٱلْحَمْدُ",
     englishGloss: "all praise",
     options: [
       { id: "opt-a", label: { en: "3 (for 6 letters)", ar: "ثلاثة لستّة حروف" } },
@@ -92,7 +85,7 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "3 throat points: deepest (ء هـ), middle (ع ح), and nearest (غ خ). Six letters total.", ar: "ثلاثة مخارج في الحلق: أقصى (ء هـ)، ووسط (ع ح)، وأدنى (غ خ). والمجموع ستّة حروف.", lessonAnchor: "al-halq" },
-    source: { surah: 1, ayah: 2, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 2 },
   },
   {
     id: "makharij-easy-deepest-throat",
@@ -109,7 +102,7 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Aqsa Al-Halq (deepest throat): ء (Hamzah) and هـ (Haa).", ar: "أقصى الحلق: الهمزة (ء) والهاء (هـ).", lessonAnchor: "al-halq" },
-    source: { surah: 113, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 113, ayah: 1 },
   },
   {
     id: "makharij-easy-middle-throat",
@@ -126,7 +119,7 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Wasat Al-Halq: ع ح.", ar: "وسط الحلق: العين والحاء.", lessonAnchor: "al-halq" },
-    source: { surah: 1, ayah: 5, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 5 },
   },
   {
     id: "makharij-easy-nearest-throat",
@@ -143,14 +136,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Adna Al-Halq (nearest throat, closest to mouth): غ خ.", ar: "أدنى الحلق (أقرب الحلق إلى الفم): الغين والخاء.", lessonAnchor: "al-halq" },
-    source: { surah: 1, ayah: 7, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 7 },
   },
   {
     id: "makharij-easy-tongue-points",
     moduleId: "makharij",
     difficulty: "easy",
     prompt: { en: "How many articulation points does the tongue (Al-Lisan) have?", ar: "كم مخرجا في اللسان؟" },
-    arabicText: "اللَّيْلِ",
+    arabicText: "ٱلَّيْلِ",
     englishGloss: "the night",
     options: [
       { id: "opt-a", label: { en: "10, producing 18 letters", ar: "عشرة مخارج تخرج منها ثمانية عشر حرفا" } },
@@ -160,14 +153,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The tongue has 10 articulation points producing 18 letters, the largest and most varied region.", ar: "في اللسان عشرة مخارج تخرج منها ثمانية عشر حرفا، وهو أوسع المناطق.", lessonAnchor: "al-lisan" },
-    source: { surah: 92, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 92, ayah: 1 },
   },
   {
     id: "makharij-easy-khayshoom",
     moduleId: "makharij",
     difficulty: "easy",
     prompt: { en: "Al-Khayshoom (the nasal cavity) produces what?", ar: "ماذا يخرج من الخيشوم؟" },
-    arabicText: "النَّاسِ",
+    arabicText: "ٱلنَّاسِ",
     englishGloss: "the people",
     options: [
       { id: "opt-a", label: { en: "The ghunnah (nasal resonance) for Noon and Meem", ar: "الغنّة المصاحبة للنون والميم" } },
@@ -177,16 +170,16 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Al-Khayshoom is the nasal passage. It produces the ghunnah component that accompanies Noon and Meem in certain tajweed rules.", ar: "الخيشوم هو التجويف الأنفي، ومنه تخرج الغنّة المصاحبة للنون والميم في عدد من أحكام التجويد.", lessonAnchor: "al-khayshoom" },
-    source: { surah: 114, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 114, ayah: 1 },
   },
 
-  // ---------- MEDIUM (12) ----------
+  // Medium
   {
     id: "makharij-medium-qaaf-makhraj",
     moduleId: "makharij",
     difficulty: "medium",
     prompt: { en: "Where does the Qaaf (ق) originate?", ar: "ما مخرج القاف (ق)؟" },
-    arabicText: "الْفَلَقِ",
+    arabicText: "ٱلْفَلَقِ",
     englishGloss: "the daybreak",
     options: [
       { id: "opt-a", label: { en: "Back of tongue against the soft palate", ar: "أقصى اللسان مع الحنك اللين" } },
@@ -196,14 +189,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Qaaf is from the back of the tongue against the soft palate (Aqsa al-Lisan). It's the deepest of the tongue letters.", ar: "القاف من أقصى اللسان مع الحنك اللين، وهو أعمق مخارج اللسان.", lessonAnchor: "al-lisan" },
-    source: { surah: 113, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 113, ayah: 1 },
   },
   {
     id: "makharij-medium-kaaf-makhraj",
     moduleId: "makharij",
     difficulty: "medium",
     prompt: { en: "Where does the Kaaf (ك) originate?", ar: "ما مخرج الكاف (ك)؟" },
-    arabicText: "مَالِكِ",
+    arabicText: "مَـٰلِكِ",
     englishGloss: "Master",
     options: [
       { id: "opt-a", label: { en: "Back of tongue (slightly forward of Qaaf) against the hard palate", ar: "أقصى اللسان (أمام موضع القاف) مع الحنك الصلب" } },
@@ -213,7 +206,7 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Kaaf is just forward of Qaaf: back of tongue against the HARD palate (Qaaf hits the soft palate). Both are tongue letters but at different points.", ar: "الكاف أمام مخرج القاف قليلا: أقصى اللسان مع الحنك الصلب. كلاهما من اللسان في موضعين متقاربين.", lessonAnchor: "al-lisan" },
-    source: { surah: 1, ayah: 4, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 4 },
   },
   {
     id: "makharij-medium-jeem-sheen-yaa",
@@ -230,14 +223,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "ج ش ي share the same makhraj: middle of the tongue against the hard palate. The Yaa here is the consonant (non-madd).", ar: "ج ش ي تشترك في وسط اللسان مع الحنك الأعلى. والمراد بالياء غير المدّيّة.", lessonAnchor: "al-lisan" },
-    source: { surah: 106, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 106, ayah: 1 },
   },
   {
     id: "makharij-medium-daad-unique",
     moduleId: "makharij",
     difficulty: "medium",
     prompt: { en: "Which letter is described as the most unique Arabic letter, emerging from one or both sides of the tongue?", ar: "ما الحرف الأكثر تفرّدا الذي يخرج من إحدى حافتي اللسان أو من كلتيهما؟" },
-    arabicText: "الضَّالِّينَ",
+    arabicText: "ٱلضَّآلِّينَ",
     englishGloss: "those who go astray",
     options: [
       { id: "opt-a", label: { en: "Daad (ض)", ar: "الضاد (ض)" } },
@@ -247,14 +240,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Daad (ض) is the most unique: it can emerge from either or both sides of the tongue against the upper molars. The lesson notes this as Daad's distinguishing feature.", ar: "الضاد (ض) أكثر الحروف تميّزا: تخرج من إحدى الحافتين أو كلتيهما مع الأضراس العليا، وهذا مما اختصّت به في الدرس.", lessonAnchor: "al-lisan" },
-    source: { surah: 1, ayah: 7, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 7 },
   },
   {
     id: "makharij-medium-laam-makhraj",
     moduleId: "makharij",
     difficulty: "medium",
     prompt: { en: "Where does Laam (ل) originate?", ar: "ما مخرج اللام (ل)؟" },
-    arabicText: "اللَّيْلِ",
+    arabicText: "ٱلَّيْلِ",
     englishGloss: "the night",
     options: [
       { id: "opt-a", label: { en: "Nearest edge of tongue against the upper gums (canines to front)", ar: "أدنى حافتي اللسان مع لثة الثنايا والرباعيات العليا" } },
@@ -264,14 +257,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Laam: nearest edge of tongue against upper gums, from the canines forward.", ar: "اللام: أدنى حافتي اللسان مع لثة الثنايا والرباعيات العليا.", lessonAnchor: "al-lisan" },
-    source: { surah: 92, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 92, ayah: 1 },
   },
   {
     id: "makharij-medium-noon-makhraj",
     moduleId: "makharij",
     difficulty: "medium",
     prompt: { en: "Where is the Noon (ن) consonant produced?", ar: "ما مخرج النون (ن)؟" },
-    arabicText: "النَّاسِ",
+    arabicText: "ٱلنَّاسِ",
     englishGloss: "the people",
     options: [
       { id: "opt-a", label: { en: "Tip of tongue against upper gums (just behind the Laam point)", ar: "طرف اللسان مع لثة الثنايا العليا (خلف مخرج اللام)" } },
@@ -281,14 +274,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Noon: tip of tongue against upper gums, just behind Laam's point. The ghunnah component additionally comes from the khayshoom.", ar: "النون: طرف اللسان مع لثة الثنايا العليا خلف مخرج اللام. والغنّة في النون تأتي من الخيشوم زيادة على ذلك.", lessonAnchor: "al-lisan" },
-    source: { surah: 114, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 114, ayah: 1 },
   },
   {
     id: "makharij-medium-raa-makhraj",
     moduleId: "makharij",
     difficulty: "medium",
     prompt: { en: "Where is the Raa (ر) produced?", ar: "ما مخرج الراء (ر)؟" },
-    arabicText: "رَبِّ",
+    arabicText: "رَبِّ",
     englishGloss: "Lord",
     options: [
       { id: "opt-a", label: { en: "Tip of tongue against upper gums (just behind the Noon point)", ar: "طرف اللسان مع لثة الثنايا العليا (خلف مخرج النون)" } },
@@ -298,7 +291,7 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Raa: tip of tongue against upper gums, just behind the Noon point. Laam → Noon → Raa progressively move backward along the gums.", ar: "الراء: طرف اللسان مع لثة الثنايا العليا خلف مخرج النون. وترتيب اللام ثم النون ثم الراء يسير تدريجيا إلى الخلف على اللثة.", lessonAnchor: "al-lisan" },
-    source: { surah: 1, ayah: 2, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 2 },
   },
   {
     id: "makharij-medium-taa-daal-taa",
@@ -315,14 +308,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "ط د ت share the same makhraj. Their differences are in attributes (heaviness, voicing) not the articulation point.", ar: "ط د ت تشترك في المخرج، والفرق بينها في الصفات (التفخيم والجهر) لا في الموضع.", lessonAnchor: "al-lisan" },
-    source: { surah: 1, ayah: 5, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 5 },
   },
   {
     id: "makharij-medium-whistling-letters",
     moduleId: "makharij",
     difficulty: "medium",
     prompt: { en: "Which three letters are called 'whistling letters' (Huroof As-Safeer)?", ar: "ما حروف الصفير الثلاثة؟" },
-    arabicText: "الصِّرَاطَ",
+    arabicText: "ٱلصِّرَٰطَ",
     englishGloss: "the path",
     options: [
       { id: "opt-a", label: { en: "Saad (ص), Zaay (ز), Seen (س)", ar: "الصاد (ص)، والزاي (ز)، والسين (س)" } },
@@ -332,14 +325,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "ص ز س share the makhraj 'tip of tongue near lower front teeth' and the whistling/safeer attribute.", ar: "ص ز س تشترك في مخرج طرف اللسان مع ما فوق الثنايا السفلى، وفي صفة الصفير.", lessonAnchor: "al-lisan" },
-    source: { surah: 1, ayah: 6, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 6 },
   },
   {
     id: "makharij-medium-faa-makhraj",
     moduleId: "makharij",
     difficulty: "medium",
     prompt: { en: "Where is the Faa (ف) produced?", ar: "ما مخرج الفاء (ف)؟" },
-    arabicText: "الْفَجْرِ",
+    arabicText: "ٱلْفَجْرِ",
     englishGloss: "the dawn",
     options: [
       { id: "opt-a", label: { en: "Inner lower lip against upper front teeth", ar: "باطن الشفة السفلى مع أطراف الثنايا العليا" } },
@@ -349,7 +342,7 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Faa: inner lower lip touching the upper front teeth. The other lip-related letters (ب م و) come from both lips.", ar: "الفاء: باطن الشفة السفلى مع أطراف الثنايا العليا. وأمّا ب م و (غير المدّيّة) فمن بين الشفتين.", lessonAnchor: "ash-shafataan" },
-    source: { surah: 89, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 89, ayah: 1 },
   },
   {
     id: "makharij-medium-baa-meem-waw",
@@ -366,7 +359,7 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "ب م و share the both-lips makhraj. Note the difference: Baa and Meem require pressing the lips together; the consonant Waw uses lip rounding (slight close, not press).", ar: "ب م و تشترك في مخرج بين الشفتين. والفرق: الباء والميم بانطباق الشفتين، أمّا الواو غير المدّيّة فبضمّهما قليلا دون انطباق.", lessonAnchor: "ash-shafataan" },
-    source: { surah: 1, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 1 },
   },
   {
     id: "makharij-medium-shafataan-points",
@@ -383,16 +376,16 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "2 lip points: 'inner lower lip + upper teeth' (Faa); 'both lips' (Baa, Meem, Waw consonant). 4 letters total.", ar: "مخرجان في الشفتين: الأوّل بين باطن الشفة السفلى والثنايا العليا (الفاء)، والثاني بين الشفتين (ب م و). والمجموع أربعة حروف.", lessonAnchor: "ash-shafataan" },
-    source: { surah: 1, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 1 },
   },
 
-  // ---------- HARD (8) ----------
+  // Hard
   {
     id: "makharij-hard-daad-distinguish",
     moduleId: "makharij",
     difficulty: "hard",
     prompt: { en: "Why is Daad (ض) considered the most challenging Arabic letter to articulate correctly?", ar: "لماذا تُعدّ الضاد (ض) أصعب حروف العربية نطقا؟" },
-    arabicText: "الضَّالِّينَ",
+    arabicText: "ٱلضَّآلِّينَ",
     englishGloss: "those who go astray",
     options: [
       { id: "opt-a", label: { en: "It can emerge from one or both sides of the tongue against the molars, a flexible articulation that learners often confuse with Daal or Dhaa", ar: "تخرج من إحدى الحافتين أو كلتيهما مع الأضراس العليا، وهذا التنوّع يُربك المتعلّمين فيخلطونها بالدال أو الظاء" } },
@@ -402,7 +395,7 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The lesson explicitly states: 'Daad is the most unique Arabic letter: it can emerge from either or both sides of the tongue.' This flexibility, combined with its heavy attribute, makes it the hardest letter to master.", ar: "نصّ الدرس على أنّ 'الضاد أصعب حروف العربية وأكثرها تميّزا، تخرج من إحدى الحافتين أو من كلتيهما'. هذه المرونة مع التفخيم تجعلها أصعب الحروف نطقا.", lessonAnchor: "al-lisan" },
-    source: { surah: 1, ayah: 7, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 7 },
   },
   {
     id: "makharij-hard-yaa-waw-twice",
@@ -419,14 +412,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Yaa madd (sakinah after Kasrah) and Waw madd (sakinah after Dammah) come from Al-Jawf. The CONSONANT Yaa (ي) comes from the middle of the tongue; the consonant Waw (و) comes from both lips. Same letter shape, different makhraj depending on whether it's serving as madd or as a consonant.", ar: "الياء المدّيّة (ساكنة بعد كسرة) والواو المدّيّة (ساكنة بعد ضمّة) من الجوف. أمّا الياء غير المدّيّة فمن وسط اللسان، والواو غير المدّيّة من بين الشفتين. وهو حرف واحد بمخرجين بحسب وظيفته.", lessonAnchor: "al-jawf" },
-    source: { surah: 1, ayah: 5, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 5 },
   },
   {
     id: "makharij-hard-noon-two-components",
     moduleId: "makharij",
     difficulty: "hard",
     prompt: { en: "Noon (ن) is associated with which TWO makharij at once?", ar: "بأيّ مخرجين تتعلّق النون (ن)؟" },
-    arabicText: "النَّاسِ",
+    arabicText: "ٱلنَّاسِ",
     englishGloss: "the people",
     options: [
       { id: "opt-a", label: { en: "Tongue (the consonant body) AND Khayshoom (the ghunnah component)", ar: "اللسان (الجسم الحرفي) والخيشوم (الغنّة)" } },
@@ -436,14 +429,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The Noon's consonant body articulates at the tongue tip; its ghunnah resonates from the khayshoom. Both makharij contribute to the full sound. Same applies to Meem (lip + khayshoom).", ar: "جسم الحرف من النون من طرف اللسان، وغنّتها من الخيشوم. والمخرجان معا يكوّنان صوت النون. ومثلها الميم (الشفتان + الخيشوم).", lessonAnchor: "al-khayshoom" },
-    source: { surah: 114, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 114, ayah: 1 },
   },
   {
     id: "makharij-hard-jazari",
     moduleId: "makharij",
     difficulty: "hard",
     prompt: { en: "Which two scholars does the lesson cite as defining the 17 makharij and 5 regions?", ar: "من العالمان اللذان يستند إليهما الدرس في تقسيم المخارج (١٧ مخرجا و٥ مناطق)؟" },
-    arabicText: "الْحَمْدُ",
+    arabicText: "ٱلْحَمْدُ",
     englishGloss: "all praise",
     options: [
       { id: "opt-a", label: { en: "Imam Ibn Al-Jazari and Imam Al-Khalil", ar: "الإمام ابن الجزري والإمام الخليل" } },
@@ -453,14 +446,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The lesson cites Imam Ibn Al-Jazari and Imam Al-Khalil as the authorities behind the 17 makharij / 5 regions classification.", ar: "نصّ الدرس على أنّ الإمام ابن الجزري والإمام الخليل قسّما المخارج إلى سبعة عشر مخرجا في خمس مناطق.", lessonAnchor: "makharij-overview" },
-    source: { surah: 1, ayah: 2, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 2 },
   },
   {
     id: "makharij-hard-largest-region",
     moduleId: "makharij",
     difficulty: "hard",
     prompt: { en: "Which region of the makharij is the largest and most complex?", ar: "أيّ المناطق أوسع المناطق وأكثرها تنوّعا؟" },
-    arabicText: "اللَّيْلِ",
+    arabicText: "ٱلَّيْلِ",
     englishGloss: "the night",
     options: [
       { id: "opt-a", label: { en: "Al-Lisan (the tongue): 10 points, 18 letters", ar: "اللسان: عشرة مخارج وثمانية عشر حرفا" } },
@@ -470,14 +463,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Al-Lisan has 10 points and 18 letters, the largest region. Al-Halq is 3 points / 6 letters; Ash-Shafataan is 2 points / 4 letters; Al-Jawf and Al-Khayshoom are 1 point each.", ar: "اللسان عشرة مخارج وثمانية عشر حرفا، وهو أوسع المناطق. الحلق ثلاثة مخارج وستّة حروف، والشفتان مخرجان وأربعة حروف، والجوف والخيشوم مخرج واحد لكلّ منهما.", lessonAnchor: "al-lisan" },
-    source: { surah: 92, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 92, ayah: 1 },
   },
   {
     id: "makharij-hard-haa-vs-haa",
     moduleId: "makharij",
     difficulty: "hard",
     prompt: { en: "ح and هـ are distinct Arabic letters. Where does each originate?", ar: "الحاء (ح) والهاء (هـ) حرفان مستقلّان. ما مخرج كلّ منهما؟" },
-    arabicText: "الْحَمْدُ",
+    arabicText: "ٱلْحَمْدُ",
     englishGloss: "all praise",
     options: [
       { id: "opt-a", label: { en: "ح: middle of throat. هـ: deepest part of throat (with Hamzah).", ar: "ح: وسط الحلق. هـ: أقصى الحلق (مع الهمزة)." } },
@@ -487,14 +480,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "هـ (Haa) is from the DEEPEST throat (with Hamzah). ح (Haa) is from the MIDDLE throat (with 'Ayn). Confusing them is a known mistake in Izhar (lesson on Noon Sakinah notes this).", ar: "الهاء (هـ) من أقصى الحلق (مع الهمزة). والحاء (ح) من وسط الحلق (مع العين). وعدم التمييز بينهما من الأخطاء المذكورة في درس الإظهار.", lessonAnchor: "al-halq" },
-    source: { surah: 1, ayah: 2, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 2 },
   },
   {
     id: "makharij-hard-saad-vs-seen",
     moduleId: "makharij",
     difficulty: "hard",
     prompt: { en: "ص and س share the same makhraj (whistling letters). What distinguishes them?", ar: "ص و س تشتركان في مخرج حروف الصفير. فما الذي يفرّق بينهما؟" },
-    arabicText: "الصِّرَاطَ",
+    arabicText: "ٱلصِّرَٰطَ",
     englishGloss: "the path",
     options: [
       { id: "opt-a", label: { en: "ص is heavy (from الاستعلاء letters); س is light", ar: "ص من حروف الاستعلاء (مفخّمة)؛ س مرقّقة" } },
@@ -504,14 +497,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "ص ز س share the same makhraj. They differ in attributes: ص is one of the 7 heavy letters (خُصَّ ضَغْطٍ قِظْ); ز and س are light. The heaviness changes the perceived sound but not the articulation point.", ar: "ص ز س مخرجها واحد، والفرق بينها في الصفات: الصاد من حروف الاستعلاء السبعة (خُصَّ ضَغْطٍ قِظْ)، أمّا الزاي والسين فمرقّقتان. التفخيم يُغيّر الصوت دون المخرج.", lessonAnchor: "al-lisan" },
-    source: { surah: 1, ayah: 6, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 6 },
   },
   {
     id: "makharij-hard-foundation",
     moduleId: "makharij",
     difficulty: "hard",
     prompt: { en: "Why does the lesson call mastering makharij the FOUNDATION of all tajweed?", ar: "لماذا يُعدّ إتقان المخارج أساس علم التجويد؟" },
-    arabicText: "الْحَمْدُ",
+    arabicText: "ٱلْحَمْدُ",
     englishGloss: "all praise",
     options: [
       { id: "opt-a", label: { en: "Without correct articulation, every other rule (Izhar, Idgham, qalqalah, madd, etc.) cannot be applied accurately because they depend on the letter being correctly produced first", ar: "لأنّ تطبيق الأحكام (الإظهار والإدغام والقلقلة والمدّ وغيرها) يقوم على نطق الحرف نطقا صحيحا أوّلا، فإن لم يصحّ المخرج لم يصحّ الحكم" } },
@@ -521,6 +514,6 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The lesson states: 'Mastering these is the foundation of all Tajweed.' Tajweed rules are about how letters interact, but you can only apply them correctly if you produce each letter from its correct makhraj first. A mispronounced ع or ح or ض breaks every rule that involves those letters.", ar: "ذكر الدرس أنّ 'إتقان المخارج هو أساس علم التجويد'. الأحكام تتعلّق بكيفية تفاعل الحروف، فلا يصحّ تطبيقها إلا إذا صحّ نطق الحرف من مخرجه أوّلا. وخطأ نطق ع أو ح أو ض يُفسد كلّ حكم متعلّق بها.", lessonAnchor: "makharij-overview" },
-    source: { surah: 1, ayah: 2, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 2 },
   },
 ];
