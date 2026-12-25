@@ -5,8 +5,6 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { TajweedText } from "@/components/ui/TajweedText";
-import { TajweedFollowText } from "@/components/ui/TajweedFollowText";
-import { ArabicText } from "@/components/ui/ArabicText";
 import { useMemorization } from "@/hooks/useMemorization";
 import { useMemorizationReviews } from "@/hooks/useMemorizationReviews";
 import { useSettings } from "@/hooks/useSettings";
@@ -17,7 +15,6 @@ import { getTajweedSurah, getBundledChaptersIndex, getWordsForChapter } from "@/
 import { fetchSegments, type WordSegment } from "@/lib/audio-api";
 import { resolveRevisionReciter } from "@/lib/revision-reciter";
 import { canAlign, rangeBounds } from "@/lib/follow-along";
-import { sanitizeTajweedHtml } from "@/lib/sanitize";
 import {
   splitIntoChunks,
   DEFAULT_CHUNK_SIZE,
@@ -25,90 +22,23 @@ import {
   type WordChunk,
 } from "@/lib/verse-segments";
 import { toArabicIndic, cn } from "@/lib/utils";
+import { WordWindow } from "./WordWindow";
 import type { RecallGrade, VerseWord } from "@/lib/types";
 
-// Surah headers from the bundled index (READ ONLY) so a verse can show its surah
-// name without a network round-trip; never edits or generates.
 const SURAHS = getBundledChaptersIndex();
 const SURAH_BY_NUMBER = new Map(SURAHS.map((s) => [s.number, s]));
-
-// The manuscript-token bordered box every reveal renders inside, matching the
-// other two drills' verse frames.
-const VERSE_BOX =
-  "rounded-xl border border-gold-light/30 bg-bg-subtle/30 p-4 text-center dark:border-gold-dark/20 dark:bg-bg-subtle-dark/30";
 
 const SELECT_CLASS =
   "w-full text-small bg-bg-card dark:bg-bg-card-dark border border-gold-light/40 dark:border-gold-dark/30 rounded-lg px-2 py-2 min-h-[44px]";
 
-// Sort verseKeys ("s:a") numerically by surah then ayah, so the picker reads in
-// mushaf order rather than string order (which mis-sorts 10 before 2).
+// By number, so 2:10 comes after 2:9.
 function compareVerseKeys(a: string, b: string): number {
   const [sa, aa] = a.split(":").map(Number);
   const [sb, ab] = b.split(":").map(Number);
   return sa - sb || aa - ab;
 }
 
-// A CONSERVATIVE visual-word count of the tajweed HTML: drop the trailing
-// ayah-number <span class="end">…</span>, strip the remaining tags, and split the
-// text on whitespace. This is NOT byte-identical to TajweedFollowText's DOM
-// grouping (which merges adjacent letter-span siblings into one word); this
-// tag-strip over-counts when letter spans are whitespace-separated, so it is
-// always >= the renderer's group count. That direction is deliberate: it is used
-// ONLY to PREFER the safe tier — equal to the real-word count => try Tier 1
-// (colored window reveal); any mismatch => Tier 2 plain verified-word fallback.
-// If this ever picked Tier 1 while the renderer's own grouping disagreed,
-// TajweedFollowText fails safe (revealRange + canAlign-fail blurs EVERY word, so
-// the answer is never shown), so the tier choice can never leak the hidden head.
-// READ-ONLY over the SAME sanitized markup — no edit, no recolor.
-function visualWordCount(tajweedHtml: string): number {
-  const safe = sanitizeTajweedHtml(tajweedHtml);
-  const withoutEnd = safe.replace(/<span class="end">[\s\S]*?<\/span>/g, " ");
-  const text = withoutEnd.replace(/<[^>]+>/g, " ");
-  return text.trim().split(/\s+/).filter(Boolean).length;
-}
-
-// The chunk / prefix / whole-verse reveal frame. Tier 1 renders the FULL verse
-// tajweed through TajweedFollowText with a revealRange window (blurring every word
-// outside [start..end]) so color is preserved and the markup is never edited. Tier
-// 2 (canAlign mismatch — TajweedFollowText would render plain unmarked, i.e. the
-// whole verse with nothing isolated) falls back to the verified word text of the
-// revealed window joined plainly via ArabicText, so the chunk is ALWAYS drillable.
-function ChunkReveal({
-  session,
-  range,
-}: {
-  session: DrillSession;
-  range: { start: number; end: number };
-}) {
-  const inner =
-    session.tier === 1 ? (
-      <TajweedFollowText
-        tajweedHtml={session.tajweedHtml}
-        activeIdx={-1}
-        segmentCount={session.realWordCount}
-        revealRange={range}
-        size="lg"
-        className="block"
-      />
-    ) : (
-      <ArabicText
-        text={session.realWords
-          .slice(range.start, range.end + 1)
-          .map((w) => w.textUthmani)
-          .join(" ")}
-        quran
-        size="lg"
-        className="block"
-      />
-    );
-  return <div className={VERSE_BOX}>{inner}</div>;
-}
-
-// The frozen per-verse snapshot captured once when the learner starts a drill.
-// realWords / realWordCount are the end-marker-filtered word list; chunks is
-// the pure split; tier decides the reveal path; segments/aligned decide per-chunk
-// audio. Mid-session memorization changes never re-seed this (mirrors the other
-// drills' snapshot-once invariant).
+// Taken once when the drill starts, so unmarking a verse halfway through doesn't disturb it.
 interface DrillSession {
   verseKey: string;
   surah: number;
@@ -119,26 +49,14 @@ interface DrillSession {
   realWordCount: number;
   tajweedHtml: string;
   chunks: WordChunk[];
-  tier: 1 | 2;
   segments: WordSegment[] | null;
   aligned: boolean;
 }
 
 type Phase = "picker" | "loading" | "error" | "drill" | "chain" | "grade";
 
-// The segment drill: pick a memorized verse, split it into word-boundary chunks,
-// drill each chunk in isolation via a window reveal over the verse's
-// tajweed HTML, chain the chunks with a growing-prefix cue, and
-// optionally record ONE whole-verse SM-2 grade at the end. It mirrors
-// ChainingDrill's session mechanics verbatim — the mounted gate, the
-// revealRef→continueRef focus loop, and the root-scoped keys-1-4 grade listener —
-// so with three keyboard drills on /progress a keypress grades only the focused
-// one. Distinct segment.* labels + role="region" keep its locators unambiguous.
-// A one-word / short verse shows a "no split" message and presents the verse whole;
-// per-chunk audio uses rangeBounds + setSubVerseLoop only when the
-// segments align, else it degrades to whole-verse playVerse — bounds are never
-// fabricated. No storage-schema change: the one optional grade writes through the
-// existing memorizationReviews keyspace.
+// Pick a memorized verse, learn it a few words at a time, join the pieces up, then grade the whole
+// verse once if you want to.
 export function SegmentDrill() {
   const { t, isAr } = useTranslation();
   const { memorized, mounted } = useMemorization();
@@ -155,7 +73,7 @@ export function SegmentDrill() {
   const continueRef = useRef<HTMLButtonElement | null>(null);
   const revealRef = useRef<HTMLButtonElement | null>(null);
   const rootRef = useRef<HTMLDivElement | null>(null);
-  // Guards against a slow start() load being applied after a newer start/reset.
+  // So a slow load can't replace a newer one.
   const loadSeq = useRef(0);
 
   const num = (n: number) => (isAr ? toArabicIndic(n) : String(n));
@@ -171,9 +89,7 @@ export function SegmentDrill() {
     [isAr],
   );
 
-  // The memorized verses in mushaf order for the picker; the effective selection
-  // falls back to the first verse when nothing is chosen or the choice was
-  // unmemorized between renders.
+  // Falls back to the first verse when the chosen one is no longer memorized.
   const memorizedList = useMemo(
     () => Array.from(memorized).sort(compareVerseKeys),
     [memorized],
@@ -182,15 +98,9 @@ export function SegmentDrill() {
     ? selectedKey
     : memorizedList[0] ?? "";
 
-  // The revision reciter: resolveRevisionReciter picks
-  // settings.revisionReciter when set, else the browse settings.reciter. It feeds
-  // BOTH fetchSegments (so the word-level timings come from the reciter that will
-  // actually play) and playChunk's opts.reciter, so the segment drill can never
-  // diverge from the other revision surfaces; the browse reader keeps settings.reciter.
+  // Timings and audio have to come from the same reciter.
   const revisionReciter = resolveRevisionReciter(settings);
 
-  // Return to the pre-start picker; invalidates any in-flight load so a late
-  // resolve cannot revive a stale session.
   const reset = useCallback(() => {
     loadSeq.current += 1;
     setPhase("picker");
@@ -199,10 +109,7 @@ export function SegmentDrill() {
     setRevealed(false);
   }, []);
 
-  // Resolve the chosen verse's REAL word list (end marker filtered), its tajweed HTML
-  // (snapshot-first, else the cached surah fetch), and its audio segments, then
-  // snapshot the split. A single-chunk verse skips straight to the
-  // optional grade, presenting the verse whole with the no-split note.
+  // A verse too short to split goes straight to the grade.
   const start = useCallback(async () => {
     const key = effectiveKey;
     if (!key) return;
@@ -231,11 +138,7 @@ export function SegmentDrill() {
         return;
       }
       const chunks = splitIntoChunks(realWordCount, chunkSize);
-      // Tier 1 when the whitespace-derived visual-word count matches the real-word
-      // count (TajweedFollowText's own canAlign will then engage); else Tier 2.
-      const tier: 1 | 2 = canAlign(realWordCount, visualWordCount(tajweedHtml)) ? 1 : 2;
-      // Audio aligns only when the reciter emitted exactly one segment per real
-      // word; otherwise per-chunk playback degrades to the whole verse.
+      // Without one timing per word, a chunk plays the whole verse.
       const aligned = !!segments && canAlign(segments.length, realWordCount);
       const meta = verseMeta(key);
       setSession({
@@ -248,7 +151,6 @@ export function SegmentDrill() {
         realWordCount,
         tajweedHtml,
         chunks,
-        tier,
         segments,
         aligned,
       });
@@ -258,11 +160,6 @@ export function SegmentDrill() {
     }
   }, [effectiveKey, chunkSize, revisionReciter, verseMeta]);
 
-  // Per-chunk audio: play the verse (loading it as the queue head) and,
-  // when the segments align, loop just the chunk's [startMs..endMs] once via the
-  // ONE player engine. When null/misaligned there are no bounds, so this is a plain
-  // whole-verse play (degrade) — bounds are never fabricated. No second
-  // <audio> element.
   const playChunk = useCallback(
     (startWordIdx: number, endWordIdx: number) => {
       if (!session) return;
@@ -280,9 +177,6 @@ export function SegmentDrill() {
     [session, revisionReciter, settings.playbackSpeed],
   );
 
-  // The single optional whole-verse grade (Phase C). Records ONCE through the
-  // shared memorizationReviews SM-2 keyspace, then returns to the picker. Never per
-  // chunk, no schema change.
   const submitGrade = useCallback(
     (g: RecallGrade) => {
       if (!session) return;
@@ -292,20 +186,18 @@ export function SegmentDrill() {
     [session, recordReview, reset],
   );
 
-  // Advance through Phase A (each chunk in isolation) then into Phase B chaining.
   const advanceDrill = useCallback(() => {
     if (!session) return;
     if (chunkIndex < session.chunks.length - 1) {
       setChunkIndex(chunkIndex + 1);
       return;
     }
-    // Every chunk drilled → chain them (a single-chunk verse never reaches Phase A).
+    // A verse that wasn't split never gets here.
     setChunkIndex(0);
     setRevealed(false);
     setPhase("chain");
   }, [session, chunkIndex]);
 
-  // Advance through Phase B (chain step k → k+1) then into the optional grade.
   const advanceChain = useCallback(() => {
     if (!session) return;
     if (chunkIndex < session.chunks.length - 2) {
@@ -316,23 +208,15 @@ export function SegmentDrill() {
     setPhase("grade");
   }, [session, chunkIndex]);
 
-  // Keep the keyboard loop closed across the session, exactly like the other two
-  // drills: focus lands on Reveal while a chaining chunk is hidden and on the
-  // primary advance/grade button otherwise, so an advance (which unmounts the
-  // focused button) never drops focus to <body>. Skipped on the states that own
-  // their own controls (picker / loading / error).
+  // Moving on removes the focused button, so put the focus on the next one.
   useEffect(() => {
     if (phase === "picker" || phase === "loading" || phase === "error") return;
     if (phase === "chain" && !revealed) revealRef.current?.focus();
     else continueRef.current?.focus();
   }, [phase, revealed, chunkIndex]);
 
-  // Keys 1-4 grade the whole verse (again/hard/good/easy), matching the button
-  // order — LIVE ONLY at Phase C (grade), the smallest possible cross-fire surface.
-  // Scoped to the focused drill: /progress shows three keyboard drills at once, so
-  // without the rootRef.contains(activeElement) guard one keypress would grade more
-  // than one and corrupt the shared SM-2 schedule (copied verbatim from
-  // ChainingDrill). The reveal focus-loop keeps focus inside this card.
+  // Keys 1 to 4 grade. /progress shows several drills together, so only the one holding the focus
+  // listens.
   useEffect(() => {
     if (phase !== "grade" || !session) return;
     const KEY_TO_GRADE: Record<string, RecallGrade> = {
@@ -355,8 +239,7 @@ export function SegmentDrill() {
     return () => document.removeEventListener("keydown", onKey);
   }, [phase, session, submitGrade]);
 
-  // Gate the whole surface on the memorization mounted flag so the server and first
-  // client paint agree (the /progress page also gates on mount + count).
+  // The server doesn't know what's memorized.
   if (!mounted) return null;
 
   if (phase === "picker") {
@@ -439,8 +322,6 @@ export function SegmentDrill() {
   const chunks = session.chunks;
   const current = chunks[chunkIndex];
 
-  // The effective next interval each rating would schedule for the whole verse,
-  // shown under each grade button (only rendered at Phase C).
   const intervals = preview(session.verseKey);
   const gradeButtons: {
     grade: RecallGrade;
@@ -490,7 +371,12 @@ export function SegmentDrill() {
         <>
           <ProgressBar value={chunkIndex + 1} max={chunks.length} showLabel />
           <p className="text-center text-sm font-heading font-semibold">{t("segment.drillProgress")}</p>
-          <ChunkReveal session={session} range={{ start: current.startWordIdx, end: current.endWordIdx }} />
+          <WordWindow
+            tajweedHtml={session.tajweedHtml}
+            words={session.realWords}
+            start={current.startWordIdx}
+            end={current.endWordIdx}
+          />
           <Button ref={continueRef} onClick={advanceDrill} size="lg" className="w-full">
             {chunkIndex < chunks.length - 1 ? t("segment.nextChunk") : t("segment.beginChain")}
           </Button>
@@ -501,13 +387,11 @@ export function SegmentDrill() {
         <>
           <ProgressBar value={chunkIndex + 1} max={Math.max(1, chunks.length - 1)} showLabel />
           <p className="text-center text-sm font-heading font-semibold">{t("segment.chainProgress")}</p>
-          {/* Growing-prefix cue: reveal chunks 0..k, then extend through k+1. */}
-          <ChunkReveal
-            session={session}
-            range={{
-              start: 0,
-              end: (revealed ? chunks[chunkIndex + 1] : chunks[chunkIndex]).endWordIdx,
-            }}
+          <WordWindow
+            tajweedHtml={session.tajweedHtml}
+            words={session.realWords}
+            start={0}
+            end={(revealed ? chunks[chunkIndex + 1] : chunks[chunkIndex]).endWordIdx}
           />
           {!revealed ? (
             <Button ref={revealRef} onClick={() => setRevealed(true)} size="lg" className="w-full">
@@ -526,7 +410,12 @@ export function SegmentDrill() {
           {chunks.length === 1 && (
             <p className="text-center text-sm text-text-muted">{t("segment.noSplit")}</p>
           )}
-          <ChunkReveal session={session} range={{ start: 0, end: session.realWordCount - 1 }} />
+          <WordWindow
+            tajweedHtml={session.tajweedHtml}
+            words={session.realWords}
+            start={0}
+            end={session.realWordCount - 1}
+          />
           <p className="text-center text-sm font-heading font-semibold">{t("segment.gradePrompt")}</p>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {gradeButtons.map(({ grade: g, labelKey, variant, className, ref }) => {
