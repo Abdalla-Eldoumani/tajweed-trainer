@@ -19,31 +19,30 @@
       "description_ar": "إذا كانت النون مشدّدة (نّ) وجب النطق بها بالغنّة بمقدار حركتين، وذلك في حالتي الوقف والوصل.",
       "examples": [
         {
-          "arabic": "إِنَّ",
+          "arabic": "إِنَّ",
           "transliteration": "inna",
           "translation": "indeed",
           "surah": 2,
           "ayah": 6,
           "surah_name_en": "Al-Baqarah",
-          "highlight_word": "إِنَّ",
+          "highlight_word": "إِنَّ",
           "rule_applied": "Noon Mushaddadah: Ghunnah for 2 beats",
           "rule_applied_ar": "نون مشدّدة: غنّة بمقدار حركتين",
           "surah_name_ar": "البقرة"
         },
         {
-          "arabic": "النَّاسِ",
+          "arabic": "ٱلنَّاسِ",
           "transliteration": "an-naas",
           "translation": "the people",
           "surah": 114,
           "ayah": 1,
           "surah_name_en": "An-Nas",
-          "highlight_word": "النَّاسِ",
+          "highlight_word": "ٱلنَّاسِ",
           "rule_applied": "Noon Mushaddadah: Ghunnah for 2 beats",
           "rule_applied_ar": "نون مشدّدة: غنّة بمقدار حركتين",
           "surah_name_ar": "الناس"
         }
-      ],
-      "verified": true
+      ]
     },
     {
       "id": "meem-mushaddad",
@@ -54,31 +53,30 @@
       "description_ar": "إذا كانت الميم مشدّدة (مّ) وجب النطق بها بالغنّة بمقدار حركتين، وذلك في حالتي الوقف والوصل.",
       "examples": [
         {
-          "arabic": "أُمَّةً",
+          "arabic": "أُمَّةً",
           "transliteration": "ummatan",
           "translation": "a nation",
           "surah": 2,
           "ayah": 128,
           "surah_name_en": "Al-Baqarah",
-          "highlight_word": "أُمَّةً",
+          "highlight_word": "أُمَّةً",
           "rule_applied": "Meem Mushaddadah: Ghunnah for 2 beats",
           "rule_applied_ar": "ميم مشدّدة: غنّة بمقدار حركتين",
           "surah_name_ar": "البقرة"
         },
         {
-          "arabic": "ثُمَّ",
+          "arabic": "ثُمَّ",
           "transliteration": "thumma",
           "translation": "then",
           "surah": 2,
           "ayah": 28,
           "surah_name_en": "Al-Baqarah",
-          "highlight_word": "ثُمَّ",
+          "highlight_word": "ثُمَّ",
           "rule_applied": "Meem Mushaddadah: Ghunnah for 2 beats",
           "rule_applied_ar": "ميم مشدّدة: غنّة بمقدار حركتين",
           "surah_name_ar": "البقرة"
         }
-      ],
-      "verified": true
+      ]
     }
   ],
   "ghunnah_prominence_ranking_note": "The maratib al-ghunnah are grouped levels, not a strict 1-to-5 order: the two contexts at each level carry the same prominence. Source: ayatinstitute.com/ranks-of-ghunnah/.",
@@ -134,6 +132,5 @@
     "عدم إعطاء الغنّة حقّها من حركتين: الإسراع فيها",
     "المبالغة في الغنّة فتصير مفرطة في الأنفية",
     "إغفال الغنّة على النون والميم المشدّدتين عند الوقف على آخر الآية"
-  ],
-  "verified": true
+  ]
 }
