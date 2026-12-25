@@ -11,10 +11,6 @@ import {
   type Viewport,
 } from "@/lib/player-position";
 
-// Migrated from scripts/verify-player-position.mjs. Every assertion calls the
-// REAL clamp/geometry exports so a regression in the arithmetic fails the suite;
-// none of the math is re-derived here.
-
 // A representative player box: narrower than the smallest viewport so the
 // horizontal clamp has room, short enough to leave vertical travel.
 const PLAYER: PlayerSize = { width: 320, height: 96 };
