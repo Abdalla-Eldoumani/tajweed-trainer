@@ -3,17 +3,11 @@
 // Runs offline.
 
 import { readFileSync, readdirSync } from "node:fs";
+import { check, finish } from "./lib/checks.mjs";
 import { locateWords } from "../src/lib/verse-words.ts";
 
 const data = new URL("../src/data/", import.meta.url);
 const json = (path) => JSON.parse(readFileSync(new URL(path, data), "utf8"));
-
-let failed = 0;
-function check(name, problems) {
-  if (problems.length) failed++;
-  console.log(`${problems.length ? "FAIL" : "PASS"}: ${name}`);
-  for (const problem of problems) console.log(`  ${problem}`);
-}
 
 const verses = json("verse-snapshots.json");
 const modules = json("content/learning-path.json").modules.map((m) => m.id);
@@ -122,5 +116,4 @@ for (const [module, pool] of [...pools, ["all", questions]]) {
   console.log(`  ${module.padEnd(18)} ${en}%  ${ar}%${Math.max(en, ar) > 40 ? "  WARN" : ""}`);
 }
 
-console.log(failed ? `\n${failed} failed` : "\nAll passed");
-process.exit(failed ? 1 : 0);
+finish();
