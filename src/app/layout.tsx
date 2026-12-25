@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Alegreya_Sans, Spectral, JetBrains_Mono, Amiri, Amiri_Quran } from "next/font/google";
+import localFont from "next/font/local";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { Header } from "@/components/layout/Header";
 import { RouteTransition } from "@/components/layout/RouteTransition";
@@ -50,6 +51,15 @@ const amiriQuran = Amiri_Quran({
   display: "swap",
 });
 
+// Amiri Quran has no U+0672, the small alif in Quran.com's coloured text, and
+// the fallback fonts draw it as a full alif with a hamza.
+const smallAlif = localFont({
+  src: "../fonts/small-alif.woff2",
+  variable: "--font-small-alif",
+  adjustFontFallback: false,
+  declarations: [{ prop: "unicode-range", value: "U+0672, U+0653-0654" }],
+});
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -87,7 +97,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${alegreyaSans.variable} ${spectral.variable} ${jetbrainsMono.variable} ${amiri.variable} ${amiriQuran.variable} font-body bg-bg text-text dark:bg-bg-dark dark:text-text-dark antialiased`}
+        className={`${alegreyaSans.variable} ${spectral.variable} ${jetbrainsMono.variable} ${amiri.variable} ${amiriQuran.variable} ${smallAlif.variable} font-body bg-bg text-text dark:bg-bg-dark dark:text-text-dark antialiased`}
       >
         <AppProvider>
           <div className="flex min-h-screen">
