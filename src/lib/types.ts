@@ -390,7 +390,7 @@ export interface MushafPageData {
 }
 
 export interface PracticeQuestion {
-  example: QuranicExample;
+  example: Omit<QuranicExample, "highlight_word">;
   correctAnswer: string;
   correctAnswerAr?: string;
   options: string[];
