@@ -29,20 +29,15 @@ const StopIcon = () => (
   </svg>
 );
 
-// Record-and-compare for the verse reading panel. The user records their own
-// recitation (in memory only, via useRecorder) and replays it next to the
-// reciter's audio to compare by ear. Nothing is uploaded, stored, or scored.
-// Hidden entirely when the browser cannot record.
+// Record yourself and listen to it next to the reciter. The recording stays in memory and goes
+// nowhere.
 export function RecitationCompare({ surah, ayah, reciter }: RecitationCompareProps) {
   const { t } = useTranslation();
   const { supported, state, url, record, stop, reset } = useRecorder();
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  // Audio for this reciter/verse can be missing (a reciter with no recording, or
-  // a transient fetch failure). Surface it instead of dead-ending the tap.
-  const [reciterError, setReciterError] = useState(false);
+  const [reciterError, setReciterError] = useState<string | null>(null);
 
-  // Own one clip element for this panel and release it on unmount, so a
-  // reciter/own-take clip can't keep playing after the panel closes.
+  // Its own element, so closing the panel stops it.
   useEffect(() => {
     const audio = new Audio();
     audioRef.current = audio;
@@ -62,23 +57,17 @@ export function RecitationCompare({ surah, ayah, reciter }: RecitationComparePro
   };
 
   const playReciter = async () => {
-    setReciterError(false);
+    setReciterError(null);
     try {
       const audioUrl = await fetchAudioUrl(surah, ayah, reciter);
-      if (!audioUrl) {
-        setReciterError(true);
-        return;
-      }
-      playClip(audioUrl);
+      if (audioUrl) playClip(audioUrl);
+      else setReciterError("audio.unavailable");
     } catch {
-      // No audio for this reciter/verse, surface a short message, never a
-      // silent dead tap.
-      setReciterError(true);
+      setReciterError("audio.failed");
     }
   };
 
   const startRecording = () => {
-    // Pause the main verse player so the two don't overlap.
     const p = usePlayer.getState();
     if (p.status === "playing" || p.status === "loading") p.pause();
     audioRef.current?.pause();
@@ -93,7 +82,6 @@ export function RecitationCompare({ surah, ayah, reciter }: RecitationComparePro
       <p className="text-[0.8125rem] text-text-muted mt-1">{t("compare.privacy")}</p>
 
       <div className="grid grid-cols-2 gap-3 mt-3">
-        {/* Reciter side */}
         <div className="flex flex-col items-start gap-1.5">
           <span className="text-[0.8125rem] text-text-muted">{t("compare.reciter")}</span>
           <button
@@ -106,11 +94,10 @@ export function RecitationCompare({ surah, ayah, reciter }: RecitationComparePro
             {t("compare.playReciter")}
           </button>
           {reciterError && (
-            <p className="text-[0.8125rem] text-accent" role="status">{t("audio.unavailable")}</p>
+            <p className="text-[0.8125rem] text-accent" role="status">{t(reciterError)}</p>
           )}
         </div>
 
-        {/* Your take side */}
         <div className="flex flex-col items-start gap-1.5">
           <span className="text-[0.8125rem] text-text-muted">{t("compare.yourTake")}</span>
 
