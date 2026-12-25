@@ -8,11 +8,8 @@ import { LessonProgress } from "@/components/learn/LessonProgress";
 import { useProgress } from "@/hooks/useProgress";
 import { useTranslation } from "@/lib/i18n";
 import { toArabicIndic } from "@/lib/utils";
-import { getColorForClass } from "@/lib/tajweed-colors";
+import { ruleColor } from "@/lib/tajweed-colors";
 import ghunnahData from "@/data/content/ghunnah.json";
-
-// The rule-indicator color comes from the single tajweed source (tajweed-colors.ts).
-const GHUNNAH_COLOR = getColorForClass("ghunnah")?.hex ?? "#FF7E1E";
 
 const SECTIONS = [
   "ghunnah-definition",
@@ -54,7 +51,7 @@ export default function GhunnahPage() {
               description={rule.description}
               descriptionAr={rule.description_ar}
               examples={rule.examples}
-              color={GHUNNAH_COLOR}
+              color={ruleColor("ghunnah")}
               defaultExpanded
             />
           </div>
