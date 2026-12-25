@@ -84,9 +84,10 @@ export function ReaderPalette({ open, onClose, surahs }: ReaderPaletteProps) {
         key: `surah-${s.number}`,
         primary: s.nameSimple,
         primaryAr: s.nameArabic,
-        secondary: `${t("mushaf.quickJumpSurah").replace("{n}", isAr ? toArabicIndic(s.number) : String(s.number))} · ${t(
-          "mushaf.quickJumpPage",
-        ).replace("{n}", isAr ? toArabicIndic(firstPage) : String(firstPage))}`,
+        secondary: [
+          t("mushaf.quickJumpSurah").replace("{n}", isAr ? toArabicIndic(s.number) : String(s.number)),
+          t("mushaf.quickJumpPage").replace("{n}", isAr ? toArabicIndic(firstPage) : String(firstPage)),
+        ].join(isAr ? "، " : ", "),
         target: pageForSurah(s.number),
       });
       if (surahRows.length >= MAX_SURAH_ROWS) break;
