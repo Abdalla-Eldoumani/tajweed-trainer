@@ -1,9 +1,7 @@
 import type { Question } from "@/lib/types";
 
-const PROVENANCE = "src/data/content/madd-rules.json";
-
 export const questions: Question[] = [
-  // ---------- EASY (10) ----------
+  // Easy
   {
     id: "madd-easy-letters-count",
     moduleId: "madd",
@@ -19,7 +17,7 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Three madd letters: Alif (ا), Waw (و), Yaa (ي). Each requires a specific preceding vowel.", ar: "حروف المدّ ثلاثة: الألف والواو والياء. ولكلّ حرف منها حركة مناسبة قبله.", lessonAnchor: "madd-letters" },
-    source: { surah: 2, ayah: 30, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 30 },
   },
   {
     id: "madd-easy-alif-condition",
@@ -36,7 +34,7 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Madd Alif must be preceded by Fathah (e.g., قَالَ).", ar: "ألف المدّ تكون مسبوقة بفتحة (كقَالَ).", lessonAnchor: "madd-letters" },
-    source: { surah: 2, ayah: 30, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 30 },
   },
   {
     id: "madd-easy-waw-condition",
@@ -53,14 +51,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Madd Waw must be sakinah and preceded by Dammah (e.g., يَقُولُونَ).", ar: "واو المدّ ساكنة مسبوقة بضمّة (كيَقُولُونَ).", lessonAnchor: "madd-letters" },
-    source: { surah: 2, ayah: 79, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 79 },
   },
   {
     id: "madd-easy-yaa-condition",
     moduleId: "madd",
     difficulty: "easy",
     prompt: { en: "For Yaa Sakinah to function as a madd letter, what vowel must precede it?", ar: "بأيّ حركة تسبق الياء الساكنة لتكون حرف مدّ؟" },
-    arabicText: "إِيمَانًا",
+    arabicText: "إِيمَـٰنًا",
     englishGloss: "faith",
     options: [
       { id: "opt-a", label: { en: "Kasrah", ar: "كسرة" } },
@@ -70,7 +68,7 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Madd Yaa must be sakinah and preceded by Kasrah (e.g., إِيمَانًا).", ar: "ياء المدّ ساكنة مسبوقة بكسرة (كإِيمَانًا).", lessonAnchor: "madd-letters" },
-    source: { surah: 48, ayah: 4, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 48, ayah: 4 },
   },
   {
     id: "madd-easy-tabeei-beats",
@@ -87,14 +85,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Madd Tabee'i is always exactly 2 beats. It's the default elongation when no Hamzah or Sukoon follows.", ar: "المدّ الطبيعي حركتان دائما، وهو المقدار الأصلي عند عدم وجود همزة أو سكون بعد حرف المدّ.", lessonAnchor: "madd-tabeeee" },
-    source: { surah: 2, ayah: 30, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 30 },
   },
   {
     id: "madd-easy-muttasil-beats",
     moduleId: "madd",
     difficulty: "easy",
     prompt: { en: "How many beats is Madd Muttasil?", ar: "كم مقدار المدّ الواجب المتّصل؟" },
-    arabicText: "جَاءَ",
+    arabicText: "جَآءَ",
     englishGloss: "he came",
     options: [
       { id: "opt-a", label: { en: "4-5 beats (obligatory)", ar: "أربع أو خمس حركات (واجب)" } },
@@ -104,14 +102,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Madd Muttasil is held 4-5 beats and is OBLIGATORY (Wajib). Triggered by a Hamzah following a madd letter in the same word.", ar: "المدّ الواجب المتّصل أربع أو خمس حركات، وهو واجب. يقع عند مجيء همزة بعد حرف المدّ في الكلمة نفسها.", lessonAnchor: "madd-muttasil" },
-    source: { surah: 110, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 110, ayah: 1 },
   },
   {
     id: "madd-easy-lazim-beats",
     moduleId: "madd",
     difficulty: "easy",
     prompt: { en: "How many beats is Madd Lazim?", ar: "كم مقدار المدّ اللازم؟" },
-    arabicText: "الصَّاخَّةُ",
+    arabicText: "ٱلصَّآخَّةُ",
     englishGloss: "the deafening blast",
     options: [
       { id: "opt-a", label: { en: "6 beats: always", ar: "ستّ حركات لزوما" } },
@@ -121,14 +119,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Madd Lazim is always exactly 6 beats, the longest madd. It is obligatory (Wajib).", ar: "المدّ اللازم ستّ حركات دائما، وهو أطول المدود وأوجبها.", lessonAnchor: "madd-lazim" },
-    source: { surah: 80, ayah: 33, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 80, ayah: 33 },
   },
   {
     id: "madd-easy-arid-beats",
     moduleId: "madd",
     difficulty: "easy",
     prompt: { en: "How many beats can Madd 'Arid lil-Sukoon be held?", ar: "كم مقدار المدّ العارض للسكون؟" },
-    arabicText: "الْعَالَمِينَ",
+    arabicText: "ٱلْعَـٰلَمِينَ",
     englishGloss: "the worlds",
     options: [
       { id: "opt-a", label: { en: "2, 4, or 6 beats (reciter's choice when stopping)", ar: "حركتان أو أربع أو ستّ حركات (باختيار القارئ عند الوقف)" } },
@@ -138,14 +136,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Madd 'Arid lil-Sukoon allows 2, 4, or 6 beats by the reciter's choice. If not stopping, it reverts to Madd Tabee'i (2 beats).", ar: "المدّ العارض للسكون: حركتان أو أربع أو ستّ بالتخيير عند الوقف. وإن وُصل عاد طبيعيا بحركتين.", lessonAnchor: "madd-arid" },
-    source: { surah: 1, ayah: 2, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 2 },
   },
   {
     id: "madd-easy-badal-beats",
     moduleId: "madd",
     difficulty: "easy",
     prompt: { en: "How many beats is Madd Badal?", ar: "كم مقدار مدّ البدل؟" },
-    arabicText: "آمَنُوا",
+    arabicText: "ءَامَنُواْ",
     englishGloss: "they believed",
     options: [
       { id: "opt-a", label: { en: "2 beats", ar: "حركتان" } },
@@ -155,7 +153,7 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Madd Badal is 2 beats. It occurs when a Hamzah PRECEDES a madd letter (the reverse of Muttasil/Munfasil).", ar: "مدّ البدل حركتان. ويقع عندما تتقدّم الهمزة على حرف المدّ (عكس المتّصل والمنفصل).", lessonAnchor: "madd-badal" },
-    source: { surah: 2, ayah: 9, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 9 },
   },
   {
     id: "madd-easy-tabeei-meaning",
@@ -172,10 +170,10 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The lesson defines Madd Tabee'i as 'the basic, natural elongation… without which the madd letter cannot stand'.", ar: "عرّف الدرس المدّ الطبيعي بأنه 'المدّ الأصلي الذي لا تقوم ذات حرف المدّ إلا به'.", lessonAnchor: "madd-tabeeee" },
-    source: { surah: 2, ayah: 30, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 30 },
   },
 
-  // ---------- MEDIUM (12) ----------
+  // Medium
   {
     id: "madd-medium-qaala-rule",
     moduleId: "madd",
@@ -191,14 +189,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Alif preceded by Fathah, with no Hamzah or Sukoon following → Madd Tabee'i, 2 beats.", ar: "ألف بعد فتحة، لا همزة ولا سكون بعدها → مدّ طبيعي بحركتين.", lessonAnchor: "madd-tabeeee" },
-    source: { surah: 2, ayah: 30, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 30 },
   },
   {
     id: "madd-medium-jaaa-rule",
     moduleId: "madd",
     difficulty: "medium",
     prompt: { en: "Which madd applies in جَاءَ?", ar: "أيّ مدّ في جَاءَ؟" },
-    arabicText: "جَاءَ",
+    arabicText: "جَآءَ",
     englishGloss: "he came",
     options: [
       { id: "opt-a", label: { en: "Madd Wajib Muttasil: Alif followed by Hamzah in same word", ar: "مدّ واجب متّصل: ألف تليها همزة في الكلمة ذاتها" } },
@@ -208,14 +206,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Alif + Hamzah in the same word → Madd Wajib Muttasil. Held 4-5 beats; obligatory.", ar: "ألف + همزة في الكلمة نفسها → مدّ واجب متّصل. أربع أو خمس حركات وجوبا.", lessonAnchor: "madd-muttasil" },
-    source: { surah: 110, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 110, ayah: 1 },
   },
   {
     id: "madd-medium-soo-rule",
     moduleId: "madd",
     difficulty: "medium",
     prompt: { en: "Which madd applies in سُوءَ?", ar: "أيّ مدّ في سُوءَ؟" },
-    arabicText: "سُوءَ",
+    arabicText: "ٱلسُّوٓءَ",
     englishGloss: "evil",
     options: [
       { id: "opt-a", label: { en: "Madd Muttasil: Waw followed by Hamzah in same word", ar: "مدّ متّصل: واو تليها همزة في الكلمة نفسها" } },
@@ -225,14 +223,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Waw + Hamzah in the same word → Madd Muttasil. 4-5 beats.", ar: "واو + همزة في الكلمة نفسها → مدّ متّصل. أربع أو خمس حركات.", lessonAnchor: "madd-muttasil" },
-    source: { surah: 4, ayah: 17, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 4, ayah: 17 },
   },
   {
     id: "madd-medium-bimaa-unzila-rule",
     moduleId: "madd",
     difficulty: "medium",
     prompt: { en: "Which madd applies between بِمَا and أُنْزِلَ?", ar: "أيّ مدّ بين بِمَا وأُنْزِلَ؟" },
-    arabicText: "بِمَا أُنْزِلَ",
+    arabicText: "بِمَآ أُنزِلَ",
     englishGloss: "in what was revealed",
     options: [
       { id: "opt-a", label: { en: "Madd Munfasil: Alif at end of first word + Hamzah at start of second", ar: "مدّ منفصل: ألف في آخر الأولى وهمزة في أوّل الثانية" } },
@@ -242,14 +240,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Madd letter at end of one word + Hamzah at start of the next → Madd Munfasil. Held 4-5 beats (Hafs allows 4).", ar: "حرف مدّ في آخر كلمة وهمزة في أوّل التي تليها → مدّ منفصل. أربع أو خمس حركات (ولحفص قصره إلى أربع).", lessonAnchor: "madd-munfasil" },
-    source: { surah: 2, ayah: 4, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 4 },
   },
   {
     id: "madd-medium-qaaloo-aamannaa-rule",
     moduleId: "madd",
     difficulty: "medium",
     prompt: { en: "Which madd applies between قَالُوا and آمَنَّا?", ar: "أيّ مدّ بين قَالُوا وآمَنَّا؟" },
-    arabicText: "قَالُوا آمَنَّا",
+    arabicText: "قَالُوٓاْ ءَامَنَّا",
     englishGloss: "they said: we believe",
     options: [
       { id: "opt-a", label: { en: "Madd Munfasil: Waw at end of first word + Hamzah at start of second", ar: "مدّ منفصل: واو في آخر الأولى وهمزة في أوّل الثانية" } },
@@ -259,14 +257,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Madd Waw at end of قَالُوا + Hamzah at start of آمَنَّا → Madd Munfasil. Note: آمَنَّا itself contains Madd Badal (Hamzah before Alif).", ar: "واو المدّ في آخر قَالُوا + همزة في أوّل آمَنَّا → مدّ منفصل. وفي آمَنَّا أيضا مدّ بدل (همزة قبل الألف).", lessonAnchor: "madd-munfasil" },
-    source: { surah: 2, ayah: 14, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 14 },
   },
   {
     id: "madd-medium-aalameen-rule",
     moduleId: "madd",
     difficulty: "medium",
     prompt: { en: "When stopping at the end of الْعَالَمِينَ, which madd applies on the Yaa?", ar: "عند الوقف على الْعَالَمِينَ، أيّ مدّ على الياء؟" },
-    arabicText: "الْعَالَمِينَ",
+    arabicText: "ٱلْعَـٰلَمِينَ",
     englishGloss: "the worlds",
     options: [
       { id: "opt-a", label: { en: "Madd 'Arid lil-Sukoon: 2/4/6 beats", ar: "مدّ عارض للسكون: حركتان أو أربع أو ستّ" } },
@@ -276,14 +274,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Yaa + temporary sukoon caused by stopping → Madd 'Arid lil-Sukoon. 2/4/6 beats by reciter's choice. If continuing, it would be Madd Tabee'i (2).", ar: "ياء بعدها سكون عارض للوقف → مدّ عارض للسكون. حركتان أو أربع أو ستّ بالتخيير. وإن وُصل فطبيعي بحركتين.", lessonAnchor: "madd-arid" },
-    source: { surah: 1, ayah: 2, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 2 },
   },
   {
     id: "madd-medium-muflihoon-rule",
     moduleId: "madd",
     difficulty: "medium",
     prompt: { en: "When stopping on الْمُفْلِحُونَ, which madd applies on the Waw?", ar: "عند الوقف على الْمُفْلِحُونَ، أيّ مدّ على الواو؟" },
-    arabicText: "الْمُفْلِحُونَ",
+    arabicText: "ٱلْمُفْلِحُونَ",
     englishGloss: "the successful",
     options: [
       { id: "opt-a", label: { en: "Madd 'Arid lil-Sukoon", ar: "مدّ عارض للسكون" } },
@@ -293,14 +291,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Waw + temporary sukoon caused by stopping → Madd 'Arid. 2/4/6 beats.", ar: "واو بعدها سكون عارض للوقف → مدّ عارض. حركتان أو أربع أو ستّ.", lessonAnchor: "madd-arid" },
-    source: { surah: 2, ayah: 5, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 5 },
   },
   {
     id: "madd-medium-saakhkhah-rule",
     moduleId: "madd",
     difficulty: "medium",
     prompt: { en: "Which madd applies in الصَّاخَّةُ?", ar: "أيّ مدّ في الصَّاخَّةُ؟" },
-    arabicText: "الصَّاخَّةُ",
+    arabicText: "ٱلصَّآخَّةُ",
     englishGloss: "the deafening blast",
     options: [
       { id: "opt-a", label: { en: "Madd Lazim Kalimi Muthaqqal: Alif followed by shaddah in same word, 6 beats", ar: "مدّ لازم كلمي مثقّل: ألف يليها مشدّد في الكلمة، ستّ حركات" } },
@@ -310,14 +308,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Madd letter (Alif) followed by a shaddah'd letter in the same word → Madd Lazim Kalimi Muthaqqal. 6 beats, obligatory.", ar: "حرف مدّ (ألف) يليه حرف مشدّد في الكلمة ذاتها → مدّ لازم كلمي مثقّل. ستّ حركات وجوبا.", lessonAnchor: "madd-lazim" },
-    source: { surah: 80, ayah: 33, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 80, ayah: 33 },
   },
   {
     id: "madd-medium-aalaan-rule",
     moduleId: "madd",
     difficulty: "medium",
     prompt: { en: "Which madd applies in آلْآنَ (rare word in Surah Yunus)?", ar: "أيّ مدّ في آلْآنَ (كلمة نادرة في سورة يونس)؟" },
-    arabicText: "آلْآنَ",
+    arabicText: "ءَآلْـَٔـٰنَ",
     englishGloss: "now",
     options: [
       { id: "opt-a", label: { en: "Madd Lazim Kalimi Mukhaffaf: madd letter + sukoon (no shaddah) in same word, 6 beats", ar: "مدّ لازم كلمي مخفّف: حرف مدّ + سكون (لا شدّة) في الكلمة، ستّ حركات" } },
@@ -327,14 +325,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Madd letter followed by a sakin (non-shaddah) letter in the same word → Madd Lazim Kalimi Mukhaffaf. Occurs only twice in the Quran (آلْآنَ in Yunus).", ar: "حرف مدّ يليه ساكن (غير مشدّد) في الكلمة ذاتها → مدّ لازم كلمي مخفّف. ولم يقع في القرآن إلا مرّتين في كلمة آلْآنَ في سورة يونس.", lessonAnchor: "madd-lazim" },
-    source: { surah: 10, ayah: 51, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 10, ayah: 51 },
   },
   {
     id: "madd-medium-aamanoo-rule",
     moduleId: "madd",
     difficulty: "medium",
     prompt: { en: "Which madd applies in آمَنُوا?", ar: "أيّ مدّ في آمَنُوا؟" },
-    arabicText: "آمَنُوا",
+    arabicText: "ءَامَنُواْ",
     englishGloss: "they believed",
     options: [
       { id: "opt-a", label: { en: "Madd Badal: Hamzah preceded the Alif", ar: "مدّ بدل: همزة قبل الألف" } },
@@ -344,7 +342,7 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Hamzah comes BEFORE the madd letter (the original آ was two hamzas, the second replaced by an Alif). 2 beats.", ar: "تقدّمت الهمزة على حرف المدّ (وأصل آ همزتان، أُبدلت الثانية ألفا). حركتان.", lessonAnchor: "madd-badal" },
-    source: { surah: 2, ayah: 9, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 9 },
   },
   {
     id: "madd-medium-quraysh-rule",
@@ -361,14 +359,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Yaa Sakinah preceded by Fathah (not Kasrah, so it isn't a regular madd letter) → Madd Leen, only when stopping. 2/4/6 beats.", ar: "ياء ساكنة بعد فتحة (لا بعد كسرة، فليست مدّيّة) → مدّ لين، لا يُمدّ إلا عند الوقف. حركتان أو أربع أو ستّ.", lessonAnchor: "madd-leen" },
-    source: { surah: 106, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 106, ayah: 1 },
   },
   {
     id: "madd-medium-khawf-rule",
     moduleId: "madd",
     difficulty: "medium",
     prompt: { en: "When stopping on خَوْفٍ, which madd applies on the Waw Sakinah?", ar: "عند الوقف على خَوْفٍ، أيّ مدّ على الواو الساكنة؟" },
-    arabicText: "خَوْفٍ",
+    arabicText: "خَوْفِۭ",
     englishGloss: "fear",
     options: [
       { id: "opt-a", label: { en: "Madd Leen: Waw Sakinah after Fathah, when stopping", ar: "مدّ لين: واو ساكنة بعد فتحة، عند الوقف" } },
@@ -378,16 +376,16 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Waw Sakinah preceded by Fathah → Madd Leen, only when stopping.", ar: "واو ساكنة بعد فتحة → مدّ لين، لا يُمدّ إلا عند الوقف.", lessonAnchor: "madd-leen" },
-    source: { surah: 106, ayah: 4, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 106, ayah: 4 },
   },
 
-  // ---------- HARD (8) ----------
+  // Hard
   {
     id: "madd-hard-muttasil-vs-munfasil",
     moduleId: "madd",
     difficulty: "hard",
     prompt: { en: "What single criterion distinguishes Muttasil from Munfasil?", ar: "ما المعيار الذي يفرّق المتّصل عن المنفصل؟" },
-    arabicText: "بِمَا أُنْزِلَ",
+    arabicText: "بِمَآ أُنزِلَ",
     englishGloss: "in what was revealed",
     options: [
       { id: "opt-a", label: { en: "Whether the madd letter and the Hamzah are in the SAME word (Muttasil) or in TWO words (Munfasil)", ar: "أن يكون حرف المدّ والهمزة في كلمة واحدة (متّصل) أو في كلمتين (منفصل)" } },
@@ -397,14 +395,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Muttasil = madd letter + Hamzah in the same word (e.g., جَاءَ). Munfasil = madd letter at end of word + Hamzah at start of next (e.g., بِمَا أُنْزِلَ).", ar: "المتّصل: حرف المدّ والهمزة في كلمة واحدة (كجَاءَ). والمنفصل: حرف المدّ في آخر كلمة والهمزة في أوّل التي بعدها (كبِمَا أُنْزِلَ).", lessonAnchor: "madd-muttasil" },
-    source: { surah: 2, ayah: 4, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 4 },
   },
   {
     id: "madd-hard-arid-vs-lazim",
     moduleId: "madd",
     difficulty: "hard",
     prompt: { en: "What distinguishes Madd 'Arid lil-Sukoon from Madd Lazim?", ar: "ما الفرق بين المدّ العارض للسكون والمدّ اللازم؟" },
-    arabicText: "الْعَالَمِينَ",
+    arabicText: "ٱلْعَـٰلَمِينَ",
     englishGloss: "the worlds",
     options: [
       { id: "opt-a", label: { en: "'Arid: temporary sukoon (caused by stopping). Lazim: permanent sukoon/shaddah, applies at all times.", ar: "العارض: سكون عارض بسبب الوقف. واللازم: سكون أصلي أو شدّة، يقع في كلّ الحالات." } },
@@ -414,7 +412,7 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "'Arid lil-Sukoon involves a sukoon that exists only because the reciter stops; if continuing, it disappears. Lazim involves a permanent sukoon (or shaddah, which is a sukoon + vowel) that is part of the word.", ar: "العارض للسكون يقع بسبب سكون عارض بالوقف، فإن وُصل زال السكون. أمّا اللازم فالسكون فيه أصلي (أو شدّة، وهي سكون مع حركة) ثابت في الكلمة.", lessonAnchor: "madd-lazim" },
-    source: { surah: 1, ayah: 2, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 2 },
   },
   {
     id: "madd-hard-leen-not-madd-letter",
@@ -431,14 +429,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "True madd letters have matching vowels: Alif/Fathah, Waw/Dammah, Yaa/Kasrah. Leen letters are Waw/Yaa SAKINAH preceded by Fathah. They soften (يَلِين) the sound but don't elongate naturally.", ar: "حروف المدّ لها حركات مجانسة: ألف/فتحة، واو/ضمّة، ياء/كسرة. أمّا حرفا اللين فهما الواو والياء الساكنتان بعد فتحة، تُليّنان الصوت لا تمدّانه طبيعيا.", lessonAnchor: "madd-leen" },
-    source: { surah: 106, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 106, ayah: 1 },
   },
   {
     id: "madd-hard-aamannaa-multiple-rules",
     moduleId: "madd",
     difficulty: "hard",
     prompt: { en: "آمَنَّا contains which TWO madd-related features?", ar: "آمَنَّا تجمع أيّ خاصّيّتين من المدّ؟" },
-    arabicText: "قَالُوا آمَنَّا",
+    arabicText: "قَالُوٓاْ ءَامَنَّا",
     englishGloss: "they said: we believe",
     options: [
       { id: "opt-a", label: { en: "Madd Badal (آ at start) AND Tabee'i (Alif after Noon)", ar: "مدّ بدل (آ في الأوّل) ومدّ طبيعي (ألف بعد النون)" } },
@@ -448,14 +446,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "آمَنَّا starts with آ which is Madd Badal (Hamzah before Alif). The final Alif after the Noon also gets a Madd Tabee'i. The pair قَالُوا + آمَنَّا additionally has a Madd Munfasil between them.", ar: "آمَنَّا تبدأ بـآ (مدّ بدل، همزة قبل الألف). والألف بعد النون مدّ طبيعي. وبين قَالُوا وآمَنَّا مدّ منفصل أيضا.", lessonAnchor: "madd-badal" },
-    source: { surah: 2, ayah: 14, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 14 },
   },
   {
     id: "madd-hard-tabeei-when-continuing",
     moduleId: "madd",
     difficulty: "hard",
     prompt: { en: "If you do not stop on الْعَالَمِينَ but continue reading, which madd applies on the Yaa?", ar: "إن لم تقف على الْعَالَمِينَ ووصلت، فأيّ مدّ على الياء؟" },
-    arabicText: "الْعَالَمِينَ",
+    arabicText: "ٱلْعَـٰلَمِينَ",
     englishGloss: "the worlds",
     options: [
       { id: "opt-a", label: { en: "Madd Tabee'i: 2 beats. The 'Arid only applies when stopping.", ar: "مدّ طبيعي: حركتان. والعارض إنّما يُمدّ عند الوقف." } },
@@ -465,14 +463,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "Madd 'Arid lil-Sukoon depends on stopping. If continuing, the temporary sukoon never appears, so the Yaa is just a Madd Tabee'i (2 beats).", ar: "المدّ العارض للسكون متوقّف على الوقف. فإن وُصل لم يقع السكون العارض أصلا، فالياء مجرّد مدّ طبيعي حركتين.", lessonAnchor: "madd-arid" },
-    source: { surah: 1, ayah: 2, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 1, ayah: 2 },
   },
   {
     id: "madd-hard-mukhaffaf-rarity",
     moduleId: "madd",
     difficulty: "hard",
     prompt: { en: "How often does Madd Lazim Kalimi Mukhaffaf occur in the Quran?", ar: "كم مرّة وقع المدّ اللازم الكلمي المخفّف في القرآن؟" },
-    arabicText: "آلْآنَ",
+    arabicText: "ءَآلْـَٔـٰنَ",
     englishGloss: "now",
     options: [
       { id: "opt-a", label: { en: "Twice: only in آلْآنَ in Surah Yunus", ar: "مرّتين فقط: في كلمة آلْآنَ في سورة يونس" } },
@@ -482,14 +480,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The lesson explicitly states: 'Very rare. Occurs only in آلْآنَ (twice in Surah Yunus).'", ar: "نصّ الدرس على ذلك: 'لم يقع في القرآن إلا في كلمة آلْآنَ (مرّتين في سورة يونس)'.", lessonAnchor: "madd-lazim" },
-    source: { surah: 10, ayah: 51, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 10, ayah: 51 },
   },
   {
     id: "madd-hard-wajib-vs-jaiz",
     moduleId: "madd",
     difficulty: "hard",
     prompt: { en: "Which madd is Wajib (obligatory): Muttasil or Munfasil?", ar: "أيّ المدّين واجب: المتّصل أم المنفصل؟" },
-    arabicText: "جَاءَ",
+    arabicText: "جَآءَ",
     englishGloss: "he came",
     options: [
       { id: "opt-a", label: { en: "Muttasil is Wajib; Munfasil is Jaiz (permissible)", ar: "المتّصل واجب؛ والمنفصل جائز" } },
@@ -499,14 +497,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The lesson labels Muttasil as 'Obligatory (Wajib)' and Munfasil as 'Permissible (Jaiz)'.", ar: "صنّف الدرس المتّصل واجبا والمنفصل جائزا.", lessonAnchor: "madd-munfasil" },
-    source: { surah: 110, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 110, ayah: 1 },
   },
   {
     id: "madd-hard-iyman-trace",
     moduleId: "madd",
     difficulty: "hard",
     prompt: { en: "إِيمَانًا shows Madd Badal because the original form had what?", ar: "في إِيمَانًا مدّ بدل لأنّ أصل الكلمة فيه..." },
-    arabicText: "إِيمَانًا",
+    arabicText: "إِيمَـٰنًا",
     englishGloss: "faith",
     options: [
       { id: "opt-a", label: { en: "Two Hamzahs; the second was REPLACED by a Yaa madd letter", ar: "همزتان، أُبدلت الثانية ياء مدّيّة" } },
@@ -516,14 +514,14 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: { en: "The lesson explains Madd Badal as the case where the original was two hamzas, and the second was substituted (badal) by a madd letter. In إِيمَانًا the original was إِئْمَانًا and the second hamza became Yaa.", ar: "ذكر الدرس أنّ مدّ البدل أصله همزتان أُبدلت الثانية حرف مدّ. وأصل إِيمَانًا إِئْمَانًا فأُبدلت الهمزة الثانية ياء.", lessonAnchor: "madd-badal" },
-    source: { surah: 48, ayah: 4, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 48, ayah: 4 },
   },
   {
     id: "madd-new-jaaa-why-extended",
     moduleId: "madd",
     difficulty: "medium",
     prompt: { en: "The Alif in جَاءَ (110:1) is held longer than the natural 2 beats. How long, and what causes the extension?", ar: "تُمَدّ الألف في جَاءَ (١١٠:١) أطول من حركتي المدّ الطبيعي. فكم تُمَدّ، وما سبب الزيادة؟" },
-    arabicText: "جَاءَ",
+    arabicText: "جَآءَ",
     englishGloss: "he came",
     options: [
       { id: "opt-a", label: { en: "2 beats, since it stays Madd Tabee'i", ar: "حركتان: يبقى مدّا طبيعيا" } },
@@ -537,14 +535,14 @@ export const questions: Question[] = [
       ar: "إذا تلت الهمزةُ حرفَ المدّ في كلمة واحدة، صار المدّ الطبيعيّ مدّا واجبا متّصلا يُمَدّ أربعا أو خمسا عند حفص. والسبب الهمزة في الكلمة نفسها.",
       lessonAnchor: "madd-muttasil",
     },
-    source: { surah: 110, ayah: 1, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 110, ayah: 1 },
   },
   {
     id: "madd-new-badal-vs-muttasil-order",
     moduleId: "madd",
     difficulty: "hard",
     prompt: { en: "In آمَنُوا (2:14) the Hamzah comes BEFORE the madd letter. Which madd is this, and how does that order distinguish it from Muttasil?", ar: "في آمَنُوا (٢:١٤) تتقدّم الهمزة على حرف المدّ. فأيّ مدّ هذا، وكيف يميّزه هذا الترتيب عن المتّصل؟" },
-    arabicText: "آمَنُوا",
+    arabicText: "ءَامَنُواْ",
     englishGloss: "they believed",
     options: [
       { id: "opt-a", label: { en: "Madd Muttasil, 4-5 beats", ar: "مدّ متّصل، أربع أو خمس حركات" } },
@@ -558,6 +556,6 @@ export const questions: Question[] = [
       ar: "مدّ البدل مدّ طبيعيّ بحركتين تتقدّم فيه الهمزة على حرف المدّ. وفي المتّصل (والمنفصل) تأتي الهمزة بعد حرف المدّ، فترتيب الهمزة وحرف المدّ هو الفارق.",
       lessonAnchor: "madd-badal",
     },
-    source: { surah: 2, ayah: 14, translationEditionId: null, provenance: PROVENANCE },
+    source: { surah: 2, ayah: 14 },
   },
 ];
