@@ -385,8 +385,8 @@ const translations: Record<string, { en: string; ar: string }> = {
   "player.grabHandle": { en: "Player controls, drag to expand or collapse", ar: "أدوات المشغّل، اسحب للتوسيع أو الطيّ" },
   "player.tryAgain": { en: "Try again", ar: "إعادة المحاولة" },
   "audio.unavailable": {
-    en: "This reciter has no audio for this verse.",
-    ar: "لا يتوفّر تسجيل لهذا القارئ في هذه الآية.",
+    en: "This reciter's audio for this verse is missing or wrong. Pick another reciter to hear it.",
+    ar: "تسجيل هذا القارئ لهذه الآية مفقود أو فيه خطأ. اختر قارئًا آخر لتسمعها.",
   },
   "audio.failed": {
     en: "Couldn't load the audio. Check your connection.",
