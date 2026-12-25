@@ -4,9 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArabicText } from "@/components/ui/ArabicText";
 import { AudioPlayer } from "@/components/ui/AudioPlayer";
-import { Card } from "@/components/ui/Card";
-import { cn } from "@/lib/utils";
-import { formatSurahReference } from "@/lib/utils";
+import { QuranFrame } from "@/components/ui/QuranFrame";
+import { cn, formatSurahReference, toArabicIndic } from "@/lib/utils";
 import { useTranslation } from "@/lib/i18n";
 import { useSpeech } from "@/hooks/useSpeech";
 import type { PracticeQuestion as PracticeQuestionType } from "@/lib/types";
@@ -30,6 +29,7 @@ export function PracticeQuestion({ question, questionNumber, totalQuestions, onA
   const explanationText = (isAr && question.explanation.ar) || question.explanation.en;
   const lessonHref = `/learn/${question.moduleId}#${question.explanation.lessonAnchor}`;
   const wasCorrect = selectedAnswer === displayCorrect;
+  const num = (n: number) => (isAr ? toArabicIndic(n) : String(n));
 
   const handleSelect = (option: string) => {
     if (answered) return;
@@ -40,93 +40,88 @@ export function PracticeQuestion({ question, questionNumber, totalQuestions, onA
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between text-sm text-text-muted">
-        <span>{t("practice.questionOf").replace("{current}", String(questionNumber)).replace("{total}", String(totalQuestions))}</span>
-        <span className="text-xs">
-          {formatSurahReference(
-            { en: question.example.surah_name_en, ar: question.example.surah_name_ar },
-            question.example.surah,
-            question.example.ayah,
-            lang,
-          )}
-        </span>
+      <p className="text-small text-text-muted">
+        {t("practice.questionOf").replace("{current}", num(questionNumber)).replace("{total}", num(totalQuestions))}
+      </p>
+
+      <div className="flex items-start justify-between gap-2">
+        <h2 id="practice-prompt" className="text-h3 font-bold">{promptText}</h2>
+        {speechSupported && (
+          <button
+            type="button"
+            onClick={() => (speaking ? cancel() : speak(promptText, lang))}
+            aria-label={speaking ? t("speech.stop") : t("speech.read")}
+            aria-pressed={speaking}
+            className={cn(
+              "inline-flex items-center justify-center w-11 h-11 -my-2 shrink-0 rounded-full transition-colors",
+              speaking
+                ? "bg-primary/20 text-primary dark:text-primary-light"
+                : "text-text-muted hover:text-primary hover:bg-primary/10",
+            )}
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              {speaking ? (
+                <>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                </>
+              ) : (
+                <line x1="23" y1="9" x2="17" y2="15" />
+              )}
+            </svg>
+          </button>
+        )}
       </div>
 
-      <Card className="text-center space-y-3">
-        <div className="flex items-center justify-center gap-2">
-          <p className="text-xs text-text-muted">{promptText}</p>
-          {speechSupported && (
-            <button
-              type="button"
-              onClick={() => (speaking ? cancel() : speak(promptText, lang))}
-              aria-label={speaking ? t("speech.stop") : t("speech.read")}
-              aria-pressed={speaking}
-              className={cn(
-                "inline-flex items-center justify-center w-11 h-11 -my-2 rounded-full transition-colors",
-                speaking
-                  ? "bg-primary/20 text-primary dark:text-primary-light"
-                  : "text-text-muted hover:text-primary hover:bg-primary/10",
-              )}
-            >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-                {speaking ? (
-                  <>
-                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-                  </>
-                ) : (
-                  <line x1="23" y1="9" x2="17" y2="15" />
-                )}
-              </svg>
-            </button>
-          )}
+      <QuranFrame className="text-center">
+        <ArabicText text={question.example.arabic} quran size="xl" />
+        <div className="mt-3 flex items-center gap-4">
+          <AudioPlayer surah={question.example.surah} ayah={question.example.ayah} compact />
+          <span className="text-small text-text-muted">
+            {formatSurahReference(
+              { en: question.example.surah_name_en, ar: question.example.surah_name_ar },
+              question.example.surah,
+              question.example.ayah,
+              lang,
+            )}
+          </span>
         </div>
-        <ArabicText text={question.example.arabic} quran size="lg" />
-        <div className="pt-1">
-          <ArabicText
-            text={question.example.highlight_word}
-            quran
-            size="md"
-            className="font-medium text-primary dark:text-primary-light"
-          />
-        </div>
-        <AudioPlayer surah={question.example.surah} ayah={question.example.ayah} compact className="mx-auto" />
-      </Card>
+      </QuranFrame>
 
-      <div className="grid gap-2" role="radiogroup">
-        {displayOptions.map((option, i) => {
+      <div className="grid gap-2" role="group" aria-labelledby="practice-prompt">
+        {displayOptions.map((option) => {
           const isCorrect = option === displayCorrect;
           const isSelected = option === selectedAnswer;
 
           return (
             <button
-              key={i}
+              key={option}
+              type="button"
               onClick={() => handleSelect(option)}
               disabled={answered}
+              aria-pressed={isSelected}
               className={cn(
-                "w-full text-start p-3 rounded-lg border-2 text-sm transition-colors min-h-[48px]",
-                !answered && "hover:border-primary/50 hover:bg-primary/5",
-                !answered && "border-border",
+                "flex w-full items-baseline gap-3 text-start p-3 rounded-lg border transition-colors min-h-[48px]",
+                !answered && "border-border hover:border-gold hover:bg-bg-subtle",
                 answered && isCorrect && "border-ok bg-ok/10",
                 answered && isSelected && !isCorrect && "border-err bg-err/10",
-                answered && !isSelected && !isCorrect && "border-border opacity-50"
+                answered && !isSelected && !isCorrect && "border-border text-text-muted"
               )}
-              role="radio"
-              aria-checked={isSelected}
             >
-              <span className="flex items-center gap-2">
-                <span className={cn(
-                  "w-5 h-5 rounded-full border-2 flex items-center justify-center text-xs shrink-0",
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "w-5 h-5 self-center rounded-full border flex items-center justify-center text-xs shrink-0",
                   answered && isCorrect && "border-ok text-ok",
                   answered && isSelected && !isCorrect && "border-err text-err",
-                  !answered && "border-border"
-                )}>
-                  {answered && isCorrect && "\u2713"}
-                  {answered && isSelected && !isCorrect && "\u2717"}
-                </span>
-                <span className="line-clamp-2">{option}</span>
+                  !(answered && (isCorrect || isSelected)) && "border-text-muted/60"
+                )}
+              >
+                {answered && isCorrect && "\u2713"}
+                {answered && isSelected && !isCorrect && "\u2717"}
               </span>
+              {option}
             </button>
           );
         })}
@@ -136,27 +131,20 @@ export function PracticeQuestion({ question, questionNumber, totalQuestions, onA
         <div
           aria-live="polite"
           className={cn(
-            "rounded-lg border-2 p-3 space-y-2",
+            "rounded-lg border p-4 space-y-2",
             wasCorrect
               ? "border-ok bg-ok/10"
               : "border-err bg-err/10",
           )}
         >
-          <div className="flex items-center gap-2">
-            <span
-              className={cn(
-                "text-xs font-semibold uppercase tracking-wide",
-                wasCorrect ? "text-ok" : "text-err",
-              )}
-            >
-              {wasCorrect ? t("practice.feedback.correct") : t("practice.feedback.incorrect")}
-            </span>
-          </div>
-          <p className="text-sm">
+          <p className={cn("font-bold", wasCorrect ? "text-ok" : "text-err")}>
+            {wasCorrect ? t("practice.feedback.correct") : t("practice.feedback.incorrect")}
+          </p>
+          <p>
             <span className="text-text-muted">{t("practice.feedback.rule")}: </span>
             <span className="font-medium">{displayCorrect}</span>
           </p>
-          <p className="text-sm">{explanationText}</p>
+          <p>{explanationText}</p>
           <Link
             href={lessonHref}
             className={cn(
