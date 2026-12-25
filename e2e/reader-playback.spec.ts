@@ -122,6 +122,6 @@ test("arrow keys turn the page, but not with Alt held or inside the panel", asyn
 test("on a phone the page starts near the top", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/mushaf/page/42");
-  const top = await page.locator("article").evaluate((el) => el.getBoundingClientRect().top);
+  const top = await page.locator(".mushaf-frame").evaluate((el) => el.getBoundingClientRect().top);
   expect(top).toBeLessThan(200);
 });
