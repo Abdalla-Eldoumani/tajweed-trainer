@@ -15,8 +15,6 @@ interface AudioPlayerProps {
   className?: string;
 }
 
-// Routes through the global player store: tapping plays this verse in single
-// mode through the one shared audio element and surfaces it in the mini-player.
 export function AudioPlayer({ surah, ayah, reciter, surahName, compact = false, className }: AudioPlayerProps) {
   const { settings, updateSettings } = useSettings();
   const { t, isAr } = useTranslation();
@@ -40,15 +38,8 @@ export function AudioPlayer({ surah, ayah, reciter, surahName, compact = false, 
       });
   };
 
-  const handleSpeedChange = (newSpeed: number) => {
-    updateSettings({ playbackSpeed: newSpeed });
-    if (isThis) usePlayer.getState().setSpeed(newSpeed);
-  };
-
-  // Only the active, non-compact player's progress changes each tick; every other
-  // mounted player returns a constant 0 so zustand's Object.is skips its render.
-  // Reading s.currentTime directly here would re-render all mounted players ~4x/sec
-  // (PlayerHost's unthrottled ontimeupdate) for no visual change.
+  // A lesson has many of these. The ones that aren't playing read 0, so a time update doesn't
+  // redraw them all.
   const progressPercent = usePlayer((s) => {
     if (compact) return 0;
     const c = s.queue[s.index];
@@ -93,7 +84,7 @@ export function AudioPlayer({ surah, ayah, reciter, surahName, compact = false, 
 
       <select
         value={settings.playbackSpeed}
-        onChange={(e) => handleSpeedChange(parseFloat(e.target.value))}
+        onChange={(e) => updateSettings({ playbackSpeed: parseFloat(e.target.value) })}
         className="text-xs bg-transparent border border-border rounded px-1.5 py-1 min-h-[44px]"
         aria-label={t("player.speed")}
       >
