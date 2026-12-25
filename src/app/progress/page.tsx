@@ -247,7 +247,7 @@ export default function ProgressPage() {
         {memorizedMounted && memorizedCount > 0 && <SessionJournal />}
 
         {/* Review entry lives inside the tracker section so the user goes from
-            "here's what I've memorized" straight into "test me on it" (F1). Shown
+            "here's what I've memorized" straight into "test me on it". Shown
             only when something is memorized; the session reuses the Leitner
             machinery over the separate memorizationReviews keyspace and opens in
             place. The component owns its own due-vs-empty branch. */}
