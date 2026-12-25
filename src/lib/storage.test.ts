@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { afterEach, describe, it, expect, vi } from "vitest";
 import {
   STORAGE_KEY,
   sanitizeProgress,
@@ -35,13 +35,24 @@ import {
   recordJournalMemorization,
   getMemorizationReviews,
 } from "@/lib/storage";
+import { hasSaveFailed } from "@/lib/progress-events";
 
-// Behavioral coverage of the storage funnel against the REAL module under jsdom
-// (storage.ts gates on `typeof window`; jsdom provides window + localStorage).
-// This is the security-critical file: the sanitizer is the trust boundary for a
-// tampered backup. Nothing here re-derives a sanitizer — every assertion runs
-// through the shipped sanitizeProgress / helpers. The setup's afterEach clears
-// localStorage between tests, so each case starts from empty progress.
+describe("a browser that refuses to save", () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it("is reported, and stops being reported once a save works", () => {
+    const backup = exportProgress();
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new DOMException("full", "QuotaExceededError");
+    });
+    expect(importProgress(backup)).toBe(false);
+    expect(hasSaveFailed()).toBe(true);
+
+    vi.restoreAllMocks();
+    expect(importProgress(backup)).toBe(true);
+    expect(hasSaveFailed()).toBe(false);
+  });
+});
 
 // Generate n unique verse keys that all match VERSE_KEY_PATTERN (^\d{1,3}:\d{1,3}$).
 // Each ayah stays <= 3 digits and the surah stays <= 3 digits well past 6236 keys.
