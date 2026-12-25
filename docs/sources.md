@@ -21,11 +21,13 @@ The tajweed letter colors are the "new" (mushaf) scheme from the **Quranic Unive
 
 ## Fonts
 
-Arabic is set in **Amiri** and **Amiri Quran** (the latter for Quranic text with full tashkeel); the interface uses Alegreya Sans, Spectral, and JetBrains Mono. All are self-hosted through `next/font`.
+Arabic is set in **Amiri**, and Qur'an text in **Amiri Quran**. The interface uses Alegreya Sans. All three are under the SIL Open Font License and served from the site itself.
+
+`src/fonts/small-alif.woff2` holds one letter of Amiri Quran. The Quran.com text writes some small alifs with a character that Amiri Quran doesn't have, and browsers drew an alif with a hamza in its place. This font draws the small alif there. The text isn't changed. `src/fonts/small-alif.py` builds it.
 
 ## Religious-content integrity
 
-This project renders pre-verified, human-authored religious content and never generates or alters it. The rule is in [../README.md](../README.md#how-it-stays-accurate); the accuracy guarantees behind the data are in [content-audit.md](content-audit.md).
+The app shows Qur'an text as its source gives it and never writes or changes any. [How the text is checked](../README.md#how-the-text-is-checked) is in the README.
 
 ## License
 
