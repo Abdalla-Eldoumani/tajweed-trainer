@@ -2,177 +2,30 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Palette decision: the app uses the manuscript triad of classical Quranic
-   illumination. Vellum ivory for the ground, lapis (ultramarine) for ink and
-   interaction, gold leaf for ornament, with a restrained red-ochre accent.
-   This applies the deep-navy/gold/ivory direction previously recorded here as
-   a documented option, replacing the earlier green-on-cream identity. The
-   tajweed-* variables mirror src/lib/tajweed-colors.ts and are unaffected by
-   palette changes; the verify script enforces that lockstep. */
-
-:root {
-  --primary: #1E4279;
-  --accent: #B0552F;
-  --bg: #F5F1E8;
-  --bg-card: #FCFAF3;
-  --bg-subtle: #ECE5D3;
-  --bg-subtle-rgb: 236 229 211;
-  --text: #131B2E;
-  --text-muted: #555F77;
-
-  --gold: #D4A843;
-  --gold-hairline: rgba(196, 154, 51, 0.42);
-  --border: #DDD3BC;
-
-  /* Illuminated margin (the sidebar and mobile chrome). Constant across light
-     and dark so the navigation reads as the manuscript's decorated border in
-     both themes. */
-  --margin-bg: #0E1626;
-  --margin-card: #14203A;
-  --margin-text: #EDEAE0;
-  --margin-muted: #97A0B5;
-  --margin-line: rgba(212, 168, 67, 0.34);
-  --margin-active: #E3C77F;
-  --margin-active-bg: rgba(212, 168, 67, 0.13);
-  --margin-hover-bg: rgba(237, 234, 224, 0.07);
-
-  /* Tajweed letter colors, light scheme. One variable per API class; values
-     mirror the active SCHEME in src/lib/tajweed-colors.ts. */
-  --tajweed-ham_wasl: #AAAAAA;
-  --tajweed-slnt: #AAAAAA;
-  --tajweed-laam_shamsiyah: #AAAAAA;
-  --tajweed-idgham_mutajanisayn: #A1A1A1;
-  --tajweed-idgham_mutaqaribayn: #A1A1A1;
-  --tajweed-ghunnah: #FF7E1E;
-  --tajweed-madda_normal: #537FFF;
-  --tajweed-madda_permissible: #F38E02;
-  --tajweed-madda_necessary: #A9045C;
-  --tajweed-madda_obligatory: #F2007F;
-  --tajweed-madda_obligatory_mottasel: #F2007F;
-  --tajweed-madda_obligatory_monfasel: #F2007F;
-  --tajweed-qalaqah: #009EE6;
-  --tajweed-ikhafa: #9400A8;
-  --tajweed-ikhafa_shafawi: #D500B7;
-  --tajweed-iqlab: #26BFFD;
-  --tajweed-idgham_shafawi: #58B800;
-  --tajweed-idgham_ghunnah: #169200;
-  --tajweed-idgham_wo_ghunnah: #169200;
-  --tajweed-tafkheem: #006994;
-
-  /* The manuscript's motion language. Durations and easing curves read the same
-     in every theme -- only colors flip per [data-theme] -- so they live here in
-     :root once. micro/short/medium pace component motion (illumination, card and
-     row entrances, overlay); page is the cross-surface turn between routes. */
-  --motion-micro: 120ms;
-  --motion-short: 200ms;
-  --motion-medium: 320ms;
-  --motion-page: 420ms;
-  --ease-out: cubic-bezier(0.2, 0, 0, 1);
-  --ease-in: cubic-bezier(0.4, 0, 1, 1);
-  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
-
-  /* Depth: a raised surface is the manuscript page lifting off the constant desk
-     surface (the navigation band). The shadow is a soft, low, two-part ink lift
-     -- a tight contact shadow plus a wide low-opacity ambient -- KEYED TO THE
-     THEME'S INK, so its value differs per [data-theme] and must live there. This
-     :root default uses vellum's navy ink and covers any paint before a theme is
-     stamped. Deliberately paper-and-ink: no glassmorphism, no backdrop blur as a
-     style, no neon or colored glow. The gold hairline border is layered
-     separately in .card-elevated. A barely-there top-edge light (the near-white
-     inset) catches the page like raking light; it is kept off the dark grounds
-     where a light inset would read as a glow rim. */
-  --elevation:
-    inset 0 1px 0 rgba(255, 255, 255, 0.50),
-    0 1px 2px rgba(19, 27, 46, 0.05),
-    0 12px 28px -18px rgba(19, 27, 46, 0.20);
-}
-
-/* Reference baseline only -- NOT applied at runtime. Nothing sets the old
-   dark-mode class anymore; the live night theme is the [data-theme="night"]
-   block below. This block is retained as the shipped-dark baseline that
-   verify-themes.mjs checks the night theme against. Do not add new variables
-   here -- add them to the [data-theme] blocks. */
-.dark {
-  --primary: #D4A843;
-  --accent: #C9714A;
-  --bg: #0A0F1C;
-  --bg-card: #121A2E;
-  --bg-subtle: #1A2336;
-  --bg-subtle-rgb: 26 35 54;
-  --text: #EDEAE0;
-  --text-muted: #99A2B6;
-
-  --gold: #D4A843;
-  --gold-hairline: rgba(212, 168, 67, 0.30);
-  --border: #232E47;
-
-  --margin-bg: #0C1322;
-  --margin-card: #131D33;
-  --margin-text: #EDEAE0;
-  --margin-muted: #97A0B5;
-  --margin-line: rgba(212, 168, 67, 0.30);
-  --margin-active: #E3C77F;
-  --margin-active-bg: rgba(212, 168, 67, 0.13);
-  --margin-hover-bg: rgba(237, 234, 224, 0.07);
-
-  /* Tajweed letter colors, dark scheme (lifts for the navy background). */
-  --tajweed-ham_wasl: #B7BCC6;
-  --tajweed-slnt: #B7BCC6;
-  --tajweed-laam_shamsiyah: #B7BCC6;
-  --tajweed-idgham_mutajanisayn: #B0B0B0;
-  --tajweed-idgham_mutaqaribayn: #B0B0B0;
-  --tajweed-ghunnah: #FF8C36;
-  --tajweed-madda_normal: #6E92FF;
-  --tajweed-madda_permissible: #FBA53A;
-  --tajweed-madda_necessary: #E0529A;
-  --tajweed-madda_obligatory: #FF4DA6;
-  --tajweed-madda_obligatory_mottasel: #FF4DA6;
-  --tajweed-madda_obligatory_monfasel: #FF4DA6;
-  --tajweed-qalaqah: #38B6F5;
-  --tajweed-ikhafa: #C95BDC;
-  --tajweed-ikhafa_shafawi: #F45AD8;
-  --tajweed-iqlab: #5BD0FF;
-  --tajweed-idgham_shafawi: #7FD63A;
-  --tajweed-idgham_ghunnah: #38C21F;
-  --tajweed-idgham_wo_ghunnah: #38C21F;
-  --tajweed-tafkheem: #3FA6C9;
-}
-
-/* vellum: the warm light manuscript ground (the shipped light palette). Gold is
-   hairline and ornament only; lapis ink and --text carry text. */
+/* One block per theme, stamped on <html data-theme>. The --tajweed-* values
+   come from src/lib/tajweed-colors.ts and scripts/verify-themes.mjs keeps the
+   two equal, so change a rule's colour there first. "gold" is the ornament
+   colour: gold leaf on four of the themes, blue ink on white paper. */
+:root,
 [data-theme="vellum"] {
   --primary: #1E4279;
   --accent: #B0552F;
-  --bg: #F5F1E8;
-  --bg-card: #FCFAF3;
-  --bg-subtle: #ECE5D3;
-  --bg-subtle-rgb: 236 229 211;
-  --text: #131B2E;
-  --text-muted: #555F77;
+  --bg: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-subtle: #F1F4F7;
+  --bg-subtle-rgb: 241 244 247;
+  --text: #14181F;
+  --text-muted: #545D69;
+  --border: #D8DEE4;
 
-  --gold: #D4A843;
-  --gold-hairline: rgba(196, 154, 51, 0.42);
-  --border: #DDD3BC;
+  --gold: #1E4279;
+  --gold-hairline: rgba(30, 66, 121, 0.24);
+  --gold-rgb: 30 66 121;
+  --gold-light-rgb: 30 66 121;
+  --gold-dark-rgb: 30 66 121;
 
-  --margin-bg: #0E1626;
-  --margin-card: #14203A;
-  --margin-text: #EDEAE0;
-  --margin-muted: #97A0B5;
-  --margin-line: rgba(212, 168, 67, 0.34);
-  --margin-active: #E3C77F;
-  --margin-active-bg: rgba(212, 168, 67, 0.13);
-  --margin-hover-bg: rgba(237, 234, 224, 0.07);
+  --elevation: 0 1px 2px rgba(20, 24, 31, 0.06), 0 12px 28px -18px rgba(20, 24, 31, 0.22);
 
-  /* The page-lift shadow, keyed to vellum's navy ink (#131B2E), with a faint
-     near-white top-edge light catching the page. */
-  --elevation:
-    inset 0 1px 0 rgba(255, 255, 255, 0.50),
-    0 1px 2px rgba(19, 27, 46, 0.05),
-    0 12px 28px -18px rgba(19, 27, 46, 0.20);
-
-  /* Tajweed letter colors retuned for the vellum ground; equals the :root set
-     and THEME_TAJWEED.vellum in src/lib/tajweed-colors.ts (the verbatim QUL
-     light values). */
   --tajweed-ham_wasl: #AAAAAA;
   --tajweed-slnt: #AAAAAA;
   --tajweed-laam_shamsiyah: #AAAAAA;
@@ -195,64 +48,6 @@
   --tajweed-tafkheem: #006994;
 }
 
-/* night: the same manuscript at night, a deep navy ground (the shipped dark
-   palette). Gold doubles as the primary action color. */
-[data-theme="night"] {
-  --primary: #D4A843;
-  --accent: #C9714A;
-  --bg: #0A0F1C;
-  --bg-card: #121A2E;
-  --bg-subtle: #1A2336;
-  --bg-subtle-rgb: 26 35 54;
-  --text: #EDEAE0;
-  --text-muted: #99A2B6;
-
-  --gold: #D4A843;
-  --gold-hairline: rgba(212, 168, 67, 0.30);
-  --border: #232E47;
-
-  --margin-bg: #0C1322;
-  --margin-card: #131D33;
-  --margin-text: #EDEAE0;
-  --margin-muted: #97A0B5;
-  --margin-line: rgba(212, 168, 67, 0.30);
-  --margin-active: #E3C77F;
-  --margin-active-bg: rgba(212, 168, 67, 0.13);
-  --margin-hover-bg: rgba(237, 234, 224, 0.07);
-
-  /* The page-lift shadow on a dark ground reads as near-black, not the light
-     ink -- a deeper, slightly larger ambient so the surface still lifts off the
-     navy desk (mirrors the shipped dark .card-elevated). */
-  --elevation:
-    0 1px 2px rgba(0, 0, 0, 0.30),
-    0 12px 28px -14px rgba(0, 0, 0, 0.45);
-
-  /* Tajweed letter colors retuned for the night ground; equals the .dark set
-     and THEME_TAJWEED.night in src/lib/tajweed-colors.ts (the navy lifts). */
-  --tajweed-ham_wasl: #B7BCC6;
-  --tajweed-slnt: #B7BCC6;
-  --tajweed-laam_shamsiyah: #B7BCC6;
-  --tajweed-idgham_mutajanisayn: #B0B0B0;
-  --tajweed-idgham_mutaqaribayn: #B0B0B0;
-  --tajweed-ghunnah: #FF8C36;
-  --tajweed-madda_normal: #6E92FF;
-  --tajweed-madda_permissible: #FBA53A;
-  --tajweed-madda_necessary: #E0529A;
-  --tajweed-madda_obligatory: #FF4DA6;
-  --tajweed-madda_obligatory_mottasel: #FF4DA6;
-  --tajweed-madda_obligatory_monfasel: #FF4DA6;
-  --tajweed-qalaqah: #38B6F5;
-  --tajweed-ikhafa: #C95BDC;
-  --tajweed-ikhafa_shafawi: #F45AD8;
-  --tajweed-iqlab: #5BD0FF;
-  --tajweed-idgham_shafawi: #7FD63A;
-  --tajweed-idgham_ghunnah: #38C21F;
-  --tajweed-idgham_wo_ghunnah: #38C21F;
-  --tajweed-tafkheem: #3FA6C9;
-}
-
-/* pearl: a cooler, brighter daytime ground for users who find vellum too warm.
-   A light theme: gold is hairline and ornament only; --text and --primary carry text. */
 [data-theme="pearl"] {
   --primary: #16487A;
   --accent: #16487A;
@@ -262,29 +57,16 @@
   --bg-subtle-rgb: 231 236 241;
   --text: #1B2733;
   --text-muted: #5B6B7B;
+  --border: #D5DBE1;
 
   --gold: #A8801F;
   --gold-hairline: rgba(168, 128, 31, 0.38);
-  --border: #D5DBE1;
+  --gold-rgb: 168 128 31;
+  --gold-light-rgb: 227 199 127;
+  --gold-dark-rgb: 143 111 30;
 
-  --margin-bg: #0E1626;
-  --margin-card: #14203A;
-  --margin-text: #EDEAE0;
-  --margin-muted: #97A0B5;
-  --margin-line: rgba(212, 168, 67, 0.34);
-  --margin-active: #E3C77F;
-  --margin-active-bg: rgba(212, 168, 67, 0.13);
-  --margin-hover-bg: rgba(237, 234, 224, 0.07);
+  --elevation: 0 1px 2px rgba(27, 39, 51, 0.05), 0 12px 28px -18px rgba(27, 39, 51, 0.20);
 
-  /* The page-lift shadow, keyed to pearl's cool ink (#1B2733), with a faint
-     near-white top-edge light catching the page. */
-  --elevation:
-    inset 0 1px 0 rgba(255, 255, 255, 0.60),
-    0 1px 2px rgba(27, 39, 51, 0.05),
-    0 12px 28px -18px rgba(27, 39, 51, 0.20);
-
-  /* Tajweed letter colors deepened for the brighter, cooler pearl ground; same
-     hues as vellum, retuned to clear contrast. Equals THEME_TAJWEED.pearl. */
   --tajweed-ham_wasl: #949494;
   --tajweed-slnt: #949494;
   --tajweed-laam_shamsiyah: #949494;
@@ -307,8 +89,47 @@
   --tajweed-tafkheem: #006994;
 }
 
-/* sepia: a low-blue-light evening reading mode, dark but warm rather than black.
-   A dark theme: gold doubles as the primary action color. */
+[data-theme="night"] {
+  --primary: #D4A843;
+  --accent: #C9714A;
+  --bg: #0A0F1C;
+  --bg-card: #121A2E;
+  --bg-subtle: #1A2336;
+  --bg-subtle-rgb: 26 35 54;
+  --text: #EDEAE0;
+  --text-muted: #99A2B6;
+  --border: #232E47;
+
+  --gold: #D4A843;
+  --gold-hairline: rgba(212, 168, 67, 0.30);
+  --gold-rgb: 212 168 67;
+  --gold-light-rgb: 227 199 127;
+  --gold-dark-rgb: 143 111 30;
+
+  --elevation: 0 1px 2px rgba(0, 0, 0, 0.30), 0 12px 28px -14px rgba(0, 0, 0, 0.45);
+
+  --tajweed-ham_wasl: #B7BCC6;
+  --tajweed-slnt: #B7BCC6;
+  --tajweed-laam_shamsiyah: #B7BCC6;
+  --tajweed-idgham_mutajanisayn: #B0B0B0;
+  --tajweed-idgham_mutaqaribayn: #B0B0B0;
+  --tajweed-ghunnah: #FF8C36;
+  --tajweed-madda_normal: #6E92FF;
+  --tajweed-madda_permissible: #FBA53A;
+  --tajweed-madda_necessary: #E0529A;
+  --tajweed-madda_obligatory: #FF4DA6;
+  --tajweed-madda_obligatory_mottasel: #FF4DA6;
+  --tajweed-madda_obligatory_monfasel: #FF4DA6;
+  --tajweed-qalaqah: #38B6F5;
+  --tajweed-ikhafa: #C95BDC;
+  --tajweed-ikhafa_shafawi: #F45AD8;
+  --tajweed-iqlab: #5BD0FF;
+  --tajweed-idgham_shafawi: #7FD63A;
+  --tajweed-idgham_ghunnah: #38C21F;
+  --tajweed-idgham_wo_ghunnah: #38C21F;
+  --tajweed-tafkheem: #3FA6C9;
+}
+
 [data-theme="sepia"] {
   --primary: #D8A24A;
   --accent: #C98A3C;
@@ -318,28 +139,16 @@
   --bg-subtle-rgb: 47 40 32;
   --text: #ECE0CC;
   --text-muted: #B6A88C;
+  --border: #3A3328;
 
   --gold: #D8A24A;
   --gold-hairline: rgba(216, 162, 74, 0.30);
-  --border: #3A3328;
+  --gold-rgb: 216 162 74;
+  --gold-light-rgb: 227 199 127;
+  --gold-dark-rgb: 143 111 30;
 
-  --margin-bg: #0E1626;
-  --margin-card: #14203A;
-  --margin-text: #EDEAE0;
-  --margin-muted: #97A0B5;
-  --margin-line: rgba(212, 168, 67, 0.34);
-  --margin-active: #E3C77F;
-  --margin-active-bg: rgba(212, 168, 67, 0.13);
-  --margin-hover-bg: rgba(237, 234, 224, 0.07);
+  --elevation: 0 1px 2px rgba(0, 0, 0, 0.30), 0 12px 28px -14px rgba(0, 0, 0, 0.45);
 
-  /* The page-lift shadow on the warm dim sepia ground: near-black, deeper and
-     slightly larger so the warm-dark surface still lifts off the desk. */
-  --elevation:
-    0 1px 2px rgba(0, 0, 0, 0.30),
-    0 12px 28px -14px rgba(0, 0, 0, 0.45);
-
-  /* Tajweed letter colors brightened and warmed for the dim sepia ground; same
-     hues as night, retuned for the warm dark. Equals THEME_TAJWEED.sepia. */
   --tajweed-ham_wasl: #B3AEA2;
   --tajweed-slnt: #B3AEA2;
   --tajweed-laam_shamsiyah: #B3AEA2;
@@ -362,8 +171,6 @@
   --tajweed-tafkheem: #54B2D2;
 }
 
-/* mihrab: a deep Islamic green ground with gold leaf, the emerald accent used
-   sparingly. A dark theme: gold doubles as the primary action color. */
 [data-theme="mihrab"] {
   --primary: #CBA85A;
   --accent: #1E8A6E;
@@ -373,29 +180,16 @@
   --bg-subtle-rgb: 22 38 30;
   --text: #E6E9DF;
   --text-muted: #92A89A;
+  --border: #243A30;
 
   --gold: #CBA85A;
   --gold-hairline: rgba(203, 168, 90, 0.30);
-  --border: #243A30;
+  --gold-rgb: 203 168 90;
+  --gold-light-rgb: 227 199 127;
+  --gold-dark-rgb: 143 111 30;
 
-  --margin-bg: #0E1626;
-  --margin-card: #14203A;
-  --margin-text: #EDEAE0;
-  --margin-muted: #97A0B5;
-  --margin-line: rgba(212, 168, 67, 0.34);
-  --margin-active: #E3C77F;
-  --margin-active-bg: rgba(212, 168, 67, 0.13);
-  --margin-hover-bg: rgba(237, 234, 224, 0.07);
+  --elevation: 0 1px 2px rgba(0, 0, 0, 0.30), 0 12px 28px -14px rgba(0, 0, 0, 0.45);
 
-  /* The page-lift shadow on the deep emerald mihrab ground: near-black, deeper
-     and slightly larger so the surface still lifts off the green-black desk. */
-  --elevation:
-    0 1px 2px rgba(0, 0, 0, 0.30),
-    0 12px 28px -14px rgba(0, 0, 0, 0.45);
-
-  /* Tajweed letter colors brightened for the deep emerald mihrab ground; same
-     hues as night, kept bright so the greens stay distinct from the green
-     ground. Equals THEME_TAJWEED.mihrab. */
   --tajweed-ham_wasl: #A8B0A6;
   --tajweed-slnt: #A8B0A6;
   --tajweed-laam_shamsiyah: #A8B0A6;
@@ -418,13 +212,16 @@
   --tajweed-tafkheem: #4BADCE;
 }
 
-/* Status inks, written as rgb channels so they take an alpha. Three pigments
-   from the manuscript's own palette stand in for stock red, green and amber:
-   cinnabar for wrong, verdigris for right, burnt ochre for in between. Light
-   grounds take the deep pigment, dark grounds the lifted one; both clear 4.5:1
-   against the ground, the card and a 10% tint of themselves. Pearl inherits
-   the light values from :root. Tajweed letter colors are separate and fixed. */
 :root {
+  --motion-micro: 120ms;
+  --motion-short: 200ms;
+  --motion-medium: 320ms;
+  --motion-page: 420ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Right, wrong and in between, as channels so they take an alpha. */
   --ok-rgb: 42 106 74;
   --err-rgb: 163 40 27;
   --warn-rgb: 138 79 14;
@@ -440,28 +237,24 @@
 
 body {
   font-family: var(--font-body), 'Alegreya Sans', var(--font-amiri), 'Amiri', sans-serif;
-  /* Alegreya Sans defaults to oldstyle figures, which read as lowercase o in
-     counters and scores. */
+  /* Alegreya Sans defaults to old-style figures, and its zero reads as an o. */
   font-variant-numeric: lining-nums;
   background-color: var(--bg);
   color: var(--text);
 }
 
-/* Smooth transitions between dark/light */
-body, .bg-bg-card, .dark\:bg-bg-card-dark {
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-/* Focus ring for keyboard navigation. Gold at 2px offset 2px is the single
-   global keyboard focus default; the mushaf verse
-   sets its own affordance and is intentionally exempt below. */
 *:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 2px;
   border-radius: 4px;
 }
 
-/* Respect reduced motion */
+/* Off screen until it takes focus. */
+.skip-link:not(:focus) {
+  position: absolute;
+  transform: translateY(-200%);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -470,11 +263,6 @@ body, .bg-bg-card, .dark\:bg-bg-card-dark {
   }
 }
 
-/* Page motion: the cross-surface turn between routes and the theme crossfade.
-   RouteTransition remounts on each navigation (key={pathname}) so .route-enter
-   replays per route; the .theme-fade rules below style the swap that
-   withThemeFade() drives (the theme change in settings). Reduced motion
-   disables both for an instant swap. */
 @keyframes route-enter {
   from {
     opacity: 0;
@@ -490,9 +278,7 @@ body, .bg-bg-card, .dark\:bg-bg-card-dark {
   animation: route-enter var(--motion-page) var(--ease-out) both;
 }
 
-/* Theme crossfade. withThemeFade() puts this class on <html> for the length of
-   a theme change, so colors ease between the two themes while the page stays
-   live to clicks and taps. Gradients and images swap at once. */
+/* withThemeFade() puts this on <html> for the length of a theme change. */
 .theme-fade,
 .theme-fade *,
 .theme-fade *::before,
@@ -518,9 +304,7 @@ body, .bg-bg-card, .dark\:bg-bg-card-dark {
   }
 }
 
-/* Tajweed letter colors. Each selector is the exact class name the Quran.com
-   API emits, reading a CSS variable set from the single source of truth in
-   src/lib/tajweed-colors.ts. Legacy pre-rebuild names follow as aliases. */
+/* The class names are the ones the Quran.com API puts in the verse markup. */
 .ham_wasl { color: var(--tajweed-ham_wasl); }
 .slnt { color: var(--tajweed-slnt); }
 .laam_shamsiyah { color: var(--tajweed-laam_shamsiyah); }
@@ -542,19 +326,7 @@ body, .bg-bg-card, .dark\:bg-bg-card-dark {
 .idgham_wo_ghunnah { color: var(--tajweed-idgham_wo_ghunnah); }
 .tafkheem { color: var(--tajweed-tafkheem); }
 
-/* Legacy class-name aliases (pre-rebuild names) pointing at the same variables,
-   so cached or older markup keeps its color during the transition. */
-.ikhfaa { color: var(--tajweed-ikhafa); }
-.ikhfaa_shafawi { color: var(--tajweed-ikhafa_shafawi); }
-.idgham_no_ghunnah { color: var(--tajweed-idgham_wo_ghunnah); }
-.qalqalah { color: var(--tajweed-qalaqah); }
-.silent { color: var(--tajweed-slnt); }
-
-/* Single-rule highlight drill: when an ancestor carries data-tajweed-drill the
-   whole verse is greyed and only the selected rule's letters keep their color,
-   so a learner can isolate one rule across a page. Driven entirely by the
-   tajweed class names; no per-letter re-tokenizing. The per-rule selectors are
-   one class more specific than the dimming rule, so they win. */
+/* The reader's rule filter: the page goes grey and one rule keeps its colour. */
 [data-tajweed-drill] .tajweed-text,
 [data-tajweed-drill] .tajweed-text tajweed {
   color: #b9b9b9;
@@ -589,275 +361,110 @@ body, .bg-bg-card, .dark\:bg-bg-card-dark {
 [data-tajweed-drill="slnt"] .tajweed-text .slnt { color: var(--tajweed-slnt); }
 [data-tajweed-drill="laam_shamsiyah"] .tajweed-text .laam_shamsiyah { color: var(--tajweed-laam_shamsiyah); }
 
-/* Ensure tajweed text spans inherit font */
 [class^="tajweed"] span,
 .tajweed-text span {
   font-family: inherit;
 }
 
-/* Headroom for the tallest harakat (a shadda stacked over a damma, a madd
-   alif) so the top mark never clips against a tight inline container, and a
-   touch of word-spacing so adjacent colored runs read as separate words. The
-   mushaf page sets its own larger line-height; this only adds breathing room. */
+/* Room for the tallest marks, a shadda with a damma over it, so they don't clip. */
 .tajweed-text {
   padding-block-start: 0.15em;
   word-spacing: 0.05em;
 }
 
-@layer base {
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-heading), 'Spectral', var(--font-amiri), serif;
-    letter-spacing: -0.01em;
-  }
-}
-
-/* The card/row entrance: opacity plus a short upward settle of a few pixels, as
-   if the page settled onto the desk. The single shared entrance primitive every
-   surface (home, the ui primitives) consumes, driven by the motion tokens so it
-   stays in step with the rest of the manuscript's motion. */
-@keyframes page-settle {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+/* The word a lesson example is about, and the word being recited. The letters
+   keep their rule colours. Amiri Quran's line box is far taller than its
+   letters, so the wash is drawn over the middle of it only. */
+.tajweed-text mark,
+.mushaf-word-active {
+  --wash: color-mix(in srgb, var(--primary) 13%, transparent);
+  color: inherit;
+  background:
+    linear-gradient(var(--gold), var(--gold)) 0 88% / 100% 2px no-repeat,
+    linear-gradient(var(--wash), var(--wash)) 0 68% / 100% 62% no-repeat;
 }
 
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-
-  /* Tabular figures for live counts so digits keep a fixed width and do not
-     jitter as a count updates. Lining is repeated because this declaration
-     replaces the inherited value. */
+  /* Lining is repeated because this declaration replaces the inherited one. */
   .tabular-nums {
     font-variant-numeric: lining-nums tabular-nums;
   }
-
-  /* Apply the page-settle entrance. `both` holds the element at opacity 0 before
-     it plays and at its resting position after. */
-  .enter-settle {
-    animation: page-settle var(--motion-short) var(--ease-out) both;
-  }
 }
 
-/* Reduced motion: drop the entrance entirely so the element appears at its
-   resting position with no slide and no lingering offset (the global crush
-   already removes the movement; this keeps it explicit). */
-@media (prefers-reduced-motion: reduce) {
-  .enter-settle {
-    animation: none;
-  }
+/* clip, because hidden would make <body> a scroller and nothing could stick. */
+body {
+  overflow-x: clip;
 }
 
-/* Prevent horizontal scroll on mobile */
-html, body {
-  overflow-x: hidden;
-}
-
-/* Arabic text wrap safety */
 [dir="rtl"] {
-  word-break: break-word;
   overflow-wrap: break-word;
 }
 
-/* Safe area utility for notched devices */
 @supports (padding-bottom: env(safe-area-inset-bottom)) {
   .safe-bottom {
     padding-bottom: env(safe-area-inset-bottom);
   }
 }
 
-/* ============================================
-   Islamic Design System
-   ============================================ */
-
-/* Islamic geometric pattern background (8-pointed star tessellation) */
-.islamic-pattern-bg {
-  position: relative;
-}
-
-.islamic-pattern-bg::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: 0.035;
-  pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23C5A55A' stroke-width='0.8'%3E%3Cpath d='M40 0L50 15L65 10L55 25L70 30L55 35L65 50L50 45L40 60L30 45L15 50L25 35L10 30L25 25L15 10L30 15Z'/%3E%3Cpath d='M0 40L10 25L0 10L15 20L20 5L25 20L40 15L35 30L40 40' opacity='0.5'/%3E%3Cpath d='M80 40L70 25L80 10L65 20L60 5L55 20L40 15L45 30L40 40' opacity='0.5'/%3E%3Cpath d='M0 40L10 55L0 70L15 60L20 75L25 60L40 65L35 50L40 40' opacity='0.5'/%3E%3Cpath d='M80 40L70 55L80 70L65 60L60 75L55 60L40 65L45 50L40 40' opacity='0.5'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 80px 80px;
-}
-
-[data-theme="night"] .islamic-pattern-bg::before,
-[data-theme="sepia"] .islamic-pattern-bg::before,
-[data-theme="mihrab"] .islamic-pattern-bg::before {
-  opacity: 0.06;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23D4B96A' stroke-width='0.8'%3E%3Cpath d='M40 0L50 15L65 10L55 25L70 30L55 35L65 50L50 45L40 60L30 45L15 50L25 35L10 30L25 25L15 10L30 15Z'/%3E%3Cpath d='M0 40L10 25L0 10L15 20L20 5L25 20L40 15L35 30L40 40' opacity='0.5'/%3E%3Cpath d='M80 40L70 25L80 10L65 20L60 5L55 20L40 15L45 30L40 40' opacity='0.5'/%3E%3Cpath d='M0 40L10 55L0 70L15 60L20 75L25 60L40 65L35 50L40 40' opacity='0.5'/%3E%3Cpath d='M80 40L70 55L80 70L65 60L60 75L55 60L40 65L45 50L40 40' opacity='0.5'/%3E%3C/g%3E%3C/svg%3E");
-}
-
-/* Quran frame: a quiet double gold rule around Quranic text. Outer 1px gold on
-   the element, a second hairline rule inset 6px. No heavy border, no inset
-   band; the script is the focus. */
+/* A ruled box round Qur'an text, one line on the edge and a fainter one inside. */
 .quran-frame {
   position: relative;
   background: var(--bg-card);
   border: 1px solid var(--gold);
-  border-radius: 12px;
+  border-radius: 4px;
   padding: 1.5rem;
 }
 
 .quran-frame::before {
   content: "";
   position: absolute;
-  inset: 6px;
+  inset: 4px;
   border: 1px solid var(--gold-hairline);
-  border-radius: 8px;
+  border-radius: 2px;
   pointer-events: none;
 }
 
-/* Numbered ring for lists: a gold hairline with a second rule inside it, the
-   same marker the reader draws at the end of a verse. */
-.medallion {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 9999px;
-  border: 1px solid var(--gold-hairline);
-  box-shadow: inset 0 0 0 3px var(--bg-card), inset 0 0 0 4px var(--gold-hairline);
-  background: var(--bg-subtle);
-  color: #7A5E15;
-  font-size: 1.125rem;
-  line-height: 1;
-}
-
-[data-theme="night"] .medallion,
-[data-theme="sepia"] .medallion,
-[data-theme="mihrab"] .medallion {
-  color: #C7A24A;
-}
-
-/* Masthead rule: two gold hairlines, one on the edge and one 4px inside, the
-   same double rule the Quran frame uses. */
-.double-rule {
-  position: relative;
-  border-block: 1px solid var(--gold-hairline);
-}
-
-.double-rule::before,
-.double-rule::after {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  height: 1px;
-  background: var(--gold-hairline);
-}
-
-.double-rule::before { top: 4px; }
-.double-rule::after { bottom: 4px; }
-
-/* Section banner (surah header style): flat surface with a single gold
-   hairline rule and a centered title. No gradient, no busy overlay. */
-.section-banner {
-  position: relative;
-  text-align: center;
-  padding: 0.75rem 2rem;
-  background: var(--bg-card);
-  color: var(--text);
-  border-radius: 8px;
-  border: 1px solid var(--gold-hairline);
-  overflow: hidden;
-}
-
-/* Gold divider: a flat 1px gold hairline. Gold is a hairline, never a fill,
-   so the old multi-stop gradient is dropped. A flat
-   hairline has no direction, so no RTL variant is needed. */
 .gold-divider {
   height: 1px;
   background: var(--gold-hairline);
   margin: 1rem 0;
 }
 
-/* RTL layout support */
-[dir="rtl"] .sidebar-desktop {
-  left: auto;
-  right: 0;
+/* The rub el hizb, the eight-point mark that divides the mushaf into quarters. */
+.rub-el-hizb {
+  background: var(--gold);
+  -webkit-mask: var(--rub-el-hizb) center / contain no-repeat;
+  mask: var(--rub-el-hizb) center / contain no-repeat;
 }
 
-[dir="rtl"] .text-left {
-  text-align: right;
-}
-
-[dir="rtl"] .text-right {
-  text-align: left;
-}
-
-/* ============================================
-   Mushaf Reader styling
-   ============================================ */
-
-/* The rub el hizb: two overlaid squares, the eight-point mark that divides the
-   mushaf into hizb quarters. Gold ornament only, never a tajweed color, so the
-   frame ornaments stay decoupled from the verse palette. */
 :root {
-  --rub-el-hizb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cg fill='none' stroke='%23B68A2E' stroke-width='1.6'%3E%3Crect x='6' y='6' width='16' height='16'/%3E%3Crect x='6' y='6' width='16' height='16' transform='rotate(45 14 14)'/%3E%3C/g%3E%3C/svg%3E");
+  --rub-el-hizb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.6'%3E%3Crect x='6' y='6' width='16' height='16'/%3E%3Crect x='6' y='6' width='16' height='16' transform='rotate(45 14 14)'/%3E%3C/g%3E%3C/svg%3E");
 }
 
-[data-theme="night"],
-[data-theme="sepia"],
-[data-theme="mihrab"] {
-  --rub-el-hizb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cg fill='none' stroke='%23D8B25A' stroke-width='1.6'%3E%3Crect x='6' y='6' width='16' height='16'/%3E%3Crect x='6' y='6' width='16' height='16' transform='rotate(45 14 14)'/%3E%3C/g%3E%3C/svg%3E");
-}
-
-/* Outer frame for a Mushaf page: a quiet double gold rule with one small
-   rub el hizb at the head corner. No multi-color band. */
 .mushaf-frame {
   position: relative;
   background: var(--bg-card);
   border: 1px solid var(--gold);
-  border-radius: 8px;
-  padding: 14px;
+  border-radius: 4px;
+  padding: 12px;
 }
 
 .mushaf-frame::before {
-  /* The inner hairline rule, inset 6px. Uses ornament/gold tokens only (never
-     tajweed), so a palette change cannot shift the frame. */
   content: "";
   position: absolute;
-  inset: 6px;
+  inset: 5px;
   border: 1px solid var(--gold-hairline);
-  border-radius: 5px;
+  border-radius: 2px;
   pointer-events: none;
 }
 
-.mushaf-frame::after {
-  content: "";
-  position: absolute;
-  top: 10px;
-  inset-inline-start: 10px;
-  width: 16px;
-  height: 16px;
-  opacity: 0.6;
-  pointer-events: none;
-  background: var(--rub-el-hizb) center / contain no-repeat;
-}
-
-/* Surah cartouche: banner shown when a surah starts. Flat card surface with a
-   single gold hairline and a small rub el hizb at each end. No gradient; the
-   mark sits at low opacity so the surah name stays the focus. */
 .surah-cartouche {
   position: relative;
   text-align: center;
-  padding: 14px 24px;
+  padding: 14px 32px;
   margin: 12px 0 10px;
-  background: var(--bg-card);
   border: 1px solid var(--gold-hairline);
-  border-radius: 6px;
+  border-radius: 4px;
 }
 
 .surah-cartouche::before,
@@ -868,170 +475,61 @@ html, body {
   width: 22px;
   height: 22px;
   margin-top: -11px;
-  opacity: 0.6;
-  background: var(--rub-el-hizb) center / contain no-repeat;
+  background: var(--gold);
+  -webkit-mask: var(--rub-el-hizb) center / contain no-repeat;
+  mask: var(--rub-el-hizb) center / contain no-repeat;
 }
 
 .surah-cartouche::before { inset-inline-start: 8px; }
 .surah-cartouche::after { inset-inline-end: 8px; }
 
-/* Verses inside a Mushaf page render side-by-side as inline buttons.
-   Restore tap-to-play affordance without breaking text justification. */
 .mushaf-verse {
-  display: inline;
   cursor: pointer;
-  border-radius: 4px;
-  transition: background-color 0.15s ease;
 }
 
 .mushaf-verse:hover,
-.mushaf-verse:focus-visible {
-  background-color: rgba(197, 165, 90, 0.16);
-  outline: none;
+.mushaf-verse-playing {
+  --wash: color-mix(in srgb, var(--primary) 7%, transparent);
+  background: linear-gradient(var(--wash), var(--wash)) 0 62% / 100% 74% no-repeat;
 }
 
-[data-theme="night"] .mushaf-verse:hover,
-[data-theme="night"] .mushaf-verse:focus-visible,
-[data-theme="sepia"] .mushaf-verse:hover,
-[data-theme="sepia"] .mushaf-verse:focus-visible,
-[data-theme="mihrab"] .mushaf-verse:hover,
-[data-theme="mihrab"] .mushaf-verse:focus-visible {
-  background-color: rgba(212, 185, 106, 0.18);
-}
-
-/* The verse currently playing through the global player: a quiet --bg-subtle
-   ground with a thin gold rule on the reading-start edge (not a glow, not a
-   loud fill). The rule is a logical inline-start border so it sits on the
-   correct side in both LTR and RTL (in Arabic mode the reading start is the
-   right edge). Token-driven, so both themes flip with no .dark override
-   (--bg-subtle and --gold come from the dark block). The state change is a
-   single calm transition (inherited from .mushaf-verse), with no extra motion,
-   and stays distinct from the soon-to-exist selected-verse marker, which will
-   carry its own ground/marker so "sounding now" and "in my selection" never
-   read the same. */
-.mushaf-verse-playing,
-.mushaf-verse-playing:hover {
-  background-color: var(--bg-subtle);
-  border-inline-start: 3px solid var(--gold);
-}
-
-/* A verse the user has added to a multi-verse selection (a hand-picked set or a
-   range), shown while building a revision queue. Deliberately distinct from the
-   playing marker on every axis so "in my selection" and "sounding right now"
-   never read the same at a glance: the rule sits on the reading-END edge (the
-   playing rule is on the reading-start edge), it is a 2px DASHED line (the
-   playing rule is a solid 3px), it is --primary lapis/gold (the playing rule is
-   --gold leaf), and it carries NO ground fill (the playing marker tints the
-   ground --bg-subtle). Logical inline-end so it lands on the correct side in
-   both LTR and RTL; token-driven so the rule flips with no .dark override
-   (--primary resolves from the dark block). A verse that is
-   both selected and playing therefore shows a solid gold start rule AND a dashed
-   primary end rule on opposite edges, which never collide. */
+/* A verse picked for a selection. */
 .mushaf-verse-selected,
 .mushaf-verse-selected:hover {
   border-inline-end: 2px dashed var(--primary);
 }
 
-/* Reading focus mode: every verse EXCEPT the active one (the playing verse, else
-   the single selected verse) is dimmed so the reader's eye rests on the verse in
-   hand. This is the verse-level analog of the data-tajweed-drill grey-out, but it
-   dims by OPACITY only — it never recolors a tajweed letter or touches the markup
-   (the colored spans underneath are untouched; this only fades the whole verse
-   span's wrapper). Opacity 0.35 is clearly dimmed yet still legible. Pure opacity,
-   no transform, so it is reduced-motion-safe by construction; the transition is
-   the same single calm fade the rest of the reader uses (matching .mushaf-verse),
-   crushed to a static swap under reduced motion. It is applied only to verse spans
-   (MushafPage scopes it), never the surah cartouche or bismillah header. */
 .mushaf-verse-dimmed,
 .mushaf-verse-dimmed:hover {
   opacity: 0.35;
   transition: opacity var(--motion-short) var(--ease-standard);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .mushaf-verse-dimmed {
-    transition: none;
-  }
-}
-
-/* The single word being recited right now, lit as a separate layer OVER the
-   verified colored markup (the follow-along highlight). It never recolors a
-   tajweed letter: the letter colors come from the <tajweed> spans underneath and
-   are untouched; this only washes the word's ground and underlines it. The wash
-   is a faint --primary tint (distinct from .mushaf-verse-playing, which tints the
-   ground --bg-subtle at VERSE level, and from .mushaf-verse-selected, which adds
-   only a dashed end border) plus a gold underline drawn with an inset box-shadow
-   so it costs no layout box and sits under the glyph. Logical inset-inline padding
-   and rounding keep it correct in RTL. The transition is the same single calm
-   color/background fade the rest of the reader uses, so the lit word glides as the
-   reciter advances rather than blinking. */
-.mushaf-word-active {
-  background-color: rgba(30, 66, 121, 0.1);
-  box-shadow: inset 0 -0.12em 0 var(--gold);
-  border-radius: 0.2em;
-  padding-inline: 0.05em;
-  transition: background-color var(--motion-short) var(--ease-standard),
-    box-shadow var(--motion-short) var(--ease-standard);
-}
-
-/* On the dark grounds the same wash needs the gold-forward primary so it reads
-   against deep navy/sepia/emerald without muddying the ink. */
-[data-theme="night"] .mushaf-word-active,
-[data-theme="sepia"] .mushaf-word-active,
-[data-theme="mihrab"] .mushaf-word-active {
-  background-color: rgba(212, 168, 67, 0.14);
-}
-
-/* Reduced motion: no travelling fade. The word is still indicated by the static
-   wash + underline above; only the glide between words is dropped. The global
-   reduced-motion block already crushes transitions, but this is explicit so the
-   follow-along layer's static-under-reduced-motion contract is guaranteed at the
-   source even if that block is ever scoped. */
-@media (prefers-reduced-motion: reduce) {
-  .mushaf-word-active {
-    transition: none;
-  }
-}
-
-/* A word not yet recited in reveal-as-recited mode: blurred and dimmed so it
-   reads as covered, the same OVER-the-markup layer as .mushaf-word-active (a
-   class on the read-only word grouping, never a markup edit). The blur and dim
-   are the SAME values the whole-verse recall blur uses (Tailwind blur-md =
-   blur(12px), opacity-60) so the per-word and whole-verse reveals look identical;
-   a word with index <= activeIdx simply carries no class and shows through. The
-   transition matches the whole-verse blur's transition-[filter,opacity]
-   duration-300 so a word uncovers with the same calm fade. Crushed to a static
-   swap under reduced motion (the reveal is a state change, not a travelling
-   effect, so the filter/opacity still apply — only the fade is dropped). */
+/* A word still covered. Same blur as the whole-verse cover (blur-md opacity-60). */
 .mushaf-word-blurred {
   filter: blur(12px);
   opacity: 0.6;
   transition: filter 300ms var(--ease-standard), opacity 300ms var(--ease-standard);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .mushaf-word-blurred {
-    transition: none;
-  }
-}
-
-/* While per-word reveal is engaged the follow layer marks its root with this
-   class. The reader puts the whole-verse recall blur (Tailwind blur-md opacity-60)
-   on the SAME element for a memorized verse; once the per-word .mushaf-word-blurred
-   wrappers exist they are the single blur source, so the whole-verse blur on the
-   root must be cleared or it would blur the already-revealed words too. Resetting
-   filter and opacity here lets revealed words show at full clarity while the
-   per-word wrappers keep the unrecited words covered. When reveal cannot align the
-   marker is absent and the caller's whole-verse blur stands as the fallback. */
+/* Once words are covered one by one, the whole-verse cover has to come off. */
 .mushaf-reveal-active {
   filter: none;
   opacity: 1;
 }
 
-/* Style the verse-end marker the API embeds: <span class="end">١</span>.
-   The container is sized as a circle for 1-2 digit ayah numbers and grows
-   into a stadium pill for 3-digit numbers (Al-Baqarah, Aal-Imran etc.).
-   white-space: nowrap stops a 3-digit number from breaking mid-digit. */
+@media (prefers-reduced-motion: reduce) {
+  .mushaf-verse-dimmed,
+  .mushaf-word-blurred {
+    transition: none;
+  }
+}
+
+.verse-tail {
+  white-space: nowrap;
+}
+
+/* The verse number, <span class="end"> in the API's markup. */
 .tajweed-text .end {
   display: inline-flex;
   align-items: center;
@@ -1039,15 +537,13 @@ html, body {
   box-sizing: border-box;
   min-width: 1.6em;
   height: 1.6em;
-  padding: 0 0.3em;
+  /* The digits sit low in the font's line box. */
+  padding: 0 0.3em 0.25em;
   margin: 0 0.25em;
   border-radius: 9999px;
-  background: var(--bg-subtle);
   border: 1px solid var(--gold-hairline);
-  /* Contrast-scoped gold for the small ayah numeral. This deeper gold reads
-     4.86:1 on the ivory --bg-subtle so the numeral clears AA-normal. Theme-aware:
-     the pill ground flips per theme, so the dark rule below uses a brighter gold. */
-  color: #7A5E15;
+  background: var(--bg-subtle);
+  color: var(--primary);
   font-size: 0.6em;
   font-weight: 600;
   vertical-align: middle;
@@ -1056,25 +552,6 @@ html, body {
   white-space: nowrap;
 }
 
-[data-theme="night"] .tajweed-text .end,
-[data-theme="sepia"] .tajweed-text .end,
-[data-theme="mihrab"] .tajweed-text .end {
-  background: var(--bg-subtle);
-  border-color: var(--gold-hairline);
-  /* Brighter gold on the navy --bg-subtle: this reads 6.50:1 so the numeral
-     clears AA-normal. See the light rule above. */
-  color: #C7A24A;
-}
-
-/* The shared elevation/hairline primitive: a raised manuscript page. It layers
-   the quiet 1px inset gold hairline (the hairline primitive, reusing
-   --gold-hairline) over the per-theme --elevation page-lift shadow, so every
-   surface inherits the same theme-aware depth from one token. Paper-and-ink, not
-   glass-and-glow: no backdrop blur, no neon or colored shadow, gold as leaf not
-   paint. */
 .card-elevated {
-  position: relative;
-  box-shadow:
-    inset 0 0 0 1px var(--gold-hairline),
-    var(--elevation);
+  box-shadow: var(--elevation);
 }
