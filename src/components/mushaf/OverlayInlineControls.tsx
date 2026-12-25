@@ -65,7 +65,7 @@ export function OverlayInlineControls() {
 
   return (
     <section aria-label={t("inlineControls.title")} className="space-y-3">
-      <p className="text-micro font-medium uppercase tracking-[0.08em] text-text-muted">
+      <p className="text-micro font-medium text-text-muted">
         {t("inlineControls.title")}
       </p>
 
