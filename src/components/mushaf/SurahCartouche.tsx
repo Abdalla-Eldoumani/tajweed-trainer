@@ -9,14 +9,11 @@ interface SurahCartoucheProps {
   surah: SurahHeader;
 }
 
-// Ornamental banner shown when a surah starts on the current page.
-// Uses the surah-cartouche CSS class defined in globals.css for the framing.
 export function SurahCartouche({ surah }: SurahCartoucheProps) {
   const { t, isAr } = useTranslation();
-  const placeKey = surah.revelationPlace === "madinah" ? "mushaf.revealedIn.madinah" : "mushaf.revealedIn.makkah";
-  const versesText = isAr
-    ? t("mushaf.versesCount").replace("{count}", toArabicIndic(surah.versesCount))
-    : t("mushaf.versesCount").replace("{count}", String(surah.versesCount));
+  const place = t(surah.revelationPlace === "madinah" ? "mushaf.revealedIn.madinah" : "mushaf.revealedIn.makkah");
+  const verses = t("mushaf.versesCount").replace("{count}", isAr ? toArabicIndic(surah.versesCount) : String(surah.versesCount));
+  const details = isAr ? [verses, place].join("، ") : [surah.nameSimple, verses, place].join(", ");
 
   return (
     <div className="surah-cartouche">
@@ -26,12 +23,8 @@ export function SurahCartouche({ surah }: SurahCartoucheProps) {
         size="lg"
         className="text-primary dark:text-primary-light block"
       />
-      <p className="text-xs text-text-muted mt-1">
-        <span className="font-heading font-medium">{surah.nameSimple}</span>
-        <span className="mx-2 opacity-60">·</span>
-        <span>{versesText}</span>
-        <span className="mx-2 opacity-60">·</span>
-        <span>{t(placeKey)}</span>
+      <p dir={isAr ? "rtl" : "ltr"} className="font-body text-sm text-text-muted mt-1">
+        {details}
       </p>
     </div>
   );
