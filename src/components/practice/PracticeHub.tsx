@@ -6,75 +6,59 @@ import { useTranslation } from "@/lib/i18n";
 import { useProgress } from "@/hooks/useProgress";
 import { useReviews } from "@/hooks/useReviews";
 import { MODULES } from "@/components/layout/nav-data";
-import { getModuleLastScore } from "@/lib/practice-scores";
-import { toArabicIndic } from "@/lib/utils";
 
 interface PracticeHubProps {
-  // Per-module question counts, computed server-side from the question pool so
-  // the content never reaches the client bundle. Total drives the Mixed tile.
   counts: Record<string, number>;
   totalQuestions: number;
 }
 
 export function PracticeHub({ counts, totalQuestions }: PracticeHubProps) {
-  const { t } = useTranslation();
+  const { t, isAr } = useTranslation();
   const { progress } = useProgress();
-  const { stats } = useReviews();
-  const reviewStats = stats();
-
-  const mixedSummary = getModuleLastScore(progress, "mixed");
-  const reviewSummary = getModuleLastScore(progress, "review");
+  const { due } = useReviews().stats();
+  const lastScore = (id: string) => progress.modules[id]?.quizScores.at(-1)?.score ?? null;
 
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-heading text-h2 font-bold">{t("practice.hub.title")}</h1>
-        <p className="text-sm text-text-muted mt-2">{t("practice.hub.subtitle")}</p>
+        <h1 className="text-h1 font-bold">{t("practice.hub.title")}</h1>
+        <p className="text-text-muted mt-2">{t("practice.hub.subtitle")}</p>
       </div>
 
-      <StreakCounter />
+      {progress.streaks.currentStreak > 0 && <StreakCounter />}
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        {reviewStats.due > 0 && (
-          <PracticeModuleCard
-            href="/practice/review"
-            titleEn={`Review Due (${reviewStats.due})`}
-            titleAr={`مراجعة مستحقّة (${toArabicIndic(reviewStats.due)})`}
-            questionCount={reviewStats.due}
-            summary={reviewSummary}
-            accent="review"
-            description={{ en: t("practice.hub.reviewDesc"), ar: t("practice.hub.reviewDesc") }}
-            badge={{ en: t("practice.hub.reviewBadge"), ar: t("practice.hub.reviewBadge") }}
-            wide
-            className="sm:col-span-2"
-          />
-        )}
-        <PracticeModuleCard
-          href="/practice/mixed"
-          titleEn="Mixed Review"
-          titleAr="مراجعة مختلطة"
-          questionCount={totalQuestions}
-          summary={mixedSummary}
-          accent="mixed"
-          description={{ en: t("practice.hub.mixedDesc"), ar: t("practice.hub.mixedDesc") }}
-          badge={{ en: t("practice.hub.mixedBadge"), ar: t("practice.hub.mixedBadge") }}
-        />
-        {MODULES.map((mod) => {
-          const count = counts[mod.id] ?? 0;
-          if (count === 0) return null;
-          const summary = getModuleLastScore(progress, mod.id);
-          return (
+      <ul className="divide-y divide-border border-y border-border">
+        {due > 0 && (
+          <li>
             <PracticeModuleCard
-              key={mod.id}
-              href={`/practice/${mod.id}`}
-              titleEn={mod.label}
-              titleAr={mod.labelAr}
-              questionCount={count}
-              summary={summary}
+              href="/practice/review"
+              title={t("review.title")}
+              description={t("practice.hub.reviewDesc")}
+              questionCount={due}
+              lastScore={lastScore("review")}
             />
-          );
-        })}
-      </div>
+          </li>
+        )}
+        <li>
+          <PracticeModuleCard
+            href="/practice/mixed"
+            title={t("practice.hub.mixedTitle")}
+            description={t("practice.hub.mixedDesc")}
+            questionCount={totalQuestions}
+            lastScore={lastScore("mixed")}
+          />
+        </li>
+        {MODULES.map((mod) => (
+          <li key={mod.id}>
+            <PracticeModuleCard
+              href={`/practice/${mod.id}`}
+              title={isAr ? mod.labelAr : mod.label}
+              questionCount={counts[mod.id]}
+              lastScore={lastScore(mod.id)}
+            />
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
