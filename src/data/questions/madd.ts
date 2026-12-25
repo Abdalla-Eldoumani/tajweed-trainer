@@ -10,7 +10,7 @@ export const questions: Question[] = [
     arabicText: "قَالَ",
     englishGloss: "he said",
     options: [
-      { id: "opt-a", label: { en: "3: Alif (ا), Waw (و), Yaa (ي)", ar: "ثلاثة: الألف والواو والياء" } },
+      { id: "opt-a", label: { en: "3", ar: "ثلاثة" } },
       { id: "opt-b", label: { en: "5", ar: "خمسة" } },
       { id: "opt-c", label: { en: "7", ar: "سبعة" } },
       { id: "opt-d", label: { en: "1: only Alif", ar: "واحد: الألف فقط" } },
@@ -78,7 +78,7 @@ export const questions: Question[] = [
     arabicText: "قَالَ",
     englishGloss: "he said",
     options: [
-      { id: "opt-a", label: { en: "2 beats (always)", ar: "حركتان دائما" } },
+      { id: "opt-a", label: { en: "2 beats", ar: "حركتان" } },
       { id: "opt-b", label: { en: "4-5 beats", ar: "أربع أو خمس حركات" } },
       { id: "opt-c", label: { en: "6 beats", ar: "ستّ حركات" } },
       { id: "opt-d", label: { en: "Variable", ar: "متفاوت" } },
@@ -95,7 +95,7 @@ export const questions: Question[] = [
     arabicText: "جَآءَ",
     englishGloss: "he came",
     options: [
-      { id: "opt-a", label: { en: "4-5 beats (obligatory)", ar: "أربع أو خمس حركات (واجب)" } },
+      { id: "opt-a", label: { en: "4-5 beats", ar: "أربع أو خمس حركات" } },
       { id: "opt-b", label: { en: "2 beats", ar: "حركتان" } },
       { id: "opt-c", label: { en: "6 beats", ar: "ستّ حركات" } },
       { id: "opt-d", label: { en: "1 beat", ar: "حركة واحدة" } },
@@ -112,7 +112,7 @@ export const questions: Question[] = [
     arabicText: "ٱلصَّآخَّةُ",
     englishGloss: "the deafening blast",
     options: [
-      { id: "opt-a", label: { en: "6 beats: always", ar: "ستّ حركات لزوما" } },
+      { id: "opt-a", label: { en: "6 beats", ar: "ستّ حركات" } },
       { id: "opt-b", label: { en: "2 beats", ar: "حركتان" } },
       { id: "opt-c", label: { en: "4-5 beats", ar: "أربع أو خمس حركات" } },
       { id: "opt-d", label: { en: "Variable 2/4/6", ar: "متفاوت ٢/٤/٦" } },
@@ -129,7 +129,7 @@ export const questions: Question[] = [
     arabicText: "ٱلْعَـٰلَمِينَ",
     englishGloss: "the worlds",
     options: [
-      { id: "opt-a", label: { en: "2, 4, or 6 beats (reciter's choice when stopping)", ar: "حركتان أو أربع أو ستّ حركات (باختيار القارئ عند الوقف)" } },
+      { id: "opt-a", label: { en: "2, 4, or 6 beats", ar: "حركتان أو أربع أو ستّ حركات" } },
       { id: "opt-b", label: { en: "Always 2 beats", ar: "حركتان دائما" } },
       { id: "opt-c", label: { en: "Always 6 beats", ar: "ستّ حركات دائما" } },
       { id: "opt-d", label: { en: "Always 4-5 beats", ar: "أربع أو خمس دائما" } },
@@ -182,7 +182,7 @@ export const questions: Question[] = [
     arabicText: "قَالَ",
     englishGloss: "he said",
     options: [
-      { id: "opt-a", label: { en: "Madd Tabee'i: Alif after Fathah, no Hamzah/Sukoon after, 2 beats", ar: "مدّ طبيعي: ألف بعد فتحة، بلا همزة أو سكون بعدها، حركتان" } },
+      { id: "opt-a", label: { en: "Madd Tabee'i", ar: "مدّ طبيعي" } },
       { id: "opt-b", label: { en: "Madd Muttasil", ar: "مدّ متّصل" } },
       { id: "opt-c", label: { en: "Madd Lazim", ar: "مدّ لازم" } },
       { id: "opt-d", label: { en: "Madd Badal", ar: "مدّ بدل" } },
@@ -199,7 +199,7 @@ export const questions: Question[] = [
     arabicText: "جَآءَ",
     englishGloss: "he came",
     options: [
-      { id: "opt-a", label: { en: "Madd Wajib Muttasil: Alif followed by Hamzah in same word", ar: "مدّ واجب متّصل: ألف تليها همزة في الكلمة ذاتها" } },
+      { id: "opt-a", label: { en: "Madd Wajib Muttasil", ar: "مدّ واجب متّصل" } },
       { id: "opt-b", label: { en: "Madd Tabee'i", ar: "مدّ طبيعي" } },
       { id: "opt-c", label: { en: "Madd Munfasil", ar: "مدّ منفصل" } },
       { id: "opt-d", label: { en: "Madd Badal", ar: "مدّ بدل" } },
@@ -216,7 +216,7 @@ export const questions: Question[] = [
     arabicText: "ٱلسُّوٓءَ",
     englishGloss: "evil",
     options: [
-      { id: "opt-a", label: { en: "Madd Muttasil: Waw followed by Hamzah in same word", ar: "مدّ متّصل: واو تليها همزة في الكلمة نفسها" } },
+      { id: "opt-a", label: { en: "Madd Muttasil", ar: "مدّ متّصل" } },
       { id: "opt-b", label: { en: "Madd Tabee'i", ar: "مدّ طبيعي" } },
       { id: "opt-c", label: { en: "Madd Munfasil", ar: "مدّ منفصل" } },
       { id: "opt-d", label: { en: "Madd Lazim", ar: "مدّ لازم" } },
@@ -233,7 +233,7 @@ export const questions: Question[] = [
     arabicText: "بِمَآ أُنزِلَ",
     englishGloss: "in what was revealed",
     options: [
-      { id: "opt-a", label: { en: "Madd Munfasil: Alif at end of first word + Hamzah at start of second", ar: "مدّ منفصل: ألف في آخر الأولى وهمزة في أوّل الثانية" } },
+      { id: "opt-a", label: { en: "Madd Munfasil", ar: "مدّ منفصل" } },
       { id: "opt-b", label: { en: "Madd Muttasil", ar: "مدّ متّصل" } },
       { id: "opt-c", label: { en: "Madd Tabee'i", ar: "مدّ طبيعي" } },
       { id: "opt-d", label: { en: "Madd Lazim", ar: "مدّ لازم" } },
@@ -250,7 +250,7 @@ export const questions: Question[] = [
     arabicText: "قَالُوٓاْ ءَامَنَّا",
     englishGloss: "they said: we believe",
     options: [
-      { id: "opt-a", label: { en: "Madd Munfasil: Waw at end of first word + Hamzah at start of second", ar: "مدّ منفصل: واو في آخر الأولى وهمزة في أوّل الثانية" } },
+      { id: "opt-a", label: { en: "Madd Munfasil", ar: "مدّ منفصل" } },
       { id: "opt-b", label: { en: "Madd Muttasil", ar: "مدّ متّصل" } },
       { id: "opt-c", label: { en: "Madd Tabee'i", ar: "مدّ طبيعي" } },
       { id: "opt-d", label: { en: "Madd Badal", ar: "مدّ بدل" } },
@@ -301,7 +301,7 @@ export const questions: Question[] = [
     arabicText: "ٱلصَّآخَّةُ",
     englishGloss: "the deafening blast",
     options: [
-      { id: "opt-a", label: { en: "Madd Lazim Kalimi Muthaqqal: Alif followed by shaddah in same word, 6 beats", ar: "مدّ لازم كلمي مثقّل: ألف يليها مشدّد في الكلمة، ستّ حركات" } },
+      { id: "opt-a", label: { en: "Madd Lazim Kalimi Muthaqqal", ar: "مدّ لازم كلمي مثقّل" } },
       { id: "opt-b", label: { en: "Madd Tabee'i", ar: "مدّ طبيعي" } },
       { id: "opt-c", label: { en: "Madd Muttasil", ar: "مدّ متّصل" } },
       { id: "opt-d", label: { en: "Madd 'Arid", ar: "مدّ عارض" } },
@@ -318,7 +318,7 @@ export const questions: Question[] = [
     arabicText: "ءَآلْـَٔـٰنَ",
     englishGloss: "now",
     options: [
-      { id: "opt-a", label: { en: "Madd Lazim Kalimi Mukhaffaf: madd letter + sukoon (no shaddah) in same word, 6 beats", ar: "مدّ لازم كلمي مخفّف: حرف مدّ + سكون (لا شدّة) في الكلمة، ستّ حركات" } },
+      { id: "opt-a", label: { en: "Madd Lazim Kalimi Mukhaffaf", ar: "مدّ لازم كلمي مخفّف" } },
       { id: "opt-b", label: { en: "Madd Tabee'i", ar: "مدّ طبيعي" } },
       { id: "opt-c", label: { en: "Madd Muttasil", ar: "مدّ متّصل" } },
       { id: "opt-d", label: { en: "Madd Munfasil", ar: "مدّ منفصل" } },
@@ -335,7 +335,7 @@ export const questions: Question[] = [
     arabicText: "ءَامَنُواْ",
     englishGloss: "they believed",
     options: [
-      { id: "opt-a", label: { en: "Madd Badal: Hamzah preceded the Alif", ar: "مدّ بدل: همزة قبل الألف" } },
+      { id: "opt-a", label: { en: "Madd Badal", ar: "مدّ بدل" } },
       { id: "opt-b", label: { en: "Madd Muttasil", ar: "مدّ متّصل" } },
       { id: "opt-c", label: { en: "Madd Tabee'i", ar: "مدّ طبيعي" } },
       { id: "opt-d", label: { en: "Madd Lazim", ar: "مدّ لازم" } },
@@ -352,7 +352,7 @@ export const questions: Question[] = [
     arabicText: "قُرَيْشٍ",
     englishGloss: "Quraysh",
     options: [
-      { id: "opt-a", label: { en: "Madd Leen: Yaa Sakinah after Fathah, when stopping", ar: "مدّ لين: ياء ساكنة بعد فتحة، عند الوقف" } },
+      { id: "opt-a", label: { en: "Madd Leen", ar: "مدّ لين" } },
       { id: "opt-b", label: { en: "Madd Tabee'i", ar: "مدّ طبيعي" } },
       { id: "opt-c", label: { en: "Madd Lazim", ar: "مدّ لازم" } },
       { id: "opt-d", label: { en: "Madd 'Arid", ar: "مدّ عارض" } },
@@ -369,7 +369,7 @@ export const questions: Question[] = [
     arabicText: "خَوْفِۭ",
     englishGloss: "fear",
     options: [
-      { id: "opt-a", label: { en: "Madd Leen: Waw Sakinah after Fathah, when stopping", ar: "مدّ لين: واو ساكنة بعد فتحة، عند الوقف" } },
+      { id: "opt-a", label: { en: "Madd Leen", ar: "مدّ لين" } },
       { id: "opt-b", label: { en: "Madd Tabee'i", ar: "مدّ طبيعي" } },
       { id: "opt-c", label: { en: "Madd Muttasil", ar: "مدّ متّصل" } },
       { id: "opt-d", label: { en: "Madd Lazim", ar: "مدّ لازم" } },
@@ -422,7 +422,7 @@ export const questions: Question[] = [
     arabicText: "قُرَيْشٍ",
     englishGloss: "Quraysh",
     options: [
-      { id: "opt-a", label: { en: "They are sakin but preceded by FATHAH (not Dammah/Kasrah). They lack the matching vowel that defines a true madd letter.", ar: "لأنّهما ساكنتان بعد فتحة لا بعد ضمّة أو كسرة، فلا تتوفّر فيهما المجانسة الصحيحة لحروف المدّ" } },
+      { id: "opt-a", label: { en: "They are sakin but preceded by FATHAH", ar: "لأنّهما ساكنتان بعد فتحة" } },
       { id: "opt-b", label: { en: "They are not in the Arabic alphabet", ar: "ليستا من حروف الهجاء" } },
       { id: "opt-c", label: { en: "They are pronounced silently", ar: "تُنطقان صامتتين" } },
       { id: "opt-d", label: { en: "They only appear in Surah Quraysh", ar: "لا تردان إلا في سورة قريش" } },
@@ -456,7 +456,7 @@ export const questions: Question[] = [
     arabicText: "ٱلْعَـٰلَمِينَ",
     englishGloss: "the worlds",
     options: [
-      { id: "opt-a", label: { en: "Madd Tabee'i: 2 beats. The 'Arid only applies when stopping.", ar: "مدّ طبيعي: حركتان. والعارض إنّما يُمدّ عند الوقف." } },
+      { id: "opt-a", label: { en: "Madd Tabee'i: 2 beats", ar: "مدّ طبيعي: حركتان" } },
       { id: "opt-b", label: { en: "Still Madd 'Arid: 6 beats", ar: "يبقى عارضا: ستّ حركات" } },
       { id: "opt-c", label: { en: "Madd Lazim: 6 beats", ar: "مدّ لازم: ستّ حركات" } },
       { id: "opt-d", label: { en: "No madd applies", ar: "لا مدّ" } },
@@ -473,7 +473,7 @@ export const questions: Question[] = [
     arabicText: "ءَآلْـَٔـٰنَ",
     englishGloss: "now",
     options: [
-      { id: "opt-a", label: { en: "Twice: only in آلْآنَ in Surah Yunus", ar: "مرّتين فقط: في كلمة آلْآنَ في سورة يونس" } },
+      { id: "opt-a", label: { en: "Twice", ar: "مرّتين فقط" } },
       { id: "opt-b", label: { en: "Once", ar: "مرّة واحدة" } },
       { id: "opt-c", label: { en: "Hundreds of times", ar: "مئات المرّات" } },
       { id: "opt-d", label: { en: "Never: it is theoretical", ar: "لم يقع: وهو نظري" } },
@@ -490,7 +490,7 @@ export const questions: Question[] = [
     arabicText: "جَآءَ",
     englishGloss: "he came",
     options: [
-      { id: "opt-a", label: { en: "Muttasil is Wajib; Munfasil is Jaiz (permissible)", ar: "المتّصل واجب؛ والمنفصل جائز" } },
+      { id: "opt-a", label: { en: "Muttasil is Wajib; Munfasil is Jaiz", ar: "المتّصل واجب؛ والمنفصل جائز" } },
       { id: "opt-b", label: { en: "Munfasil is Wajib; Muttasil is Jaiz", ar: "المنفصل واجب؛ والمتّصل جائز" } },
       { id: "opt-c", label: { en: "Both Wajib", ar: "كلاهما واجب" } },
       { id: "opt-d", label: { en: "Both Jaiz", ar: "كلاهما جائز" } },
@@ -507,7 +507,7 @@ export const questions: Question[] = [
     arabicText: "إِيمَـٰنًا",
     englishGloss: "faith",
     options: [
-      { id: "opt-a", label: { en: "Two Hamzahs; the second was REPLACED by a Yaa madd letter", ar: "همزتان، أُبدلت الثانية ياء مدّيّة" } },
+      { id: "opt-a", label: { en: "Two Hamzahs", ar: "همزتان" } },
       { id: "opt-b", label: { en: "Two Yaas merged into one", ar: "ياءان أُدغمتا" } },
       { id: "opt-c", label: { en: "Two Alifs joined", ar: "ألفان اجتمعتا" } },
       { id: "opt-d", label: { en: "Three Hamzahs reduced to one", ar: "ثلاث همزات أُسقطت إلى همزة واحدة" } },
@@ -546,7 +546,7 @@ export const questions: Question[] = [
     englishGloss: "they believed",
     options: [
       { id: "opt-a", label: { en: "Madd Muttasil, 4-5 beats", ar: "مدّ متّصل، أربع أو خمس حركات" } },
-      { id: "opt-b", label: { en: "Madd Badal, 2 beats: Hamzah precedes the madd letter (Muttasil has it after)", ar: "مدّ بدل، حركتان: الهمزة قبل حرف المدّ (والمتّصل بعده)" } },
+      { id: "opt-b", label: { en: "Madd Badal, 2 beats", ar: "مدّ بدل، حركتان" } },
       { id: "opt-c", label: { en: "Madd Munfasil, 4-5 beats", ar: "مدّ منفصل، أربع أو خمس حركات" } },
       { id: "opt-d", label: { en: "Madd Lazim, 6 beats", ar: "مدّ لازم، ستّ حركات" } },
     ],
