@@ -17,6 +17,13 @@ export function locateWords(verse: string, quote: string): { first: number; last
   return null;
 }
 
+/** Where in its verse the word sits that a lesson example is about. */
+export function markedWords(verse: string, example: { arabic: string; highlight_word: string }) {
+  const phrase = locateWords(verse, example.arabic);
+  const word = locateWords(example.arabic, example.highlight_word);
+  return phrase && word && { first: phrase.first + word.first, last: phrase.first + word.last };
+}
+
 export interface MarkupWord {
   html: string;
   /** Place among the words a reciter says, or null for the verse number and the quarter and prostration signs. */
@@ -49,9 +56,18 @@ export function splitWords(html: string): MarkupWord[] {
   });
 }
 
-/** The markup with the words from `first` to `last` wrapped in one <mark>. */
-export function markWords(html: string, first: number, last: number): string {
-  return splitWords(html)
-    .map((word, i) => (i === first ? "<mark>" : "") + word.html + (i === last ? "</mark>" : ""))
-    .join(" ");
+/** Where the part starts that has to stay on one line: the last word, any sign after it, and the verse number. */
+export function tailStart(words: MarkupWord[]): number {
+  return words.findLastIndex((w) => w.spoken !== null);
+}
+
+/** The verse's markup, laid out so its number can't start a line alone, with the `mark` words in one <mark>. */
+export function verseMarkup(html: string, mark?: { first: number; last: number } | null): string {
+  const words = splitWords(html);
+  const out = words.map((w, i) => (i === mark?.first ? "<mark>" : "") + w.html + (i === mark?.last ? "</mark>" : ""));
+  let tail = tailStart(words);
+  if (tail < 0 || tail === words.length - 1) return out.join(" ");
+  // A mark that runs into the last word has to open inside the same line.
+  if (mark && mark.last >= tail) tail = Math.min(tail, mark.first);
+  return [...out.slice(0, tail), `<span class="verse-tail">${out.slice(tail).join(" ")}</span>`].join(" ");
 }
