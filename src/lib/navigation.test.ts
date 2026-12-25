@@ -22,14 +22,6 @@ import {
 } from "@/lib/navigation";
 import surahIndex from "@/data/content/surah-index.json";
 
-// Migrated from scripts/verify-memorization.mjs (the JUZ_STARTS + enumeration
-// half), scripts/verify-navigation.mjs (the pageForJuz table), and
-// scripts/verify-reading.mjs (the surahForPage monotonicity). These call the
-// REAL navigation exports so a regression in the juz table, the enumeration
-// walk, or the page->surah mapping fails the suite; the walk is never
-// re-derived here (the whole point of the migration). The bundled surah index
-// backs the gap check exactly as the source scripts did.
-
 const index = surahIndex as Array<{ number: number; versesCount: number }>;
 const TOTAL_VERSES = 6236;
 
