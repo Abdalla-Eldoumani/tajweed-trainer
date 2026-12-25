@@ -8,11 +8,8 @@ export default function NotFound() {
 
   return (
     <div className="flex flex-col items-center justify-center min-h-[60vh] text-center px-4">
-      <p className="font-arabic text-arabic-xl text-primary/20 dark:text-primary-light/20 mb-2" dir="rtl" lang="ar">
-        ٤٠٤
-      </p>
-      <h1 className="font-heading text-h2 font-bold mb-2">{t("notFound.title")}</h1>
-      <p className="text-sm text-text-muted mb-6 max-w-sm">
+      <h1 className="text-h1 font-bold mb-2">{t("notFound.title")}</h1>
+      <p className="text-text-muted mb-6 max-w-sm">
         {t("notFound.description")}
       </p>
       <div className="flex gap-3">
