@@ -14,7 +14,7 @@ import { toArabicIndic, cn } from "@/lib/utils";
 import { ColorLegend } from "@/components/learn/ColorLegend";
 import { MushafPage } from "./MushafPage";
 import { MushafResumeBar } from "./MushafResumeBar";
-import { VerseOverlay } from "./VerseOverlay";
+import { ErrorLine, VerseOverlay } from "./VerseOverlay";
 import { ReaderPalette } from "./ReaderPalette";
 import { VerseSelectionProvider, useVerseSelectionState } from "./useVerseSelection";
 import type { MushafPageData, SurahHeader } from "@/lib/types";
@@ -76,6 +76,12 @@ const EyeIcon = ({ closed }: { closed: boolean }) => (
 const PlaySolid = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
     <path d="M8 5v14l11-7z" />
+  </svg>
+);
+
+const PauseSolid = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M7 5h4v14H7zM13 5h4v14h-4z" />
   </svg>
 );
 
@@ -195,6 +201,8 @@ export function MushafReader({ page, data, surahs }: MushafReaderProps) {
     return cur ? `${cur.surah}:${cur.ayah}` : null;
   });
   const playerStatus = usePlayer((s) => s.status);
+  const playerMode = usePlayer((s) => s.mode);
+  const playerError = usePlayer((s) => s.error);
   const followedVerseRef = useRef<string | null>(null);
   useEffect(() => {
     const prev = followedVerseRef.current;
@@ -287,6 +295,16 @@ export function MushafReader({ page, data, surahs }: MushafReaderProps) {
   const currentSurah = data.surahsOnPage[0]?.number ?? surahForPage(page)?.number ?? data.verses[0]?.surah ?? 1;
   const currentJuz = clampJuz(data.juzNumber);
   const num = (n: number) => (isAr ? toArabicIndic(n) : String(n));
+
+  const firstSurah = data.verses[0]?.surah ?? currentSurah;
+  const playing = playerStatus === "playing" || playerStatus === "loading";
+  const halfway = playerStatus === "paused" && playerMode === "continuous" && !!playingVerse?.startsWith(`${firstSurah}:`);
+  const playLabel = t(playing ? "player.pause" : halfway ? "player.play" : "mushaf.playSurah");
+  const onPlay = () => {
+    if (playing) usePlayer.getState().pause();
+    else if (halfway) usePlayer.getState().resume();
+    else playFromVerse(firstSurah, 1);
+  };
   const recallDisabled = memMounted && memorizedCount === 0;
 
   const pageLink = (to: number, label: string, icon: ReactNode) => (
@@ -308,13 +326,13 @@ export function MushafReader({ page, data, surahs }: MushafReaderProps) {
         <div className="flex items-center gap-2">
           <button
             type="button"
-            onClick={() => playFromVerse(data.verses[0]?.surah ?? currentSurah, 1)}
-            aria-label={t("mushaf.playSurah")}
-            title={t("mushaf.playSurah")}
+            onClick={onPlay}
+            aria-label={playLabel}
+            title={playLabel}
             className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-primary text-on-primary px-3 min-h-[44px] min-w-[44px] text-small font-medium hover:bg-primary-weak dark:bg-gold dark:text-ink dark:hover:bg-gold-deep transition-colors"
           >
-            <PlaySolid />
-            <span className="hidden sm:inline">{t("mushaf.playSurah")}</span>
+            {playing ? <PauseSolid /> : <PlaySolid />}
+            <span className="hidden sm:inline">{playLabel}</span>
           </button>
           {pageLink(page - 1, t("mushaf.previousPage"), <ChevronStart className="rtl:-scale-x-100" />)}
           <h1 className="text-small font-bold tabular-nums whitespace-nowrap">
@@ -445,6 +463,7 @@ export function MushafReader({ page, data, surahs }: MushafReaderProps) {
         </div>
       </div>
 
+      {playerError && !selectedVerse && <ErrorLine error={playerError} />}
       <MushafResumeBar />
 
       <p className="text-center text-micro text-text-muted">{t("mushaf.tapHint")}</p>
