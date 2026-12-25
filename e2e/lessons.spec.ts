@@ -41,6 +41,7 @@ test("a region picked on the drawing opens its letters", async ({ page }) => {
 
 test("a quiz question shows its Arabic once", async ({ page }) => {
   await page.goto("/practice/madd");
+  await page.getByRole("button", { name: "Start Quiz" }).click();
   const arabic = (await page.locator(".quran-frame [lang=ar]").first().innerText()).trim();
   expect(arabic).not.toBe("");
   await expect(page.locator("main").getByText(arabic, { exact: true })).toHaveCount(1);
@@ -64,10 +65,8 @@ test("the tab labels keep clear of each other at twice the text size", async ({ 
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/");
   await page.addStyleTag({ content: "html { font-size: 200% }" });
-  const labels = page.locator("nav a:visible span:visible");
-  const boxes = await labels.evaluateAll((els) =>
-    els.map((el) => el.getBoundingClientRect()).filter((r) => r.top > innerHeight - 200).map((r) => [r.left, r.right]),
-  );
+  const labels = page.getByRole("navigation", { name: "Quick navigation" }).locator("a span");
+  const boxes = await labels.evaluateAll((els) => els.map((el) => el.getBoundingClientRect()).map((r) => [r.left, r.right]));
   expect(boxes.length).toBeGreaterThan(4);
   for (let i = 1; i < boxes.length; i++) expect(boxes[i][0]).toBeGreaterThanOrEqual(boxes[i - 1][1]);
 });
