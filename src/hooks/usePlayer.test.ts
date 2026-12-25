@@ -1,13 +1,6 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { usePlayer } from "@/hooks/usePlayer";
 
-// The store's onEnded replays the pure player-engine decision; this asserts the
-// ONE piece of state the store adds on top of that replay: repeatOneCompletions,
-// bumped exactly once when a repeat-one loop plays through its terminal listen.
-// TikrarDrill reads it to count that final listen (repeatsDone counts only
-// loop-backs and tops out at target-1). onEnded also persists the resume record;
-// jsdom's localStorage makes that write a safe no-op here.
-
 function seed(over: Record<string, unknown>) {
   usePlayer.setState({
     queue: [{ surah: 1, ayah: 1 }],
