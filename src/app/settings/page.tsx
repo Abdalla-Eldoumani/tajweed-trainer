@@ -62,7 +62,7 @@ export default function SettingsPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `tajweed-trainer-backup-${new Date().toISOString().split("T")[0]}.json`;
+    a.download = `tajweed-trainer-backup-${new Date().toLocaleDateString("en-CA")}.json`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
