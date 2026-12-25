@@ -81,7 +81,7 @@ const config: Config = {
         },
       },
       fontFamily: {
-        quran: ["var(--font-quran)", '"Amiri Quran"', '"Scheherazade New"', "serif"],
+        quran: ["var(--font-small-alif)", "var(--font-quran)", '"Amiri Quran"', '"Scheherazade New"', "serif"],
         arabic: ["var(--font-amiri)", "Amiri", "serif"],
         heading: ["var(--font-heading)", "Spectral", "var(--font-amiri)", "serif"],
         // Alegreya Sans is a Latin face. Arabic letters in a body run fall to
