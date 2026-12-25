@@ -31,6 +31,7 @@ test("a quiz nobody opened before runs offline", async ({ page }) => {
   await visitHomeThenGoOffline(page);
   await page.goto("/practice/madd");
   await expect(heading(page)).toHaveText("Madd");
+  await page.getByRole("button", { name: "Start Quiz" }).click();
   await expect(page.locator("#practice-prompt")).not.toBeEmpty();
 });
 
