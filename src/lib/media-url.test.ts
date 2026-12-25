@@ -1,12 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { toSafeAudioUrl } from "@/lib/media-url";
 
-// Migrated from scripts/verify-security.mjs (the media-url half). These call the
-// REAL toSafeAudioUrl so a regression in the host allowlist or the https-upgrade
-// logic fails the suite; the allowlist is never re-derived as a local array here.
-// The open-redirect/SSRF guard (unexpected host -> null) is the load-bearing
-// landmine and is asserted for several plausible attacker hosts, including the
-// suffix-boundary lookalike the wildcard match must reject.
+// The lookalike hosts are here because the allowlist matches on a host's ending.
 
 const CDN = "https://verses.quran.com/";
 
