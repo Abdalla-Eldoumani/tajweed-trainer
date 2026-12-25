@@ -1,32 +1,13 @@
-// Pure alignment gate and sub-verse loop arithmetic for the follow-along layer.
-// No React, no next, no zustand, no DOM (same rule as player-engine.ts and
-// player-position.ts), so the controller imports it AND a plain Node verify
-// script can exercise it directly via TS type-stripping.
-//
-// This module owns the two genuinely-new, risky decisions of the phase in
-// isolation: whether a verse's audio segments can be trusted to line up with its
-// visual words (canAlign), and when a sub-verse word-range loop should seek back
-// versus stop (subVerseLoopDecision). Keeping them here makes them deterministic
-// to test offline; the controller and PlayerHost only apply the results.
+// Whether a verse's audio timings fit its words, and the loop over part of a verse.
 
 import type { WordSegment } from "@/lib/audio-api";
 
-// Segments are 0-based contiguous (verify-word-segments.mjs asserts
-// s[i][0] === i && s[i][1] === i + 1), so the recited-word count is just the
-// number of segments. An empty array is zero words.
 export function wordCount(segments: WordSegment[]): number {
   return segments.length;
 }
 
-// The alignment gate. The colored markup is a flat run of per-letter spans with
-// no word grouping, so the only way to highlight the "current word" over it is to
-// trust that the audio segment count equals the visual word count. Equality is
-// the conservative rule: any mismatch (the trailing ayah-number span is not a
-// recited word, a pause/punctuation divergence, etc.) means we cannot say which
-// visual word the active segment maps to, so the caller treats the verse as
-// having no segments and renders the plain markup with NO highlight. A wrong-word
-// highlight is worse than no highlight, so there is deliberately no fuzzy
-// tolerance here.
+// When the counts differ there's no telling which word is being said, and a light on
+// the wrong word is worse than none.
 export function canAlign(segmentCount: number, visualWordCount: number): boolean {
   return segmentCount > 0 && segmentCount === visualWordCount;
 }
