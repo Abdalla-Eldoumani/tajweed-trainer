@@ -146,7 +146,7 @@ export function BulkMemorizationEntry({
 
           {/* Scope chooser: whole surah / whole juz / verse range. */}
           <fieldset className="mt-4">
-            <legend id={headingId} className="text-micro font-medium uppercase tracking-wide text-text-muted">
+            <legend id={headingId} className="text-micro font-medium text-text-muted">
               {t("memorize.bulkScope")}
             </legend>
             <div className="mt-2 flex flex-wrap gap-2">
