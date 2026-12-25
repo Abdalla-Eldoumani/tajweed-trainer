@@ -15,60 +15,57 @@ import learningPath from "@/data/content/learning-path.json";
 import basmala from "@/data/basmala.json";
 import type { LearningModule } from "@/lib/types";
 
-// The daily verse pulls in the 53 KB verse-snapshot set and the 23 KB surah
-// index, yet it renders nothing until after mount (the day pick is client-only
-// to avoid a hydration mismatch). Loading it dynamically keeps that ~76 KB off
-// the home route's initial JS.
-const DailyVerse = dynamic(
-  () => import("@/components/home/DailyVerse").then((m) => ({ default: m.DailyVerse })),
-  { ssr: false, loading: () => null },
-);
+// Loaded apart, so the page doesn't wait for the stored verses.
+const DailyVerse = dynamic(() => import("@/components/home/DailyVerse").then((m) => m.DailyVerse), { ssr: false });
 
 const modules = learningPath.modules as LearningModule[];
 
 export default function HomePage() {
-  const { moduleProgress, getOverallCompletion } = useProgress();
+  const { progress, moduleProgress, getOverallCompletion } = useProgress();
   const { t } = useTranslation();
 
   const overall = getOverallCompletion(modules.map((m) => m.id));
   const next = modules.find((m) => moduleProgress(m.id).lessonsCompleted.length === 0);
-  const heroLabel = !next ? t("nav.allModules") : overall > 0 ? t("home.nextLesson") : t("home.startLearning");
+  const startLabel = !next ? t("nav.allModules") : overall > 0 ? t("home.nextLesson") : t("home.startLearning");
 
   return (
-    <div className="space-y-10">
-      <header className="double-rule py-10 text-center">
-        <p className="font-quran text-arabic-md text-gold-dark dark:text-gold-light" dir="rtl" lang="ar">
-          {basmala.text}
-        </p>
-        <h1 className="font-heading text-display font-bold mt-4">{t("home.title")}</h1>
-        <p className="font-arabic text-arabic-md text-text-muted mt-1" dir="rtl" lang="ar">
-          تجويد القرآن الكريم
-        </p>
-        <p className="text-text-muted mt-4 max-w-md mx-auto">{t("home.subtitle")}</p>
-        <p className="text-micro text-text-muted mt-2">{t("home.riwaya")}</p>
-        <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
-          <ButtonLink href={next ? `/learn/${next.id}` : "/learn"} size="lg" className="min-w-40">{heroLabel}</ButtonLink>
-          <ButtonLink href="/practice" variant="outline" size="lg" className="min-w-40">{t("nav.practice")}</ButtonLink>
+    <div className="space-y-12">
+      <header>
+        <div className="flex flex-wrap-reverse items-baseline justify-between gap-x-6">
+          <h1 className="text-h1 sm:text-display font-bold">{t("home.title")}</h1>
+          <div className="ms-auto">
+            <p className="font-quran text-arabic-sm text-gold-dark dark:text-gold-light" dir="rtl" lang="ar">
+              {basmala.text}
+            </p>
+          </div>
+        </div>
+        <p className="mt-3 max-w-xl text-body-lg">{t("home.subtitle")}</p>
+        <p className="mt-1 text-small text-text-muted">{t("home.riwaya")}</p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <ButtonLink href={next ? `/learn/${next.id}` : "/learn"} size="lg">{startLabel}</ButtonLink>
+          <ButtonLink href="/mushaf" variant="outline" size="lg">{t("mushaf.openReader")}</ButtonLink>
         </div>
       </header>
 
+      {/* The height is held so the lessons don't jump when the verse arrives. */}
+      <section className="min-h-[28rem] sm:min-h-[24rem]">
+        <DailyVerse />
+      </section>
+
       {overall > 0 && (
-        <section aria-label={t("home.yourProgress")}>
-          <div className="flex items-center gap-4">
-            <div className="text-h2 font-bold text-primary dark:text-primary-light tabular-nums">{overall}%</div>
-            <ProgressBar value={overall} label={t("home.yourProgress")} className="flex-1" />
-          </div>
+        <section aria-label={t("home.yourProgress")} className="flex items-center gap-4">
+          <div className="text-h2 font-bold text-primary dark:text-primary-light tabular-nums">{overall}%</div>
+          <ProgressBar value={overall} label={t("home.yourProgress")} className="flex-1" />
         </section>
       )}
 
       <ResumeReading />
       <RevisionDueCard />
-      <StreakCounter />
-      <DailyVerse />
+      {progress.streaks.currentStreak > 0 && <StreakCounter />}
 
       <section>
-        <SectionHeading as="h2" rule className="mb-2">{t("home.learningPath")}</SectionHeading>
-        <ol className="divide-y divide-[color:var(--gold-hairline)] border-b border-[color:var(--gold-hairline)]">
+        <SectionHeading className="mb-2">{t("home.learningPath")}</SectionHeading>
+        <ol className="divide-y divide-border border-y border-border">
           {modules.map((module) => {
             const modProgress = moduleProgress(module.id);
             const scores = modProgress.quizScores;
