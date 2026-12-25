@@ -1,9 +1,6 @@
 import type { Recitation } from "./types";
 
-// Verified recitations from the Quran.com Foundation API v4
-// (GET /resources/recitations, Arabic names cross-checked via ?language=ar),
-// captured 2026-05-30. The ids and styles are the API's own; none are invented.
-// Per-verse audio is fetched at runtime in audio-api.ts.
+// The ids, names and styles are the ones api.quran.com lists, taken on 2026-05-30.
 export const RECITATIONS: Recitation[] = [
   { id: "1", nameEn: "AbdulBaset AbdulSamad", nameAr: "عبد الباسط عبد الصمد", style: "Mujawwad" },
   { id: "2", nameEn: "AbdulBaset AbdulSamad", nameAr: "عبد الباسط عبد الصمد", style: "Murattal" },
@@ -17,11 +14,7 @@ export const RECITATIONS: Recitation[] = [
   { id: "10", nameEn: "Sa`ud ash-Shuraym", nameAr: "سعود الشريم", style: null },
   { id: "11", nameEn: "Mohamed al-Tablawi", nameAr: "محمد الطبلاوي", style: null },
   { id: "12", nameEn: "Mahmoud Khalil Al-Husary", nameAr: "محمود خليل الحصري", style: "Muallim" },
-  // EveryAyah reciters (ea-* ids). Names are id-joined from mp3quran.net and the
-  // English name confirms identity; styles are unlabelled at the source (null),
-  // so they group as murattal. Each per-ayah file was confirmed to resolve.
-  // These have no Quran.com endpoint; audio-api.ts builds the URL from
-  // EVERYAYAH_FOLDER below. The origin is allowlisted in media-url.ts + the CSP.
+  // These come from everyayah.com, which gives no style. The Arabic names are from mp3quran.net.
   { id: "ea-ghamdi", nameEn: "Saad al-Ghamdi", nameAr: "سعد الغامدي", style: null },
   { id: "ea-muaiqly", nameEn: "Maher al-Muaiqly", nameAr: "ماهر المعيقلي", style: null },
   { id: "ea-ayyoub", nameEn: "Muhammad Ayyoub", nameAr: "محمد أيوب", style: null },
@@ -29,11 +22,8 @@ export const RECITATIONS: Recitation[] = [
   { id: "ea-basfar", nameEn: "Abdullah Basfar", nameAr: "عبدالله بصفر", style: null },
   { id: "ea-dossari", nameEn: "Yasser al-Dossari", nameAr: "ياسر الدوسري", style: null },
   { id: "ea-juhani", nameEn: "Abdullah Awad al-Juhani", nameAr: "عبدالله عواد الجهني", style: null },
-  // The verified EveryAyah Hafs reciters (each folder resolved a real ayah).
-  // Arabic names sourced verbatim from the mp3quran.net ?language=ar listing,
-  // except Husary Mujawwad (reuses the Al-Husary name already in the file) and
-  // three reciters absent from that listing (Ayman Suwaid, Aziz Alili, Muhsin
-  // al-Qasim), whose nameAr falls back to nameEn rather than guess a spelling.
+  // Ayman Suwaid, Aziz Alili and Muhsin al-Qasim aren't on mp3quran.net, so their English names
+  // stand in until somebody gives the Arabic.
   { id: "ea-abdullah-matroud", nameEn: "Abdullah Matroud", nameAr: "عبدالله المطرود", style: null },
   { id: "ea-ahmed-al-ajmi", nameEn: "Ahmed al-Ajmi", nameAr: "أحمد بن علي العجمي", style: null },
   { id: "ea-ahmed-nuaina", nameEn: "Ahmed Nuaina", nameAr: "أحمد نعينع", style: null },
@@ -59,9 +49,7 @@ export const RECITATIONS: Recitation[] = [
   { id: "ea-yaser-salamah", nameEn: "Yaser Salamah", nameAr: "ياسر سلامة", style: null },
 ];
 
-// EveryAyah folder per ea-* reciter id. The per-ayah file path is
-// data/{folder}/{SSS}{AAA}.mp3 (surah/ayah zero-padded to 3); audio-api.ts
-// assembles it. Keep this in lockstep with the ea-* entries in RECITATIONS.
+// A verse is at data/<folder>/<surah><ayah>.mp3, both padded to three digits.
 export const EVERYAYAH_FOLDER: Record<string, string> = {
   "ea-ghamdi": "Ghamadi_40kbps",
   "ea-muaiqly": "MaherAlMuaiqly128kbps",
@@ -95,19 +83,37 @@ export const EVERYAYAH_FOLDER: Record<string, string> = {
   "ea-yaser-salamah": "Yaser_Salamah_128kbps",
 };
 
-// True for EveryAyah-sourced reciters, which build a direct URL instead of
-// hitting the Quran.com by_ayah API.
+// Files on everyayah.com that would play the wrong thing, as [folder, surah, first verse, last
+// verse]. Found on 2026-12-25 from the files' lengths and from the site's own list of errors.
+export const BAD_FILES: [folder: string, surah: number, first: number, last: number][] = [
+  // Each of these holds the next verse, and no file holds 14:1.
+  ["Khalefa_Al_Tunaiji_64kbps", 14, 1, 50],
+  // Cut short, nearly empty or damaged.
+  ["Ahmed_ibn_Ali_al-Ajamy_128kbps_ketaballah.net", 50, 9, 10],
+  ["Ahmed_Neana_128kbps", 18, 63, 63],
+  ["aziz_alili_128kbps", 4, 17, 17],
+  ["aziz_alili_128kbps", 4, 80, 84],
+  ["aziz_alili_128kbps", 4, 90, 90],
+  ["mahmoud_ali_al_banna_32kbps", 12, 67, 67],
+  ["Muhammad_Jibreel_128kbps", 3, 38, 38],
+  // Not on the site.
+  ["Nabil_Rifa3i_48kbps", 27, 93, 93],
+  ["Nabil_Rifa3i_48kbps", 41, 51, 51],
+  ["Nabil_Rifa3i_48kbps", 72, 23, 23],
+  ["Nabil_Rifa3i_48kbps", 74, 56, 56],
+  ["Nabil_Rifa3i_48kbps", 102, 8, 8],
+];
+
 export function isEveryAyahReciter(id: string): boolean {
   return Object.prototype.hasOwnProperty.call(EVERYAYAH_FOLDER, id);
 }
 
-// Default: Al-Husary in the muallim (teaching) style, slow and clear.
+// Al-Husary's teaching recitation, which is slow and clear.
 export const DEFAULT_RECITER_ID = "12";
 
 const BY_ID = new Map(RECITATIONS.map((r) => [r.id, r]));
 
-// Legacy alquran.cloud identifiers, migrated to Quran.com recitation ids so
-// settings persisted before the provider switch still resolve.
+// Ids from alquran.cloud, which older saved settings still hold.
 const LEGACY_ALIASES: Record<string, string> = {
   husary: "12",
   "ar.husary": "12",
@@ -119,8 +125,6 @@ export function getRecitation(id: string): Recitation | undefined {
   return BY_ID.get(id);
 }
 
-// Resolve any stored or supplied value to a known recitation id, migrating
-// legacy identifiers and falling back to the default when unknown or malformed.
 export function normalizeReciterId(value: unknown): string {
   if (typeof value === "string") {
     if (BY_ID.has(value)) return value;
@@ -130,11 +134,7 @@ export function normalizeReciterId(value: unknown): string {
   return DEFAULT_RECITER_ID;
 }
 
-// Like normalizeReciterId, but returns null (not the default) when the value is
-// not a recognized recitation id or legacy alias. This lets a caller tell
-// "recognized" from "fall back" — the optional revisionReciter setting needs
-// that distinction so an invalid value drops to undefined and resolves to the
-// browse reciter, rather than silently becoming the default reciter.
+// Null for an unknown id, so a setting nobody chose stays unset.
 export function resolveReciterIdOrNull(value: unknown): string | null {
   if (typeof value === "string") {
     if (BY_ID.has(value)) return value;
@@ -144,9 +144,6 @@ export function resolveReciterIdOrNull(value: unknown): string | null {
   return null;
 }
 
-// Two display groups: Mujawwad, and Murattal (which gathers
-// Murattal, Muallim, and the API's unspecified/null style, all measured
-// recitations). Each reciter still carries its exact style for display.
 export type ReciterStyleGroup = "mujawwad" | "murattal";
 
 export function styleGroup(r: Recitation): ReciterStyleGroup {
