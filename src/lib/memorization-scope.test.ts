@@ -6,12 +6,6 @@ import {
   countInScope,
 } from "@/lib/memorization-scope";
 
-// Migrated from scripts/verify-memorization.mjs (the scope + percent +
-// countInScope half). These call the REAL memorization-scope exports so a
-// regression in the enumeration, the range normalization, the honest percent
-// edges, or the intersection count fails the suite; none of that math is
-// re-derived here (the whole point of the migration).
-
 const TOTAL_VERSES = 6236;
 
 describe("versesForSurah - bounded enumeration", () => {
