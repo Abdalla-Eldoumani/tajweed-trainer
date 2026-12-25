@@ -1,11 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { getYounesSurahUrl } from "@/lib/mp3quran-url";
 
-// Migrated from scripts/verify-younes.mjs (the URL half). Under Vite's "@/"
-// alias the module loads with no resolve hook, so this calls the REAL
-// getYounesSurahUrl. The load-bearing landmine is that the Warsh source is
-// per-surah (a 3-digit file) and must never look like the 6-digit per-ayah Hafs
-// path. The Hafs-isolation source-parity checks stay in the kept .mjs guard.
+// A Warsh file is one per surah, with three digits. A Hafs verse has six.
 
 describe("getYounesSurahUrl", () => {
   it("surah 1 is the exact per-surah server16 Warsh URL", () => {
