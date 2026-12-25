@@ -1,30 +1,27 @@
 import { cn } from "@/lib/utils";
+import { useTranslation } from "@/lib/i18n";
 
 interface SectionBannerProps {
   title: string;
+  /** The same title in the other language. */
   subtitle?: string;
-  color?: string;
   className?: string;
 }
 
-export function SectionBanner({ title, subtitle, color, className }: SectionBannerProps) {
+export function SectionBanner({ title, subtitle, className }: SectionBannerProps) {
+  const { isAr } = useTranslation();
   return (
-    <div className={cn("section-banner", className)}>
-      <h2 className="relative z-10 font-heading font-semibold text-h3 sm:text-h2 flex items-center justify-center gap-2">
-        {color && (
-          <span
-            className="inline-block w-2 h-2 rounded-full"
-            style={{ background: color }}
-            aria-hidden="true"
-          />
-        )}
-        {title}
-      </h2>
+    <header className={cn("flex flex-wrap items-baseline justify-between gap-x-6 border-b border-border pb-3", className)}>
+      <h1 className="font-bold text-h2 sm:text-h1">{title}</h1>
       {subtitle && (
-        <p className="relative z-10 font-arabic text-micro sm:text-small mt-0.5 opacity-90" dir="rtl" lang="ar">
+        <p
+          className={isAr ? "text-small text-text-muted" : "font-arabic text-arabic-md !leading-normal text-text-muted"}
+          dir={isAr ? "ltr" : "rtl"}
+          lang={isAr ? "en" : "ar"}
+        >
           {subtitle}
         </p>
       )}
-    </div>
+    </header>
   );
 }
