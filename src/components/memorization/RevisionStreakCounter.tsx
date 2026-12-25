@@ -80,7 +80,7 @@ export function RevisionStreakCounter() {
                 ? "bg-primary/20 text-primary dark:bg-primary-light/20 dark:text-primary-light"
                 : day.isToday
                 ? "bg-bg-subtle dark:bg-bg-subtle-dark text-text"
-                : "bg-cream dark:bg-bg-dark text-text-muted"
+                : "text-text-muted"
             )}
           >
             {day.dayLabel}
