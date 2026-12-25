@@ -133,7 +133,7 @@ export function QuizSession({ moduleFilter, mode = "random" }: QuizSessionProps)
           {score}/{questions.length}
         </div>
         <p className="text-sm text-text-muted">{percentage}% {t("practice.correct")}</p>
-        <ProgressBar value={percentage} color={percentage >= 70 ? "#169200" : percentage >= 40 ? "#D98000" : "#D50000"} />
+        <ProgressBar value={percentage} color={`rgb(var(${percentage >= 70 ? "--ok-rgb" : percentage >= 40 ? "--warn-rgb" : "--err-rgb"}))`} />
         <p className="text-sm">
           {percentage >= 80 ? t("practice.wellDone") : percentage >= 60 ? t("practice.goodProgress") : t("practice.keepReviewing")}
         </p>
