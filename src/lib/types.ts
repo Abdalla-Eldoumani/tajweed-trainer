@@ -250,9 +250,6 @@ export interface TajweedProgress {
   // only this record. Additive optional for lossless
   // migration; deduped per milestone and capped by the storage sanitizer.
   certificates?: CertificateRecord[];
-  // Whether the first-launch onboarding has been shown and dismissed. Cleared by
-  // reset so onboarding re-shows.
-  seenOnboarding: boolean;
   // Whether the Warsh "different narration" disclaimer has been acknowledged.
   // Local-only; cleared by reset so the disclaimer re-shows.
   warshNarrationAck: boolean;
