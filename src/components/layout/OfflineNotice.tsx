@@ -3,10 +3,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "@/lib/i18n";
 
-// Slim connectivity pill. The service worker serves already-visited routes from
-// cache (lessons and the last-read Mushaf page stay readable offline), so when
-// the network drops the app keeps working for opened pages. This sets that
-// expectation and auto-hides on reconnect. Shown only while actually offline.
 export function OfflineNotice() {
   const { t } = useTranslation();
   const [mounted, setMounted] = useState(false);
@@ -24,7 +20,6 @@ export function OfflineNotice() {
     };
   }, []);
 
-  // Render nothing during SSR (navigator is unknown) and whenever online.
   if (!mounted || !offline) return null;
 
   return (
