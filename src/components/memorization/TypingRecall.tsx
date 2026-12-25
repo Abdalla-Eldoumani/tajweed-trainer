@@ -446,7 +446,7 @@ export function TypingRecall() {
                   ref={g === focusGrade ? continueRef : undefined}
                   variant={variant}
                   onClick={() => submitGrade(g)}
-                  aria-label={`${label} · ${intervalText}`}
+                  aria-label={`${label}, ${intervalText}`}
                   className={cn("h-auto min-h-[52px] flex-col gap-0.5 py-2", className)}
                 >
                   <span className="font-medium">{label}</span>
