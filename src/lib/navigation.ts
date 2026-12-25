@@ -30,12 +30,8 @@ export function pageForJuz(juz: number): number {
   return JUZ_START_PAGES[clampJuz(juz) - 1] ?? 1;
 }
 
-// First [surah, ayah] of each juz (1..30) in Hafs 'an 'Asim. Verified structural
-// metadata, the same justification the page table above carries: fetched once
-// from api.quran.com/api/v4/juzs and cross-checked by enumeration to total
-// exactly 6236 verses with no gaps or duplicates (juz 30 runs to 114:6). It is a
-// constant, never generated, and lives here rather than under src/data (that tree
-// is frozen). scripts/verify-memorization.mjs is the guard against silent drift.
+// First [surah, ayah] of each juz in Hafs 'an 'Asim, from api.quran.com/api/v4/juzs.
+// navigation.test.ts counts the juz up to 6236 verses with none missing or repeated.
 export const JUZ_STARTS: ReadonlyArray<readonly [number, number]> = [
   [1, 1],    // Juz 1
   [2, 142],  // Juz 2
