@@ -183,11 +183,8 @@ export function prevVerse(surah: number, ayah: number): string | null {
   return null; // 1:1 — no previous verse
 }
 
-// PAGE_STARTS is the offline first-[surah,ayah] of each of the 604 mushaf pages,
-// generated once from the API by scripts/fetch-page-starts.mjs (never hand-
-// authored) and guarded against drift by navigation.test.ts — the same framing
-// as JUZ_STARTS. Re-exported here so navigation.ts is the single seam-math base
-// (beside ayahCountForSurah / JUZ_STARTS) for the page->verse lookups below.
+// The first verse of every page, written by scripts/mushaf-glyphs.py. Here too, so that everything about where a
+// verse is comes from one place.
 export { PAGE_STARTS } from "./page-starts";
 
 // RUB_EL_HIZB_STARTS is the offline first-[surah,ayah] of each of the 240 rub'
