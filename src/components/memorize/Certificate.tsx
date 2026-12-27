@@ -6,19 +6,21 @@ import { useNear } from "@/hooks/useNear";
 import { CERTIFICATE, drawCertificate, pagesOf } from "@/lib/certificate";
 import { useCount } from "@/lib/count";
 import { useTranslation } from "@/lib/i18n";
-import { versesForJuz } from "@/lib/memorization-scope";
+import { TOTAL_VERSES, versesForJuz } from "@/lib/memorization-scope";
 import { loadMap } from "@/lib/mushaf-map";
 import { recordCertificate } from "@/lib/storage";
 import { toArabicIndic } from "@/lib/utils";
 
 interface CertificateProps {
-  /** The juz that somebody knows, or null for reading to the end of the mushaf. */
+  /** Null for all thirty. */
   juz: number | null;
+  /** Read to the end, and not known by heart. */
+  read?: boolean;
   children: ReactNode;
 }
 
 /** The pages somebody has finished, as a picture to keep. */
-export function Certificate({ juz, children }: CertificateProps) {
+export function Certificate({ juz, read, children }: CertificateProps) {
   const { t, isAr } = useTranslation();
   const count = useCount();
   const [name, setName] = useState("");
@@ -27,7 +29,7 @@ export function Certificate({ juz, children }: CertificateProps) {
 
   const date = new Date().toLocaleDateString(isAr ? "ar-EG" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
   const title = juz === null ? t("certificate.whole") : t("heart.juz").replace("{n}", isAr ? toArabicIndic(juz) : String(juz));
-  const line = juz === null ? t("certificate.read") : t("certificate.known").replace("{verses}", count("verse", versesForJuz(juz).length));
+  const line = read ? t("certificate.read") : t("certificate.known").replace("{verses}", count("verse", juz === null ? TOTAL_VERSES : versesForJuz(juz).length));
 
   useEffect(() => {
     const context = canvas.current?.getContext("2d");
@@ -53,7 +55,7 @@ export function Certificate({ juz, children }: CertificateProps) {
       const link = Object.assign(document.createElement("a"), { href: url, download: juz === null ? "tajweed-whole-quran.png" : `tajweed-juz-${juz}.png` });
       link.click();
       URL.revokeObjectURL(url);
-      recordCertificate({ kind: juz === null ? "khatmah" : "juz", ref: juz, dateIso: new Date().toLocaleDateString("en-CA") });
+      if (read || juz !== null) recordCertificate({ kind: read ? "khatmah" : "juz", ref: juz, dateIso: new Date().toLocaleDateString("en-CA") });
     }, "image/png");
 
   return (
