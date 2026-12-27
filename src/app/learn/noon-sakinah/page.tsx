@@ -1,160 +1,84 @@
 "use client";
 
-import { RuleCard } from "@/components/learn/RuleCard";
-import { Card } from "@/components/ui/Card";
-import { ArabicText } from "@/components/ui/ArabicText";
-import { SectionBanner } from "@/components/ui/SectionBanner";
-import { LessonNavigation } from "@/components/learn/LessonNavigation";
-import { LessonProgress } from "@/components/learn/LessonProgress";
-import { useProgress } from "@/hooks/useProgress";
+import { Lesson } from "@/components/learn/Lesson";
+import { Examples, Letters, Mistakes, Mnemonic, Paragraph, Section } from "@/components/learn/parts";
 import { useTranslation } from "@/lib/i18n";
 import { toArabicIndic } from "@/lib/utils";
-import { ruleColor } from "@/lib/tajweed-colors";
-import noonData from "@/data/content/noon-sakinah-tanween.json";
-
-const SECTIONS = [
-  "noon-sakinah-overview",
-  ...noonData.rules.flatMap((r) => [r.id, ...((r.subtypes ?? []).map((st) => st.id))]),
-];
-
-// Izhar letters aren't coloured in the text, so its green is only used here.
-const RULE_COLORS: Record<string, string> = {
-  "izhar-halqi": "#1B5E20",
-  "idgham": ruleColor("idgham_ghunnah"),
-  "iqlab": ruleColor("iqlab"),
-  "ikhfaa": ruleColor("ikhafa"),
-};
-
-// The name stays in ink, because most rule colours are too light to read.
-function RuleName({ color, children }: { color: string; children: string }) {
-  return (
-    <td className="py-2 pe-4 font-medium">
-      <span className="inline-block size-2 rotate-45 me-2 align-middle" style={{ backgroundColor: color }} aria-hidden="true" />
-      {children}
-    </td>
-  );
-}
+import data from "@/data/content/noon-sakinah-tanween.json";
 
 export default function NoonSakinahPage() {
-  const { markLessonComplete, moduleProgress } = useProgress();
-  const progress = moduleProgress("noon-sakinah");
   const { t, isAr } = useTranslation();
   const num = (n: number) => (isAr ? toArabicIndic(n) : String(n));
+  const table = data.summary_table;
+
+  const parts = [
+    ...data.rules.map(({ id, title_en, title_ar }) => ({ id, title: isAr ? title_ar : title_en })),
+    { id: "noon-sakinah-table", title: t("module.quickReference") },
+  ];
+  const rows = [
+    { rule: isAr ? "الإظهار" : "Izhar", letters: table.izhar_letters, count: table.izhar_count },
+    { rule: isAr ? "الإدغام بغنّة" : "Idgham with ghunnah", letters: table.idgham_with_ghunnah_letters, count: 4 },
+    { rule: isAr ? "الإدغام بلا غنّة" : "Idgham without ghunnah", letters: table.idgham_without_ghunnah_letters, count: 2 },
+    { rule: isAr ? "الإقلاب" : "Iqlab", letters: table.iqlab_letters, count: table.iqlab_count },
+    { rule: isAr ? "الإخفاء" : "Ikhfaa", letters: table.ikhfaa_letters, count: table.ikhfaa_count },
+  ];
 
   return (
-    <div className="space-y-8">
-      <div id="noon-sakinah-overview" className="scroll-mt-20">
-        <SectionBanner
-          title={isAr ? noonData.title_ar : noonData.title_en}
-          subtitle={isAr ? noonData.title_en : noonData.title_ar}
-        />
-        <p className="text-small text-text-muted mt-4">
-          {isAr ? (noonData.introduction_ar ?? noonData.introduction) : noonData.introduction}
-        </p>
-      </div>
+    <Lesson
+      id="noon-sakinah"
+      title={isAr ? data.title_ar : data.title_en}
+      other={isAr ? data.title_en : data.title_ar}
+      intro={isAr ? data.introduction_ar : data.introduction}
+      parts={parts}
+      sources={data.id}
+    >
+      {data.rules.map((rule) => (
+        <Section key={rule.id} id={rule.id} title={isAr ? rule.title_ar : rule.title_en} other={isAr ? rule.title_en : rule.title_ar}>
+          <Paragraph>{isAr ? rule.description_ar : rule.description}</Paragraph>
+          {rule.description_detailed && (
+            <Paragraph className="mt-3">{(isAr && rule.description_detailed_ar) || rule.description_detailed}</Paragraph>
+          )}
+          {rule.letters && rule.letters.length > 0 && <Letters letters={rule.letters} />}
+          {rule.mnemonic_ar && <Mnemonic arabic={rule.mnemonic_ar} english={rule.mnemonic_en} />}
+          {rule.examples && <Examples examples={rule.examples} rule={rule.id} />}
+          {rule.subtypes?.map((sub) => (
+            <Section key={sub.id} id={sub.id} nested title={isAr ? sub.title_ar : sub.title_en} other={isAr ? sub.title_en : sub.title_ar}>
+              <Paragraph>{isAr ? sub.description_ar : sub.description}</Paragraph>
+              <Letters letters={sub.letters} />
+              <Examples examples={sub.examples} rule={sub.id} />
+            </Section>
+          ))}
+          <Mistakes items={isAr ? rule.common_mistakes_ar : rule.common_mistakes} />
+        </Section>
+      ))}
 
-      <div className="space-y-4">
-        {noonData.rules.map((rule) => {
-          const color = RULE_COLORS[rule.id];
-          const allExamples = rule.examples
-            ? rule.examples
-            : (rule.subtypes ?? []).flatMap((st) => st.examples ?? []);
-
-          return (
-            <div key={rule.id} id={rule.id} className="scroll-mt-20">
-              <RuleCard
-                titleEn={rule.title_en}
-                titleAr={rule.title_ar}
-                description={rule.description}
-                descriptionAr={rule.description_ar}
-                letters={rule.letters}
-                examples={allExamples}
-                commonMistakes={rule.common_mistakes}
-                commonMistakesAr={rule.common_mistakes_ar}
-                color={color}
-                mnemonicAr={rule.mnemonic_ar}
-                mnemonicEn={rule.mnemonic_en}
-              />
-
-              {rule.subtypes && (
-                <div className="ms-2 sm:ms-4 mt-2 space-y-2">
-                  {rule.subtypes.map((st) => (
-                    <div key={st.id} id={st.id} className="scroll-mt-20">
-                      <RuleCard
-                        titleEn={st.title_en}
-                        titleAr={st.title_ar ?? ""}
-                        description={st.description}
-                        descriptionAr={st.description_ar}
-                        letters={st.letters}
-                        examples={st.examples}
-                        color={color}
-                        mnemonicEn={st.mnemonic_en}
-                      />
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          );
-        })}
-      </div>
-
-      {noonData.summary_table && (
-        <Card variant="ornate">
-          <h2 className="font-heading font-semibold text-h2 mb-3">{t("module.quickReference")}</h2>
-          <p className="text-micro text-text-muted mb-3">{isAr && noonData.summary_table.description_ar ? noonData.summary_table.description_ar : noonData.summary_table.description}</p>
-          <div className="overflow-x-auto">
-            <table className="w-full text-micro">
-              <thead>
-                <tr className="border-b border-gold-light/30 dark:border-gold-dark/20">
-                  <th className="text-start py-2 pe-4 font-semibold">{t("module.rule")}</th>
-                  <th className="text-start py-2 pe-4 font-semibold">{t("module.letters")}</th>
-                  <th className="text-end py-2 font-semibold whitespace-nowrap">{t("module.count")}</th>
+      <Section id="noon-sakinah-table" title={t("module.quickReference")}>
+        <Paragraph>{isAr ? table.description_ar : table.description}</Paragraph>
+        <div className="mt-5 overflow-x-auto">
+          <table className="w-full">
+            <thead>
+              <tr className="border-b border-ink text-start">
+                <th className="py-2 pe-6 text-start font-bold">{t("module.rule")}</th>
+                <th className="py-2 pe-6 text-start font-bold">{t("module.letters")}</th>
+                <th className="py-2 text-end font-bold">{t("module.count")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map(({ rule, letters, count }) => (
+                <tr key={rule} className="border-b border-line">
+                  <td className="py-2 pe-6">{rule}</td>
+                  <td className="py-2 pe-6">
+                    <bdi lang="ar" className="font-letter text-h3 leading-[1.6]">
+                      {letters}
+                    </bdi>
+                  </td>
+                  <td className="py-2 text-end tabular-nums">{num(count)}</td>
                 </tr>
-              </thead>
-              <tbody className="divide-y divide-gold-light/20 dark:divide-gold-dark/10">
-                <tr>
-                  <RuleName color={RULE_COLORS["izhar-halqi"]}>{isAr ? "الإظهار" : "Izhar"}</RuleName>
-                  <td className="py-2 pe-4"><ArabicText text={noonData.summary_table.izhar_letters} size="sm" /></td>
-                  <td className="py-2 text-end">{num(noonData.summary_table.izhar_count)}</td>
-                </tr>
-                <tr>
-                  <RuleName color={RULE_COLORS["idgham"]}>{isAr ? "الإدغام بغنّة" : "Idgham (with ghunnah)"}</RuleName>
-                  <td className="py-2 pe-4"><ArabicText text={noonData.summary_table.idgham_with_ghunnah_letters} size="sm" /></td>
-                  <td className="py-2 text-end">{num(4)}</td>
-                </tr>
-                <tr>
-                  <RuleName color={ruleColor("idgham_wo_ghunnah")}>{isAr ? "الإدغام بلا غنّة" : "Idgham (no ghunnah)"}</RuleName>
-                  <td className="py-2 pe-4"><ArabicText text={noonData.summary_table.idgham_without_ghunnah_letters} size="sm" /></td>
-                  <td className="py-2 text-end">{num(2)}</td>
-                </tr>
-                <tr>
-                  <RuleName color={RULE_COLORS["iqlab"]}>{isAr ? "الإقلاب" : "Iqlab"}</RuleName>
-                  <td className="py-2 pe-4"><ArabicText text={noonData.summary_table.iqlab_letters} size="sm" /></td>
-                  <td className="py-2 text-end">{num(noonData.summary_table.iqlab_count)}</td>
-                </tr>
-                <tr>
-                  <RuleName color={RULE_COLORS["ikhfaa"]}>{isAr ? "الإخفاء" : "Ikhfaa"}</RuleName>
-                  <td className="py-2 pe-4"><ArabicText text={noonData.summary_table.ikhfaa_letters} size="sm" /></td>
-                  <td className="py-2 text-end">{num(noonData.summary_table.ikhfaa_count)}</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </Card>
-      )}
-
-      <LessonNavigation
-        prevHref="/learn/makharij"
-        prevLabel={{ en: "Makharij", ar: "مخارج الحروف" }}
-        nextHref="/learn/meem-sakinah"
-        nextLabel={{ en: "Meem Sakinah", ar: "الميم الساكنة" }}
-        onMarkComplete={() => markLessonComplete("noon-sakinah", "noon-sakinah-main")}
-        isComplete={progress.lessonsCompleted.includes("noon-sakinah-main")}
-        practiceModuleId="noon-sakinah"
-      />
-
-      <LessonProgress moduleId="noon-sakinah" sections={SECTIONS} />
-    </div>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Section>
+    </Lesson>
   );
 }
