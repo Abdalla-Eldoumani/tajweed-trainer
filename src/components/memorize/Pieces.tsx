@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { PlayWords } from "@/components/quran/PlayWords";
 import { Button } from "@/components/ui/Button";
 import { Pick, Sentence } from "@/components/ui/Sentence";
+import { useMemorization } from "@/hooks/useMemorization";
 import { useSettings } from "@/hooks/useSettings";
 import { useVerse } from "@/hooks/useVerse";
 import { useCount } from "@/lib/count";
@@ -11,7 +12,7 @@ import { useTranslation } from "@/lib/i18n";
 import { resolveRevisionReciter } from "@/lib/revision-reciter";
 import { toArabicIndic } from "@/lib/utils";
 import { CHUNK_SIZE_PRESETS, DEFAULT_CHUNK_SIZE, splitIntoChunks } from "@/lib/verse-segments";
-import { Actions, BigVerse, Exercise, VersePlace } from "./Exercise";
+import { Actions, BigVerse, Exercise, KnowIt, VersePlace } from "./Exercise";
 import { Grades } from "./Grades";
 import { useVersePick } from "./useVersePick";
 
@@ -20,7 +21,8 @@ export function Pieces() {
   const { t, isAr } = useTranslation();
   const count = useCount();
   const { settings } = useSettings();
-  const { verseKey, parts } = useVersePick();
+  const { isMemorized } = useMemorization();
+  const { verseKey, parts } = useVersePick(true);
   const [size, setSize] = useState<number>(DEFAULT_CHUNK_SIZE);
   const { verse } = useVerse(verseKey);
   const total = verse ? verse.words.length - 1 : 0;
@@ -47,7 +49,7 @@ export function Pieces() {
   const upTo = (i: number) => (i === pieces.length - 1 ? total : pieces[i].endWordIdx);
 
   return (
-    <Exercise id="pieces">
+    <Exercise id="pieces" any>
       <p className="mt-3 leading-loose">
         <Sentence
           text={t("heart.piecePick")}
@@ -63,8 +65,19 @@ export function Pieces() {
           {total > 0 && (
             <>
               <VersePlace verseKey={verseKey} />
-              <p className="mt-4 text-center">{t(pieces.length < 2 ? "heart.tooShort" : "heart.wholeVerse")}</p>
-              <Grades key={chosen} verseKey={verseKey} onGrade={() => go(0)} onSkip={() => go(0)} />
+              <p className="my-4 text-center">{t(pieces.length < 2 ? "heart.tooShort" : "heart.wholeVerse")}</p>
+              {isMemorized(verseKey) ? (
+                <Grades key={chosen} verseKey={verseKey} onGrade={() => go(0)} onSkip={() => go(0)} />
+              ) : (
+                <Actions>
+                  <KnowIt verseKey={verseKey} />
+                  {pieces.length > 1 && (
+                    <Button size="lg" variant="outline" onClick={() => go(0)}>
+                      {t("heart.fromTheStart")}
+                    </Button>
+                  )}
+                </Actions>
+              )}
             </>
           )}
         </>
