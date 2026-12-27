@@ -12,8 +12,9 @@ for when a lesson or a quiz quotes a new verse. Writes:
                                 with an ink 0 part for each black letter a lesson points at
   src/lib/page-starts.ts        the first verse of each page in this edition
 
-A page is {l, v, w}. `l` is the number of words on each line, 0 for a surah's name or basmala.
-`v` is each verse and its number of words. `w` is one array for each word: glyph, width, how far it goes
+A page is {l, v, o, w}. `l` is the number of words on each line, 0 for a surah's name or basmala.
+`v` is each verse and its number of words. `o` is the place of each word whose tanween is open, its two
+strokes apart. The site's text writes every tanween the same. `w` is one array for each word: glyph, width, how far it goes
 below the baseline, then an [ink, x, y, ...rules] for each coloured part. Lengths are hundredths of an
 em, x from the left of the word and y down from the baseline to the last mark under that part.
 """
@@ -54,6 +55,10 @@ RULES = [
 ]
 # What a lesson says about a letter without a colour.
 PLAIN = ["clear", "hold2", "light", "heavy"]
+# The saad of 2:245 and 7:69, with a small seen over it. Hafs reads both with a seen by the way of
+# al-Shatibiyyah (al-Marsafi, Hidayat al-Qari 2:577), so the saad is grey, and "silent" would be half of it.
+SEEN = len(RULES) + len(PLAIN)
+SEEN_OVER_SAAD = re.compile("\u0635[\u064b-\u0652]*\u06dc")
 
 # Letters a lesson points at that have no colour for it in the mushaf, like the clear noon of izhar. The
 # font has no separate shape for most of them, so these were measured by eye: the word, and how far the
@@ -64,7 +69,8 @@ BLACK = {
         # The laam of al-
         "1:2:1": 229, "75:8:2": 118, "2:2:2": 236, "8:2:2": 256,
     },
-    "hold2": {"2:30:2": 70, "2:79:7": 205, "2:39:9": 88, "2:9:4": 156, "48:4:9": 127},
+    "hold2": {"2:30:2": 70, "2:79:7": 205, "2:39:9": 88, "2:9:4": 156, "48:4:9": 127, "2:14:4": 149,
+              "2:14:6": [139, 21]},
     "light": {
         # The laam of the Name of Allah
         "1:1:2": 64, "1:2:2": 60, "3:26:2": 132,
@@ -73,6 +79,9 @@ BLACK = {
     # An alif, and a qaf that the mushaf colours for its bounce
     "heavy": {"2:30:2": 70, "2:27:8": 294},
 }
+
+# How the Complex's own text writes an open tanween.
+OPEN = set("\u0656\u0657\u065e")
 
 NOON = set("ن\u06e2\u06ed\u064b\u064c\u064d\u0657\u065e\u0656")
 
@@ -93,6 +102,19 @@ def download(folder):
         list(pool.map(lambda job: get(*job), jobs))
 
 
+def open_tanween(words):
+    """The places of the words whose tanween is open."""
+    return [i for i, (_, word) in enumerate(words) if OPEN & set(word["text_qpc_hafs"])]
+
+
+def check_tanween(words):
+    """drawn() in src/lib/quran-text.ts opens a tanween by the letter after it. The Complex's text has to agree."""
+    for word, after in zip(words, words[1:]):
+        if after["char_type_name"] == "word" and re.search("[\u064b-\u064d]", word["text_uthmani"]):
+            letter = re.search("[\u0621-\u063a\u0641-\u064a\u0671]", after["text_uthmani"]).group()
+            assert bool(OPEN & set(word["text_qpc_hafs"])) == (letter not in "ءأإآؤئهعحغخبٱ"), word["text_uthmani"]
+
+
 def words_by_page(folder):
     """The words of each page. The API groups verses by an older edition, so go by the word's own page."""
     pages = collections.defaultdict(list)
@@ -104,6 +126,7 @@ def words_by_page(folder):
             # src/lib/quran-text.ts draws the sukoon of the first text as the one the Complex writes.
             assert verse["text_uthmani"].count("\u0652") == verse["text_qpc_hafs"].count("\u06e1"), verse["verse_key"]
             assert verse["text_uthmani"].count("\u06df") == verse["text_qpc_hafs"].count("\u0652"), verse["verse_key"]
+            check_tanween(verse["words"])
             for word in verse["words"]:
                 pages[word["page_number"]].append((verse["id"], word["position"], verse["verse_key"], word))
     return {p: [(key, word) for _, _, key, word in sorted(pages[p], key=lambda w: w[:2])] for p in PAGES}
@@ -153,7 +176,13 @@ def outlines(word, cmap, advance, layers, glyphs):
             if layer.colorID != 14:
                 out.append((layer.colorID, [[(px + x, py) for px, py in s] for s in contours(glyphs, layer.name)]))
         x += advance[name][0]
-    return x, out
+    # In a few words a coloured shape lies under the same shape in black, and nobody sees it.
+    over, seen = set(), []
+    for colour, shapes in reversed(out):
+        own = [tuple(shape) for shape in shapes]
+        seen.append((colour, [shape for shape in own if shape not in over]))
+        over.update(own)
+    return x, seen[::-1]
 
 
 def open_font(folder, page):
@@ -214,6 +243,18 @@ def places(runs, count):
 # --- Rule names -------------------------------------------------------------------------------------
 
 TAG = re.compile(r"<rule class=([\w-]+)>|</rule>")
+SIGNS = re.compile("[\u0640\u064b-\u065f\u0670\u06d6-\u06ed\u200c]")
+
+
+def stands_apart(before, madd, after):
+    """Whether a madd that the API calls muttasil has its hamzah in another word.
+
+    That's so in 495 places at the end of a word, with only a silent alif after it, and in 240 with the yaa of
+    calling or the haa of pointing. Those two are words of their own that are written joined to the next one
+    (al-Marsafi, Hidayat al-Qari, 1:283).
+    """
+    before, after = SIGNS.sub("", before), SIGNS.sub("", after)
+    return after in ("", "ا") or (before.lstrip("وأ") in ("ي", "ه") and "\u0670" in madd)
 
 
 def ink_of(rule, text, first, last):
@@ -254,11 +295,14 @@ def named_rules(markup):
         elif stack:
             stack.pop()[3] = read
     # The verse's stop signs come after a space.
-    length = len(TAG.sub("", markup).split(" ")[0])
+    word = TAG.sub("", markup).split(" ")[0]
+    length = len(word)
     out = []
     for rule, text, start, end in found:
         if rule == "custom-alef-maksora":
             continue
+        if rule == "madda_obligatory_mottasel" and stands_apart(word[:start], text, word[end:]):
+            rule = "madda_obligatory_monfasel"
         ink = ink_of(rule, text, start == 0, end >= length)
         if ink is None:
             continue
@@ -356,8 +400,9 @@ def black_parts(folder, pages, page_of):
     """An [ink 0, x, y, note] for each letter in BLACK, by its word."""
     found, wanted = collections.defaultdict(list), collections.defaultdict(list)
     for note, letters in BLACK.items():
-        for name, x in letters.items():
-            wanted[page_of[name.rsplit(":", 1)[0]]].append((name, x, len(RULES) + PLAIN.index(note)))
+        for name, places in letters.items():
+            for x in places if isinstance(places, list) else [places]:
+                wanted[page_of[name.rsplit(":", 1)[0]]].append((name, x, len(RULES) + PLAIN.index(note)))
     for page, letters in wanted.items():
         font, tables = open_font(folder, page)
         words = {f"{key}:{word['position']}": word for key, word in pages[page]}
@@ -383,7 +428,8 @@ def write_quoted(folder, pages):
         for glyph, (k, word) in zip(glyphs[p - 1], pages[p], strict=True):
             if k == key:
                 own.append(glyph[:3] + sorted(glyph[3:] + black[f"{key}:{word['position']}"], key=lambda part: -part[1]))
-        rows[key] = {"p": p, "w": own}
+        opened = open_tanween([(k, word) for k, word in pages[p] if k == key])
+        rows[key] = {"p": p, **({"o": opened} if opened else {}), "w": own}
     with open(f"{ROOT}/src/data/verse-glyphs.json", "w", encoding="utf8", newline="\n") as f:
         f.write("{\n" + ",\n".join(
             f'"{k}":' + json.dumps(row, ensure_ascii=False, separators=(",", ":")) for k, row in rows.items()) + "\n}\n")
@@ -430,6 +476,8 @@ def main(folder, only_quoted):
             for part in found:
                 at, ink, low = part
                 rules = [RULES.index(r) for r in names.get(part, [])]
+                if ink == 2 and SEEN_OVER_SAAD.search(word["text_uthmani"]):
+                    rules = [SEEN]
                 row.append([ink, round(at * 100 / EM), round(-low * 100 / EM), *rules])
                 seen[ink] += 1
                 named[ink] += bool(rules)
@@ -447,7 +495,7 @@ def main(folder, only_quoted):
 
         verses = list(collections.Counter(key for key, _ in pages[p]).items())
         page_starts.append(verses[0][0])
-        written.append(json.dumps({"l": lines, "v": [x for verse in verses for x in verse], "w": rows},
+        written.append(json.dumps({"l": lines, "v": [x for verse in verses for x in verse], "o": open_tanween(pages[p]), "w": rows},
                                   ensure_ascii=False, separators=(",", ":")))
         if p % 50 == 0:
             print(f"page {p}", flush=True)
