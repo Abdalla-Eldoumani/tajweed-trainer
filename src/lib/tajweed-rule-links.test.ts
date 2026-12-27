@@ -10,7 +10,7 @@ describe("lesson links", () => {
     const lessons = learningPath.modules.map((m) => `/learn/${m.id}`);
     for (const [cssClass, route] of Object.entries(TAJWEED_RULE_LINKS)) {
       expect(classes).toContain(cssClass);
-      expect(lessons).toContain(route);
+      expect(lessons).toContain(route.split("#")[0]);
     }
   });
 
