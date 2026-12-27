@@ -1578,6 +1578,7 @@ const translations: Record<string, { en: string; ar: string }> = {
     ar: "بلغت الصفحة الأخيرة. هذا هو المصحف كله، وكل سطوره بالحبر.",
   },
   "certificate.whole": { en: "The whole Qur'an", ar: "القرآن الكريم كاملًا" },
+  "certificate.wholeInside": { en: "the whole Qur'an", ar: "القرآن كله" },
   "certificate.read": { en: "read from beginning to end", ar: "قراءةً من أوله إلى آخره" },
   "certificate.known": { en: "known by heart, all {verses}", ar: "محفوظ كاملًا، {verses}" },
   "certificate.name": { en: "A name on it, if you like. It isn't saved.", ar: "اسم يُكتب عليها إن شئت، ولا يُحفظ." },
