@@ -59,7 +59,7 @@
 - The first moon letter is hamzah, not alif.
 - The laam in the Name of Allah is heavy when you start with it, and light after any kasrah, even a temporary one.
 - Raa with a fathah is light in one word, مَجْر۪ىٰهَا (11:41).
-- Raa with a sukoon stays heavy when the kasrah before it is in another word, as in رَّبِّ ٱرْحَمْهُمَا (17:24).
+- Raa with a sukoon stays heavy when the kasrah before it is in another word, as in رَّبِّ ٱرْحَمْهُمَا (17:24).
 - Stopping on raa: light after a soft yaa too. Two ways are read in وَٱلْفَجْرِ (89:1), مِصْرَ (43:51), ٱلْقِطْرِ (34:12), يَسْرِ (89:4) and وَنُذُرِ (54:16).
 - Hamzah is one of the letters that are always light, so there are 19. Their Arabic heading was حروف الاستفال, which takes in alif, laam and raa too.
 - The five levels of tafkheem are the ones Ibn al-Jazari chose in al-Tamhid, and ص ض ط ظ are the heaviest letters.
@@ -89,7 +89,7 @@ Every lesson example and quiz question was checked against api.quran.com, and th
 - Ikhfaa is described as the most common of the noon sakinah and tanween rules, not of all rules. Counted over the whole Quran, reading on inside each verse, ikhfaa comes 5,300 times, idgham 4,968, izhar about 3,000 and iqlab 562.
 - Removed two claims that did not hold: an incomplete statement of when a sakin raa is heavy, and a circular clause about shortening the madd munfasil to four beats, since the lesson already gives the range as four to five.
 - The lessons say that teachers differ on lip closeness in ikhfaa shafawi and iqlab, on the levels of qalqalah and the ranking of the heavy letters, and that printed mushafs use different sets of waqf marks.
-- The laam-raa lesson now covers two more Hafs cases for a sakin raa. After an original kasrah it is heavy when an isti'la letter follows in the same word (مِرْصَادًا, 78:21, with the other four such words and the فِرْقٍ exception noted). When you stop on it after a sakin letter that follows a kasrah it is light (ٱلذِّكْرِ, 38:1). The quiz option that said "preceded by another sakin letter" now says which sakin letters it means.
+- The laam-raa lesson now covers two more Hafs cases for a sakin raa. After an original kasrah it is heavy when an isti'la letter follows in the same word (مِرْصَادًا, 78:21, with the other four such words and the فِرْقٍ exception noted). When you stop on it after a sakin letter that follows a kasrah it is light (ٱلذِّكْرِ, 38:1). The quiz option that said "preceded by another sakin letter" now says which sakin letters it means.
 - The tafkheem lesson notes that teachers count the levels differently and names the schemes reported by Ibn al-Jazari, Ibn al-Tahhan and al-Mutawalli. The two final-vowel examples carry the vowel on their last letter (قَبْلُ, يَقْطَعُونَ), and the level questions say they use the lesson's five levels.
 - The English lesson and quiz text no longer uses em dashes. Arabic fields are unchanged.
 
