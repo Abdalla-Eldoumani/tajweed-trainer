@@ -10,8 +10,8 @@
       "order": 1,
       "title_en": "Articulation Points (Makharij Al-Huroof)",
       "title_ar": "مخارج الحروف",
-      "description": "Where each Arabic letter originates in the mouth, throat, and nasal cavity. The foundation of all tajweed.",
-      "description_ar": "مواضع خروج كل حرف من حروف اللغة العربية من الفم والحلق والتجويف الأنفي. أساس علم التجويد.",
+      "description": "Where in the mouth, throat or nose each letter is made. This lesson counts 17 places, and the rest of tajweed is built on them.",
+      "description_ar": "من أين يخرج كل حرف: الجوف والحلق واللسان والشفتان والخيشوم. في هذا الدرس سبعة عشر مخرجًا، وعليها يُبنى باقي التجويد.",
       "prerequisite": null
     },
     {
@@ -19,8 +19,8 @@
       "order": 2,
       "title_en": "Noon Sakinah & Tanween",
       "title_ar": "أحكام النون الساكنة والتنوين",
-      "description": "The four rules governing the pronunciation of Noon with sukoon and Tanween: Izhar, Idgham, Iqlab, and Ikhfaa.",
-      "description_ar": "الأحكام الأربعة التي تحكم نطق النون الساكنة والتنوين: الإظهار، والإدغام، والإقلاب، والإخفاء.",
+      "description": "A noon with a sukoon, or a tanween, changes with the letter after it. You say it clearly (Izhar), merge it (Idgham), turn it into a meem (Iqlab) or hide it (Ikhfaa).",
+      "description_ar": "النون الساكنة والتنوين يتغيّران بحسب الحرف الذي بعدهما: إظهار أو إدغام أو إقلاب أو إخفاء.",
       "prerequisite": "makharij"
     },
     {
@@ -28,8 +28,8 @@
       "order": 3,
       "title_en": "Meem Sakinah",
       "title_ar": "أحكام الميم الساكنة",
-      "description": "The three rules for Meem with sukoon: Ikhfaa Shafawi, Idgham Shafawi, and Izhar Shafawi.",
-      "description_ar": "الأحكام الثلاثة للميم الساكنة: الإخفاء الشفوي، والإدغام الشفوي، والإظهار الشفوي.",
+      "description": "A meem with a sukoon. You hide it before baa (Ikhfaa Shafawi), merge it into another meem (Idgham Shafawi), and say it clearly before every other letter (Izhar Shafawi).",
+      "description_ar": "الميم الساكنة تُخفى قبل الباء (إخفاء شفوي)، وتُدغم في الميم (إدغام شفوي)، وتُظهر قبل بقية الحروف (إظهار شفوي).",
       "prerequisite": "noon-sakinah"
     },
     {
@@ -37,8 +37,8 @@
       "order": 4,
       "title_en": "Ghunnah (Nasal Sound)",
       "title_ar": "الغنة",
-      "description": "The nasal sound produced when pronouncing Noon and Meem Mushaddad, held for 2 beats.",
-      "description_ar": "الصوت الذي يخرج من الخيشوم عند نطق النون والميم المشددتين، ومقداره حركتان.",
+      "description": "The sound noon and meem make through your nose. When one of them has a shaddah (Mushaddad), you hold it for 2 beats.",
+      "description_ar": "الصوت الذي يخرج من الأنف مع النون والميم. وإذا كانت إحداهما مشدّدة تُمدّ غنّتها حركتين.",
       "prerequisite": "meem-sakinah"
     },
     {
@@ -46,8 +46,8 @@
       "order": 5,
       "title_en": "Qalqalah (Echoing)",
       "title_ar": "القلقلة",
-      "description": "The bouncing or echoing sound applied to five specific letters (ق ط ب ج د) when they have sukoon.",
-      "description_ar": "الاضطراب الذي يحدث عند نطق خمسة أحرف مخصوصة (ق ط ب ج د) وهي ساكنة.",
+      "description": "Five letters, ق ط ب ج د, bounce a little when they have a sukoon. It's light when you read on and stronger when you stop.",
+      "description_ar": "خمسة أحرف (ق ط ب ج د) تُنطق بنبرة إذا سكنت. تكون خفيفة إذا وصلت، وأقوى إذا وقفت.",
       "prerequisite": "ghunnah"
     },
     {
@@ -55,8 +55,8 @@
       "order": 6,
       "title_en": "Madd (Elongation)",
       "title_ar": "أحكام المد",
-      "description": "How long to hold the madd letters, from 2 beats in natural madd to 6 in Madd Lazim.",
-      "description_ar": "أحكام إطالة الصوت بحرف من حروف المد، من المد الطبيعي (حركتان) إلى المد اللازم (ست حركات).",
+      "description": "When you stretch an alif, waw or yaa, and how long: 2 beats in the natural madd (Tabee'i), and up to 6 in Madd Lazim.",
+      "description_ar": "متى تمدّ الألف والواو والياء، وكم تمدّها: من حركتين في المد الطبيعي إلى ستّ في المد اللازم.",
       "prerequisite": "qalqalah"
     },
     {
@@ -64,8 +64,8 @@
       "order": 7,
       "title_en": "Laam & Raa Rules",
       "title_ar": "أحكام اللام والراء",
-      "description": "Sun and Moon letters (Shamsiyyah/Qamariyyah), plus when Raa is heavy or light.",
-      "description_ar": "الحروف الشمسية والقمرية، وأحكام تفخيم وترقيق حرف الراء.",
+      "description": "When you say the laam of 'al-' and when it merges into the next letter (Qamariyyah and Shamsiyyah), and when laam and raa are heavy or light.",
+      "description_ar": "متى تُنطق لام التعريف (القمرية) ومتى تُدغم في الحرف الذي بعدها (الشمسية)، ومتى تُفخّم اللام والراء ومتى تُرقّقان.",
       "prerequisite": "madd"
     },
     {
@@ -73,8 +73,8 @@
       "order": 8,
       "title_en": "Heavy & Light Letters",
       "title_ar": "التفخيم والترقيق",
-      "description": "Which letters are always heavy (Tafkheem), always light (Tarqeeq), or variable depending on context.",
-      "description_ar": "الحروف المفخّمة دائما، والمرقّقة دائما، والمتردّدة بين التفخيم والترقيق حسب السياق.",
+      "description": "Seven letters are always heavy (Tafkheem), three change with what's around them, and the rest are always light (Tarqeeq).",
+      "description_ar": "سبعة أحرف مفخّمة دائمًا، وثلاثة تتغيّر بحسب ما حولها، والباقي مرقّق دائمًا.",
       "prerequisite": "laam-raa"
     },
     {
@@ -82,8 +82,8 @@
       "order": 9,
       "title_en": "Waqf (Stopping Rules)",
       "title_ar": "أحكام الوقف",
-      "description": "Symbols and rules for where to stop, pause, or continue when reciting the Quran.",
-      "description_ar": "الرموز والأحكام المتعلّقة بمواضع الوقف والابتداء عند تلاوة القرآن الكريم.",
+      "description": "What the small signs over the words mean: where to stop and where to read on. And what stopping does to the last letter (Waqf).",
+      "description_ar": "معنى العلامات الصغيرة فوق الكلمات: أين تقف وأين تصل. وماذا يحدث للحرف الأخير إذا وقفت.",
       "prerequisite": "tafkheem-tarqeeq"
     }
   ]
