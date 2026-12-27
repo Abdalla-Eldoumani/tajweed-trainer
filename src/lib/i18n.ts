@@ -63,9 +63,15 @@ const translations: Record<string, { en: string; ar: string }> = {
   "lesson.after": { en: "The next lesson:", ar: "الدرس التالي:" },
   "lesson.hearIt": { en: "Hear it", ar: "استمع" },
   "lesson.hearVerse": { en: "Hear the whole verse", ar: "استمع إلى الآية كاملة" },
+  "lesson.unchecked": {
+    en: "Each rule was compared with the books named under it. No tajweed teacher has checked the lessons yet, and the sounds themselves are learnt from somebody who can hear you.",
+    ar: "قورن كل حكم بالكتب المذكورة تحته. ولم يراجع الدروسَ معلّم تجويد بعد، والأصوات نفسها تؤخذ عمّن يسمعك ويصحّح لك.",
+  },
+  "lesson.books": { en: "The books and pages", ar: "الكتب والصفحات" },
+  "lesson.wholeLesson": { en: "The lesson as a whole", ar: "الدرس كله" },
   "lesson.lastQuiz": { en: "last quiz {n}%", ar: "آخر اختبار {n}٪" },
   "key.red": { en: "Red", ar: "الأحمر" },
-  "key.red.means": { en: "Hold it. The darker the red, the longer you hold.", ar: "مدّ. وكلما اشتدّ الأحمر طال المدّ." },
+  "key.red.means": { en: "Hold it. The deeper the red, the longer you hold.", ar: "مدّ. وكلما اشتدّ الأحمر طال المدّ." },
   "key.green": { en: "Green", ar: "الأخضر" },
   "key.green.means": { en: "Say it through the nose, for two counts.", ar: "غنّة تخرج من الأنف، مقدارها حركتان." },
   "key.blue": { en: "Blue", ar: "الأزرق" },
@@ -80,6 +86,23 @@ const translations: Record<string, { en: string; ar: string }> = {
   "note.nose": { en: "nose, 2", ar: "غنّة ٢" },
   "note.heavy": { en: "heavy", ar: "تفخيم" },
   "note.bounce": { en: "bounce", ar: "قلقلة" },
+  "madd.beat": { en: "How long is a beat?", ar: "كم مقدار الحركة؟" },
+  "madd.beatText": {
+    en: "About half a second, says the printed tajweed mushaf of Dar al-Ma'rifah (page 49). The hold buttons in this lesson count at that speed. You can slow them down or speed them up.",
+    ar: "نصف ثانية تقريبًا، كما في مصحف التجويد لدار المعرفة (ص ٤٩). وأزرار المدّ في هذا الدرس تعدّ بهذه السرعة، ويمكنك أن تبطئها أو تسرعها.",
+  },
+  "madd.pace": { en: "One beat is {n} seconds now.", ar: "الحركة الآن {n} ثانية." },
+  "madd.slower": { en: "Slower", ar: "أبطأ" },
+  "madd.faster": { en: "Faster", ar: "أسرع" },
+  "madd.pressAndHold": { en: "Press and hold", ar: "اضغط واستمرّ" },
+  "madd.letGo": { en: "Let go to stop", ar: "ارفع إصبعك لتقف" },
+  "madd.pressAgain": { en: "Press again to stop", ar: "اضغط مرة أخرى لتقف" },
+  "madd.howTo": { en: "Say the madd while you hold the button. Let go when you stop holding it.", ar: "انطق المدّ وأنت ضاغط على الزر، وارفع إصبعك حين تنتهي منه." },
+  "madd.held": { en: "You held it for {beats}.", ar: "مددت {beats}." },
+  "madd.heldPast": { en: "You held it past 6 beats.", ar: "مددت أكثر من ٦ حركات." },
+  "madd.right": { en: "That's right for this one.", ar: "وهذا مقداره الصحيح." },
+  "madd.shouldBe": { en: "This one is {beats}.", ar: "ومقداره هنا {beats}." },
+  "madd.kinds": { en: "The kinds of madd", ar: "أنواع المد" },
   "note.clear": { en: "clear", ar: "إظهار" },
   "note.light": { en: "light", ar: "ترقيق" },
   "note.short.silent": { en: "silent", ar: "لا يُلفظ" },
@@ -94,20 +117,20 @@ const translations: Record<string, { en: string; ar: string }> = {
   // Learn page
   "learn.title": { en: "Learn Tajweed", ar: "تعلّم التجويد" },
   "learn.description": {
-    en: "Structured curriculum for learning Tajweed rules, ordered from foundational to advanced.",
-    ar: "منهج منظّم لتعلّم أحكام التجويد، مرتّب من الأساسيات إلى المتقدّم.",
+    en: "Start with where the letters are made, or go straight to the rule you're after. Every rule is shown in words from the Qur'an, and you can hear each one.",
+    ar: "ابدأ بمخارج الحروف، أو انتقل إلى الحكم الذي تريده. كل حكم معه كلمات من القرآن يمكنك سماعها.",
   },
   "learn.notStarted": { en: "Not started", ar: "لم تبدأ بعد" },
-  "learn.practiceThisModule": { en: "Practice this module", ar: "تدرّب على هذه الوحدة" },
+  "learn.practiceThisModule": { en: "Take this lesson's quiz", ar: "اختبر نفسك في هذا الدرس" },
   "learn.sectionsRead": { en: "{read} / {total} sections read", ar: "{read} / {total} أقسام مقروءة" },
   "learn.nextUnread": { en: "Jump to next unread section", ar: "اذهب إلى القسم التالي غير المقروء" },
 
   // Module common
   "module.letters": { en: "Letters", ar: "الحروف" },
   "module.quranicExamples": { en: "Quranic Examples", ar: "أمثلة قرآنية" },
-  "module.commonMistakes": { en: "Common Mistakes", ar: "أخطاء شائعة" },
-  "module.mnemonic": { en: "Mnemonic", ar: "طريقة الحفظ" },
-  "module.quickReference": { en: "Quick Reference", ar: "مرجع سريع" },
+  "module.commonMistakes": { en: "Common mistakes", ar: "أخطاء شائعة" },
+  "module.mnemonic": { en: "To remember them", ar: "طريقة الحفظ" },
+  "module.quickReference": { en: "All of them in a table", ar: "مرجع سريع" },
   "module.rule": { en: "Rule", ar: "الحكم" },
   "module.count": { en: "Count", ar: "العدد" },
 
@@ -119,7 +142,10 @@ const translations: Record<string, { en: string; ar: string }> = {
 
   // Makharij specific
   "makharij.diagram": { en: "Where the letters are made", ar: "مواضع خروج الحروف" },
-  "makharij.diagramAlt": { en: "Side view of a head with this part filled in: {region}", ar: "مقطع جانبي للرأس، والجزء الملوّن فيه: {region}" },
+  "makharij.diagramAlt": { en: "The mouth and throat cut down the middle, with this place filled in. {region}", ar: "مقطع طولي في الفم والحلق، والموضع المظلّل فيه: {region}" },
+  "makharij.belowAlt": { en: "The upper jaw from below, with this place filled in. {region}", ar: "الفك الأعلى من أسفل، والموضع المظلّل فيه: {region}" },
+  "makharij.part.frontTeeth": { en: "front teeth", ar: "الثنايا" },
+  "makharij.part.molars": { en: "molars", ar: "الأضراس" },
   "makharij.totals": { en: "{points} places in all, for {letters} letters.", ar: "عدد المخارج {points}، وعدد الحروف {letters}." },
   "makharij.part.nose": { en: "nose", ar: "الأنف" },
   "makharij.part.palate": { en: "palate", ar: "الحنك" },
@@ -129,33 +155,35 @@ const translations: Record<string, { en: string; ar: string }> = {
   "makharij.part.throat": { en: "throat", ar: "الحلق" },
 
   // Ghunnah specific
-  "ghunnah.definition": { en: "Definition", ar: "التعريف" },
+  "ghunnah.definition": { en: "What it is", ar: "ما هي الغنّة" },
   "ghunnah.duration": { en: "Duration", ar: "المدة" },
-  "ghunnah.ranking": { en: "Ghunnah Prominence Ranking", ar: "مراتب الغنّة" },
+  "ghunnah.ranking": { en: "The five levels of ghunnah", ar: "مراتب الغنّة الخمس" },
   "ghunnah.beats": { en: "beats", ar: "حركات" },
 
   // Qalqalah specific
-  "qalqalah.fiveLetters": { en: "The Five Qalqalah Letters", ar: "حروف القلقلة الخمسة" },
+  "qalqalah.fiveLetters": { en: "The five letters", ar: "حروف القلقلة الخمسة" },
 
   // Madd specific
-  "madd.letters": { en: "Madd Letters", ar: "حروف المد" },
-  "madd.summaryTable": { en: "Summary Table", ar: "جدول ملخّص" },
+  "madd.letters": { en: "The three madd letters", ar: "حروف المد" },
+  "madd.summaryTable": { en: "All of them in a table", ar: "جدول ملخّص" },
   "madd.type": { en: "Type", ar: "النوع" },
   "madd.beats": { en: "Beats", ar: "الحركات" },
-  "madd.trigger": { en: "Trigger", ar: "السبب" },
+  "madd.trigger": { en: "When", ar: "السبب" },
 
   // Laam-Raa specific
   "laamRaa.example": { en: "Example", ar: "مثال" },
-  "laamRaa.heavyRaa": { en: "Raa with Tafkheem (Heavy)", ar: "الراء المفخّمة" },
-  "laamRaa.lightRaa": { en: "Raa with Tarqeeq (Light)", ar: "الراء المرقّقة" },
+  "laamRaa.heavyRaa": { en: "When Raa is heavy (Tafkheem)", ar: "الراء المفخّمة" },
+  "laamRaa.lightRaa": { en: "When Raa is light (Tarqeeq)", ar: "الراء المرقّقة" },
 
   // Tafkheem specific
   "tafkheem.alwaysHeavy": { en: "Heavy letters", ar: "المفخّم من الحروف" },
   "tafkheem.alwaysLight": { en: "Light letters", ar: "المرقّق من الحروف" },
-  "tafkheem.levels": { en: "Levels of Tafkheem", ar: "مراتب التفخيم" },
+  "tafkheem.levels": { en: "How heavy they are", ar: "مراتب التفخيم" },
 
   // Waqf specific
-  "waqf.stoppingEffects": { en: "Effects When Stopping", ar: "أحكام عند الوقف" },
+  "waqf.here": { en: "In this app's mushaf", ar: "في مصحف هذا التطبيق" },
+  "waqf.elsewhere": { en: "In other printings", ar: "في مصاحف أخرى" },
+  "waqf.stoppingEffects": { en: "What stopping changes", ar: "ما يتغيّر عند الوقف" },
 
   // Practice
   "practice.title": { en: "Practice", ar: "تدريب" },
@@ -351,8 +379,8 @@ const translations: Record<string, { en: string; ar: string }> = {
   "common.progress": { en: "Progress", ar: "التقدّم" },
   "common.previous": { en: "Previous", ar: "السابق" },
   "common.next": { en: "Next", ar: "التالي" },
-  "common.markComplete": { en: "Mark as Complete", ar: "وضع علامة إتمام" },
-  "common.completed": { en: "Completed", ar: "مكتمل" },
+  "common.markComplete": { en: "Mark as finished", ar: "علّم الدرس كمنتهٍ" },
+  "common.completed": { en: "Finished", ar: "أنهيته" },
   "common.loading": { en: "Loading...", ar: "جارٍ التحميل..." },
   "common.colorLegend": { en: "What the colours mean", ar: "دليل ألوان التجويد" },
   "legend.group.ghunnahIdgham": { en: "Ghunnah & Idgham", ar: "الغنة والإدغام" },
@@ -579,7 +607,7 @@ const translations: Record<string, { en: string; ar: string }> = {
     en: "Mark verses as memorized in the Mushaf, then toggle the eye icon to test recall.",
     ar: "حدّد الآيات في المصحف كمحفوظة، ثم اضغط أيقونة العين لاختبار الاستذكار.",
   },
-  "memorize.percentOfQuran": { en: "of the Quran", ar: "من القرآن" },
+  "memorize.percentOfQuran": { en: "of the Qur'an", ar: "من القرآن" },
   "memorize.byJuz": { en: "By juz", ar: "حسب الجزء" },
   "memorize.bySurah": { en: "By surah", ar: "حسب السورة" },
   "memorize.juzShare": {
@@ -594,7 +622,7 @@ const translations: Record<string, { en: string; ar: string }> = {
   "memorize.bulkOpen": { en: "Add memorized verses", ar: "إضافة آيات محفوظة" },
   "memorize.emptyTitle": { en: "Track what you've memorized", ar: "تابع ما حفظته" },
   "memorize.emptyBody": {
-    en: "Mark verses as memorized to see your progress through the Quran and review what you've learned.",
+    en: "Mark verses as memorized to see your progress through the Qur'an and review what you've learned.",
     ar: "حدّد الآيات كمحفوظة لترى تقدّمك في القرآن وتراجع ما تعلّمته.",
   },
   "memorize.bulkScope": { en: "What to mark", ar: "ما الذي تريد تحديده" },
@@ -969,10 +997,10 @@ const translations: Record<string, { en: string; ar: string }> = {
   "search.placeholder": { en: "Search surahs, modules, rules…", ar: "ابحث في السور والوحدات والأحكام…" },
   "search.hint": { en: "Type at least 2 characters to search.", ar: "أدخل حرفين على الأقل للبحث." },
   "search.noResults": { en: "No matches.", ar: "لا توجد نتائج." },
-  "search.verses": { en: "Quran verses", ar: "آيات القرآن" },
+  "search.verses": { en: "Qur'an verses", ar: "آيات القرآن" },
   "search.inApp": { en: "In the app", ar: "في التطبيق" },
   "search.verseError": {
-    en: "Couldn't search Quran verses right now. App results still work.",
+    en: "Couldn't search Qur'an verses right now. App results still work.",
     ar: "تعذّر البحث في آيات القرآن الآن. نتائج التطبيق لا تزال تعمل.",
   },
   "search.retry": { en: "Try again", ar: "إعادة المحاولة" },
@@ -1068,7 +1096,7 @@ const translations: Record<string, { en: string; ar: string }> = {
   "khatmah.title": { en: "Khatmah plan", ar: "خطة ختمة" },
   "khatmah.emptyTitle": { en: "Plan a khatmah", ar: "خطّط لختمة" },
   "khatmah.emptyBody": {
-    en: "Set a date to finish the whole Quran and we will suggest a gentle daily pace. Your reading in the mushaf moves the plan along on its own.",
+    en: "Set a date to finish the whole Qur'an and we will suggest a gentle daily pace. Your reading in the mushaf moves the plan along on its own.",
     ar: "حدّد موعدًا لإتمام القرآن كاملًا وسنقترح وتيرة يومية هادئة. قراءتك في المصحف تُحرّك الخطة تلقائيًا.",
   },
   "khatmah.emptyHelp": {
@@ -1092,7 +1120,7 @@ const translations: Record<string, { en: string; ar: string }> = {
   "khatmah.end": { en: "End khatmah", ar: "إنهاء الختمة" },
   "khatmah.endConfirm": { en: "End this khatmah?", ar: "إنهاء هذه الختمة؟" },
   "khatmah.endYes": { en: "End", ar: "إنهاء" },
-  "khatmah.percentLabel": { en: "of the Quran", ar: "من القرآن" },
+  "khatmah.percentLabel": { en: "of the Qur'an", ar: "من القرآن" },
   "khatmah.pagesRead": { en: "{read} of {total} pages", ar: "{read} من {total} صفحة" },
   "khatmah.dailyGoal": { en: "Daily goal", ar: "الهدف اليومي" },
   "khatmah.pagesPerDay": { en: "{n} pages/day", ar: "{n} صفحة/يوم" },
@@ -1117,7 +1145,7 @@ const translations: Record<string, { en: string; ar: string }> = {
   },
   "certificate.pick": { en: "Choose a milestone", ar: "اختر إنجازًا" },
   "certificate.optionJuz": { en: "Juz {n}", ar: "الجزء {n}" },
-  "certificate.optionKhatmah": { en: "The whole Quran", ar: "القرآن كاملًا" },
+  "certificate.optionKhatmah": { en: "The whole Qur'an", ar: "القرآن كاملًا" },
   "certificate.save": { en: "Save as image", ar: "احفظ كصورة" },
   "certificate.canvasLabel": {
     en: "Milestone certificate, ready to save as an image",
@@ -1127,7 +1155,7 @@ const translations: Record<string, { en: string; ar: string }> = {
   "certificate.eyebrow": { en: "Certificate of completion", ar: "شهادة إتمام" },
   "certificate.juzTitle": { en: "Juz {n}", ar: "الجزء {n}" },
   "certificate.juzDetail": { en: "Memorized in full", ar: "حُفظ كاملًا" },
-  "certificate.khatmahTitle": { en: "The whole Quran", ar: "القرآن الكريم كاملًا" },
+  "certificate.khatmahTitle": { en: "The whole Qur'an", ar: "القرآن الكريم كاملًا" },
   "certificate.khatmahDetail": { en: "Recited in full", ar: "تُلِي كاملًا" },
   "certificate.dateLabel": { en: "Completed {date}", ar: "أُتمّ في {date}" },
   "certificate.appName": { en: "Tajweed Trainer", ar: "معلّم التجويد" },
