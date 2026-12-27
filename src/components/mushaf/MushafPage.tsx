@@ -1,168 +1,290 @@
 "use client";
 
-import { Fragment, useEffect, useState } from "react";
-import { usePlayer } from "@/hooks/usePlayer";
-import { useFollowAlong } from "@/hooks/useFollowAlong";
-import { useMemorization } from "@/hooks/useMemorization";
-import { useVerseNotes } from "@/hooks/useVerseNotes";
-import { useVerseSelection } from "./useVerseSelection";
+import { Fragment, memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent } from "react";
+import { PageFont, usePageFonts, type Drawn } from "@/components/quran/PageFont";
+import { NoteLines, useMeasure } from "@/components/quran/NoteLines";
+import { useTextFit } from "@/components/quran/useTextFit";
 import { useTranslation } from "@/lib/i18n";
-import { wordCount } from "@/lib/follow-along";
-import { toArabicIndic, cn } from "@/lib/utils";
-import { prefersReducedMotion } from "@/lib/reduced-motion";
-import { TajweedText } from "@/components/ui/TajweedText";
-import { TajweedFollowText } from "@/components/ui/TajweedFollowText";
-import { MushafFrame } from "./MushafFrame";
-import { SurahCartouche } from "./SurahCartouche";
-import { BismillahLine } from "./BismillahLine";
-import type { MushafPageData } from "@/lib/types";
+import type { GlyphWord, InkedPart } from "@/lib/glyphs";
+import { flow, type PageLine, type PageSetting, type PageWord } from "@/lib/mushaf-page";
+import { pageFamily, type Inking } from "@/lib/page-font";
+import { drawn } from "@/lib/quran-text";
+import { layOutLine } from "@/lib/verse-layout";
+import { surahName, toArabicIndic } from "@/lib/utils";
+import type { SurahHeader } from "@/lib/types";
+import { SurahBand } from "./SurahBand";
+import "./mushaf.css";
+
+/**
+ * What a word is doing, in any number of these with spaces between: "playing", "lit", "open", "covered", "faded".
+ * And a marker: "closed" when its verse is covered, "picked", and "noted" when the reader wrote something.
+ */
+export type Look = (word: PageWord) => string;
 
 interface MushafPageProps {
-  data: MushafPageData;
-  /** Blurs the verses marked as memorized, so they can be recalled. */
-  memorizationMode?: boolean;
-  /** Blurs every verse, and a tap uncovers one. */
-  coverPageMode?: boolean;
-  /** "surah:ayah" to scroll to, from a lesson's link. */
-  targetVerseKey?: string | null;
-  onOpenVerse?: (verseKey: string) => void;
-  /** Lights the word being recited. */
-  followAlong?: boolean;
-  /** Covers the verse being recited and uncovers it word by word. */
-  revealAsRecited?: boolean;
-  /** Dims every verse but the one playing, or the one selected. */
-  focusMode?: boolean;
+  page: number;
+  setting: PageSetting;
+  juz: number;
+  surahs: SurahHeader[];
+  /** The words of the basmala, when a surah on the page opens with it. */
+  basmala: GlyphWord[] | null;
+  basmalaText: string;
+  look: Look;
+  /** How a word is inked, and which of its parts get a note. Without `noteFor` the page has none. */
+  inking: (word: PageWord) => Inking;
+  inkings: readonly Inking[];
+  noteFor?: (part: InkedPart, word: PageWord) => string | null;
+  onPress: (word: PageWord) => void;
 }
 
-export function MushafPage({ data, memorizationMode = false, coverPageMode = false, targetVerseKey = null, onOpenVerse, followAlong = true, revealAsRecited = false, focusMode = false }: MushafPageProps) {
+export function MushafPage({ page, setting, juz, surahs, basmala, basmalaText, look, inking, inkings, noteFor, onPress }: MushafPageProps) {
   const { t, isAr } = useTranslation();
-  const { isMemorized, mounted } = useMemorization();
-  const { hasNote, mounted: notesMounted } = useVerseNotes();
-  const { isSelected, count: selectedCount, markedKeys } = useVerseSelection();
-  const [revealed, setRevealed] = useState<Set<string>>(new Set());
-
-  const playingKey = usePlayer((s) => {
-    if (s.status !== "playing" && s.status !== "loading") return null;
-    const c = s.queue[s.index];
-    return c ? `${c.surah}:${c.ayah}` : null;
-  });
-
-  // Unlike playingKey, this one stays put while the audio is paused.
-  const { verseKey: followKey, activeIdx, segments } = useFollowAlong();
-  const segmentCount = wordCount(segments ?? []);
-
-  const focusKey = playingKey ?? (selectedCount === 1 ? [...markedKeys][0] : null);
-
-  useEffect(() => {
-    if (!targetVerseKey) return;
-    const el = document.querySelector(`[data-verse-key="${CSS.escape(targetVerseKey)}"]`);
-    if (el) el.scrollIntoView({ block: "center", behavior: prefersReducedMotion() ? "auto" : "smooth" });
-  }, [targetVerseKey, data.pageNumber]);
+  const { lines, full } = setting;
+  const words = useMemo(() => lines.flatMap((line) => (line.kind === "words" ? line.words : [])), [lines]);
+  const pages = useMemo(() => (basmala ? [page, 1] : [page]), [page, basmala]);
+  const shown = usePageFonts(pages);
+  const sheet = useRef<HTMLDivElement>(null);
+  useTextFit(sheet, noteFor ? "waiting" : shown, String(page));
 
   const num = (n: number) => (isAr ? toArabicIndic(n) : String(n));
-  const reveal = (verseKey: string) => setRevealed((prev) => new Set(prev).add(verseKey));
+  const first = surahs.find(({ number }) => number === Number(words[0].verse.split(":")[0]));
+
+  const press = (event: MouseEvent) => {
+    const at = (event.target as Element).closest<HTMLElement>("[data-at]")?.dataset.at;
+    if (at !== undefined && window.getSelection()?.isCollapsed !== false) onPress(words[Number(at)]);
+  };
+
+  const heading = (line: Exclude<PageLine, { kind: "words" }>) => {
+    const surah = surahs.find(({ number }) => number === line.surah);
+    if (line.kind === "surah") return surah && <SurahBand surah={surah} />;
+    return (
+      basmala && (
+        <p className="m-row m-basmala">
+          {basmala.map((word, i) => (
+            <span key={i} className="q-word" data-first={i === 0 || undefined} style={{ width: `${word.width}em`, "--space": "0.1em" } as CSSProperties}>
+              <Glyph page={1} glyph={word} inking={inkings[0]} markup={shown === "text" ? basmalaText.split(" ")[i] : null} />
+              <span className="q-text">{basmalaText.split(" ")[i]} </span>
+            </span>
+          ))}
+        </p>
+      )
+    );
+  };
+
+  const word = (own: PageWord, space: number, first: boolean) => (
+    <Word key={own.at} page={page} word={own} space={space} first={first} state={look(own)} inking={inking(own)} shown={shown} />
+  );
 
   return (
-    <MushafFrame>
-      <article
-        dir="rtl"
-        lang="ar"
-        className="font-quran text-arabic-xl !leading-[2.3] text-justify"
-        style={{ textAlignLast: "center" }}
-      >
-        {data.verses.map((v, i) => {
-          const prev = i > 0 ? data.verses[i - 1] : null;
-          const surahMeta =
-            v.ayah === 1 && prev?.surah !== v.surah ? data.surahsOnPage.find((s) => s.number === v.surah) : null;
-
-          const covered =
-            ((memorizationMode && mounted && isMemorized(v.verseKey)) || coverPageMode) && !revealed.has(v.verseKey);
-          const isPlaying = v.verseKey === playingKey;
-          const followHere = followAlong && v.verseKey === followKey && !!segments;
-          const noted = notesMounted && hasNote(v.verseKey);
-          const describedBy = `open-${v.surah}-${v.ayah}`;
-          const verseNumber = isAr ? toArabicIndic(v.verseKey) : v.verseKey;
-          const textClass = cn(
-            "!leading-[2.3] transition-[filter,opacity] duration-300",
-            covered && "blur-md opacity-60",
-          );
-
-          const open = () => {
-            if (coverPageMode && covered) reveal(v.verseKey);
-            else onOpenVerse?.(v.verseKey);
-          };
-
-          return (
-            <Fragment key={v.verseKey}>
-              {surahMeta && (
-                <header>
-                  <SurahCartouche surah={surahMeta} />
-                  <BismillahLine surahNumber={v.surah} />
-                </header>
+    <div>
+      {pages.map((n) => (
+        <PageFont key={n} page={n} inkings={inkings} />
+      ))}
+      <div className="mb-2 flex justify-between gap-4">
+        <p>{first && surahName(first, isAr)}</p>
+        <p>
+          {t("mushaf.juz")} {num(juz)}
+        </p>
+      </div>
+      <div className="m-frame">
+        <div>
+          <div className="py-3 sm:px-4 sm:py-5">
+            <div className="m-page">
+              {noteFor ? (
+                <NotedSheet {...{ page, lines, words, full, noteFor, word, heading, press, shown }} />
+              ) : (
+                <div ref={sheet} className="m-sheet" style={{ "--full": full } as CSSProperties} dir="rtl" lang="ar" onClick={press}>
+                  {lines.map((line, i) =>
+                    line.kind === "words" ? (
+                      <div key={i} className="m-row">
+                        {pairs(line.words).map((pair, k) => (
+                          <Fragment key={pair[0].at}>
+                            {pair.length === 1 ? word(pair[0], line.space, k === 0) : <span className="m-keep">{pair.map((own, n) => word(own, line.space, k === 0 && n === 0))}</span>}{" "}
+                          </Fragment>
+                        ))}
+                      </div>
+                    ) : (
+                      <Fragment key={i}>{heading(line)}</Fragment>
+                    ),
+                  )}
+                </div>
               )}
-              <span
-                data-verse-key={v.verseKey}
-                className={cn(focusMode && focusKey && v.verseKey !== focusKey && "mushaf-verse-dimmed")}
-              >
-                {/* A <button> can't break across lines, and verses run on from one another. */}
-                <span
-                  role="button"
-                  tabIndex={0}
-                  onClick={open}
-                  onKeyDown={(e) => {
-                    if (e.key !== "Enter" && e.key !== " ") return;
-                    e.preventDefault();
-                    open();
-                  }}
-                  aria-describedby={describedBy}
-                  aria-current={isPlaying ? "true" : undefined}
-                  className={cn(
-                    "mushaf-verse",
-                    covered && "select-none",
-                    isPlaying && "mushaf-verse-playing",
-                    isSelected(v.verseKey) && "mushaf-verse-selected",
-                  )}
-                >
-                  {followHere ? (
-                    <TajweedFollowText
-                      tajweedHtml={v.tajweedHtml}
-                      activeIdx={activeIdx}
-                      segmentCount={segmentCount}
-                      blurUnrevealed={revealAsRecited || covered}
-                      className={textClass}
-                    />
-                  ) : (
-                    <TajweedText tajweedHtml={v.tajweedHtml} explainRules className={textClass} />
-                  )}
-                </span>
-                {noted && <span className="inline-block w-1.5 h-1.5 rounded-full bg-gold align-middle" aria-hidden="true" />}
-                <span id={describedBy} hidden>
-                  {t("mushaf.openVerse").replace("{ref}", verseNumber)}
-                  {noted && `, ${t("notes.hasNote")}`}
-                </span>
-                {covered && (
-                  <button
-                    type="button"
-                    onClick={() => reveal(v.verseKey)}
-                    className="ms-1 inline-flex items-center justify-center px-1.5 py-0.5 rounded bg-primary/10 font-body text-micro text-primary dark:text-primary-light align-middle"
-                  >
-                    {t("mushaf.memorizeReveal")}
-                  </button>
-                )}{" "}
-              </span>
-            </Fragment>
-          );
-        })}
-      </article>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p className="mt-2 text-center">{num(page)}</p>
+    </div>
+  );
+}
 
-      <footer className="mt-6 pt-4 flex items-center justify-between text-xs text-text-muted">
-        <span>
-          {t("mushaf.juz")} {num(data.juzNumber)}
-        </span>
-        <span>
-          {num(data.pageNumber)} / {num(604)}
-        </span>
-      </footer>
-    </MushafFrame>
+/** Words by themselves, and a verse's last word together with its marker. */
+function pairs(words: PageWord[]): PageWord[][] {
+  const out: PageWord[][] = [];
+  for (const word of words) {
+    const before = out.at(-1);
+    if (word.marker && before) before.push(word);
+    else out.push([word]);
+  }
+  return out;
+}
+
+function Glyph({ page, glyph, inking, markup }: { page: number; glyph: GlyphWord; inking: Inking; markup: string | null }) {
+  return markup ? (
+    <span aria-hidden="true" className={`q-text-version ink-${inking}`} dangerouslySetInnerHTML={{ __html: drawn(markup) }} />
+  ) : (
+    <span aria-hidden="true" className={`q-glyph ${pageFamily(page)} ink-${inking}`}>
+      {glyph.glyph}
+    </span>
+  );
+}
+
+interface WordProps {
+  page: number;
+  word: PageWord;
+  space: number;
+  first: boolean;
+  state: string;
+  inking: Inking;
+  shown: Drawn;
+}
+
+/** A word, or the button that ends a verse. The words are for the pointer, and the button opens the verse from the keyboard too. */
+const Word = memo(function Word({ page, word, space, first, state, inking, shown }: WordProps) {
+  const { t, isAr } = useTranslation();
+  const covered = state.includes("covered");
+  const common = {
+    "data-at": word.at,
+    "data-verse-key": word.verse,
+    "data-state": state || undefined,
+    "data-first": first || undefined,
+    className: "q-word",
+    style: { width: `${word.glyph.width}em`, "--space": `${space}em` } as CSSProperties,
+  };
+  const glyph = <Glyph page={page} glyph={word.glyph} inking={inking} markup={shown === "text" ? word.markup : null} />;
+
+  if (word.marker) {
+    const ref = isAr ? toArabicIndic(word.verse) : word.verse;
+    return (
+      <button
+        type="button"
+        {...common}
+        aria-label={t(state.includes("closed") ? "read.uncoverVerse" : "mushaf.openVerse").replace("{ref}", ref)}
+        aria-current={state.includes("playing") ? "true" : undefined}
+      >
+        {glyph}
+      </button>
+    );
+  }
+  return (
+    <span {...common}>
+      {glyph}
+      {!covered && <span className="q-text">{word.text} </span>}
+    </span>
+  );
+});
+
+const LETTERS_ON_A_PHONE = "(max-width: 47.99rem)";
+const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
+interface NotedSheetProps {
+  page: number;
+  shown: Drawn;
+  lines: PageLine[];
+  words: PageWord[];
+  full: number;
+  noteFor: (part: InkedPart, word: PageWord) => string | null;
+  word: (word: PageWord, space: number, first: boolean) => React.ReactNode;
+  heading: (line: Exclude<PageLine, { kind: "words" }>) => React.ReactNode;
+  press: (event: MouseEvent) => void;
+}
+
+/** The same page with the notes under its lines. They need its width in px, so this one waits for the browser. */
+function NotedSheet({ page, shown, lines, words, full, noteFor, word, heading, press }: NotedSheetProps) {
+  const root = useRef<HTMLDivElement>(null);
+  const [box, setBox] = useState<{ width: number; size: number; flows: boolean } | null>(null);
+  const noteSize = 17;
+  const measure = useMeasure(root, noteSize);
+  const filled = useTextFit(root, shown, `${page} ${box?.size}`);
+
+  useIsomorphicLayoutEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const read = () => {
+      const width = el.clientWidth;
+      const flows = matchMedia(LETTERS_ON_A_PHONE).matches && !("printed" in document.documentElement.dataset);
+      const size = flows ? parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--letters")) : width / full;
+      setBox({ width, size, flows });
+    };
+    read();
+    const observer = new ResizeObserver(read);
+    observer.observe(el);
+    // The settings are attributes of <html>.
+    const settings = new MutationObserver(read);
+    settings.observe(document.documentElement, { attributes: true });
+    return () => {
+      observer.disconnect();
+      settings.disconnect();
+    };
+  }, [full]);
+
+  const set = useMemo(() => {
+    if (!box || box.width === 0) return [];
+    const { width, size, flows } = box;
+    const across = width / size;
+    const row = (own: PageWord[], space: number, align?: "start") => {
+      const line = layOutLine(
+        own.map(({ glyph }) => glyph),
+        { width, size, space, align, noteSize, start: own[0].at, noteFor: (part, at) => noteFor(part, words[at]), measure, filled },
+      );
+      return { own, line, align };
+    };
+    if (!flows) return lines.map((line) => (line.kind === "words" ? row(line.words, line.space) : line));
+
+    const out: (PageLine | ReturnType<typeof row>)[] = [];
+    let run: PageWord[] = [];
+    const end = () => {
+      const broken = flow(run, across);
+      broken.forEach((own, i) => {
+        const width = own.reduce((sum, { glyph }) => sum + glyph.width, 0);
+        const last = i === broken.length - 1;
+        out.push(row(own, last || own.length === 1 ? 0.1 : (across - width) / (own.length - 1), last ? "start" : undefined));
+      });
+      run = [];
+    };
+    for (const line of lines) {
+      if (line.kind === "words") run = [...run, ...line.words];
+      else {
+        end();
+        out.push(line);
+      }
+    }
+    end();
+    return out;
+  }, [box, lines, words, noteFor, measure, filled]);
+
+  return (
+    <div
+      ref={root}
+      className="m-sheet"
+      data-noted=""
+      style={{ "--full": full, fontSize: box ? `${box.size}px` : undefined } as CSSProperties}
+      dir="rtl"
+      lang="ar"
+      onClick={press}
+    >
+      {set.map((line, i) =>
+        "own" in line ? (
+          <div key={i} className="m-row" style={{ height: `${line.line.height + 6}px`, justifyContent: line.align === "start" ? "flex-start" : undefined }}>
+            {line.own.map((own, k) => (
+              <Fragment key={own.at}>{word(own, line.line.space, k === 0)}</Fragment>
+            ))}
+            <NoteLines notes={line.line.notes} size={noteSize} />
+          </div>
+        ) : (
+          <Fragment key={i}>{heading(line as Exclude<PageLine, { kind: "words" }>)}</Fragment>
+        ),
+      )}
+    </div>
   );
 }
