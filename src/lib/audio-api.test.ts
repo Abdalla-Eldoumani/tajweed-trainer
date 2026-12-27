@@ -1,28 +1,60 @@
-import { describe, it, expect } from "vitest";
-import { activeWordIndex, fetchAudioUrl, type WordSegment } from "@/lib/audio-api";
-import { BAD_FILES, EVERYAYAH_FOLDER } from "@/lib/reciters";
+import { afterEach, describe, it, expect, vi } from "vitest";
+import { activeWordIndex, fetchAudioUrl, fetchRecording, fetchSegments, type WordSegment } from "@/lib/audio-api";
+import { BAD_RECORDINGS, DEFAULT_RECITER_ID, getRecitation, hasGoodRecording } from "@/lib/reciters";
+import wrong from "./wrong-recordings.fixture.json";
 
 describe("recordings that hold the wrong thing", () => {
-  const reciterOf = (folder: string) => Object.keys(EVERYAYAH_FOLDER).find((id) => EVERYAYAH_FOLDER[id] === folder);
-  const verses = BAD_FILES.flatMap(([folder, surah, first, last]) =>
-    Array.from({ length: last - first + 1 }, (_, i) => ({ folder, surah, ayah: first + i })),
+  const listed = BAD_RECORDINGS.flatMap(([reciter, surah, first, last]) =>
+    Array.from({ length: last - first + 1 }, (_, i) => ({ reciter, surah, ayah: first + i })),
   );
+  afterEach(() => vi.unstubAllGlobals());
 
-  it("never gives a listed verse an address", async () => {
-    expect(verses).toContainEqual({ folder: "Khalefa_Al_Tunaiji_64kbps", surah: 14, ayah: 50 });
-    for (const { folder, surah, ayah } of verses) {
-      const reciter = reciterOf(folder);
-      expect(reciter, folder).toBeDefined();
-      expect(await fetchAudioUrl(surah, ayah, reciter), `${folder} ${surah}:${ayah}`).toBeNull();
+  // The fixture is made from the list of recordings that were heard and compared with the text.
+  it("are all on the list", () => {
+    const heard = Object.entries(wrong).flatMap(([reciter, verses]) => Object.keys(verses).map((verse) => ({ reciter, verse })));
+    expect(heard).toHaveLength(96);
+    const missing = heard.filter(({ reciter, verse }) => {
+      const [surah, ayah] = verse.split(":").map(Number);
+      return hasGoodRecording(surah, ayah, reciter);
+    });
+    expect(missing).toEqual([]);
+  });
+
+  it("belong to reciters who can be chosen, each verse once", () => {
+    expect(listed.filter(({ reciter }) => !getRecitation(reciter))).toEqual([]);
+    expect(new Set(listed.map(({ reciter, surah, ayah }) => `${reciter} ${surah}:${ayah}`)).size).toBe(listed.length);
+    // Nothing is left to read a verse if the stand-in has none of it.
+    expect(listed.filter(({ reciter }) => reciter === DEFAULT_RECITER_ID)).toEqual([]);
+  });
+
+  it("never get an address, and no timings either", async () => {
+    vi.stubGlobal("fetch", () => {
+      throw new Error("nobody should ask for these");
+    });
+    for (const { surah, ayah, reciter } of listed) {
+      expect(await fetchAudioUrl(surah, ayah, reciter), `${reciter} ${surah}:${ayah}`).toBeNull();
+      expect(await fetchSegments(surah, ayah, reciter)).toBeNull();
     }
   });
 
-  it("still plays the verses around them", async () => {
-    expect(await fetchAudioUrl(14, 51, "ea-khalifa-al-tunaiji")).toBe(
-      "https://everyayah.com/data/Khalefa_Al_Tunaiji_64kbps/014051.mp3",
-    );
+  it("are read by the default reciter instead", async () => {
+    vi.stubGlobal("fetch", async (url: string) => {
+      expect(url).toContain(`/recitations/${DEFAULT_RECITER_ID}/by_ayah/2:258`);
+      return Response.json({ audio_files: [{ url: "Husary/002258.mp3" }] });
+    });
+    expect(await fetchRecording(2, 258, "ea-muaiqly")).toEqual({
+      url: "https://verses.quran.com/Husary/002258.mp3",
+      reciter: DEFAULT_RECITER_ID,
+    });
+  });
+
+  it("still leave the verses around them", async () => {
+    expect(await fetchRecording(14, 51, "ea-khalifa-al-tunaiji")).toEqual({
+      url: "https://everyayah.com/data/Khalefa_Al_Tunaiji_64kbps/014051.mp3",
+      reciter: "ea-khalifa-al-tunaiji",
+    });
     expect(await fetchAudioUrl(50, 11, "ea-ahmed-al-ajmi")).toMatch(/050011\.mp3$/);
-    expect(await fetchAudioUrl(14, 1, "ea-ghamdi")).toMatch(/014001\.mp3$/);
+    expect(await fetchAudioUrl(2, 259, "ea-muaiqly")).toMatch(/002259\.mp3$/);
   });
 });
 
