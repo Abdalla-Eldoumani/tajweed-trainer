@@ -13,7 +13,7 @@ import { usePlayer } from "@/hooks/usePlayer";
 import { useReader } from "@/hooks/useReader";
 import { useSettings } from "@/hooks/useSettings";
 import { useVerseNotes } from "@/hooks/useVerseNotes";
-import { parsePage, parseWord, type InkedPart, type RawPage, type RawWord } from "@/lib/glyphs";
+import { parsePage, parseWords, type InkedPart, type RawPage, type RawWord } from "@/lib/glyphs";
 import { useTranslation } from "@/lib/i18n";
 import { INKS, type Ink } from "@/lib/inks";
 import { setPage, type PageWord } from "@/lib/mushaf-page";
@@ -23,6 +23,7 @@ import { pageFontUrl, type Inking } from "@/lib/page-font";
 import { prefersReducedMotion } from "@/lib/reduced-motion";
 import { ruleFor } from "@/lib/rules";
 import { setLastRead } from "@/lib/storage";
+import type { TextWord } from "@/lib/text-inks";
 import { surahName, toArabicIndic } from "@/lib/utils";
 import type { MushafPageData, SurahHeader } from "@/lib/types";
 import { Jump } from "./Jump";
@@ -38,7 +39,7 @@ interface MushafReaderProps {
   page: number;
   glyphs: RawPage;
   /** The words of the basmala, when a surah on the page opens with it. */
-  basmala: { glyphs: RawWord[]; text: string } | null;
+  basmala: { glyphs: RawWord[]; words: TextWord[] } | null;
   data: MushafPageData;
   surahs: SurahHeader[];
 }
@@ -55,7 +56,7 @@ export function MushafReader({ page, glyphs, basmala, data, surahs }: MushafRead
     [glyphs, data],
   );
   const words = useMemo(() => setting.lines.flatMap((line) => (line.kind === "words" ? line.words : [])), [setting]);
-  const opening = useMemo(() => basmala?.glyphs.map(parseWord) ?? null, [basmala]);
+  const opening = useMemo(() => (basmala && { glyphs: parseWords(basmala.glyphs), words: basmala.words }), [basmala]);
 
   const [open, setOpen] = useState<number | null>(null);
   const [menu, setMenu] = useState(false);
@@ -194,7 +195,6 @@ export function MushafReader({ page, glyphs, basmala, data, surahs }: MushafRead
             juz={data.juzNumber}
             surahs={surahs}
             basmala={opening}
-            basmalaText={basmala?.text ?? ""}
             look={look}
             onPress={press}
             {...colours}
