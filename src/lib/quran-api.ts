@@ -282,13 +282,23 @@ export async function getWordsForVerse(verseKey: string): Promise<VerseWord[]> {
   return toRealVerseWords(verse?.words ?? [], verse?.text_uthmani);
 }
 
-interface ResourceApiResponse {
-  translations?: Array<{ id: number; name: string; author_name?: string; language_name?: string }>;
-  tafsirs?: Array<{ id: number; name: string; author_name?: string; language_name?: string }>;
+interface ApiResource {
+  id: number;
+  name: string;
+  author_name?: string;
+  language_name?: string;
+  translated_name?: { name?: string };
 }
 
-function mapResource(t: { id: number; name: string; author_name?: string; language_name?: string }): TranslationResource {
-  return { id: t.id, name: t.name, authorName: t.author_name ?? "", languageName: t.language_name ?? "" };
+interface ResourceApiResponse {
+  translations?: ApiResource[];
+  tafsirs?: ApiResource[];
+}
+
+function mapResource(t: ApiResource): TranslationResource {
+  // One of the names is stretched out letter by letter, and some end in a mark for the direction of the text.
+  const name = (t.translated_name?.name ?? t.name).replace(/[\u0640\u200e]/g, "");
+  return { id: t.id, name, authorName: t.author_name ?? "", languageName: t.language_name ?? "" };
 }
 
 export async function getResourceTranslations(): Promise<TranslationResource[]> {
@@ -297,7 +307,8 @@ export async function getResourceTranslations(): Promise<TranslationResource[]> 
 }
 
 export async function getResourceTafsirs(): Promise<TafsirResource[]> {
-  const data = await fetchWithCache<ResourceApiResponse>(`${BASE_URL}/resources/tafsirs`, LONG_CACHE_TTL);
+  // In this language the Arabic ones have their Arabic names, and the English ones keep theirs.
+  const data = await fetchWithCache<ResourceApiResponse>(`${BASE_URL}/resources/tafsirs?language=ar`, LONG_CACHE_TTL);
   return (data.tafsirs ?? []).map(mapResource);
 }
 
@@ -305,27 +316,25 @@ export async function getResourceTafsirs(): Promise<TafsirResource[]> {
 
 export interface VerseSearchResult {
   verseKey: string;
-  text: string; // translation snippet from the API; never generated here
+  /** The translation, with the words that were found in <em>. Empty when they were found in the Arabic. */
+  text: string;
 }
 
 interface SearchApiResponse {
   search?: {
-    results?: Array<{ verse_key: string; text?: string; translations?: Array<{ text?: string }> }>;
+    total_results?: number;
+    results?: Array<{ verse_key: string; translations?: Array<{ text?: string }> }>;
   };
 }
 
-// Search the Quran by text via the API endpoint. The query is sanitized before
-// it reaches the URL; results below the 2-char minimum return empty. The snippet
-// is the API's text in the requested translation resource, never generated here;
-// requesting that resource keeps search in the same language as the reading-depth
-// panel instead of the API's English default.
-export async function searchVerses(query: string, translationId = 20): Promise<VerseSearchResult[]> {
+/** Verses with these words in them, in Arabic or in a translation, twenty at a time. */
+export async function searchVerses(query: string, translationId = 20, page = 1): Promise<{ verses: VerseSearchResult[]; total: number }> {
   const q = sanitizeSearchQuery(query);
-  if (q.length < 2) return [];
+  if (q.length < 2) return { verses: [], total: 0 };
   const tid = isValidResourceId(translationId) ? translationId : 20;
-  const url = `${BASE_URL}/search?q=${encodeURIComponent(q)}&size=20&page=0&translations=${tid}`;
-  const data = await fetchWithCache<SearchApiResponse>(url);
-  return (data.search?.results ?? [])
-    .map((r) => ({ verseKey: r.verse_key, text: r.translations?.[0]?.text ?? r.text ?? "" }))
-    .filter((r) => isValidVerseKey(r.verseKey));
+  const { search } = await fetchWithCache<SearchApiResponse>(`${BASE_URL}/search?q=${encodeURIComponent(q)}&size=20&page=${page}&translations=${tid}`);
+  return {
+    verses: (search?.results ?? []).map((r) => ({ verseKey: r.verse_key, text: r.translations?.[0]?.text ?? "" })).filter((r) => isValidVerseKey(r.verseKey)),
+    total: search?.total_results ?? 0,
+  };
 }
