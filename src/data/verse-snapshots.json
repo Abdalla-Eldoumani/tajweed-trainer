@@ -155,6 +155,18 @@
     "fetchedAt": "2026-12-27T17:43:22.265Z",
     "source": "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed"
   },
+  "2:210": {
+    "tajweedHtml": "هَلْ يَ<tajweed class=ikhafa>نظ</tajweed>ُرُونَ إِلّ<tajweed class=madda_obligatory>َآ</tajweed> أ<tajweed class=idgham_ghunnah>َن ي</tajweed>َأْتِيَهُمُ <tajweed class=ham_wasl>ٱ</tajweed>للَّهُ فِى ظُلَ<tajweed class=idgham_ghunnah>لٍ م</tajweed>ِّنَ <tajweed class=ham_wasl>ٱ</tajweed>لْغَمَامِ وَ<tajweed class=ham_wasl>ٱ</tajweed>لْمَلَ<tajweed class=madda_obligatory>ـٰٓ</tajweed>ئِكَةُ وَقُضِىَ <tajweed class=ham_wasl>ٱ</tajweed>لْأَمْرُ‌ۚ وَإِلَى <tajweed class=ham_wasl>ٱ</tajweed>للَّهِ تُرْجَعُ <tajweed class=ham_wasl>ٱ</tajweed>لْأُم<tajweed class=madda_permissible>ُو</tajweed>رُ <span class=end>٢١٠</span>",
+    "arabic": "هَلْ يَنظُرُونَ إِلَّآ أَن يَأْتِيَهُمُ ٱللَّهُ فِى ظُلَلٍ مِّنَ ٱلْغَمَامِ وَٱلْمَلَـٰٓئِكَةُ وَقُضِىَ ٱلْأَمْرُ‌ۚ وَإِلَى ٱللَّهِ تُرْجَعُ ٱلْأُمُورُ",
+    "fetchedAt": "2026-12-27T19:50:17.724Z",
+    "source": "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed"
+  },
+  "2:245": {
+    "tajweedHtml": "مَّ<tajweed class=ikhafa>ن ذ</tajweed>َا <tajweed class=ham_wasl>ٱ</tajweed>لَّذِى يُ<tajweed class=qalaqah>قْ</tajweed>رِضُ <tajweed class=ham_wasl>ٱ</tajweed>للَّهَ قَرْضًا حَسَ<tajweed class=ikhafa>نًا ف</tajweed>َيُضَ<tajweed class=madda_normal>ـٰ</tajweed>عِفَهُ<tajweed class=madda_normal>ۥ</tajweed> لَهُ<tajweed class=madda_obligatory>ۥٓ</tajweed> أَضْعَا<tajweed class=ikhafa>فًا ك</tajweed>َثِيرَ<tajweed class=idgham_ghunnah>ةً‌ۚ و</tajweed>َ<tajweed class=ham_wasl>ٱ</tajweed>للَّهُ يَ<tajweed class=qalaqah>قْ</tajweed>بِضُ وَيَ<tajweed class=qalaqah>بْ</tajweed>صُۜطُ وَإِلَيْهِ تُرْجَع<tajweed class=madda_permissible>ُو</tajweed>نَ <span class=end>٢٤٥</span>",
+    "arabic": "مَّن ذَا ٱلَّذِى يُقْرِضُ ٱللَّهَ قَرْضًا حَسَنًا فَيُضَـٰعِفَهُۥ لَهُۥٓ أَضْعَافًا كَثِيرَةً‌ۚ وَٱللَّهُ يَقْبِضُ وَيَبْصُۜطُ وَإِلَيْهِ تُرْجَعُونَ",
+    "fetchedAt": "2026-12-27T19:50:17.757Z",
+    "source": "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed"
+  },
   "3:26": {
     "tajweedHtml": "قُلِ <tajweed class=ham_wasl>ٱ</tajweed><tajweed class=laam_shamsiyah>ل</tajweed>لَّهُ<tajweed class=ghunnah>مّ</tajweed>َ مَ<tajweed class=madda_normal>ـٰ</tajweed>لِكَ <tajweed class=ham_wasl>ٱ</tajweed>لْمُلْكِ تُؤْتِى <tajweed class=ham_wasl>ٱ</tajweed>لْمُلْكَ مَ<tajweed class=ikhafa>ن ت</tajweed>َش<tajweed class=madda_obligatory>َا</tajweed>ٓءُ وَتَ<tajweed class=ikhafa>نز</tajweed>ِعُ <tajweed class=ham_wasl>ٱ</tajweed>لْمُلْكَ مِ<tajweed class=ghunnah>مّ</tajweed>َ<tajweed class=ikhafa>ن ت</tajweed>َش<tajweed class=madda_obligatory>َا</tajweed>ٓءُ وَتُعِزُّ مَ<tajweed class=ikhafa>ن ت</tajweed>َش<tajweed class=madda_obligatory>َا</tajweed>ٓءُ وَتُذِلُّ مَ<tajweed class=ikhafa>ن ت</tajweed>َش<tajweed class=madda_obligatory>َا</tajweed>ٓءُ‌ۖ بِيَدِكَ <tajweed class=ham_wasl>ٱ</tajweed>لْخَيْرُ‌ۖ إِ<tajweed class=ghunnah>نّ</tajweed>َكَ عَلَىٰ كُلِّ ش<tajweed class=ikhafa>َىْءٍ ق</tajweed>َد<tajweed class=madda_permissible>ِي</tajweed>رٌ <span class=end>٢٦</span>",
     "arabic": "قُلِ ٱللَّهُمَّ مَـٰلِكَ ٱلْمُلْكِ تُؤْتِى ٱلْمُلْكَ مَن تَشَآءُ وَتَنزِعُ ٱلْمُلْكَ مِمَّن تَشَآءُ وَتُعِزُّ مَن تَشَآءُ وَتُذِلُّ مَن تَشَآءُ‌ۖ بِيَدِكَ ٱلْخَيْرُ‌ۖ إِنَّكَ عَلَىٰ كُلِّ شَىْءٍ قَدِيرٌ",
@@ -173,6 +185,12 @@
     "fetchedAt": "2026-12-27T17:43:22.525Z",
     "source": "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed"
   },
+  "3:95": {
+    "tajweedHtml": "قُلْ صَدَقَ <tajweed class=ham_wasl>ٱ</tajweed>للَّهُ‌ۗ فَ<tajweed class=ham_wasl>ٱ</tajweed>تَّبِعُو<tajweed class=slnt>ا۟</tajweed> مِلَّةَ إِ<tajweed class=qalaqah>بْ</tajweed>ر<tajweed class=madda_normal>َٰ</tajweed>هِيمَ حَنِي<tajweed class=idgham_ghunnah>فًا و</tajweed>َمَا كَانَ مِنَ <tajweed class=ham_wasl>ٱ</tajweed>لْمُشْرِك<tajweed class=madda_permissible>ِي</tajweed>نَ <span class=end>٩٥</span>",
+    "arabic": "قُلْ صَدَقَ ٱللَّهُ‌ۗ فَٱتَّبِعُوا۟ مِلَّةَ إِبْرَٰهِيمَ حَنِيفًا وَمَا كَانَ مِنَ ٱلْمُشْرِكِينَ",
+    "fetchedAt": "2026-12-27T19:50:17.771Z",
+    "source": "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed"
+  },
   "4:17": {
     "tajweedHtml": "إِ<tajweed class=ghunnah>نّ</tajweed>َمَا <tajweed class=ham_wasl>ٱ</tajweed><tajweed class=laam_shamsiyah>ل</tajweed>تَّوْبَةُ عَلَى <tajweed class=ham_wasl>ٱ</tajweed>للَّهِ لِلَّذِينَ يَعْمَلُونَ <tajweed class=ham_wasl>ٱ</tajweed><tajweed class=laam_shamsiyah>ل</tajweed>سّ<tajweed class=madda_obligatory>ُو</tajweed>ٓءَ بِجَهَ<tajweed class=madda_normal>ـٰ</tajweed>لَ<tajweed class=ikhafa>ةٍ ث</tajweed>ُ<tajweed class=ghunnah>مّ</tajweed>َ يَتُوبُونَ مِ<tajweed class=ikhafa>ن ق</tajweed>َرِي<tajweed class=ikhafa>بٍ ف</tajweed>َأُ<tajweed class=slnt>و۟</tajweed>لَ<tajweed class=madda_obligatory>ـٰٓ</tajweed>ئِكَ يَتُوبُ <tajweed class=ham_wasl>ٱ</tajweed>للَّهُ عَلَيْهِمْ‌ۗ وَكَانَ <tajweed class=ham_wasl>ٱ</tajweed>للَّهُ عَلِيمًا حَكِيمًا <span class=end>١٧</span>",
     "arabic": "إِنَّمَا ٱلتَّوْبَةُ عَلَى ٱللَّهِ لِلَّذِينَ يَعْمَلُونَ ٱلسُّوٓءَ بِجَهَـٰلَةٍ ثُمَّ يَتُوبُونَ مِن قَرِيبٍ فَأُو۟لَـٰٓئِكَ يَتُوبُ ٱللَّهُ عَلَيْهِمْ‌ۗ وَكَانَ ٱللَّهُ عَلِيمًا حَكِيمًا",
@@ -189,6 +207,12 @@
     "tajweedHtml": "قَالَ فَإِ<tajweed class=ghunnah>نّ</tajweed>َهَا مُحَرَّمَةٌ عَلَيْهِمْ‌ۛ أَرْبَعِينَ سَنَ<tajweed class=idgham_ghunnah>ةً‌ۛ ي</tajweed>َتِيهُونَ فِى <tajweed class=ham_wasl>ٱ</tajweed>لْأَرْضِ‌ۚ فَلَا تَأْسَ عَلَى <tajweed class=ham_wasl>ٱ</tajweed>لْقَوْمِ <tajweed class=ham_wasl>ٱ</tajweed>لْفَ<tajweed class=madda_normal>ـٰ</tajweed>سِق<tajweed class=madda_permissible>ِي</tajweed>نَ <span class=end>٢٦</span>",
     "arabic": "قَالَ فَإِنَّهَا مُحَرَّمَةٌ عَلَيْهِمْ‌ۛ أَرْبَعِينَ سَنَةً‌ۛ يَتِيهُونَ فِى ٱلْأَرْضِ‌ۚ فَلَا تَأْسَ عَلَى ٱلْقَوْمِ ٱلْفَـٰسِقِينَ",
     "fetchedAt": "2026-12-27T18:18:54.517Z",
+    "source": "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed"
+  },
+  "6:7": {
+    "tajweedHtml": "وَلَوْ نَزَّلْنَا عَلَيْكَ كِتَ<tajweed class=madda_normal>ـٰ</tajweed><tajweed class=ikhafa>بًا ف</tajweed>ِى قِرْطَا<tajweed class=ikhafa>سٍ ف</tajweed>َلَمَسُوهُ بِأَيْدِيهِمْ لَقَالَ <tajweed class=ham_wasl>ٱ</tajweed>لَّذِينَ كَفَر<tajweed class=madda_obligatory>ُوٓ</tajweed><tajweed class=slnt>ا۟</tajweed> إِنْ هَ<tajweed class=madda_normal>ـٰ</tajweed>ذ<tajweed class=madda_obligatory>َآ</tajweed> إِلَّا سِحْ<tajweed class=idgham_ghunnah>رٌ م</tajweed>ُّب<tajweed class=madda_permissible>ِي</tajweed>نٌ <span class=end>٧</span>",
+    "arabic": "وَلَوْ نَزَّلْنَا عَلَيْكَ كِتَـٰبًا فِى قِرْطَاسٍ فَلَمَسُوهُ بِأَيْدِيهِمْ لَقَالَ ٱلَّذِينَ كَفَرُوٓا۟ إِنْ هَـٰذَآ إِلَّا سِحْرٌ مُّبِينٌ",
+    "fetchedAt": "2026-12-27T19:50:17.714Z",
     "source": "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed"
   },
   "6:20": {
@@ -215,16 +239,70 @@
     "fetchedAt": "2026-12-27T17:43:31.763Z",
     "source": "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed"
   },
+  "6:143": {
+    "tajweedHtml": "ثَمَ<tajweed class=madda_normal>ـٰ</tajweed>نِيَةَ أَزْو<tajweed class=madda_normal>َٰ</tajweed><tajweed class=idgham_ghunnah>جٍ‌ۖ م</tajweed>ِّنَ <tajweed class=ham_wasl>ٱ</tajweed><tajweed class=laam_shamsiyah>ل</tajweed>ضَّأْنِ <tajweed class=ham_wasl>ٱ</tajweed>ثْنَيْنِ وَمِنَ <tajweed class=ham_wasl>ٱ</tajweed>لْمَعْزِ <tajweed class=ham_wasl>ٱ</tajweed>ثْنَيْنِ‌ۗ قُلْ ءَ<tajweed class=madda_necessary>آ</tajweed>لذَّكَرَيْنِ حَرَّمَ أَمِ <tajweed class=ham_wasl>ٱ</tajweed>لْأُ<tajweed class=ikhafa>نث</tajweed>َيَيْنِ أَ<tajweed class=ghunnah>مّ</tajweed>َا <tajweed class=ham_wasl>ٱ</tajweed>شْتَمَلَتْ عَلَيْهِ أَرْحَامُ <tajweed class=ham_wasl>ٱ</tajweed>لْأُ<tajweed class=ikhafa>نث</tajweed>َيَيْنِ‌ۖ نَبِّـُٔونِى بِعِلْمٍ إِ<tajweed class=ikhafa>ن ك</tajweed>ُ<tajweed class=ikhafa>نت</tajweed>ُمْ صَ<tajweed class=madda_normal>ـٰ</tajweed>دِق<tajweed class=madda_permissible>ِي</tajweed>نَ <span class=end>١٤٣</span>",
+    "arabic": "ثَمَـٰنِيَةَ أَزْوَٰجٍ‌ۖ مِّنَ ٱلضَّأْنِ ٱثْنَيْنِ وَمِنَ ٱلْمَعْزِ ٱثْنَيْنِ‌ۗ قُلْ ءَآلذَّكَرَيْنِ حَرَّمَ أَمِ ٱلْأُنثَيَيْنِ أَمَّا ٱشْتَمَلَتْ عَلَيْهِ أَرْحَامُ ٱلْأُنثَيَيْنِ‌ۖ نَبِّـُٔونِى بِعِلْمٍ إِن كُنتُمْ صَـٰدِقِينَ",
+    "fetchedAt": "2026-12-27T19:50:17.725Z",
+    "source": "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed"
+  },
+  "6:144": {
+    "tajweedHtml": "وَمِنَ <tajweed class=ham_wasl>ٱ</tajweed>لْإِبِلِ <tajweed class=ham_wasl>ٱ</tajweed>ثْنَيْنِ وَمِنَ <tajweed class=ham_wasl>ٱ</tajweed>لْبَقَرِ <tajweed class=ham_wasl>ٱ</tajweed>ثْنَيْنِ‌ۗ قُلْ ءَ<tajweed class=madda_necessary>آ</tajweed>لذَّكَرَيْنِ حَرَّمَ أَمِ <tajweed class=ham_wasl>ٱ</tajweed>لْأُ<tajweed class=ikhafa>نث</tajweed>َيَيْنِ أَ<tajweed class=ghunnah>مّ</tajweed>َا <tajweed class=ham_wasl>ٱ</tajweed>شْتَمَلَتْ عَلَيْهِ أَرْحَامُ <tajweed class=ham_wasl>ٱ</tajweed>لْأُ<tajweed class=ikhafa>نث</tajweed>َيَيْنِ‌ۖ أَمْ كُ<tajweed class=ikhafa>نت</tajweed>ُمْ شُهَد<tajweed class=madda_obligatory>َا</tajweed>ٓءَ إِذْ وَصَّ<tajweed class=madda_normal>ىٰ</tajweed>كُمُ <tajweed class=ham_wasl>ٱ</tajweed>للَّهُ بِهَ<tajweed class=madda_normal>ـٰ</tajweed>ذَا‌ۚ فَمَنْ أَظْلَمُ مِ<tajweed class=ghunnah>مّ</tajweed>َنِ <tajweed class=ham_wasl>ٱ</tajweed>فْتَرَىٰ عَلَى <tajweed class=ham_wasl>ٱ</tajweed>للَّهِ كَذِ<tajweed class=idgham_wo_ghunnah>بًا ل</tajweed>ِّيُضِلَّ <tajweed class=ham_wasl>ٱ</tajweed><tajweed class=laam_shamsiyah>ل</tajweed><tajweed class=ghunnah>نّ</tajweed>َاسَ بِغَيْرِ عِلْمٍ‌ۗ إِ<tajweed class=ghunnah>نّ</tajweed>َ <tajweed class=ham_wasl>ٱ</tajweed>للَّهَ لَا يَهْدِى <tajweed class=ham_wasl>ٱ</tajweed>لْقَوْمَ <tajweed class=ham_wasl>ٱ</tajweed><tajweed class=laam_shamsiyah>ل</tajweed>ظَّ<tajweed class=madda_normal>ـٰ</tajweed>لِم<tajweed class=madda_permissible>ِي</tajweed>نَ <span class=end>١٤٤</span>",
+    "arabic": "وَمِنَ ٱلْإِبِلِ ٱثْنَيْنِ وَمِنَ ٱلْبَقَرِ ٱثْنَيْنِ‌ۗ قُلْ ءَآلذَّكَرَيْنِ حَرَّمَ أَمِ ٱلْأُنثَيَيْنِ أَمَّا ٱشْتَمَلَتْ عَلَيْهِ أَرْحَامُ ٱلْأُنثَيَيْنِ‌ۖ أَمْ كُنتُمْ شُهَدَآءَ إِذْ وَصَّىٰكُمُ ٱللَّهُ بِهَـٰذَا‌ۚ فَمَنْ أَظْلَمُ مِمَّنِ ٱفْتَرَىٰ عَلَى ٱللَّهِ كَذِبًا لِّيُضِلَّ ٱلنَّاسَ بِغَيْرِ عِلْمٍ‌ۗ إِنَّ ٱللَّهَ لَا يَهْدِى ٱلْقَوْمَ ٱلظَّـٰلِمِينَ",
+    "fetchedAt": "2026-12-27T19:50:17.726Z",
+    "source": "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed"
+  },
+  "7:158": {
+    "tajweedHtml": "قُلْ يَ<tajweed class=madda_obligatory>ـٰٓ</tajweed>أَيُّهَا <tajweed class=ham_wasl>ٱ</tajweed><tajweed class=laam_shamsiyah>ل</tajweed><tajweed class=ghunnah>نّ</tajweed>َاسُ إِ<tajweed class=ghunnah>نّ</tajweed>ِى رَسُولُ <tajweed class=ham_wasl>ٱ</tajweed>للَّهِ إِلَيْكُمْ جَمِيعًا <tajweed class=ham_wasl>ٱ</tajweed>لَّذِى لَهُ<tajweed class=madda_normal>ۥ</tajweed> مُلْكُ <tajweed class=ham_wasl>ٱ</tajweed><tajweed class=laam_shamsiyah>ل</tajweed>سَّمَ<tajweed class=madda_normal>ـٰ</tajweed>و<tajweed class=madda_normal>َٰ</tajweed>تِ وَ<tajweed class=ham_wasl>ٱ</tajweed>لْأَرْضِ‌ۖ ل<tajweed class=madda_obligatory>َآ</tajweed> إِلَ<tajweed class=madda_normal>ـٰ</tajweed>هَ إِلَّا هُوَ يُحْى<tajweed class=madda_normal>ِۦ</tajweed> وَيُمِيتُ‌ۖ فَـَٔامِنُو<tajweed class=slnt>ا۟</tajweed> بِ<tajweed class=ham_wasl>ٱ</tajweed>للَّهِ وَرَسُولِهِ <tajweed class=ham_wasl>ٱ</tajweed><tajweed class=laam_shamsiyah>ل</tajweed><tajweed class=ghunnah>نّ</tajweed>َبِىِّ <tajweed class=ham_wasl>ٱ</tajweed>لْأُ<tajweed class=ghunnah>مّ</tajweed>ِىِّ <tajweed class=ham_wasl>ٱ</tajweed>لَّذِى يُؤْمِنُ بِ<tajweed class=ham_wasl>ٱ</tajweed>للَّهِ وَكَلِمَ<tajweed class=madda_normal>ـٰ</tajweed>تِه<tajweed class=madda_normal>ِۦ</tajweed> وَ<tajweed class=ham_wasl>ٱ</tajweed>تَّبِعُوهُ لَعَلَّكُمْ تَهْتَد<tajweed class=madda_permissible>ُو</tajweed>نَ <span class=end>١٥٨</span>",
+    "arabic": "قُلْ يَـٰٓأَيُّهَا ٱلنَّاسُ إِنِّى رَسُولُ ٱللَّهِ إِلَيْكُمْ جَمِيعًا ٱلَّذِى لَهُۥ مُلْكُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ‌ۖ لَآ إِلَـٰهَ إِلَّا هُوَ يُحْىِۦ وَيُمِيتُ‌ۖ فَـَٔامِنُوا۟ بِٱللَّهِ وَرَسُولِهِ ٱلنَّبِىِّ ٱلْأُمِّىِّ ٱلَّذِى يُؤْمِنُ بِٱللَّهِ وَكَلِمَـٰتِهِۦ وَٱتَّبِعُوهُ لَعَلَّكُمْ تَهْتَدُونَ",
+    "fetchedAt": "2026-12-27T19:50:17.713Z",
+    "source": "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed"
+  },
+  "8:2": {
+    "tajweedHtml": "إِ<tajweed class=ghunnah>نّ</tajweed>َمَا <tajweed class=ham_wasl>ٱ</tajweed>لْمُؤْمِنُونَ <tajweed class=ham_wasl>ٱ</tajweed>لَّذِينَ إِذَا ذُكِرَ <tajweed class=ham_wasl>ٱ</tajweed>للَّهُ وَجِلَتْ قُلُوبُهُمْ وَإِذَا تُلِيَتْ عَلَيْهِمْ ءَايَ<tajweed class=madda_normal>ـٰ</tajweed>تُهُ<tajweed class=madda_normal>ۥ</tajweed> زَادَتْهُمْ إِيمَ<tajweed class=madda_normal>ـٰ</tajweed><tajweed class=idgham_ghunnah>نًا و</tajweed>َعَلَىٰ رَبِّهِمْ يَتَوَكَّل<tajweed class=madda_permissible>ُو</tajweed>نَ <span class=end>٢</span>",
+    "arabic": "إِنَّمَا ٱلْمُؤْمِنُونَ ٱلَّذِينَ إِذَا ذُكِرَ ٱللَّهُ وَجِلَتْ قُلُوبُهُمْ وَإِذَا تُلِيَتْ عَلَيْهِمْ ءَايَـٰتُهُۥ زَادَتْهُمْ إِيمَـٰنًا وَعَلَىٰ رَبِّهِمْ يَتَوَكَّلُونَ",
+    "fetchedAt": "2026-12-27T19:50:17.713Z",
+    "source": "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed"
+  },
+  "9:107": {
+    "tajweedHtml": "وَ<tajweed class=ham_wasl>ٱ</tajweed>لَّذِينَ <tajweed class=ham_wasl>ٱ</tajweed>تَّخَذُو<tajweed class=slnt>ا۟</tajweed> مَسْجِ<tajweed class=ikhafa>دًا ض</tajweed>ِرَا<tajweed class=idgham_ghunnah>رًا و</tajweed>َكُفْ<tajweed class=idgham_ghunnah>رًا و</tajweed>َتَفْرِيق<tajweed class=iqlab>َۢا ب</tajweed>َيْنَ <tajweed class=ham_wasl>ٱ</tajweed>لْمُؤْمِنِينَ وَإِرْصَا<tajweed class=idgham_wo_ghunnah>دًا ل</tajweed>ِّمَنْ حَارَبَ <tajweed class=ham_wasl>ٱ</tajweed>للَّهَ وَرَسُولَهُ<tajweed class=madda_normal>ۥ</tajweed> مِ<tajweed class=ikhafa>ن ق</tajweed>َ<tajweed class=qalaqah>بْ</tajweed>لُ‌ۚ وَلَيَحْلِفُ<tajweed class=ghunnah>نّ</tajweed>َ إِنْ أَرَ<tajweed class=qalaqah>دْ</tajweed>ن<tajweed class=madda_obligatory>َآ</tajweed> إِلَّا <tajweed class=ham_wasl>ٱ</tajweed>لْحُسْنَىٰ‌ۖ وَ<tajweed class=ham_wasl>ٱ</tajweed>للَّهُ يَشْهَدُ إِ<tajweed class=ghunnah>نّ</tajweed>َهُمْ لَكَ<tajweed class=madda_normal>ـٰ</tajweed>ذِب<tajweed class=madda_permissible>ُو</tajweed>نَ <span class=end>١٠٧</span>",
+    "arabic": "وَٱلَّذِينَ ٱتَّخَذُوا۟ مَسْجِدًا ضِرَارًا وَكُفْرًا وَتَفْرِيقَۢا بَيْنَ ٱلْمُؤْمِنِينَ وَإِرْصَادًا لِّمَنْ حَارَبَ ٱللَّهَ وَرَسُولَهُۥ مِن قَبْلُ‌ۚ وَلَيَحْلِفُنَّ إِنْ أَرَدْنَآ إِلَّا ٱلْحُسْنَىٰ‌ۖ وَٱللَّهُ يَشْهَدُ إِنَّهُمْ لَكَـٰذِبُونَ",
+    "fetchedAt": "2026-12-27T19:50:17.714Z",
+    "source": "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed"
+  },
   "9:109": {
     "tajweedHtml": "أَفَمَنْ أَسَّسَ بُنْيَ<tajweed class=madda_normal>ـٰ</tajweed>نَهُ<tajweed class=madda_normal>ۥ</tajweed> عَلَىٰ تَ<tajweed class=qalaqah>قْ</tajweed>وَىٰ مِنَ <tajweed class=ham_wasl>ٱ</tajweed>للَّهِ وَرِضْو<tajweed class=madda_normal>َٰ</tajweed>نٍ خَيْرٌ أ<tajweed class=idgham_shafawi>َم م</tajweed>َّنْ أَسَّسَ بُنْيَ<tajweed class=madda_normal>ـٰ</tajweed>نَهُ<tajweed class=madda_normal>ۥ</tajweed> عَلَىٰ شَفَا جُرُفٍ هَا<tajweed class=ikhafa>رٍ ف</tajweed>َ<tajweed class=ham_wasl>ٱ</tajweed>نْهَارَ بِه<tajweed class=madda_normal>ِۦ</tajweed> فِى نَارِ جَهَ<tajweed class=ghunnah>نّ</tajweed>َمَ‌ۗ وَ<tajweed class=ham_wasl>ٱ</tajweed>للَّهُ لَا يَهْدِى <tajweed class=ham_wasl>ٱ</tajweed>لْقَوْمَ <tajweed class=ham_wasl>ٱ</tajweed><tajweed class=laam_shamsiyah>ل</tajweed>ظَّ<tajweed class=madda_normal>ـٰ</tajweed>لِم<tajweed class=madda_permissible>ِي</tajweed>نَ <span class=end>١٠٩</span>",
     "arabic": "أَفَمَنْ أَسَّسَ بُنْيَـٰنَهُۥ عَلَىٰ تَقْوَىٰ مِنَ ٱللَّهِ وَرِضْوَٰنٍ خَيْرٌ أَم مَّنْ أَسَّسَ بُنْيَـٰنَهُۥ عَلَىٰ شَفَا جُرُفٍ هَارٍ فَٱنْهَارَ بِهِۦ فِى نَارِ جَهَنَّمَ‌ۗ وَٱللَّهُ لَا يَهْدِى ٱلْقَوْمَ ٱلظَّـٰلِمِينَ",
     "fetchedAt": "2026-12-27T17:43:22.357Z",
     "source": "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed"
   },
+  "9:122": {
+    "tajweedHtml": "۞ وَمَا كَانَ <tajweed class=ham_wasl>ٱ</tajweed>لْمُؤْمِنُونَ لِيَ<tajweed class=ikhafa>نف</tajweed>ِرُو<tajweed class=slnt>ا۟</tajweed> ك<tajweed class=madda_necessary>َا</tajweed>ٓفَّ<tajweed class=ikhafa>ةً‌ۚ ف</tajweed>َلَوْلَا نَفَرَ مِ<tajweed class=ikhafa>ن ك</tajweed>ُلِّ فِرْقَ<tajweed class=idgham_ghunnah>ةٍ م</tajweed>ِّنْهُمْ ط<tajweed class=madda_obligatory>َا</tajweed>ٓئِفَ<tajweed class=idgham_wo_ghunnah>ةٌ ل</tajweed>ِّيَتَفَقَّهُو<tajweed class=slnt>ا۟</tajweed> فِى <tajweed class=ham_wasl>ٱ</tajweed><tajweed class=laam_shamsiyah>ل</tajweed>دِّينِ وَلِيُ<tajweed class=ikhafa>نذ</tajweed>ِرُو<tajweed class=slnt>ا۟</tajweed> قَوْمَهُمْ إِذَا رَجَع<tajweed class=madda_obligatory>ُوٓ</tajweed><tajweed class=slnt>ا۟</tajweed> إِلَيْهِمْ لَعَلَّهُمْ يَحْذَر<tajweed class=madda_permissible>ُو</tajweed>نَ <span class=end>١٢٢</span>",
+    "arabic": "۞ وَمَا كَانَ ٱلْمُؤْمِنُونَ لِيَنفِرُوا۟ كَآفَّةً‌ۚ فَلَوْلَا نَفَرَ مِن كُلِّ فِرْقَةٍ مِّنْهُمْ طَآئِفَةٌ لِّيَتَفَقَّهُوا۟ فِى ٱلدِّينِ وَلِيُنذِرُوا۟ قَوْمَهُمْ إِذَا رَجَعُوٓا۟ إِلَيْهِمْ لَعَلَّهُمْ يَحْذَرُونَ",
+    "fetchedAt": "2026-12-27T19:50:17.723Z",
+    "source": "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed"
+  },
   "10:51": {
     "tajweedHtml": "أَثُ<tajweed class=ghunnah>مّ</tajweed>َ إِذَا مَا وَقَعَ ءَامَ<tajweed class=ikhafa>نت</tajweed><tajweed class=ikhafa_shafawi>ُم ب</tajweed>ِه<tajweed class=madda_obligatory>ِۦٓ‌ۚ</tajweed> ءَ<tajweed class=madda_necessary>ا</tajweed>ٓلْـَٔ<tajweed class=madda_normal>ـٰ</tajweed>نَ وَقَ<tajweed class=qalaqah>دْ</tajweed> كُ<tajweed class=ikhafa>نت</tajweed><tajweed class=ikhafa_shafawi>ُم ب</tajweed>ِه<tajweed class=madda_normal>ِۦ</tajweed> تَسْتَعْجِل<tajweed class=madda_permissible>ُو</tajweed>نَ <span class=end>٥١</span>",
     "arabic": "أَثُمَّ إِذَا مَا وَقَعَ ءَامَنتُم بِهِۦٓ‌ۚ ءَآلْـَٔـٰنَ وَقَدْ كُنتُم بِهِۦ تَسْتَعْجِلُونَ",
     "fetchedAt": "2026-12-27T17:43:22.492Z",
+    "source": "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed"
+  },
+  "10:59": {
+    "tajweedHtml": "قُلْ أَرَءَيْت<tajweed class=idgham_shafawi>ُم م</tajweed>ّ<tajweed class=madda_obligatory>َآ</tajweed> أَ<tajweed class=ikhafa>نز</tajweed>َلَ <tajweed class=ham_wasl>ٱ</tajweed>للَّهُ لَك<tajweed class=idgham_shafawi>ُم م</tajweed>ّ<tajweed class=idgham_wo_ghunnah>ِن ر</tajweed>ِّزْ<tajweed class=ikhafa>قٍ ف</tajweed>َجَعَلْت<tajweed class=idgham_shafawi>ُم م</tajweed>ِّنْهُ حَرَا<tajweed class=idgham_ghunnah>مًا و</tajweed>َحَلَ<tajweed class=madda_normal>ـٰ</tajweed>ل<tajweed class=ikhafa>ًا ق</tajweed>ُلْ ءَ<tajweed class=madda_necessary>آ</tajweed>للَّهُ أَذِنَ لَكُمْ‌ۖ أَمْ عَلَى <tajweed class=ham_wasl>ٱ</tajweed>للَّهِ تَفْتَر<tajweed class=madda_permissible>ُو</tajweed>نَ <span class=end>٥٩</span>",
+    "arabic": "قُلْ أَرَءَيْتُم مَّآ أَنزَلَ ٱللَّهُ لَكُم مِّن رِّزْقٍ فَجَعَلْتُم مِّنْهُ حَرَامًا وَحَلَـٰلًا قُلْ ءَآللَّهُ أَذِنَ لَكُمْ‌ۖ أَمْ عَلَى ٱللَّهِ تَفْتَرُونَ",
+    "fetchedAt": "2026-12-27T19:50:17.755Z",
+    "source": "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed"
+  },
+  "10:91": {
+    "tajweedHtml": "ءَ<tajweed class=madda_necessary>آ</tajweed>لْـَٔ<tajweed class=madda_normal>ـٰ</tajweed>نَ وَقَ<tajweed class=qalaqah>دْ</tajweed> عَصَيْتَ قَ<tajweed class=qalaqah>بْ</tajweed>لُ وَكُ<tajweed class=ikhafa>نت</tajweed>َ مِنَ <tajweed class=ham_wasl>ٱ</tajweed>لْمُفْسِد<tajweed class=madda_permissible>ِي</tajweed>نَ <span class=end>٩١</span>",
+    "arabic": "ءَآلْـَٔـٰنَ وَقَدْ عَصَيْتَ قَبْلُ وَكُنتَ مِنَ ٱلْمُفْسِدِينَ",
+    "fetchedAt": "2026-12-27T19:50:17.726Z",
+    "source": "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed"
+  },
+  "11:41": {
+    "tajweedHtml": "۞ وَقَالَ <tajweed class=ham_wasl>ٱ</tajweed>رْكَبُو<tajweed class=slnt>ا۟</tajweed> فِيهَا بِسْمِ <tajweed class=ham_wasl>ٱ</tajweed>للَّهِ مَ<tajweed class=qalaqah>جْ</tajweed>ر۪<tajweed class=madda_normal>ىٰ</tajweed>هَا وَمُرْسَ<tajweed class=madda_normal>ىٰ</tajweed>ه<tajweed class=madda_obligatory>َآ‌ۚ</tajweed> إِ<tajweed class=ghunnah>نّ</tajweed>َ رَبِّى لَغَفُو<tajweed class=idgham_wo_ghunnah>رٌ ر</tajweed>َّح<tajweed class=madda_permissible>ِي</tajweed>مٌ <span class=end>٤١</span>",
+    "arabic": "۞ وَقَالَ ٱرْكَبُوا۟ فِيهَا بِسْمِ ٱللَّهِ مَجْر۪ىٰهَا وَمُرْسَىٰهَآ‌ۚ إِنَّ رَبِّى لَغَفُورٌ رَّحِيمٌ",
+    "fetchedAt": "2026-12-27T19:50:17.714Z",
     "source": "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed"
   },
   "12:81": {
@@ -269,6 +347,12 @@
     "fetchedAt": "2026-12-27T17:43:31.777Z",
     "source": "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed"
   },
+  "17:24": {
+    "tajweedHtml": "وَ<tajweed class=ham_wasl>ٱ</tajweed>خْفِضْ لَهُمَا جَنَاحَ <tajweed class=ham_wasl>ٱ</tajweed><tajweed class=laam_shamsiyah>ل</tajweed>ذُّلِّ مِنَ <tajweed class=ham_wasl>ٱ</tajweed><tajweed class=laam_shamsiyah>ل</tajweed>رَّحْمَةِ وَقُ<tajweed class=idgham_mutaqaribayn>ل</tajweed> رَّبِّ <tajweed class=ham_wasl>ٱ</tajweed>رْحَمْهُمَا كَمَا رَبَّيَانِى صَغِيرًا <span class=end>٢٤</span>",
+    "arabic": "وَٱخْفِضْ لَهُمَا جَنَاحَ ٱلذُّلِّ مِنَ ٱلرَّحْمَةِ وَقُل رَّبِّ ٱرْحَمْهُمَا كَمَا رَبَّيَانِى صَغِيرًا",
+    "fetchedAt": "2026-12-27T19:50:17.714Z",
+    "source": "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed"
+  },
   "17:33": {
     "tajweedHtml": "وَلَا تَ<tajweed class=qalaqah>قْ</tajweed>تُلُو<tajweed class=slnt>ا۟</tajweed> <tajweed class=ham_wasl>ٱ</tajweed><tajweed class=laam_shamsiyah>ل</tajweed><tajweed class=ghunnah>نّ</tajweed>َفْسَ <tajweed class=ham_wasl>ٱ</tajweed>لَّتِى حَرَّمَ <tajweed class=ham_wasl>ٱ</tajweed>للَّهُ إِلَّا بِ<tajweed class=ham_wasl>ٱ</tajweed>لْحَقِّ‌ۗ وَمَ<tajweed class=ikhafa>ن ق</tajweed>ُتِلَ مَظْلُو<tajweed class=ikhafa>مًا ف</tajweed>َقَ<tajweed class=qalaqah>دْ</tajweed> جَعَلْنَا لِوَلِيِّه<tajweed class=madda_normal>ِۦ</tajweed> سُلْطَ<tajweed class=madda_normal>ـٰ</tajweed><tajweed class=ikhafa>نًا ف</tajweed>َلَا يُسْرِف فِّى <tajweed class=ham_wasl>ٱ</tajweed>لْقَتْلِ‌ۖ إِ<tajweed class=ghunnah>نّ</tajweed>َهُ<tajweed class=madda_normal>ۥ</tajweed> كَانَ مَ<tajweed class=ikhafa>نص</tajweed>ُورًا <span class=end>٣٣</span>",
     "arabic": "وَلَا تَقْتُلُوا۟ ٱلنَّفْسَ ٱلَّتِى حَرَّمَ ٱللَّهُ إِلَّا بِٱلْحَقِّ‌ۗ وَمَن قُتِلَ مَظْلُومًا فَقَدْ جَعَلْنَا لِوَلِيِّهِۦ سُلْطَـٰنًا فَلَا يُسْرِف فِّى ٱلْقَتْلِ‌ۖ إِنَّهُۥ كَانَ مَنصُورًا",
@@ -293,16 +377,40 @@
     "fetchedAt": "2026-06-07T00:00:00.000Z",
     "source": "api.quran.com/api/v4 uthmani"
   },
+  "19:30": {
+    "tajweedHtml": "قَالَ إِ<tajweed class=ghunnah>نّ</tajweed>ِى عَ<tajweed class=qalaqah>بْ</tajweed>دُ <tajweed class=ham_wasl>ٱ</tajweed>للَّهِ ءَاتَ<tajweed class=madda_normal>ىٰ</tajweed>نِىَ <tajweed class=ham_wasl>ٱ</tajweed>لْكِتَ<tajweed class=madda_normal>ـٰ</tajweed>بَ وَجَعَلَنِى نَبِيًّا <span class=end>٣٠</span>",
+    "arabic": "قَالَ إِنِّى عَبْدُ ٱللَّهِ ءَاتَىٰنِىَ ٱلْكِتَـٰبَ وَجَعَلَنِى نَبِيًّا",
+    "fetchedAt": "2026-12-27T19:50:17.713Z",
+    "source": "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed"
+  },
   "22:61": {
     "tajweedHtml": "ذ<tajweed class=madda_normal>َٰ</tajweed>لِكَ بِأَ<tajweed class=ghunnah>نّ</tajweed>َ <tajweed class=ham_wasl>ٱ</tajweed>للَّهَ يُولِجُ <tajweed class=ham_wasl>ٱ</tajweed>لَّيْلَ فِى <tajweed class=ham_wasl>ٱ</tajweed><tajweed class=laam_shamsiyah>ل</tajweed><tajweed class=ghunnah>نّ</tajweed>َهَارِ وَيُولِجُ <tajweed class=ham_wasl>ٱ</tajweed><tajweed class=laam_shamsiyah>ل</tajweed><tajweed class=ghunnah>نّ</tajweed>َهَارَ فِى <tajweed class=ham_wasl>ٱ</tajweed>لَّيْلِ وَأَ<tajweed class=ghunnah>نّ</tajweed>َ <tajweed class=ham_wasl>ٱ</tajweed>للَّهَ سَمِي<tajweed class=iqlab>عُۢ ب</tajweed>َص<tajweed class=madda_permissible>ِي</tajweed>رٌ <span class=end>٦١</span>",
     "arabic": "ذَٰلِكَ بِأَنَّ ٱللَّهَ يُولِجُ ٱلَّيْلَ فِى ٱلنَّهَارِ وَيُولِجُ ٱلنَّهَارَ فِى ٱلَّيْلِ وَأَنَّ ٱللَّهَ سَمِيعُۢ بَصِيرٌ",
     "fetchedAt": "2026-12-27T17:43:22.407Z",
     "source": "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed"
   },
+  "26:50": {
+    "tajweedHtml": "قَالُو<tajweed class=slnt>ا۟</tajweed> لَا ضَيْرَ‌ۖ إِ<tajweed class=ghunnah>نّ</tajweed><tajweed class=madda_obligatory>َآ</tajweed> إِلَىٰ رَبِّنَا مُ<tajweed class=ikhafa>نق</tajweed>َلِب<tajweed class=madda_permissible>ُو</tajweed>نَ <span class=end>٥٠</span>",
+    "arabic": "قَالُوا۟ لَا ضَيْرَ‌ۖ إِنَّآ إِلَىٰ رَبِّنَا مُنقَلِبُونَ",
+    "fetchedAt": "2026-12-27T19:50:17.724Z",
+    "source": "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed"
+  },
+  "26:63": {
+    "tajweedHtml": "فَأَوْحَيْن<tajweed class=madda_obligatory>َآ</tajweed> إِلَىٰ مُوسَ<tajweed class=madda_obligatory>ىٰٓ</tajweed> أَنِ <tajweed class=ham_wasl>ٱ</tajweed>ضْرِب بِّعَصَاكَ <tajweed class=ham_wasl>ٱ</tajweed>لْبَحْرَ‌ۖ فَ<tajweed class=ham_wasl>ٱ</tajweed><tajweed class=ikhafa>نف</tajweed>َلَقَ فَكَانَ كُلُّ فِرْ<tajweed class=ikhafa>قٍ ك</tajweed>َ<tajweed class=ham_wasl>ٱ</tajweed><tajweed class=laam_shamsiyah>ل</tajweed>طَّوْدِ <tajweed class=ham_wasl>ٱ</tajweed>لْعَظ<tajweed class=madda_permissible>ِي</tajweed>مِ <span class=end>٦٣</span>",
+    "arabic": "فَأَوْحَيْنَآ إِلَىٰ مُوسَىٰٓ أَنِ ٱضْرِب بِّعَصَاكَ ٱلْبَحْرَ‌ۖ فَٱنفَلَقَ فَكَانَ كُلُّ فِرْقٍ كَٱلطَّوْدِ ٱلْعَظِيمِ",
+    "fetchedAt": "2026-12-27T19:50:17.723Z",
+    "source": "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed"
+  },
   "26:109": {
     "tajweedHtml": "وَم<tajweed class=madda_obligatory>َآ</tajweed> أَسْـَٔلُكُمْ عَلَيْهِ مِنْ أَ<tajweed class=qalaqah>جْ</tajweed>رٍ‌ۖ إِنْ أَ<tajweed class=qalaqah>جْ</tajweed>رِىَ إِلَّا عَلَىٰ رَبِّ <tajweed class=ham_wasl>ٱ</tajweed>لْعَ<tajweed class=madda_normal>ـٰ</tajweed>لَم<tajweed class=madda_permissible>ِي</tajweed>نَ <span class=end>١٠٩</span>",
     "arabic": "وَمَآ أَسْـَٔلُكُمْ عَلَيْهِ مِنْ أَجْرٍ‌ۖ إِنْ أَجْرِىَ إِلَّا عَلَىٰ رَبِّ ٱلْعَـٰلَمِينَ",
     "fetchedAt": "2026-12-27T17:43:22.355Z",
+    "source": "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed"
+  },
+  "27:59": {
+    "tajweedHtml": "قُلِ <tajweed class=ham_wasl>ٱ</tajweed>لْحَمْدُ لِلَّهِ وَسَلَ<tajweed class=madda_normal>ـٰ</tajweed>مٌ عَلَىٰ عِبَادِهِ <tajweed class=ham_wasl>ٱ</tajweed>لَّذِينَ <tajweed class=ham_wasl>ٱ</tajweed>صْطَفَ<tajweed class=madda_obligatory>ىٰٓ‌ۗ</tajweed> ءَ<tajweed class=madda_necessary>آ</tajweed>للَّهُ خَيْرٌ أَ<tajweed class=ghunnah>مّ</tajweed>َا يُشْرِك<tajweed class=madda_permissible>ُو</tajweed>نَ <span class=end>٥٩</span>",
+    "arabic": "قُلِ ٱلْحَمْدُ لِلَّهِ وَسَلَـٰمٌ عَلَىٰ عِبَادِهِ ٱلَّذِينَ ٱصْطَفَىٰٓ‌ۗ ءَآللَّهُ خَيْرٌ أَمَّا يُشْرِكُونَ",
+    "fetchedAt": "2026-12-27T19:50:17.755Z",
     "source": "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed"
   },
   "30:4": {
@@ -317,10 +425,28 @@
     "fetchedAt": "2026-12-27T18:18:54.478Z",
     "source": "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed"
   },
+  "34:12": {
+    "tajweedHtml": "وَلِسُلَيْمَ<tajweed class=madda_normal>ـٰ</tajweed>نَ <tajweed class=ham_wasl>ٱ</tajweed><tajweed class=laam_shamsiyah>ل</tajweed>رِّيحَ غُدُوُّهَا شَهْ<tajweed class=idgham_ghunnah>رٌ و</tajweed>َرَوَاحُهَا شَهْ<tajweed class=idgham_ghunnah>رٌ‌ۖ و</tajweed>َأَسَلْنَا لَهُ<tajweed class=madda_normal>ۥ</tajweed> عَيْنَ <tajweed class=ham_wasl>ٱ</tajweed>لْقِ<tajweed class=qalaqah>طْ</tajweed>رِ‌ۖ وَمِنَ <tajweed class=ham_wasl>ٱ</tajweed>لْجِ<tajweed class=ghunnah>نّ</tajweed>ِ م<tajweed class=idgham_ghunnah>َن ي</tajweed>َعْمَلُ بَيْنَ يَدَيْهِ بِإِذْنِ رَبِّهِ<tajweed class=madda_normal>ۦ</tajweed>‌<tajweed class=madda_normal>ۖ</tajweed> وَم<tajweed class=idgham_ghunnah>َن ي</tajweed>َزِغْ مِنْهُمْ عَنْ أَمْرِنَا نُذِ<tajweed class=qalaqah>قْ</tajweed>هُ مِنْ عَذَابِ <tajweed class=ham_wasl>ٱ</tajweed><tajweed class=laam_shamsiyah>ل</tajweed>سَّع<tajweed class=madda_permissible>ِي</tajweed>رِ <span class=end>١٢</span>",
+    "arabic": "وَلِسُلَيْمَـٰنَ ٱلرِّيحَ غُدُوُّهَا شَهْرٌ وَرَوَاحُهَا شَهْرٌ‌ۖ وَأَسَلْنَا لَهُۥ عَيْنَ ٱلْقِطْرِ‌ۖ وَمِنَ ٱلْجِنِّ مَن يَعْمَلُ بَيْنَ يَدَيْهِ بِإِذْنِ رَبِّهِۦ‌ۖ وَمَن يَزِغْ مِنْهُمْ عَنْ أَمْرِنَا نُذِقْهُ مِنْ عَذَابِ ٱلسَّعِيرِ",
+    "fetchedAt": "2026-12-27T19:50:17.724Z",
+    "source": "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed"
+  },
   "34:22": {
     "tajweedHtml": "قُلِ <tajweed class=ham_wasl>ٱ</tajweed><tajweed class=qalaqah>دْ</tajweed>عُو<tajweed class=slnt>ا۟</tajweed> <tajweed class=ham_wasl>ٱ</tajweed>لَّذِينَ زَعَمْت<tajweed class=idgham_shafawi>ُم م</tajweed>ِّ<tajweed class=ikhafa>ن د</tajweed>ُونِ <tajweed class=ham_wasl>ٱ</tajweed>للَّهِ‌ۖ لَا يَمْلِكُونَ مِثْقَالَ ذَرَّ<tajweed class=ikhafa>ةٍ ف</tajweed>ِى <tajweed class=ham_wasl>ٱ</tajweed><tajweed class=laam_shamsiyah>ل</tajweed>سَّمَ<tajweed class=madda_normal>ـٰ</tajweed>و<tajweed class=madda_normal>َٰ</tajweed>تِ وَلَا فِى <tajweed class=ham_wasl>ٱ</tajweed>لْأَرْضِ وَمَا لَهُمْ فِيهِمَا مِ<tajweed class=ikhafa>ن ش</tajweed>ِرْ<tajweed class=idgham_ghunnah>كٍ و</tajweed>َمَا لَهُ<tajweed class=madda_normal>ۥ</tajweed> مِنْه<tajweed class=idgham_shafawi>ُم م</tajweed>ِّ<tajweed class=ikhafa>ن ظ</tajweed>َه<tajweed class=madda_permissible>ِي</tajweed>رٍ <span class=end>٢٢</span>",
     "arabic": "قُلِ ٱدْعُوا۟ ٱلَّذِينَ زَعَمْتُم مِّن دُونِ ٱللَّهِ‌ۖ لَا يَمْلِكُونَ مِثْقَالَ ذَرَّةٍ فِى ٱلسَّمَـٰوَٰتِ وَلَا فِى ٱلْأَرْضِ وَمَا لَهُمْ فِيهِمَا مِن شِرْكٍ وَمَا لَهُۥ مِنْهُم مِّن ظَهِيرٍ",
     "fetchedAt": "2026-12-27T17:43:22.448Z",
+    "source": "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed"
+  },
+  "36:1": {
+    "tajweedHtml": "ي<tajweed class=madda_necessary>سٓ</tajweed> <span class=end>١</span>",
+    "arabic": "يسٓ",
+    "fetchedAt": "2026-12-27T19:50:17.755Z",
+    "source": "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed"
+  },
+  "36:2": {
+    "tajweedHtml": "وَ<tajweed class=ham_wasl>ٱ</tajweed>لْقُرْءَانِ <tajweed class=ham_wasl>ٱ</tajweed>لْحَك<tajweed class=madda_permissible>ِي</tajweed>مِ <span class=end>٢</span>",
+    "arabic": "وَٱلْقُرْءَانِ ٱلْحَكِيمِ",
+    "fetchedAt": "2026-12-27T19:50:17.756Z",
     "source": "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed"
   },
   "36:21": {
@@ -365,6 +491,12 @@
     "fetchedAt": "2026-12-27T17:43:22.381Z",
     "source": "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed"
   },
+  "43:51": {
+    "tajweedHtml": "وَنَادَىٰ فِرْعَوْنُ فِى قَوْمِه<tajweed class=madda_normal>ِۦ</tajweed> قَالَ يَ<tajweed class=madda_normal>ـٰ</tajweed>قَوْمِ أَلَيْسَ لِى مُلْكُ مِصْرَ وَهَ<tajweed class=madda_normal>ـٰ</tajweed>ذِهِ <tajweed class=ham_wasl>ٱ</tajweed>لْأَنْهَ<tajweed class=madda_normal>ـٰ</tajweed>رُ تَ<tajweed class=qalaqah>جْ</tajweed>رِى مِ<tajweed class=ikhafa>ن ت</tajweed>َحْت<tajweed class=madda_obligatory>ِىٓ‌ۖ</tajweed> أَفَلَا تُ<tajweed class=qalaqah>بْ</tajweed>صِر<tajweed class=madda_permissible>ُو</tajweed>نَ <span class=end>٥١</span>",
+    "arabic": "وَنَادَىٰ فِرْعَوْنُ فِى قَوْمِهِۦ قَالَ يَـٰقَوْمِ أَلَيْسَ لِى مُلْكُ مِصْرَ وَهَـٰذِهِ ٱلْأَنْهَـٰرُ تَجْرِى مِن تَحْتِىٓ‌ۖ أَفَلَا تُبْصِرُونَ",
+    "fetchedAt": "2026-12-27T19:50:17.724Z",
+    "source": "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed"
+  },
   "48:4": {
     "tajweedHtml": "هُوَ <tajweed class=ham_wasl>ٱ</tajweed>لَّذ<tajweed class=madda_obligatory>ِىٓ</tajweed> أَ<tajweed class=ikhafa>نز</tajweed>َلَ <tajweed class=ham_wasl>ٱ</tajweed><tajweed class=laam_shamsiyah>ل</tajweed>سَّكِينَةَ فِى قُلُوبِ <tajweed class=ham_wasl>ٱ</tajweed>لْمُؤْمِنِينَ لِيَزْدَاد<tajweed class=madda_obligatory>ُوٓ</tajweed><tajweed class=slnt>ا۟</tajweed> إِيمَ<tajweed class=madda_normal>ـٰ</tajweed><tajweed class=idgham_ghunnah>نًا م</tajweed>َّعَ إِيمَ<tajweed class=madda_normal>ـٰ</tajweed>نِهِمْ‌ۗ وَلِلَّهِ جُنُودُ <tajweed class=ham_wasl>ٱ</tajweed><tajweed class=laam_shamsiyah>ل</tajweed>سَّمَ<tajweed class=madda_normal>ـٰ</tajweed>و<tajweed class=madda_normal>َٰ</tajweed>تِ وَ<tajweed class=ham_wasl>ٱ</tajweed>لْأَرْضِ‌ۚ وَكَانَ <tajweed class=ham_wasl>ٱ</tajweed>للَّهُ عَلِيمًا حَكِيمًا <span class=end>٤</span>",
     "arabic": "هُوَ ٱلَّذِىٓ أَنزَلَ ٱلسَّكِينَةَ فِى قُلُوبِ ٱلْمُؤْمِنِينَ لِيَزْدَادُوٓا۟ إِيمَـٰنًا مَّعَ إِيمَـٰنِهِمْ‌ۗ وَلِلَّهِ جُنُودُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ‌ۚ وَكَانَ ٱللَّهُ عَلِيمًا حَكِيمًا",
@@ -401,10 +533,28 @@
     "fetchedAt": "2026-06-07T00:00:00.000Z",
     "source": "api.quran.com/api/v4 uthmani"
   },
+  "69:28": {
+    "tajweedHtml": "م<tajweed class=madda_obligatory>َآ</tajweed> أَغْنَىٰ عَ<tajweed class=ghunnah>نّ</tajweed>ِى مَالِيَهْۜ <span class=end>٢٨</span>",
+    "arabic": "مَآ أَغْنَىٰ عَنِّى مَالِيَهْۜ",
+    "fetchedAt": "2026-12-27T19:50:17.756Z",
+    "source": "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed"
+  },
+  "70:5": {
+    "tajweedHtml": "فَ<tajweed class=ham_wasl>ٱ</tajweed>صْبِرْ صَ<tajweed class=qalaqah>بْ</tajweed><tajweed class=ikhafa>رًا ج</tajweed>َمِيلًا <span class=end>٥</span>",
+    "arabic": "فَٱصْبِرْ صَبْرًا جَمِيلًا",
+    "fetchedAt": "2026-12-27T19:50:17.724Z",
+    "source": "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed"
+  },
   "71:15": {
     "tajweedHtml": "أَلَمْ تَرَوْ<tajweed class=slnt>ا۟</tajweed> كَيْفَ خَلَقَ <tajweed class=ham_wasl>ٱ</tajweed>للَّهُ سَ<tajweed class=qalaqah>بْ</tajweed>عَ سَمَ<tajweed class=madda_normal>ـٰ</tajweed>و<tajweed class=madda_normal>َٰ</tajweed><tajweed class=ikhafa>تٍ ط</tajweed>ِبَاقًا <span class=end>١٥</span>",
     "arabic": "أَلَمْ تَرَوْا۟ كَيْفَ خَلَقَ ٱللَّهُ سَبْعَ سَمَـٰوَٰتٍ طِبَاقًا",
     "fetchedAt": "2026-12-27T17:43:22.493Z",
+    "source": "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed"
+  },
+  "75:8": {
+    "tajweedHtml": "وَخَسَفَ <tajweed class=ham_wasl>ٱ</tajweed>لْقَمَرُ <span class=end>٨</span>",
+    "arabic": "وَخَسَفَ ٱلْقَمَرُ",
+    "fetchedAt": "2026-12-27T19:50:17.694Z",
     "source": "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed"
   },
   "75:18": {
@@ -425,6 +575,12 @@
     "fetchedAt": "2026-12-27T17:43:31.798Z",
     "source": "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed"
   },
+  "78:21": {
+    "tajweedHtml": "إِ<tajweed class=ghunnah>نّ</tajweed>َ جَهَ<tajweed class=ghunnah>نّ</tajweed>َمَ كَانَتْ مِرْصَادًا <span class=end>٢١</span>",
+    "arabic": "إِنَّ جَهَنَّمَ كَانَتْ مِرْصَادًا",
+    "fetchedAt": "2026-12-27T19:50:17.714Z",
+    "source": "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed"
+  },
   "79:17": {
     "arabic": "ٱذْهَبْ إِلَىٰ فِرْعَوْنَ إِنَّهُۥ طَغَىٰ",
     "tajweedHtml": "ٱذْهَ<tajweed class=qalaqah>بْ</tajweed> إِلَىٰ فِرْعَوْنَ إِ<tajweed class=ghunnah>نّ</tajweed>َهُ<tajweed class=madda_normal>ۥ</tajweed> طَغَىٰ <span class=end>١٧</span>",
@@ -437,10 +593,22 @@
     "fetchedAt": "2026-06-07T00:00:00.000Z",
     "source": "api.quran.com/api/v4 uthmani"
   },
+  "82:8": {
+    "tajweedHtml": "ف<tajweed class=madda_obligatory>ِىٓ</tajweed> أَىِّ صُورَ<tajweed class=idgham_ghunnah>ةٍ م</tajweed>َّا ش<tajweed class=madda_obligatory>َا</tajweed>ٓءَ رَكَّبَكَ <span class=end>٨</span>",
+    "arabic": "فِىٓ أَىِّ صُورَةٍ مَّا شَآءَ رَكَّبَكَ",
+    "fetchedAt": "2026-12-27T19:50:17.771Z",
+    "source": "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed"
+  },
   "83:14": {
     "tajweedHtml": "كَلَّا‌ۖ بَلْۜ رَانَ عَلَىٰ قُلُوبِه<tajweed class=idgham_shafawi>ِم م</tajweed>َّا كَانُو<tajweed class=slnt>ا۟</tajweed> يَكْسِب<tajweed class=madda_permissible>ُو</tajweed>نَ <span class=end>١٤</span>",
     "arabic": "كَلَّا‌ۖ بَلْۜ رَانَ عَلَىٰ قُلُوبِهِم مَّا كَانُوا۟ يَكْسِبُونَ",
     "fetchedAt": "2026-12-27T18:18:54.515Z",
+    "source": "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed"
+  },
+  "86:10": {
+    "tajweedHtml": "فَمَا لَهُ<tajweed class=madda_normal>ۥ</tajweed> مِ<tajweed class=ikhafa>ن ق</tajweed>ُوَّ<tajweed class=idgham_ghunnah>ةٍ و</tajweed>َلَا نَاصِرٍ <span class=end>١٠</span>",
+    "arabic": "فَمَا لَهُۥ مِن قُوَّةٍ وَلَا نَاصِرٍ",
+    "fetchedAt": "2026-12-27T19:50:17.724Z",
     "source": "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed"
   },
   "89:1": {
@@ -448,6 +616,24 @@
     "tajweedHtml": "وَ<tajweed class=ham_wasl>ٱ</tajweed>لْفَ<tajweed class=qalaqah>جْ</tajweed>رِ <span class=end>١</span>",
     "fetchedAt": "2026-06-07T00:00:00.000Z",
     "source": "api.quran.com/api/v4 uthmani"
+  },
+  "89:4": {
+    "tajweedHtml": "وَ<tajweed class=ham_wasl>ٱ</tajweed>لَّيْلِ إِذَا يَسْرِ <span class=end>٤</span>",
+    "arabic": "وَٱلَّيْلِ إِذَا يَسْرِ",
+    "fetchedAt": "2026-12-27T19:50:17.724Z",
+    "source": "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed"
+  },
+  "89:14": {
+    "tajweedHtml": "إِ<tajweed class=ghunnah>نّ</tajweed>َ رَبَّكَ لَبِ<tajweed class=ham_wasl>ٱ</tajweed>لْمِرْص<tajweed class=madda_permissible>َا</tajweed><tajweed class=qalaqah>د</tajweed>ِ <span class=end>١٤</span>",
+    "arabic": "إِنَّ رَبَّكَ لَبِٱلْمِرْصَادِ",
+    "fetchedAt": "2026-12-27T19:50:17.723Z",
+    "source": "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed"
+  },
+  "91:1": {
+    "tajweedHtml": "وَ<tajweed class=ham_wasl>ٱ</tajweed><tajweed class=laam_shamsiyah>ل</tajweed>شَّمْسِ وَضُحَ<tajweed class=madda_normal>ىٰ</tajweed>هَا <span class=end>١</span>",
+    "arabic": "وَٱلشَّمْسِ وَضُحَىٰهَا",
+    "fetchedAt": "2026-12-27T19:50:17.713Z",
+    "source": "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed"
   },
   "92:1": {
     "arabic": "وَٱلَّيْلِ إِذَا يَغْشَىٰ",
@@ -496,6 +682,12 @@
     "tajweedHtml": "قُلْ هُوَ <tajweed class=ham_wasl>ٱ</tajweed>للَّهُ أَحَ<tajweed class=qalaqah>د</tajweed>ٌ <span class=end>١</span>",
     "fetchedAt": "2026-06-07T00:00:00.000Z",
     "source": "api.quran.com/api/v4 uthmani"
+  },
+  "112:2": {
+    "tajweedHtml": "ٱللَّهُ <tajweed class=ham_wasl>ٱ</tajweed><tajweed class=laam_shamsiyah>ل</tajweed>صَّمَ<tajweed class=qalaqah>د</tajweed>ُ <span class=end>٢</span>",
+    "arabic": "ٱللَّهُ ٱلصَّمَدُ",
+    "fetchedAt": "2026-12-27T19:50:17.713Z",
+    "source": "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed"
   },
   "112:3": {
     "tajweedHtml": "لَمْ يَلِ<tajweed class=qalaqah>دْ</tajweed> وَلَمْ يُولَ<tajweed class=qalaqah>دْ</tajweed> <span class=end>٣</span>",
