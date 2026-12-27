@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useTranslation } from "@/lib/i18n";
-import { useRecorder } from "@/hooks/useRecorder";
-import { fetchAudioUrl } from "@/lib/audio-api";
+import { Button } from "@/components/ui/Button";
+import { PlayIcon } from "@/components/ui/icons";
 import { usePlayer } from "@/hooks/usePlayer";
+import { useRecorder } from "@/hooks/useRecorder";
+import { fetchRecording } from "@/lib/audio-api";
+import { useTranslation } from "@/lib/i18n";
 import type { ReciterId } from "@/lib/types";
 
 interface RecitationCompareProps {
@@ -13,132 +15,72 @@ interface RecitationCompareProps {
   reciter: ReciterId;
 }
 
-const PlayIcon = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M7 4.5v15l13-7.5z" />
-  </svg>
-);
-const MicIcon = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0" /><line x1="12" y1="18" x2="12" y2="21" />
-  </svg>
-);
-const StopIcon = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <rect x="6" y="6" width="12" height="12" rx="1.5" />
-  </svg>
-);
-
-// Record yourself and listen to it next to the reciter. The recording stays in memory and goes
-// nowhere.
+/** Record yourself and listen to it next to the reciter. The recording stays in memory and goes nowhere. */
 export function RecitationCompare({ surah, ayah, reciter }: RecitationCompareProps) {
   const { t } = useTranslation();
   const { supported, state, url, record, stop, reset } = useRecorder();
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const [reciterError, setReciterError] = useState<string | null>(null);
+  const audio = useRef<HTMLAudioElement | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   // Its own element, so closing the panel stops it.
   useEffect(() => {
-    const audio = new Audio();
-    audioRef.current = audio;
+    const own = new Audio();
+    audio.current = own;
     return () => {
-      audio.pause();
-      audio.removeAttribute("src");
+      own.pause();
+      own.removeAttribute("src");
     };
   }, []);
 
   if (!supported) return null;
 
-  const playClip = (src: string | null) => {
-    const audio = audioRef.current;
-    if (!src || !audio) return;
-    audio.src = src;
-    audio.play().catch(() => {});
+  const play = (src: string | null) => {
+    if (!src || !audio.current) return;
+    usePlayer.getState().pause();
+    audio.current.src = src;
+    audio.current.play().catch(() => {});
   };
-
   const playReciter = async () => {
-    setReciterError(null);
+    setError(null);
     try {
-      const audioUrl = await fetchAudioUrl(surah, ayah, reciter);
-      if (audioUrl) playClip(audioUrl);
-      else setReciterError("audio.unavailable");
+      const found = await fetchRecording(surah, ayah, reciter);
+      if (found) play(found.url);
+      else setError("audio.unavailable");
     } catch {
-      setReciterError("audio.failed");
+      setError("audio.failed");
     }
   };
-
-  const startRecording = () => {
-    const p = usePlayer.getState();
-    if (p.status === "playing" || p.status === "loading") p.pause();
-    audioRef.current?.pause();
+  const start = () => {
+    usePlayer.getState().pause();
+    audio.current?.pause();
     void record();
   };
 
-  const pill = "inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium min-h-[44px] transition-colors motion-reduce:transition-none";
-
   return (
-    <div className="rounded-lg border border-gold-light/30 dark:border-gold-dark/20 p-3">
-      <h4 className="text-xs font-semibold text-text-muted">{t("compare.title")}</h4>
-      <p className="text-[0.8125rem] text-text-muted mt-1">{t("compare.privacy")}</p>
-
-      <div className="grid grid-cols-2 gap-3 mt-3">
-        <div className="flex flex-col items-start gap-1.5">
-          <span className="text-[0.8125rem] text-text-muted">{t("compare.reciter")}</span>
-          <button
-            type="button"
-            onClick={playReciter}
-            aria-label={t("compare.playReciter")}
-            className={`${pill} bg-primary/10 text-primary dark:bg-primary-light/15 dark:text-primary-light hover:bg-primary/20`}
-          >
+    <section className="space-y-3">
+      <h3 className="text-h3 font-bold">{t("read.recite")}</h3>
+      <p className="text-soft">{t("compare.privacy")}</p>
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+        {state === "recording" ? (
+          <Button onClick={stop}>{t("compare.recording")}</Button>
+        ) : (
+          <Button variant="outline" onClick={state === "ready" ? () => (reset(), start()) : start}>
+            {t(state === "ready" ? "compare.rerecord" : state === "denied" ? "compare.tryAgain" : "compare.record")}
+          </Button>
+        )}
+        {state === "ready" && (
+          <Button variant="ghost" onClick={() => play(url)}>
             <PlayIcon />
-            {t("compare.playReciter")}
-          </button>
-          {reciterError && (
-            <p className="text-[0.8125rem] text-accent" role="status">{t(reciterError)}</p>
-          )}
-        </div>
-
-        <div className="flex flex-col items-start gap-1.5">
-          <span className="text-[0.8125rem] text-text-muted">{t("compare.yourTake")}</span>
-
-          {state === "idle" && (
-            <button type="button" onClick={startRecording} aria-label={t("compare.record")} className={`${pill} bg-accent/15 text-accent hover:bg-accent/25`}>
-              <MicIcon />
-              {t("compare.record")}
-            </button>
-          )}
-
-          {state === "recording" && (
-            <button type="button" onClick={stop} aria-label={t("compare.stop")} className={`${pill} bg-accent text-on-primary hover:bg-accent/90`}>
-              <span className="w-2 h-2 rounded-full bg-on-primary animate-pulse motion-reduce:animate-none" aria-hidden="true" />
-              {t("compare.recording")}
-            </button>
-          )}
-
-          {state === "ready" && (
-            <div className="flex flex-wrap items-center gap-2">
-              <button type="button" onClick={() => playClip(url)} aria-label={t("compare.playYours")} className={`${pill} bg-primary/10 text-primary dark:bg-primary-light/15 dark:text-primary-light hover:bg-primary/20`}>
-                <PlayIcon />
-                {t("compare.playYours")}
-              </button>
-              <button type="button" onClick={reset} aria-label={t("compare.rerecord")} className={`${pill} text-text-muted hover:bg-bg-subtle dark:hover:bg-bg-subtle-dark`}>
-                <MicIcon />
-                {t("compare.rerecord")}
-              </button>
-            </div>
-          )}
-
-          {state === "denied" && (
-            <div className="space-y-1.5">
-              <p className="text-[0.8125rem] text-accent">{t("compare.denied")}</p>
-              <button type="button" onClick={startRecording} className={`${pill} bg-accent/15 text-accent hover:bg-accent/25`}>
-                <MicIcon />
-                {t("compare.tryAgain")}
-              </button>
-            </div>
-          )}
-        </div>
+            {t("compare.playYours")}
+          </Button>
+        )}
+        <Button variant="ghost" onClick={playReciter}>
+          <PlayIcon />
+          {t("compare.playReciter")}
+        </Button>
       </div>
-    </div>
+      {state === "denied" && <p>{t("compare.denied")}</p>}
+      {error && <p role="status">{t(error)}</p>}
+    </section>
   );
 }
