@@ -5,6 +5,7 @@ import { Head } from "@/components/layout/Head";
 import { AppProvider } from "@/components/layout/AppProvider";
 import { Footer } from "@/components/layout/Footer";
 import { PAPERS, papersCss } from "@/lib/inks";
+import { textInksCss } from "@/lib/rules";
 import "./globals.css";
 
 const markazi = Markazi_Text({
@@ -57,11 +58,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <style dangerouslySetInnerHTML={{ __html: papersCss() }} />
+        <style dangerouslySetInnerHTML={{ __html: papersCss() + textInksCss() }} />
         <link rel="preconnect" href="https://verses.quran.foundation" crossOrigin="anonymous" />
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){var d=document.documentElement,t='vellum';try{var s=JSON.parse(localStorage.getItem('tajweed-trainer-progress'));var c=s&&s.settings||{};var v=['vellum','pearl','night','sepia','mihrab'];t=v.indexOf(c.theme)>=0?c.theme:(c.darkMode===true?'night':'vellum');if(c.language==='ar'){d.lang='ar';d.dir='rtl'}}catch(e){}d.setAttribute('data-theme',t)})()`,
+            __html: `(function(){var d=document.documentElement,t='vellum';try{var s=JSON.parse(localStorage.getItem('tajweed-trainer-progress'));var c=s&&s.settings||{};var v=['vellum','pearl','night','sepia','mihrab'];t=v.indexOf(c.theme)>=0?c.theme:(c.darkMode===true?'night':'vellum');if(c.language==='ar'){d.lang='ar';d.dir='rtl'}d.setAttribute('data-letters',c.fontSize||'normal');d.toggleAttribute('data-notes',c.mushafNotes===true);d.toggleAttribute('data-printed',c.mushafPrinted===true)}catch(e){}d.setAttribute('data-theme',t)})()`,
           }}
         />
       </head>
