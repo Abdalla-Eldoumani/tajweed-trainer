@@ -194,11 +194,6 @@ dd {
   }
 }
 
-/* The page behind it stays where it is. */
-html:has(.sheet[open]) {
-  overflow: hidden;
-}
-
 /* On a phone it stands on the bottom of the screen. */
 @media (max-width: 47.99rem) {
   .sheet {
