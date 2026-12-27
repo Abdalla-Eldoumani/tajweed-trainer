@@ -3,30 +3,30 @@
   "title_en": "Rules of Laam & Raa",
   "title_ar": "أحكام اللام والراء",
   "category": "laam-raa",
-  "introduction": "The rules of Laam and Raa govern specific pronunciation behaviors. Laam Al-Ta'reef determines assimilation with sun and moon letters. Raa rules determine whether it is pronounced heavy or light based on surrounding vowels and letters.",
-  "introduction_ar": "تحكم أحكام اللام والراء سلوكيات نطقية محدّدة. لام التعريف تحدّد الإدغام مع الحروف الشمسية والإظهار مع القمرية. وأحكام الراء تحدّد تفخيمها أو ترقيقها بحسب الحركات والحروف المحيطة.",
+  "introduction": "This lesson has three parts. The Laam of 'Al-' is read clearly before some letters and merges into the others. The Laam in the Name of Allah is heavy or light, depending on the vowel before it. Raa is heavy or light, depending on its own vowel and the letters around it.",
+  "introduction_ar": "في هذا الدرس ثلاثة أبواب. لام التعريف: تُظهر قبل حروف وتُدغم في الأخرى. ولام لفظ الجلالة: تُفخّم أو تُرقّق بحسب الحركة التي قبلها. والراء: تُفخّم أو تُرقّق بحسب حركتها وما حولها من الحروف.",
   "sections": [
     {
       "id": "laam-shamsiyyah-qamariyyah",
       "title_en": "Laam of the Definite Article (Al-)",
       "title_ar": "لام التعريف",
-      "description": "The Laam in the definite article 'Al-' (الـ) is either pronounced clearly (Qamariyyah) or silent/merged (Shamsiyyah), depending on the letter that follows.",
-      "description_ar": "لام التعريف في (الـ) إمّا أن تُنطق نطقا واضحا (قمرية) وإمّا أن تكون مدغمة فلا تُنطق (شمسية)، بحسب الحرف الذي يليها.",
+      "description": "The Laam in the definite article 'Al-' (الـ) is either read clearly (Qamariyyah) or merged into the next letter (Shamsiyyah), depending on that letter.",
+      "description_ar": "لام التعريف في (الـ) إمّا أن تُنطق واضحة (قمرية) وإمّا أن تُدغم في الحرف الذي يليها (شمسية)، بحسب ذلك الحرف.",
       "subtypes": [
         {
           "id": "laam-qamariyyah",
           "title_en": "Laam Qamariyyah (Moon Letters)",
           "title_ar": "اللام القمرية",
-          "description": "The Laam is PRONOUNCED clearly with sukoon. Occurs before 14 'moon' letters.",
-          "description_ar": "تُنطق اللام نطقا واضحا ساكنة. وذلك قبل أربعة عشر حرفا من الحروف القمرية.",
-          "letters": "ا ب ج ح خ ع غ ف ق ك م و هـ ي",
+          "description": "The Laam is said clearly, with a sukoon. This is before 14 'moon' letters. The first of them is the Hamzah.",
+          "description_ar": "تُنطق اللام واضحة ساكنة. وذلك قبل أربعة عشر حرفًا هي الحروف القمرية، أوّلها الهمزة.",
+          "letters": "ء ب ج ح خ ع غ ف ق ك م و هـ ي",
           "letter_count": 14,
-          "mnemonic_ar": "ابغ حجك وخف عقيمه",
+          "mnemonic_ar": "ابْغِ حَجَّكَ وَخَفْ عَقِيمَهُ",
           "example_words": [
-            "الْقَمَرِ",
-            "الْكِتَابِ",
-            "الْحَمْدُ",
-            "الْمُؤْمِنُونَ"
+            "ٱلْقَمَرُ",
+            "ٱلْكِتَـٰبُ",
+            "ٱلْحَمْدُ",
+            "ٱلْمُؤْمِنُونَ"
           ],
           "examples": [
             {
@@ -41,21 +41,27 @@
               "rule_applied_ar": "لام قمرية: اللام واضحة قبل الحاء (ح)",
               "surah_name_ar": "الفاتحة"
             }
+          ],
+          "example_refs": [
+            "75:8",
+            "2:2",
+            "1:2",
+            "8:2"
           ]
         },
         {
           "id": "laam-shamsiyyah",
           "title_en": "Laam Shamsiyyah (Sun Letters)",
           "title_ar": "اللام الشمسية",
-          "description": "The Laam is SILENT: written but not pronounced. It merges (Idgham) into the following letter, which gets a Shaddah. Occurs before 14 'sun' letters.",
-          "description_ar": "تُكتب اللام ولا تُنطق: تُدغم في الحرف الذي يليها، فيُشدَّد ذلك الحرف. وذلك قبل أربعة عشر حرفا من الحروف الشمسية.",
+          "description": "The Laam is written but not said. It merges into the next letter, which gets a Shaddah. This is before the other 14 letters, the 'sun' letters.",
+          "description_ar": "تُكتب اللام ولا تُنطق: تُدغم في الحرف الذي يليها فيُشدَّد. وذلك قبل الحروف الأربعة عشر الباقية، وهي الحروف الشمسية.",
           "letters": "ت ث د ذ ر ز س ش ص ض ط ظ ل ن",
           "letter_count": 14,
           "example_words": [
-            "الشَّمْسِ",
-            "النَّاسِ",
-            "الرَّحْمَنِ",
-            "التَّوْبَةِ"
+            "ٱلشَّمْسِ",
+            "ٱلنَّاسِ",
+            "ٱلرَّحْمَـٰنِ",
+            "ٱلتَّوْبَةُ"
           ],
           "examples": [
             {
@@ -70,6 +76,12 @@
               "rule_applied_ar": "لام شمسية: اللام مدغمة في الراء (ر)",
               "surah_name_ar": "الفاتحة"
             }
+          ],
+          "example_refs": [
+            "91:1",
+            "114:1",
+            "1:3",
+            "4:17"
           ]
         }
       ]
@@ -78,29 +90,41 @@
       "id": "laam-lafzul-jalalah",
       "title_en": "Laam of the Name of Allah",
       "title_ar": "لام لفظ الجلالة",
-      "description": "The Laam in the name 'Allah' (الله) alternates between heavy (Tafkheem) and light (Tarqeeq) based on the vowel of the letter BEFORE it.",
-      "description_ar": "لام لفظ الجلالة (الله) تتراوح بين التفخيم والترقيق بحسب حركة الحرف الذي يسبقها.",
+      "description": "The Laam in the Name of Allah is heavy (Tafkheem) or light (Tarqeeq), depending on the vowel before it. Hafs reads every other Laam light.",
+      "description_ar": "لام لفظ الجلالة تُفخّم أو تُرقّق بحسب الحركة التي قبلها. وما عداها من اللامات مرقّق عند حفص.",
       "rules": [
         {
-          "condition": "Preceded by Fathah (ـَ) or Dammah (ـُ)",
-          "condition_ar": "إذا سبقتها فتحة (ـَ) أو ضمّة (ـُ)",
+          "condition": "After a Fathah (ـَ) or a Dammah (ـُ), or when you start with the Name",
+          "condition_ar": "بعد فتحة (ـَ) أو ضمّة (ـُ)، أو عند البدء بلفظ الجلالة",
           "result": "Tafkheem (heavy Laam)",
           "result_ar": "تفخيم (لام مفخّمة)",
           "examples": [
-            "قَالَ اللَّهُ",
-            "رَسُولُ اللَّهِ",
-            "عَبْدُ اللَّهِ"
+            "قَالَ ٱللَّهُ",
+            "رَسُولُ ٱللَّهِ",
+            "عَبْدُ ٱللَّهِ",
+            "ٱللَّهُ"
+          ],
+          "refs": [
+            "3:55",
+            "7:158",
+            "19:30",
+            "112:2"
           ]
         },
         {
-          "condition": "Preceded by Kasrah (ـِ)",
-          "condition_ar": "إذا سبقتها كسرة (ـِ)",
+          "condition": "After any Kasrah (ـِ), even a temporary one or one in another word",
+          "condition_ar": "بعد كسرة (ـِ)، ولو كانت عارضة أو في كلمة أخرى",
           "result": "Tarqeeq (light Laam)",
           "result_ar": "ترقيق (لام مرقّقة)",
           "examples": [
-            "بِسْمِ اللَّهِ",
-            "لِلَّهِ",
-            "قُلِ اللَّهُمَّ"
+            "بِسْمِ ٱللَّهِ",
+            "لِلَّهِ",
+            "قُلِ ٱللَّهُمَّ"
+          ],
+          "refs": [
+            "1:1",
+            "1:2",
+            "3:26"
           ]
         }
       ]
@@ -109,87 +133,122 @@
       "id": "raa-rules",
       "title_en": "Rules of Raa (ر)",
       "title_ar": "أحكام الراء",
-      "description": "The letter Raa alternates between heavy (Tafkheem/Mufakhham) and light (Tarqeeq/Muraqqaq) depending on its vowel and surrounding context.",
-      "description_ar": "تتراوح الراء بين التفخيم والترقيق بحسب حركتها وما يحيط بها.",
+      "description": "Raa is heavy (Tafkheem) or light (Tarqeeq), depending on its vowel and what's around it. Heavy is the usual state, and Raa is light only when something calls for it.",
+      "description_ar": "الراء تُفخّم أو تُرقّق بحسب حركتها وما حولها. والأصل فيها التفخيم، ولا تُرقّق إلا لسبب.",
       "tafkheem_cases": [
         {
-          "condition": "Raa has Fathah",
+          "condition": "Raa has a Fathah",
           "condition_ar": "الراء المفتوحة",
-          "example": "رَبِّ",
-          "note": "Always heavy",
-          "note_ar": "مفخّمة دائما"
+          "example": "رَبِّ",
+          "ref": "1:2",
+          "note": "Heavy (1:2). The one exception is مَجْر۪ىٰهَا (11:41), where Hafs tilts the Fathah towards a Kasrah (Imalah) and the Raa is light.",
+          "note_ar": "مفخّمة (١:٢). ويُستثنى مَجْر۪ىٰهَا (١١:٤١)، فقد أمالها حفص فتُرقّق راؤها."
         },
         {
-          "condition": "Raa has Dammah",
+          "condition": "Raa has a Dammah",
           "condition_ar": "الراء المضمومة",
-          "example": "رُزِقُوا",
-          "note": "Always heavy",
-          "note_ar": "مفخّمة دائما"
+          "example": "يَشْعُرُونَ",
+          "ref": "2:9",
+          "note": "Always heavy (2:9)",
+          "note_ar": "مفخّمة دائمًا (٢:٩)"
         },
         {
-          "condition": "Raa has Sukoon, preceded by Fathah",
+          "condition": "Raa has a Sukoon, after a Fathah",
           "condition_ar": "الراء الساكنة بعد فتحة",
           "example": "مَرْيَمَ",
-          "note": "Heavy",
-          "note_ar": "مفخّمة"
+          "ref": "19:16",
+          "note": "Heavy (19:16)",
+          "note_ar": "مفخّمة (١٩:١٦)"
         },
         {
-          "condition": "Raa has Sukoon, preceded by Dammah",
+          "condition": "Raa has a Sukoon, after a Dammah",
           "condition_ar": "الراء الساكنة بعد ضمّة",
-          "example": "الْقُرْآنَ",
-          "note": "Heavy",
-          "note_ar": "مفخّمة"
+          "example": "ٱلْقُرْءَانَ",
+          "ref": "4:82",
+          "note": "Heavy (4:82)",
+          "note_ar": "مفخّمة (٤:٨٢)"
         },
         {
-          "condition": "Raa has Sukoon, preceded by Kasrah 'Aaridah (temporary)",
+          "condition": "Raa has a Sukoon, after a temporary Kasrah",
           "condition_ar": "الراء الساكنة بعد كسرة عارضة",
-          "example": "ارْجِعُوا",
-          "note": "Heavy, because the Kasrah on Hamzat Al-Wasl is temporary",
-          "note_ar": "مفخّمة: لأنّ الكسرة على همزة الوصل عارضة"
+          "example": "ٱرْجِعُوٓا۟",
+          "ref": "12:81",
+          "note": "Heavy when you start with it (12:81), because the Kasrah you give Hamzat al-Wasl is temporary",
+          "note_ar": "مفخّمة عند البدء بها (١٢:٨١)، لأنّ كسرة همزة الوصل عارضة"
         },
         {
-          "condition": "Raa has Sukoon, preceded by an original Kasrah, with an Isti'la letter that has no Kasrah after it in the same word",
+          "condition": "Raa has a Sukoon, and the Kasrah before it is in another word",
+          "condition_ar": "الراء الساكنة بعد كسرة في الكلمة التي قبلها",
+          "example": "رَّبِّ ٱرْحَمْهُمَا",
+          "ref": "17:24",
+          "note": "Heavy (17:24), because the Kasrah isn't in the Raa's own word",
+          "note_ar": "مفخّمة (١٧:٢٤)، لأنّ الكسرة ليست في كلمة الراء"
+        },
+        {
+          "condition": "Raa has a Sukoon after an original Kasrah, and an Isti'la letter with no Kasrah follows in the same word",
           "condition_ar": "الراء الساكنة بعد كسرة أصلية، ويليها في الكلمة نفسها حرف استعلاء غير مكسور",
           "example": "مِرْصَادًا",
-          "note": "Heavy, because the Isti'la letter Saad follows in the same word (An-Naba 78:21). The Qur'an has five such words: قِرْطَاسٍ (6:7), إِرْصَادًا (9:107), فِرْقَةٍ (9:122), مِرْصَادًا (78:21) and الْمِرْصَادِ (89:14). When the Isti'la letter has a Kasrah, as in فِرْقٍ (26:63), teachers accept both ways.",
-          "note_ar": "مفخّمة لأنّ حرف الاستعلاء (الصاد) يليها في الكلمة نفسها (النبأ ٧٨:٢١). وفي القرآن خمس كلمات من هذا النوع: قِرْطَاسٍ (٦:٧)، وَإِرْصَادًا (٩:١٠٧)، فِرْقَةٍ (٩:١٢٢)، مِرْصَادًا (٧٨:٢١)، الْمِرْصَادِ (٨٩:١٤). وإذا كان حرف الاستعلاء مكسورا كما في فِرْقٍ (٢٦:٦٣) فللعلماء في الراء وجهان."
+          "ref": "78:21",
+          "note": "Heavy. The Quran has five such words: قِرْطَاسٍ (6:7), وَإِرْصَادًا (9:107), فِرْقَةٍ (9:122), مِرْصَادًا (78:21) and لَبِٱلْمِرْصَادِ (89:14). In فِرْقٍ (26:63) the Isti'la letter has a Kasrah, so both ways are correct. Light is the better known.",
+          "note_ar": "مفخّمة. وفي القرآن خمس كلمات من هذا النوع: قِرْطَاسٍ (٦:٧)، وَإِرْصَادًا (٩:١٠٧)، فِرْقَةٍ (٩:١٢٢)، مِرْصَادًا (٧٨:٢١)، لَبِٱلْمِرْصَادِ (٨٩:١٤). أما فِرْقٍ (٢٦:٦٣) فحرف الاستعلاء فيها مكسور، وفي رائها وجهان صحيحان أشهرهما الترقيق."
         },
         {
-          "condition": "Raa has Sukoon, preceded by Sukoon after Fathah/Dammah",
-          "condition_ar": "الراء الساكنة بعد ساكن مسبوق بفتحة أو ضمّة",
-          "example": "الْفَجْرِ (when stopping)",
-          "note": "Heavy",
-          "note_ar": "مفخّمة"
+          "condition": "You stop on Raa after a Fathah or Dammah, even with a sakin letter between them (other than Yaa)",
+          "condition_ar": "الراء الموقوف عليها بعد فتحة أو ضمّة، ولو فصل بينهما ساكن غير الياء",
+          "example": "ٱلْأَمْرُ",
+          "ref": "2:210",
+          "note": "Heavy (2:210). If the Raa has a Kasrah when you read on, as in وَٱلْفَجْرِ (89:1), there are two views, and most scholars keep it heavy.",
+          "note_ar": "مفخّمة (٢:٢١٠). فإن كانت مكسورة في الوصل، كما في وَٱلْفَجْرِ (٨٩:١)، ففيها وجهان، والجمهور على التفخيم."
         }
       ],
       "tarqeeq_cases": [
         {
-          "condition": "Raa has Kasrah",
+          "condition": "Raa has a Kasrah",
           "condition_ar": "الراء المكسورة",
           "example": "رِجَالٌ",
-          "note": "Always light",
-          "note_ar": "مرقّقة دائما"
+          "ref": "33:23",
+          "note": "Always light (33:23)",
+          "note_ar": "مرقّقة دائمًا (٣٣:٢٣)"
         },
         {
-          "condition": "Raa has Sukoon, preceded by Kasrah Asliyyah (original)",
-          "condition_ar": "الراء الساكنة بعد كسرة أصلية",
+          "condition": "Raa has a Sukoon, after an original Kasrah in the same word",
+          "condition_ar": "الراء الساكنة بعد كسرة أصلية في كلمتها",
           "example": "فِرْعَوْنَ",
-          "note": "Light, unless an Isti'la letter follows in the same word (see the heavy cases)",
-          "note_ar": "مرقّقة، إلا إذا وليها حرف استعلاء في الكلمة نفسها (انظر حالات التفخيم)"
+          "ref": "79:17",
+          "note": "Light (79:17), unless an Isti'la letter follows in the same word (see the heavy cases). In the next word it changes nothing, as in فَٱصْبِرْ صَبْرًا (70:5).",
+          "note_ar": "مرقّقة (٧٩:١٧)، إلا إذا وليها حرف استعلاء في الكلمة نفسها (انظر حالات التفخيم). ولا أثر له إن كان في الكلمة التالية، كما في فَٱصْبِرْ صَبْرًا (٧٠:٥)."
         },
         {
-          "condition": "Raa has Sukoon, preceded by Yaa Maddiyyah",
-          "condition_ar": "الراء الساكنة بعد ياء مدّيّة",
-          "example": "قَدِيرٌ (when stopping)",
-          "note": "Light",
-          "note_ar": "مرقّقة"
+          "condition": "You stop on Raa after a Kasrah",
+          "condition_ar": "الراء الموقوف عليها بعد كسرة",
+          "example": "نَاصِرٍ",
+          "ref": "86:10",
+          "note": "Light (86:10)",
+          "note_ar": "مرقّقة (٨٦:١٠)"
         },
         {
-          "condition": "Raa has Sukoon because you stop on it, after a sakin letter that is not Yaa or an Isti'la letter, and that letter follows a Kasrah",
-          "condition_ar": "الراء الساكنة عند الوقف بعد حرف ساكن ليس ياء ولا حرف استعلاء، وقبل ذلك الحرف كسرة",
-          "example": "ٱلذِّكْرِ",
-          "note": "Light when you stop on it (Sad 38:1).",
-          "note_ar": "مرقّقة عند الوقف عليها (ص ٣٨:١)."
+          "condition": "You stop on Raa after a Yaa Sakinah",
+          "condition_ar": "الراء الموقوف عليها بعد ياء ساكنة",
+          "example": "قَدِيرٌ",
+          "ref": "67:1",
+          "note": "Light (67:1), and so is a Raa after the soft Yaa, as in لَا ضَيْرَ (26:50)",
+          "note_ar": "مرقّقة (٦٧:١)، وكذلك بعد الياء اللينة كما في لَا ضَيْرَ (٢٦:٥٠)"
+        },
+        {
+          "condition": "You stop on Raa after a sakin letter that isn't an Isti'la letter, with a Kasrah before it",
+          "condition_ar": "الراء الموقوف عليها بعد حرف ساكن غير مستعلٍ قبله كسرة",
+          "example": "ٱلذِّكْرِ",
+          "ref": "38:1",
+          "note": "Light (38:1). When the letter between them is an Isti'la letter, both ways are read. Ibn al-Jazari chose heavy in مِصْرَ (43:51) and light in ٱلْقِطْرِ (34:12).",
+          "note_ar": "مرقّقة (٣٨:١). فإن كان الساكن حرف استعلاء ففيها وجهان، واختار ابن الجزري التفخيم في مِصْرَ (٤٣:٥١) والترقيق في ٱلْقِطْرِ (٣٤:١٢)."
+        },
+        {
+          "condition": "You stop on a Raa whose Yaa was dropped in writing",
+          "condition_ar": "الراء الموقوف عليها وقد حُذفت بعدها ياء",
+          "example": "يَسْرِ",
+          "ref": "89:4",
+          "note": "Both ways are read, and light is preferred (89:4). The same goes for وَنُذُرِ in Al-Qamar (54:16).",
+          "note_ar": "فيها وجهان، والترقيق أولى (٨٩:٤). ومثلها وَنُذُرِ في سورة القمر (٥٤:١٦)."
         }
       ]
     }
