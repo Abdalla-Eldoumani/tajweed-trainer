@@ -6,7 +6,7 @@ export const questions: Question[] = [
     id: "tafkheem-easy-heavy-count",
     moduleId: "tafkheem-tarqeeq",
     difficulty: "easy",
-    prompt: { en: "How many letters are ALWAYS heavy (Huroof Al-Isti'laa)?", ar: "كم حرفا من حروف الاستعلاء (المفخّمة دائما)؟" },
+    prompt: { en: "How many letters are always heavy (Huroof Al-Isti'laa)?", ar: "كم حرفا من حروف الاستعلاء (المفخّمة دائما)؟" },
     arabicText: "ٱلصِّرَٰطَ",
     englishGloss: "the path",
     options: [
@@ -365,7 +365,7 @@ export const questions: Question[] = [
     id: "tafkheem-medium-light-letter-list",
     moduleId: "tafkheem-tarqeeq",
     difficulty: "medium",
-    prompt: { en: "Which of these letters is ALWAYS light?", ar: "أيّ هذه الحروف مرقّق دائما؟" },
+    prompt: { en: "Which of these letters is always light?", ar: "أيّ هذه الحروف مرقّق دائما؟" },
     arabicText: "بِسْمِ",
     englishGloss: "in the name of",
     options: [
