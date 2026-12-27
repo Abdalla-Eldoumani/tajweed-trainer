@@ -3,8 +3,8 @@
   "title_en": "Qalqalah (Echoing/Bouncing)",
   "title_ar": "القلقلة",
   "category": "qalqalah",
-  "introduction": "Qalqalah means 'shaking' or 'disturbance.' It is a slight bouncing or echoing sound produced when any of five specific letters appear with a sukoon. Without qalqalah, these letters would be cut off abruptly because they have the attributes of jahr (stoppage of breath flow) and shiddah (stoppage of sound flow). The three levels below are one way of dividing qalqalah, and teachers divide it differently. A local imam or teacher can explain the scheme they use.",
-  "introduction_ar": "القلقلة لغة: الاضطراب. واصطلاحا: اضطراب المخرج عند النطق بالحرف الساكن حتى يُسمع له نبرة قويّة. ويقع هذا في خمسة أحرف مخصوصة. ولولا القلقلة لانقطع صوت هذه الحروف فجأة لأنها تجمع بين صفتي الجهر والشدة. والمراتب الثلاث الواردة أدناه إحدى طرق تقسيم القلقلة، ويقسّمها المعلّمون بطرائق مختلفة. ويستطيع إمام أو معلّم قريب أن يشرح الطريقة التي يعتمدها.",
+  "introduction": "Qalqalah means 'shaking' or 'disturbance.' It is a slight bouncing sound on any of five letters when they carry a sukoon. Without it these letters would be cut off, because they have both jahr (the breath stops) and shiddah (the sound stops). It's clearer when you stop on the letter than when you read on. Books count its levels differently. Some have two, reading on and stopping. The three here split the stop in two, by whether the letter has a shaddah.",
+  "introduction_ar": "القلقلة لغة: الاضطراب. واصطلاحًا: اضطراب المخرج عند النطق بالحرف الساكن حتى يُسمع له نبرة قويّة. وتقع في خمسة أحرف. ولولا القلقلة لانقطع صوت هذه الحروف، لأنها تجمع بين صفتي الجهر والشدة. وهي في الوقف أبين منها في الوصل. وتختلف الكتب في عدد مراتبها، فبعضها يجعلها مرتبتين: وصلًا ووقفًا. والمراتب الثلاث هنا تفرّق في الوقف بين المشدّد وغير المشدّد.",
   "letters": [
     {
       "arabic": "ق",
@@ -37,16 +37,16 @@
       "transliteration": "d"
     }
   ],
-  "mnemonic_ar": "قُطْبُ جَدٍّ",
-  "mnemonic_en": "Remember: قُطْبُ جَدٍّ (Qutbu Jadd, 'axis of a grandfather')",
+  "mnemonic_ar": "قُطْبُ جَدٍ",
+  "mnemonic_en": "The five letters are gathered in قُطْبُ جَدٍ (quṭbu jad), from a line of al-Jazariyyah.",
   "levels": [
     {
       "id": "qalqalah-sughra",
       "order": 1,
       "title_en": "Qalqalah Sughra (Minor)",
       "title_ar": "القلقلة الصغرى",
-      "description": "Occurs when a Qalqalah letter has a sukoon in the MIDDLE of a word. The echo is subtle and quick.",
-      "description_ar": "تقع عندما يكون حرف القلقلة ساكنا في وسط الكلمة. والقلقلة فيها خفيفة سريعة.",
+      "description": "A Qalqalah letter with a sukoon when you read on, whether it's in the middle of a word or at its end. The echo is light and quick.",
+      "description_ar": "تكون في حرف القلقلة الساكن عند الوصل، سواء كان في وسط الكلمة أو في آخرها. والقلقلة فيها خفيفة سريعة.",
       "examples": [
         {
           "arabic": "يَقْطَعُونَ",
@@ -71,17 +71,7 @@
           "rule_applied": "Qalqalah Sughra: Jeem (ج) with sukoon in middle of word",
           "rule_applied_ar": "قلقلة صغرى: جيم (ج) ساكنة في وسط الكلمة",
           "surah_name_ar": "البقرة"
-        }
-      ]
-    },
-    {
-      "id": "qalqalah-wusta",
-      "order": 2,
-      "title_en": "Qalqalah Wusta (Medium)",
-      "title_ar": "القلقلة الوسطى",
-      "description": "Occurs when a Qalqalah letter has a sukoon at the END of a word, but NOT at the end of an ayah. The echo is moderate.",
-      "description_ar": "تقع عندما يكون حرف القلقلة ساكنا في آخر الكلمة دون آخر الآية. والقلقلة فيها متوسّطة.",
-      "examples": [
+        },
         {
           "arabic": "لَمْ يَلِدْ وَلَمْ يُولَدْ",
           "transliteration": "lam yalid wa lam yoolad",
@@ -90,19 +80,19 @@
           "ayah": 3,
           "surah_name_en": "Al-Ikhlas",
           "highlight_word": "يَلِدْ",
-          "rule_applied": "Qalqalah Wusta: Daal (د) at end of word, mid-ayah",
-          "rule_applied_ar": "قلقلة وسطى: دال (د) ساكنة في آخر الكلمة في وسط الآية",
+          "rule_applied": "Qalqalah Sughra: Daal (د) with sukoon at the end of a word, reading on",
+          "rule_applied_ar": "قلقلة صغرى: دال (د) ساكنة في آخر الكلمة عند الوصل",
           "surah_name_ar": "الإخلاص"
         }
       ]
     },
     {
-      "id": "qalqalah-kubra",
-      "order": 3,
-      "title_en": "Qalqalah Kubra (Major)",
-      "title_ar": "القلقلة الكبرى",
-      "description": "Occurs when a Qalqalah letter is the LAST letter of an ayah (or when you stop on a word ending with a Qalqalah letter). The echo is the strongest and most pronounced.",
-      "description_ar": "تقع عندما يكون حرف القلقلة آخر حرف في الآية، أو عند الوقف على كلمة تنتهي بحرف من حروف القلقلة. والقلقلة فيها أقوى وأظهر ما تكون.",
+      "id": "qalqalah-wusta",
+      "order": 2,
+      "title_en": "Qalqalah Wusta (Medium)",
+      "title_ar": "القلقلة الوسطى",
+      "description": "Stopping on a Qalqalah letter that has no shaddah. Any vowel on it is dropped, and the echo is stronger than when you read on. Books with only two levels call this one Kubra.",
+      "description_ar": "تكون عند الوقف على حرف قلقلة غير مشدّد. تسقط حركته إن كان متحرّكًا، والقلقلة فيه أقوى منها في الوصل. ومن جعل المراتب اثنتين سمّى هذه الكبرى.",
       "examples": [
         {
           "arabic": "قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ",
@@ -112,10 +102,32 @@
           "ayah": 1,
           "surah_name_en": "Al-Falaq",
           "highlight_word": "ٱلْفَلَقِ",
-          "rule_applied": "Qalqalah Kubra: Qaaf (ق) at end of ayah",
-          "rule_applied_ar": "قلقلة كبرى: قاف (ق) في آخر الآية",
+          "rule_applied": "Qalqalah Wusta: stopping on Qaaf (ق)",
+          "rule_applied_ar": "قلقلة وسطى: الوقف على القاف (ق)",
           "surah_name_ar": "الفلق"
         },
+        {
+          "arabic": "قُلْ هُوَ ٱللَّهُ أَحَدٌ",
+          "transliteration": "qul huwa allaahu aḥad",
+          "translation": "Say: He is Allah, One",
+          "surah": 112,
+          "ayah": 1,
+          "surah_name_en": "Al-Ikhlas",
+          "highlight_word": "أَحَدٌ",
+          "rule_applied": "Qalqalah Wusta: stopping on Daal (د)",
+          "rule_applied_ar": "قلقلة وسطى: الوقف على الدال (د)",
+          "surah_name_ar": "الإخلاص"
+        }
+      ]
+    },
+    {
+      "id": "qalqalah-kubra",
+      "order": 3,
+      "title_en": "Qalqalah Kubra (Major)",
+      "title_ar": "القلقلة الكبرى",
+      "description": "Stopping on a Qalqalah letter that has a shaddah. The echo is the strongest here. Only one verse ends on such a letter, 111:1.",
+      "description_ar": "تكون عند الوقف على حرف قلقلة مشدّد. والقلقلة فيه أقوى ما تكون. ولم تُختم بحرف قلقلة مشدّد إلا آية واحدة هي الأولى من سورة المسد.",
+      "examples": [
         {
           "arabic": "تَبَّتْ يَدَآ أَبِى لَهَبٍ وَتَبَّ",
           "transliteration": "tabbat yadaa abee lahabiw wa tabb",
@@ -124,23 +136,35 @@
           "ayah": 1,
           "surah_name_en": "Al-Masad",
           "highlight_word": "وَتَبَّ",
-          "rule_applied": "Qalqalah Kubra: Baa (ب) at end of ayah (with shaddah, making it extra strong)",
-          "rule_applied_ar": "قلقلة كبرى: باء (ب) في آخر الآية (مع الشدّة فتكون أقوى)",
+          "rule_applied": "Qalqalah Kubra: stopping on Baa (ب) with a shaddah",
+          "rule_applied_ar": "قلقلة كبرى: الوقف على الباء (ب) المشدّدة",
           "surah_name_ar": "المسد"
+        },
+        {
+          "arabic": "خَلَقَ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضَ بِٱلْحَقِّ",
+          "transliteration": "khalaqas-samaawaati wal-arḍa bil-ḥaqq",
+          "translation": "He created the heavens and the earth in truth",
+          "surah": 16,
+          "ayah": 3,
+          "surah_name_en": "An-Nahl",
+          "highlight_word": "بِٱلْحَقِّ",
+          "rule_applied": "Qalqalah Kubra: stopping on Qaaf (ق) with a shaddah",
+          "rule_applied_ar": "قلقلة كبرى: الوقف على القاف (ق) المشدّدة",
+          "surah_name_ar": "النحل"
         }
       ]
     }
   ],
   "common_mistakes": [
-    "Adding a vowel sound to the echo. Qalqalah should be a pure bounce, not 'ba' or 'bu' or 'bi'",
-    "Making the echo too strong in Sughra, where it should be subtle",
-    "Making the echo too weak in Kubra. It should be clearly pronounced",
-    "Applying Qalqalah to letters that are NOT in the five (قطبجد)"
+    "Turning the echo into a full vowel, like 'ba', 'bu' or 'bi'. Books differ on whether it leans towards a fathah, follows the vowel before it, or leans to neither",
+    "Swallowing the echo when you read on. It's lighter there, but still heard",
+    "Making the echo weak when you stop, where it should be at its clearest",
+    "Applying Qalqalah to letters that are NOT in the five (ق ط ب ج د)"
   ],
   "common_mistakes_ar": [
-    "إلحاق حركة بالقلقلة: يجب أن تكون قلقلة خالصة لا تشبه الفتحة أو الضمّة أو الكسرة",
-    "المبالغة في القلقلة الصغرى: يجب أن تكون خفيفة",
-    "ضعف القلقلة الكبرى: يجب أن تكون واضحة قويّة",
-    "تطبيق القلقلة على حروف ليست من حروف القلقلة الخمسة (قطبجد)"
+    "قلب القلقلة حركة كاملة كالفتحة أو الضمّة أو الكسرة. وقد اختلفت الكتب: هل تقرب من الفتح، أو تتبع حركة ما قبلها، أو لا تميل إلى حركة",
+    "إخفاء القلقلة عند الوصل: هي فيه أخفّ لكنها مسموعة",
+    "ضعف القلقلة عند الوقف: وهي فيه أبين ما تكون",
+    "تطبيق القلقلة على حروف ليست من حروفها الخمسة (ق ط ب ج د)"
   ]
 }

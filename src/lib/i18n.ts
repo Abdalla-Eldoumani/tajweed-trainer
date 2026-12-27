@@ -33,7 +33,7 @@ const translations: Record<string, { en: string; ar: string }> = {
   "home.subtitle": { en: "The words under the coloured letters say what to do with them.", ar: "الكلمات تحت الحروف الملوّنة تخبرك بما تفعله بكل حرف." },
   "home.startLearning": { en: "Start Learning", ar: "ابدأ التعلّم" },
   "home.yourProgress": { en: "Your Progress", ar: "تقدّمك" },
-  "home.riwaya": { en: "Rules follow the recitation of Hafs 'an 'Asim.", ar: "الأحكام وفق رواية حفص عن عاصم." },
+  "home.riwaya": { en: "The rules follow Hafs 'an 'Asim, by the way of al-Shatibiyyah.", ar: "الأحكام وفق رواية حفص عن عاصم من طريق الشاطبية." },
   "home.nextLesson": { en: "Next lesson", ar: "الدرس التالي" },
   "home.learningPath": { en: "Lessons", ar: "الدروس" },
   "home.dailyVerse": { en: "Verse of the day", ar: "آية اليوم" },
@@ -113,8 +113,8 @@ const translations: Record<string, { en: string; ar: string }> = {
 
   // Module introduction
   "module.laam-raa.intro": {
-    en: "The rules of Laam and Raa govern specific pronunciation behaviors. Laam Al-Ta'reef determines assimilation with sun and moon letters. Raa rules determine whether it is pronounced heavy or light based on surrounding vowels and letters.",
-    ar: "تحكم أحكام اللام والراء سلوكيات نطقية محدّدة. لام التعريف تحدّد الإدغام مع الحروف الشمسية والإظهار مع القمرية. وأحكام الراء تحدّد تفخيمها أو ترقيقها بحسب الحركات والحروف المحيطة.",
+    en: "This lesson has three parts. The Laam of 'Al-' is read clearly before some letters and merges into the others. The Laam in the Name of Allah is heavy or light, depending on the vowel before it. Raa is heavy or light, depending on its own vowel and the letters around it.",
+    ar: "في هذا الدرس ثلاثة أبواب. لام التعريف: تُظهر قبل حروف وتُدغم في الأخرى. ولام لفظ الجلالة: تُفخّم أو تُرقّق بحسب الحركة التي قبلها. والراء: تُفخّم أو تُرقّق بحسب حركتها وما حولها من الحروف.",
   },
 
   // Makharij specific
@@ -150,8 +150,8 @@ const translations: Record<string, { en: string; ar: string }> = {
   "laamRaa.lightRaa": { en: "Raa with Tarqeeq (Light)", ar: "الراء المرقّقة" },
 
   // Tafkheem specific
-  "tafkheem.alwaysHeavy": { en: "Always Heavy Letters", ar: "الحروف المفخّمة دائما" },
-  "tafkheem.alwaysLight": { en: "Always Light Letters", ar: "الحروف المرقّقة دائما" },
+  "tafkheem.alwaysHeavy": { en: "Heavy letters", ar: "المفخّم من الحروف" },
+  "tafkheem.alwaysLight": { en: "Light letters", ar: "المرقّق من الحروف" },
   "tafkheem.levels": { en: "Levels of Tafkheem", ar: "مراتب التفخيم" },
 
   // Waqf specific
@@ -167,11 +167,11 @@ const translations: Record<string, { en: string; ar: string }> = {
   "practice.startQuiz": { en: "Start Quiz", ar: "ابدأ الاختبار" },
   "practice.quizComplete": { en: "Quiz Complete", ar: "اكتمل الاختبار" },
   "practice.correct": { en: "correct", ar: "إجابة صحيحة" },
-  "practice.tryAgain": { en: "Try Again", ar: "حاول مجددا" },
+  "practice.tryAgain": { en: "Try Again", ar: "حاول مجددًا" },
   "practice.questionOf": { en: "Question {current} of {total}", ar: "السؤال {current} من {total}" },
   "practice.wellDone": { en: "Well done. You have demonstrated strong knowledge.", ar: "أحسنت. لقد أظهرت معرفة جيّدة." },
   "practice.goodProgress": { en: "Good progress. Continue reviewing the material.", ar: "تقدّم جيّد. واصل مراجعة المادة." },
-  "practice.keepReviewing": { en: "Review the rules above and try again.", ar: "راجع الأحكام أعلاه وحاول مجددا." },
+  "practice.keepReviewing": { en: "Review the rules above and try again.", ar: "راجع الأحكام أعلاه وحاول مجددًا." },
   "practice.streak": { en: "Practice Streak", ar: "سلسلة التدريب" },
   "practice.currentStreak": { en: "Current Streak", ar: "السلسلة الحالية" },
   "practice.longestStreak": { en: "Longest Streak", ar: "أطول سلسلة" },
@@ -198,12 +198,12 @@ const translations: Record<string, { en: string; ar: string }> = {
   "practice.hub.backToHub": { en: "Practice hub", ar: "صفحة التدريب" },
   "practice.hub.reviewDesc": {
     en: "Questions you've answered before, scheduled by spaced repetition.",
-    ar: "أسئلة أجبت عنها سابقا، مجدولة وفق المراجعة المتباعدة.",
+    ar: "أسئلة أجبت عنها سابقًا، مجدولة وفق المراجعة المتباعدة.",
   },
   "review.title": { en: "Review Due", ar: "مراجعة مستحقّة" },
   "review.subtitle": {
     en: "Revisit questions on a spaced schedule. Missed answers come back tomorrow; mastered ones every 30 days.",
-    ar: "راجع الأسئلة وفق جدول متباعد. تعود الأخطاء غدا، وما أتقنته كل ٣٠ يوما.",
+    ar: "راجع الأسئلة وفق جدول متباعد. تعود الأخطاء غدًا، وما أتقنته كل ٣٠ يومًا.",
   },
   "review.dueCount": {
     en: "{count} question(s) due for review.",
@@ -212,7 +212,7 @@ const translations: Record<string, { en: string; ar: string }> = {
   "review.startReview": { en: "Start Review", ar: "ابدأ المراجعة" },
   "review.empty": {
     en: "No reviews due. Answer some practice questions to build a review queue.",
-    ar: "لا توجد مراجعات مستحقّة. أجب على أسئلة التدريب لبناء قائمة المراجعة.",
+    ar: "لا توجد مراجعات مستحقّة. أجب عن أسئلة التدريب لبناء قائمة المراجعة.",
   },
   "review.statsTitle": { en: "Spaced Review", ar: "المراجعة المتباعدة" },
   "review.statsTotal": { en: "Tracked", ar: "متابع" },
@@ -261,7 +261,7 @@ const translations: Record<string, { en: string; ar: string }> = {
   "weakRules.review": { en: "Review", ar: "راجع" },
   "weakRules.empty": {
     en: "No weak areas yet. Answer some practice questions and the areas to revisit will show here.",
-    ar: "لا توجد مواطن ضعف بعد. أجب على أسئلة التدريب فتظهر هنا الأبواب التي ينبغي مراجعتها.",
+    ar: "لا توجد مواطن ضعف بعد. أجب عن أسئلة التدريب فتظهر هنا الأبواب التي ينبغي مراجعتها.",
   },
   "resume.listenTitle": { en: "Resume listening", ar: "متابعة الاستماع" },
   "resume.listenSubtitle": {
@@ -330,7 +330,7 @@ const translations: Record<string, { en: string; ar: string }> = {
   "settings.language": { en: "Language", ar: "اللغة" },
   "settings.normal": { en: "Normal", ar: "عادي" },
   "settings.large": { en: "Large", ar: "كبير" },
-  "settings.xlarge": { en: "Extra Large", ar: "كبير جدا" },
+  "settings.xlarge": { en: "Extra Large", ar: "كبير جدًّا" },
   "settings.recitersDefault": { en: "default", ar: "افتراضي" },
   "settings.reciterSearch": { en: "Search reciters", ar: "ابحث عن قارئ" },
   "settings.reciterStyleMujawwad": { en: "Mujawwad", ar: "مجوّد" },
@@ -353,13 +353,13 @@ const translations: Record<string, { en: string; ar: string }> = {
   "common.next": { en: "Next", ar: "التالي" },
   "common.markComplete": { en: "Mark as Complete", ar: "وضع علامة إتمام" },
   "common.completed": { en: "Completed", ar: "مكتمل" },
-  "common.loading": { en: "Loading...", ar: "جاري التحميل..." },
+  "common.loading": { en: "Loading...", ar: "جارٍ التحميل..." },
   "common.colorLegend": { en: "What the colours mean", ar: "دليل ألوان التجويد" },
   "legend.group.ghunnahIdgham": { en: "Ghunnah & Idgham", ar: "الغنة والإدغام" },
   "legend.group.madd": { en: "Madd", ar: "المدّ" },
   "legend.group.qalqalah": { en: "Qalqalah", ar: "القلقلة" },
   "legend.group.ikhfaIqlab": { en: "Ikhfa & Iqlab", ar: "الإخفاء والإقلاب" },
-  "legend.group.silentLaam": { en: "Silent & Laam", ar: "الصامت واللام" },
+  "legend.group.silentLaam": { en: "Silent letters", ar: "ما لا يُنطق" },
 
   // Audio player
   "player.play": { en: "Play", ar: "تشغيل" },
@@ -477,7 +477,7 @@ const translations: Record<string, { en: string; ar: string }> = {
 
   // Mushaf reader
   "mushaf.title": { en: "Mushaf", ar: "المصحف" },
-  "mushaf.subtitle": { en: "All 604 pages, with the tajweed rules in colour", ar: "المصحف الشريف ملوّنا بأحكام التجويد" },
+  "mushaf.subtitle": { en: "All 604 pages, with the tajweed rules in colour", ar: "المصحف الشريف ملوّنًا بأحكام التجويد" },
   "mushaf.openReader": { en: "Open Mushaf", ar: "افتح المصحف" },
   "mushaf.continueReading": { en: "Continue from page {page}", ar: "تابع من الصفحة {page}" },
   "mushaf.resumeSurah": { en: "Resume {name} from page {page}", ar: "تابع {name} من الصفحة {page}" },
@@ -935,7 +935,7 @@ const translations: Record<string, { en: string; ar: string }> = {
   "settings.backup.export": { en: "Export backup", ar: "تصدير نسخة" },
   "settings.backup.import": { en: "Restore backup", ar: "استعادة نسخة" },
   "settings.backup.exported": { en: "Backup downloaded.", ar: "تم تنزيل النسخة." },
-  "settings.backup.imported": { en: "Backup restored. Reloading…", ar: "تم استعادة النسخة. جارٍ إعادة التحميل…" },
+  "settings.backup.imported": { en: "Backup restored. Reloading…", ar: "تمّت استعادة النسخة. جارٍ إعادة التحميل…" },
   "settings.backup.invalid": {
     en: "That file isn't a valid Tajweed Trainer backup.",
     ar: "هذا الملف ليس نسخة احتياطية صالحة.",

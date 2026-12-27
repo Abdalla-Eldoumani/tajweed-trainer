@@ -89,3 +89,22 @@ describe("toRealVerseWords - short verse and idempotence", () => {
     expect(toRealVerseWords([])).toEqual([]);
   });
 });
+
+describe("toRealVerseWords - spelling", () => {
+  const raw = [realWord(1), realWord(2), endMarker(3)];
+
+  it("spells the words the way the verse does", () => {
+    const words = toRealVerseWords(raw, "alpha \u06d6 beta");
+    expect(words.map((w) => w.textUthmani)).toEqual(["alpha\u06d6", "beta"]);
+  });
+
+  it("doesn't count a quarter sign as a word", () => {
+    const words = toRealVerseWords(raw, "\u06de alpha beta");
+    expect(words.map((w) => w.textUthmani)).toEqual(["alpha", "beta"]);
+  });
+
+  it("keeps the word list's own spelling when the counts differ", () => {
+    const words = toRealVerseWords(raw, "alpha beta gamma");
+    expect(words.map((w) => w.textUthmani)).toEqual(["w1", "w2"]);
+  });
+});

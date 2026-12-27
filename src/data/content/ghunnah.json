@@ -3,12 +3,12 @@
   "title_en": "Ghunnah (Nasal Sound)",
   "title_ar": "الغنة",
   "category": "ghunnah",
-  "introduction": "Ghunnah is the nasal sound that resonates in the nasal cavity when pronouncing certain letters. It is an inherent quality of the letters Noon (ن) and Meem (م). The duration and prominence of Ghunnah varies depending on the tajweed rule being applied.",
-  "introduction_ar": "الغنّة صوت أغنّ يخرج من الخيشوم. وهي صفة لازمة للنون والميم. ويختلف مقدارها ودرجة وضوحها بحسب حكم التجويد المطبَّق.",
-  "definition": "A sound that comes from the nasal cavity (khayshoom). You can test it by pinching your nose while saying 'mmm' or 'nnn'. The vibration you feel is the Ghunnah.",
-  "definition_ar": "صوت يخرج من الخيشوم. ويمكن اختباره بإمساك الأنف عند نطق 'مْـ' أو 'نْـ': الاهتزاز الذي تستشعره هو الغنّة.",
-  "duration": "2 beats (harakaat) when fully applied",
-  "duration_ar": "حركتان عند التطبيق التامّ",
+  "introduction": "Ghunnah is the nasal sound that resonates in the nasal cavity when pronouncing certain letters. It's always in the letters Noon (ن) and Meem (م). How long it's held and how strongly it's heard depend on the rule.",
+  "introduction_ar": "الغنّة صوت أغنّ يخرج من الخيشوم. وهي صفة لازمة للنون والميم. ويختلف مقدارها ودرجة وضوحها بحسب الحكم.",
+  "definition": "A sound that comes from the nasal cavity (khayshoom). You can test it by pinching your nose while saying 'mmm' or 'nnn'. The sound stops, because it comes out through the nose. That sound is the Ghunnah.",
+  "definition_ar": "صوت يخرج من الخيشوم. ويمكن اختباره بإمساك الأنف عند نطق 'مْـ' أو 'نْـ': ينقطع الصوت لأنه يخرج من الأنف، وذلك الصوت هو الغنّة.",
+  "duration": "2 beats (harakaat) where it's held",
+  "duration_ar": "حركتان حيث تُمدّ",
   "rules": [
     {
       "id": "noon-mushaddad",
@@ -79,58 +79,68 @@
       ]
     }
   ],
-  "ghunnah_prominence_ranking_note": "The maratib al-ghunnah are grouped levels, not a strict 1-to-5 order: the two contexts at each level carry the same prominence. Source: ayatinstitute.com/ranks-of-ghunnah/.",
-  "ghunnah_prominence_ranking_note_ar": "مراتب الغنّة مراتب مجمَّعة لا ترتيب صارم من ١ إلى ٥؛ فالحكمان في المرتبة الواحدة سواء في مقدار الغنّة. المصدر: ayatinstitute.com/ranks-of-ghunnah/.",
+  "ghunnah_prominence_ranking_note": "Most scholars count five levels. Some count only the first three, because those are the ones where the ghunnah is held. Al-Marsafi says the two counts agree on how to recite: the last two keep only the base of the ghunnah, which Noon and Meem never lose.",
+  "ghunnah_prominence_ranking_note_ar": "مراتب الغنّة خمس على المشهور. وعدّها بعضهم ثلاثًا، لأن الغنّة لا تُمدّ إلا في الثلاث الأولى. وذكر المرصفي أن الخلاف لفظي: فالمرتبتان الأخيرتان لا يبقى فيهما إلا أصل الغنّة الذي لا تنفكّ عنه النون والميم.",
   "ghunnah_prominence_ranking": [
     {
       "level": 1,
-      "maratib_en": "Most complete (Akmal)",
-      "maratib_ar": "أكمل ما تكون",
-      "contexts": ["Noon/Meem Mushaddad", "Idgham with Ghunnah"],
-      "contexts_ar": ["النون والميم المشدّدتان", "الإدغام بغنّة"],
-      "prominence": "Most prominent",
-      "prominence_ar": "أعلى مراتب الغنّة",
+      "maratib_en": "Shaddah and complete merge",
+      "maratib_ar": "المشدّد والمدغم إدغامًا كاملًا",
+      "contexts": ["Noon or Meem with a Shaddah", "Noon merged into Noon or Meem", "Meem merged into Meem"],
+      "contexts_ar": ["النون والميم المشدّدتان", "إدغام النون في النون والميم", "إدغام الميم في الميم"],
+      "prominence": "Fullest",
+      "prominence_ar": "أكمل المراتب",
       "beats": 2
     },
     {
       "level": 2,
-      "maratib_en": "Complete (Kamilah)",
-      "maratib_ar": "كاملة",
-      "contexts": ["Ikhfaa Haqiqi", "Ikhfaa Shafawi", "Iqlab"],
-      "contexts_ar": ["الإخفاء الحقيقي", "الإخفاء الشفوي", "الإقلاب"],
-      "prominence": "Strong",
-      "prominence_ar": "قويّة",
+      "maratib_en": "Incomplete merge",
+      "maratib_ar": "المدغم إدغامًا ناقصًا",
+      "contexts": ["Noon merged into Yaa or Waw"],
+      "contexts_ar": ["إدغام النون في الياء والواو"],
+      "prominence": "Just below it",
+      "prominence_ar": "دون ذلك قليلًا",
       "beats": 2
     },
     {
       "level": 3,
-      "maratib_en": "Incomplete (Naqisah)",
-      "maratib_ar": "ناقصة",
-      "contexts": ["Izhar (Noon/Meem sakinah read clearly)"],
-      "contexts_ar": ["الإظهار (النون والميم الساكنتان تُنطقان بوضوح)"],
-      "prominence": "Minimal: the letter's inherent ghunnah, not prolonged",
-      "prominence_ar": "أدنى: الغنّة الأصلية في الحرف دون إطالة",
-      "beats": "inherent only (not held)"
+      "maratib_en": "Hidden",
+      "maratib_ar": "المُخفى",
+      "contexts": ["Ikhfaa Haqiqi", "Ikhfaa Shafawi", "Iqlab"],
+      "contexts_ar": ["الإخفاء الحقيقي", "الإخفاء الشفوي", "الإقلاب"],
+      "prominence": "Lighter, still held",
+      "prominence_ar": "أخفّ، وتُمدّ كذلك",
+      "beats": 2
     },
     {
       "level": 4,
-      "maratib_en": "Most incomplete (Anqas)",
-      "maratib_ar": "أنقص",
-      "contexts": ["Voweled (moving) Noon/Meem"],
-      "contexts_ar": ["النون والميم المتحرّكتان"],
-      "prominence": "Least: shortest inherent ghunnah",
-      "prominence_ar": "الأقلّ: أقصر غنّة أصلية",
-      "beats": "inherent only (not held)"
+      "maratib_en": "Sakin and clear",
+      "maratib_ar": "الساكن المظهر",
+      "contexts": ["Izhar of Noon or Meem"],
+      "contexts_ar": ["إظهار النون والميم الساكنتين"],
+      "prominence": "Only its base, not held",
+      "prominence_ar": "أصل الغنّة فقط، من غير مدّ",
+      "beats": "not held"
+    },
+    {
+      "level": 5,
+      "maratib_en": "With a vowel",
+      "maratib_ar": "المتحرّك",
+      "contexts": ["Noon or Meem with a vowel and no Shaddah"],
+      "contexts_ar": ["النون والميم المتحرّكتان من غير تشديد"],
+      "prominence": "The least, not held",
+      "prominence_ar": "أقلّ المراتب، من غير مدّ",
+      "beats": "not held"
     }
   ],
   "common_mistakes": [
     "Not holding the Ghunnah for a full 2 beats (rushing through it)",
-    "Making the Ghunnah too nasal or exaggerated",
-    "Forgetting Ghunnah on Noon/Meem with Shaddah when stopping at end of ayah"
+    "Exaggerating it, or stretching the vowel before it into a madd",
+    "Dropping the Ghunnah of a Noon or Meem with a Shaddah when you stop on it"
   ],
   "common_mistakes_ar": [
     "عدم إعطاء الغنّة حقّها من حركتين: الإسراع فيها",
-    "المبالغة في الغنّة فتصير مفرطة في الأنفية",
-    "إغفال الغنّة على النون والميم المشدّدتين عند الوقف على آخر الآية"
+    "المبالغة فيها، أو إشباع الحركة التي قبلها حتى يتولّد منها حرف مدّ",
+    "إغفال غنّة النون والميم المشدّدتين عند الوقف عليهما"
   ]
 }

@@ -7,6 +7,8 @@ const HE_WROTE = "\u0643\u064e\u062a\u064e\u0628\u064e";
 const IT_WAS_WRITTEN = "\u0643\u064f\u062a\u0650\u0628\u064e";
 const WAW = "\u0648\u064e";
 const PAUSE = "\u06d6";
+// "After what": the reciters' timings count these two as one word.
+const AFTER_WHAT = "\u0628\u064e\u0639\u0652\u062f\u064e \u0645\u064e\u0627";
 
 describe("locateWords", () => {
   it("tells apart two words that differ only in a vowel", () => {
@@ -21,6 +23,10 @@ describe("locateWords", () => {
   it("lets a quote leave off a joined waw and a pause mark", () => {
     const verse = `${IT_WAS_WRITTEN} ${WAW}${HE_WROTE}${PAUSE}`;
     expect(locateWords(verse, HE_WROTE)).toEqual({ first: 1, last: 1 });
+  });
+
+  it("counts a pair that the timings join as one word", () => {
+    expect(locateWords(`${AFTER_WHAT} ${HE_WROTE}`, HE_WROTE)).toEqual({ first: 1, last: 1 });
   });
 });
 
@@ -41,6 +47,14 @@ describe("splitWords", () => {
   it("doesn't count a quarter sign or the verse number as words", () => {
     const words = splitWords('\u06de alpha beta <span class="end">1</span>');
     expect(words.map((w) => w.spoken)).toEqual([null, 0, 1, null]);
+  });
+
+  it("keeps a pair that the timings join in one word", () => {
+    const words = splitWords(`${AFTER_WHAT} alpha`);
+    expect(words).toEqual([
+      { html: AFTER_WHAT, spoken: 0 },
+      { html: "alpha", spoken: 1 },
+    ]);
   });
 
   it("leaves the text of every stored verse as it was", () => {

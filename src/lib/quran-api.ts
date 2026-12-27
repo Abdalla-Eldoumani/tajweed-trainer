@@ -10,9 +10,11 @@ import type {
   TafsirResource,
 } from "./types";
 import surahIndex from "@/data/content/surah-index.json";
+import { colourVerse, verseText } from "./coloured-verse";
 import { sanitizeTafsirHtml } from "./sanitize";
 import { toSafeAudioUrl } from "./media-url";
 import { clampSurah, isValidResourceId, isValidVerseKey, sanitizeSearchQuery } from "./validate";
+import { splitWords } from "./verse-words";
 
 const BASE_URL = "https://api.quran.com/api/v4";
 // Word-by-word audio clips are served from the Quran.com audio CDN as relative
@@ -81,12 +83,17 @@ async function fetchWithCache<T>(url: string, ttl = CACHE_TTL): Promise<T> {
   return request as Promise<T>;
 }
 
+// The mushaf's letters with the colours on them. See coloured-verse.ts for why it takes both fields.
+function colouredText(v: QuranApiVerse): string {
+  return v.text_uthmani ? colourVerse(v.text_uthmani, v.text_uthmani_tajweed) : v.text_uthmani_tajweed;
+}
+
 export async function getTajweedSurah(surah: number): Promise<{ verseKey: string; tajweedHtml: string }[]> {
-  const url = `${BASE_URL}/verses/by_chapter/${surah}?words=false&fields=text_uthmani_tajweed&per_page=286`;
+  const url = `${BASE_URL}/verses/by_chapter/${surah}?words=false&fields=text_uthmani,text_uthmani_tajweed&per_page=286`;
   const data = await fetchWithCache<QuranApiResponse>(url);
   return data.verses.map((v) => ({
     verseKey: v.verse_key,
-    tajweedHtml: v.text_uthmani_tajweed,
+    tajweedHtml: colouredText(v),
   }));
 }
 
@@ -140,7 +147,7 @@ export async function getTajweedPage(pageNumber: number): Promise<MushafPageData
   if (pageNumber < 1 || pageNumber > 604) {
     throw new Error(`Invalid Mushaf page number: ${pageNumber}`);
   }
-  const url = `${BASE_URL}/verses/by_page/${pageNumber}?words=false&fields=text_uthmani_tajweed,page_number,juz_number&per_page=50`;
+  const url = `${BASE_URL}/verses/by_page/${pageNumber}?words=false&fields=text_uthmani,text_uthmani_tajweed,page_number,juz_number&per_page=50`;
   const data = await fetchWithCache<QuranApiResponse>(url);
 
   const verses: VerseTajweed[] = data.verses.map((v: QuranApiVerse) => {
@@ -149,7 +156,7 @@ export async function getTajweedPage(pageNumber: number): Promise<MushafPageData
       verseKey: v.verse_key,
       surah,
       ayah,
-      tajweedHtml: v.text_uthmani_tajweed,
+      tajweedHtml: colouredText(v),
       juzNumber: v.juz_number ?? 0,
     };
   });
@@ -237,6 +244,7 @@ interface RawVerseWord {
 interface WordsApiResponse {
   verses: Array<{
     verse_key: string;
+    text_uthmani?: string;
     words?: RawVerseWord[];
   }>;
 }
@@ -251,29 +259,34 @@ function toWordAudioUrl(path: string | null | undefined): string | null {
 // count aligns with the tajweed visual-word grouping and the reciter's word
 // segments (without this, canAlign is always false and the segment drill loses
 // its color). Pure: no fetch, no storage — the network wrapper is coverage-
-// excluded and tests this half by direct import. It never edits, reorders, or
-// generates word text; it only removes a non-Quran marker the API added.
-export function toRealVerseWords(rawWords: RawVerseWord[]): VerseWord[] {
-  return rawWords
-    .filter((w) => w.char_type_name !== "end")
-    .map((w, i) => ({
-      position: i + 1,
-      textUthmani: typeof w.text_uthmani === "string" ? w.text_uthmani : "",
-      transliteration: w.transliteration?.text ?? null,
-      translation: w.translation?.text ?? null,
-      audioUrl: toWordAudioUrl(w.audio_url),
-    }));
+// excluded and tests this half by direct import.
+//
+// The letters come from the verse. The API's word list writes every other tanween
+// with a small meem beside it, which our font draws as the sign of iqlab, and it
+// misspells a few words (11:13, 80:25).
+export function toRealVerseWords(rawWords: RawVerseWord[], verse?: string): VerseWord[] {
+  const real = rawWords.filter((w) => w.char_type_name !== "end");
+  const spelt = verse
+    ? splitWords(verseText(verse)).filter((w) => w.spoken !== null).map((w) => w.html.replace(/\u200c/g, ""))
+    : [];
+  return real.map((w, i) => ({
+    position: i + 1,
+    textUthmani: spelt.length === real.length ? spelt[i] : typeof w.text_uthmani === "string" ? w.text_uthmani : "",
+    transliteration: w.transliteration?.text ?? null,
+    translation: w.translation?.text ?? null,
+    audioUrl: toWordAudioUrl(w.audio_url),
+  }));
 }
 
 // verse_key -> ordered REAL words with per-word transliteration, gloss and audio
 // URL. The ayah-number "end" marker the API appends is filtered out by
 // toRealVerseWords so the word count matches the visual grouping.
 export async function getWordsForChapter(surah: number): Promise<Record<string, VerseWord[]>> {
-  const url = `${BASE_URL}/verses/by_chapter/${clampSurah(surah)}?words=true&word_fields=text_uthmani,transliteration,char_type_name&per_page=286`;
+  const url = `${BASE_URL}/verses/by_chapter/${clampSurah(surah)}?words=true&word_fields=text_uthmani,transliteration,char_type_name&fields=text_uthmani&per_page=286`;
   const data = await fetchWithCache<WordsApiResponse>(url);
   const out: Record<string, VerseWord[]> = {};
   for (const v of data.verses ?? []) {
-    out[v.verse_key] = toRealVerseWords(v.words ?? []);
+    out[v.verse_key] = toRealVerseWords(v.words ?? [], v.text_uthmani);
   }
   return out;
 }

@@ -6,7 +6,9 @@
 //   node scripts/prefetch-tajweed-snapshots.mjs --check   compare the stored ones and write nothing
 
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { colourVerse, verseText } from "../src/lib/coloured-verse.ts";
 import { check, finish } from "./lib/checks.mjs";
+import { misquoted, namedWords } from "./lib/named-words.mjs";
 
 const data = new URL("../src/data/", import.meta.url);
 const read = (path) => readFileSync(new URL(path, data), "utf8");
@@ -17,13 +19,6 @@ function byVerse(a, b) {
   const [surahB, ayahB] = b.split(":").map(Number);
   return surahA - surahB || ayahA - ayahB;
 }
-
-// The verse without its colours and without the number at the end.
-const plain = (html) =>
-  html
-    .replace(/<span class="?end"?>.*?<\/span>/g, "")
-    .replace(/<[^>]+>/g, "")
-    .trim();
 
 async function fetchVerses(keys) {
   const verses = {};
@@ -38,18 +33,23 @@ async function fetchVerses(keys) {
 
 if (process.argv.includes("--check")) {
   const keys = Object.keys(stored);
-  const verses = await fetchVerses(keys);
-  // The plain text is the markup without its tags, or for a few verses the API's own plain field.
-  // Some end with the verse number.
+  const named = await namedWords();
+  const verses = await fetchVerses([...keys, ...named.flatMap((word) => word.verses)]);
   const same = (key) => {
     const { text_uthmani, text_uthmani_tajweed } = verses[key];
-    const arabic = stored[key].arabic.replace(/\s+[\u0660-\u0669]+$/, "");
-    return stored[key].tajweedHtml === text_uthmani_tajweed && [plain(text_uthmani_tajweed), text_uthmani].includes(arabic);
+    return (
+      stored[key].arabic === verseText(text_uthmani) &&
+      stored[key].tajweedHtml === colourVerse(text_uthmani, text_uthmani_tajweed)
+    );
   };
   check(`${keys.length} stored verses match api.quran.com letter for letter`, keys.filter((key) => !same(key)));
+  check(
+    `${named.length} words with a verse beside them are in that verse, vowels included`,
+    misquoted(named, (verse) => verseText(verses[verse].text_uthmani)),
+  );
   finish();
 } else {
-  const quoted = new Set();
+  const quoted = new Set(Object.keys(stored));
   const collect = (node) => {
     if (node === null || typeof node !== "object") return;
     if (typeof node.surah === "number" && typeof node.ayah === "number") quoted.add(`${node.surah}:${node.ayah}`);
@@ -67,17 +67,19 @@ if (process.argv.includes("--check")) {
   const verses = await fetchVerses([...quoted]);
   let changed = 0;
   for (const key of quoted) {
-    const tajweedHtml = verses[key].text_uthmani_tajweed;
-    if (stored[key]?.tajweedHtml === tajweedHtml) continue;
+    const { text_uthmani, text_uthmani_tajweed } = verses[key];
+    const arabic = verseText(text_uthmani);
+    const tajweedHtml = colourVerse(text_uthmani, text_uthmani_tajweed);
+    if (stored[key]?.arabic === arabic && stored[key].tajweedHtml === tajweedHtml) continue;
     stored[key] = {
       tajweedHtml,
-      arabic: plain(tajweedHtml),
+      arabic,
       fetchedAt: new Date().toISOString(),
-      source: "api.quran.com/api/v4 uthmani_tajweed",
+      source: "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed",
     };
     changed++;
   }
   const sorted = Object.fromEntries(Object.entries(stored).sort(([a], [b]) => byVerse(a, b)));
   writeFileSync(new URL("verse-snapshots.json", data), `${JSON.stringify(sorted, null, 2)}\n`);
-  console.log(`${quoted.size} verses quoted, ${changed} fetched again`);
+  console.log(`${quoted.size} verses stored, ${changed} of them new or changed`);
 }

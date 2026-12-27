@@ -5,14 +5,19 @@
 const WORD_START = /(^|\s)(\u0648\u064e)?$/;
 const WORD_END = /^(\u200c?[\u06d6-\u06dc])?(\s|$)/;
 
+// The reciters' timings count each of these pairs as one word: 2:181, 8:6 and 13:37, and 37:130.
+const PAIRS = /(بَعْدَ|إِلْ) (?=(?:مَا|يَاسِينَ)(?: |$))/g;
+
+const countWords = (text: string) => text.replace(PAIRS, "$1").split(" ").length;
+
 /** Positions of the quote's first and last word in the verse, or null when the verse doesn't have it. */
 export function locateWords(verse: string, quote: string): { first: number; last: number } | null {
   if (!quote) return null;
   for (let at = verse.indexOf(quote); at !== -1; at = verse.indexOf(quote, at + 1)) {
     const before = verse.slice(0, at);
     if (!WORD_START.test(before) || !WORD_END.test(verse.slice(at + quote.length))) continue;
-    const first = before.split(" ").length - 1;
-    return { first, last: first + quote.split(" ").length - 1 };
+    const first = countWords(before) - 1;
+    return { first, last: first + countWords(quote) - 1 };
   }
   return null;
 }
@@ -49,11 +54,19 @@ export function splitWords(html: string): MarkupWord[] {
     words[words.length - 1] += part;
   }
 
+  const bare = (word: string) => word.replace(/<[^>]*>/g, "");
   let spoken = 0;
-  return words.map((word) => {
-    const silent = word.startsWith("<span") || SIGN.test(word.replace(/<[^>]*>/g, ""));
-    return { html: word, spoken: silent ? null : spoken++ };
-  });
+  const out: MarkupWord[] = [];
+  for (const word of words) {
+    const before = out.at(-1);
+    if (before && countWords(`${bare(before.html)} ${bare(word)}`) === 1) {
+      before.html += ` ${word}`;
+      continue;
+    }
+    const silent = word.startsWith("<span") || SIGN.test(bare(word));
+    out.push({ html: word, spoken: silent ? null : spoken++ });
+  }
+  return out;
 }
 
 /** Where the part starts that has to stay on one line: the last word, any sign after it, and the verse number. */

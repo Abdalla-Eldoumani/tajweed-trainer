@@ -17,7 +17,7 @@ const examples = Object.values(files).flatMap((file) => examplesIn(file.default)
 
 describe("ExampleCard", () => {
   it("finds the lesson examples", () => {
-    expect(examples).toHaveLength(43);
+    expect(examples).toHaveLength(50);
   });
 
   it.each(examples.map((e) => [`${e.surah}:${e.ayah} ${e.transliteration}`, e] as const))(

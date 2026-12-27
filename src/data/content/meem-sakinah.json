@@ -11,8 +11,8 @@
       "order": 1,
       "title_en": "Ikhfaa Shafawi (Lip Concealment)",
       "title_ar": "الإخفاء الشفوي",
-      "description": "When Meem Sakinah is followed by Baa (ب), the Meem is hidden with a light nasal sound (ghunnah) for 2 beats. The lips come close together but do not fully press. Teachers differ on how closely the lips meet here. A local imam or teacher can explain the details.",
-      "description_ar": "إذا وقعت الميم الساكنة قبل الباء (ب)، أُخفيت الميم مع غنّة خفيفة بمقدار حركتين، وتتقارب الشفتان دون أن تنطبقا انطباقا تامّا. ويختلف المعلّمون في مقدار تقاربهما هنا، ويستطيع إمام أو معلّم قريب أن يشرح التفاصيل.",
+      "description": "When Meem Sakinah is followed by Baa (ب), the Meem is hidden and held with a light ghunnah for 2 beats. Say it gently, without squeezing the lips. Teachers differ on how closely the lips meet, so ask yours. Hiding it is the chosen view, the one most tajweed scholars prefer. Ibn al-Jazari prefers it too, and he counts saying it clearly as correct.",
+      "description_ar": "إذا وقعت الميم الساكنة قبل الباء (ب)، أُخفيت الميم مع غنّة خفيفة بمقدار حركتين، وتُنطق بلطف من غير كزّ الشفتين. ويختلف المعلّمون في مقدار تقارب الشفتين، فاسأل معلّمك. والإخفاء هو المختار، واختاره أكثر المحققين ومنهم ابن الجزري، وعدّ الإظهار وجهًا صحيحًا كذلك.",
       "letters": [
         {
           "arabic": "ب",
@@ -34,20 +34,24 @@
           "surah_name_ar": "الفيل"
         },
         {
-          "arabic": "هُم بِهِۦ",
-          "transliteration": "hum bihi",
-          "translation": "",
-          "surah": 16,
-          "ayah": 100,
-          "surah_name_en": "An-Nahl",
-          "highlight_word": "هُم بِهِۦ",
+          "arabic": "وَمَا هُم بِمُؤْمِنِينَ",
+          "transliteration": "wa maa hum bimu'mineen",
+          "translation": "and they are not believers",
+          "surah": 2,
+          "ayah": 8,
+          "surah_name_en": "Al-Baqarah",
+          "highlight_word": "هُم بِمُؤْمِنِينَ",
           "rule_applied": "Ikhfaa Shafawi: Meem Sakinah followed by Baa (ب)",
           "rule_applied_ar": "إخفاء شفوي: ميم ساكنة قبل الباء (ب)",
-          "surah_name_ar": "النحل"
+          "surah_name_ar": "البقرة"
         }
       ],
+      "common_mistakes": [
+        "Squeezing the lips on the Meem. It's said gently",
+        "Cutting the ghunnah short. It's held for 2 beats"
+      ],
       "common_mistakes_ar": [
-        "إطباق الشفتين تماما: الشفتان تتقاربان فقط",
+        "كزّ الشفتين على الميم: بل تُنطق بلطف",
         "إغفال الغنّة: يجب الحفاظ عليها بمقدار حركتين"
       ]
     },
@@ -55,9 +59,9 @@
       "id": "idgham-shafawi",
       "order": 2,
       "title_en": "Idgham Shafawi (Lip Merging)",
-      "title_ar": "إدغام المتماثلين الصغير",
-      "description": "When Meem Sakinah is followed by another Meem (م), the two Meems merge into one emphasized Meem with ghunnah for 2 beats. Also called Idgham Mithlayn Sagheer.",
-      "description_ar": "إذا وقعت الميم الساكنة قبل ميم أخرى (م)، أُدغمت الميمان في ميم واحدة مشدّدة مع الغنّة بمقدار حركتين. ويُسمّى أيضا إدغام المتماثلين الصغير.",
+      "title_ar": "الإدغام الشفوي",
+      "description": "When Meem Sakinah is followed by another Meem (م), the first merges into the second. They're read as one Meem with a shaddah and a ghunnah of 2 beats. Also called Idgham Mithlayn Sagheer.",
+      "description_ar": "إذا وقعت الميم الساكنة قبل ميم أخرى (م)، أُدغمت الأولى في الثانية فصارتا ميمًا واحدة مشدّدة مع الغنّة بمقدار حركتين. ويُسمّى أيضًا إدغام المتماثلين الصغير.",
       "letters": [
         {
           "arabic": "م",
@@ -79,9 +83,13 @@
           "surah_name_ar": "الزمر"
         }
       ],
+      "common_mistakes": [
+        "Forgetting the ghunnah when the two Meems merge",
+        "Stopping halfway. The two Meems become one Meem with a shaddah"
+      ],
       "common_mistakes_ar": [
         "إغفال الغنّة عند إدغام الميمين",
-        "عدم الإدغام التامّ: يجب أن تصير الميمان ميما واحدة مشدّدة"
+        "عدم إتمام الإدغام: تصير الميمان ميمًا واحدة مشدّدة"
       ]
     },
     {
@@ -89,8 +97,8 @@
       "order": 3,
       "title_en": "Izhar Shafawi (Lip Clarity)",
       "title_ar": "الإظهار الشفوي",
-      "description": "When Meem Sakinah is followed by any letter OTHER than Baa (ب) or Meem (م), the Meem is pronounced clearly without ghunnah. This covers the remaining 26 letters.",
-      "description_ar": "إذا وقعت الميم الساكنة قبل أيّ حرف غير الباء (ب) والميم (م)، نُطقت الميم نطقا واضحا بلا غنّة. ويشمل هذا الحكم باقي الحروف الستة والعشرين.",
+      "description": "When Meem Sakinah is followed by any letter other than Baa (ب) or Meem (م), the Meem is said clearly, with no held ghunnah. This covers the remaining 26 letters. Take the most care before Waw (و) and Faa (ف), where it's easy to hide it by mistake.",
+      "description_ar": "إذا وقعت الميم الساكنة قبل أيّ حرف غير الباء (ب) والميم (م)، نُطقت الميم واضحة من غير غنّة ممدودة. ويشمل هذا الحكم الحروف الستة والعشرين الباقية. وتشتدّ العناية بإظهارها عند الواو (و) والفاء (ف)، لئلا تُخفى عندهما.",
       "letters_description": "All Arabic letters except ب and م",
       "letters_description_ar": "جميع الحروف العربية ما عدا الباء والميم",
       "examples": [
@@ -120,12 +128,12 @@
         }
       ],
       "common_mistakes": [
-        "Adding ghunnah when followed by Waw (و) or Faa (ف), since only Baa triggers Ikhfaa",
-        "Not closing lips fully when pronouncing the clear Meem before opening for the next letter"
+        "Hiding the Meem before Waw (و) or Faa (ف). Only Baa calls for Ikhfaa",
+        "Not closing the lips fully on the clear Meem before opening for the next letter"
       ],
       "common_mistakes_ar": [
-        "إضافة الغنّة عند الواو (و) أو الفاء (ف): لا يستدعي الإخفاء إلا الباء",
-        "عدم إطباق الشفتين تماما عند نطق الميم الواضحة قبل فتحهما للحرف التالي"
+        "إخفاء الميم عند الواو (و) أو الفاء (ف): لا يستدعي الإخفاء إلا الباء",
+        "عدم إطباق الشفتين تمامًا عند نطق الميم المظهرة قبل فتحهما للحرف التالي"
       ]
     }
   ]

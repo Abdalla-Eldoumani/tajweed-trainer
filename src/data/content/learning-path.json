@@ -55,7 +55,7 @@
       "order": 6,
       "title_en": "Madd (Elongation)",
       "title_ar": "أحكام المد",
-      "description": "Rules for elongating vowel sounds, from natural 2-beat madd to obligatory 6-beat madd.",
+      "description": "How long to hold the madd letters, from 2 beats in natural madd to 6 in Madd Lazim.",
       "description_ar": "أحكام إطالة الصوت بحرف من حروف المد، من المد الطبيعي (حركتان) إلى المد اللازم (ست حركات).",
       "prerequisite": "qalqalah"
     },
