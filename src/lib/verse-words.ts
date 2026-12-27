@@ -69,6 +69,11 @@ export function splitWords(html: string): MarkupWord[] {
   return out;
 }
 
+/** The words a reciter says. The mushaf's fonts have one glyph for each of them. */
+export function spokenWords(html: string): { html: string; text: string }[] {
+  return splitWords(html).flatMap(({ html, spoken }) => (spoken === null ? [] : [{ html, text: html.replace(/<[^>]*>/g, "") }]));
+}
+
 /** Where the part starts that has to stay on one line: the last word, any sign after it, and the verse number. */
 export function tailStart(words: MarkupWord[]): number {
   return words.findLastIndex((w) => w.spoken !== null);
