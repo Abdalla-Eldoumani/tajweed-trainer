@@ -245,6 +245,8 @@ function sanitizeSettings(input: unknown): UserSettings {
     language: pickEnum(input.language, VALID_LANGUAGES, DEFAULT_SETTINGS.language),
     lastMushafPage: pickNumber(input.lastMushafPage, 1, 1, 604),
     mushafBookmarks: bookmarks,
+    mushafNotes: input.mushafNotes === true,
+    mushafPrinted: input.mushafPrinted === true,
     translationId: pickNumber(input.translationId, DEFAULT_SETTINGS.translationId ?? 20, 1, 1_000_000),
     tafsirId: pickNumber(input.tafsirId, DEFAULT_SETTINGS.tafsirId ?? 169, 1, 1_000_000),
     showWordByWord:
