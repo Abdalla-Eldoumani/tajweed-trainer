@@ -1,205 +1,104 @@
-// Milestone certificate: the pure completion detection and the canvas render.
-//
-// Two halves, kept separable on purpose:
-//   1. PURE completion math (getCompletedJuz, isKhatmahComplete). Imports only
-//      memorization-scope and khatmah (and types). No DOM, no canvas, no React,
-//      so the same functions the component calls are exercised by the offline
-//      verify script's re-derivation. A juz is complete when every one of its
-//      verses is memorized; khatmah completeness is computeKhatmahPace's own
-//      isComplete, passed through so there is no second pace model here.
-//   2. CANVAS render/export (drawCertificate, certificateToBlob). The only part
-//      that touches CanvasRenderingContext2D / HTMLCanvasElement. Those are
-//      ambient DOM lib types (no runtime import), and the pure functions call no
-//      DOM API, so importing the pure half never pulls the DOM in at runtime.
-//
-// the certificate draws operational achievement copy only (the
-// milestone, the date, the app name) and a procedural ornament. It NEVER draws
-// Quranic text, and this lib holds no display strings: the component passes the
-// already-localized lines in. The ornament is re-derived trig (the 12-point star
-// from Ornament.tsx), not the SVG component and not traced Mushaf art.
-// The image blob is rendered and downloaded on-device and
-// is NEVER persisted; only a small completion record is stored (see storage.ts).
+// A picture for somebody who knows a whole juz by heart, or who has read to the end of the mushaf: the pages
+// themselves, small, with every line in ink. It has none of the Qur'an's words on it, and it never leaves the browser.
 
-import { countInScope, versesForJuz } from "./memorization-scope";
 import { computeKhatmahPace } from "./khatmah";
+import { countInScope, versesForJuz } from "./memorization-scope";
+import { strokes, type MapPage } from "./mushaf-map";
+import { pageForJuz, TOTAL_JUZ, TOTAL_MUSHAF_PAGES } from "./navigation";
 import type { KhatmahPlan } from "./types";
 
-// ---------------------------------------------------------------------------
-// Pure completion detection (Node-importable, no DOM)
-// ---------------------------------------------------------------------------
-
-// The juz numbers (1..30) the learner has fully memorized: every verse of the
-// juz is in the memorized set. Empty when none are complete. Uses the same
-// scope enumeration the tracker uses (versesForJuz) and the same intersection
-// count (countInScope), so a juz counts as done only when the intersection
-// covers the whole juz, and the last-juz boundary is handled by versesForJuz.
+/** The juz of which somebody knows every verse. */
 export function getCompletedJuz(memorized: Set<string>): number[] {
-  const out: number[] = [];
-  for (let juz = 1; juz <= 30; juz++) {
-    const scope = versesForJuz(juz);
-    if (countInScope(memorized, scope) === scope.length) out.push(juz);
+  const done: number[] = [];
+  for (let juz = 1; juz <= TOTAL_JUZ; juz++) {
+    const verses = versesForJuz(juz);
+    if (countInScope(memorized, verses) === verses.length) done.push(juz);
   }
-  return out;
+  return done;
 }
 
-// A thin pass-through to the pace lib's own completion flag, so the component and
-// the verify script share one definition of "khatmah complete" (the reader has
-// reached the final mushaf page) and there is no second pace model to drift.
-export function isKhatmahComplete(
-  plan: KhatmahPlan,
-  currentPage: number,
-  today: string,
-): boolean {
+export function isKhatmahComplete(plan: KhatmahPlan, currentPage: number, today: string): boolean {
   return computeKhatmahPace(plan, currentPage, today).isComplete;
 }
 
-// What the canvas needs to render. The human-readable strings are passed IN by
-// the component from i18n (this lib holds no display copy). `ref` is
-// the juz number for a juz certificate, null for a khatmah. `dir` lets the canvas
-// align/lay out Arabic right-to-left without this lib knowing the language.
-export interface CertificateData {
-  kind: "juz" | "khatmah";
-  ref: number | null;
-  dateIso: string;
+export interface Certificate {
+  title: string;
+  line: string;
+  /** Whoever it's for, if they want it on there. */
+  name: string;
+  foot: string;
+  /** The first page and the last. */
+  pages: [number, number];
   dir: "ltr" | "rtl";
-  lines: {
-    // Small eyebrow above the title, e.g. "Certificate of completion".
-    eyebrow: string;
-    // The milestone headline, e.g. "Juz 30" or "The whole Quran".
-    title: string;
-    // A short achievement line, e.g. "memorized" / "read in full".
-    subtitle: string;
-    // The labelled date line, already formatted (label + localized date).
-    date: string;
-    // The app name, drawn small at the foot as the issuing source.
-    app: string;
-  };
 }
 
-// ---------------------------------------------------------------------------
-// Canvas render + export (browser-only; the pure functions above call none of
-// this, so they stay Node-safe)
-// ---------------------------------------------------------------------------
+/** The pages of a juz, or all of them. */
+export const pagesOf = (juz: number | null): [number, number] =>
+  juz === null ? [1, TOTAL_MUSHAF_PAGES] : [pageForJuz(juz), juz < TOTAL_JUZ ? pageForJuz(juz + 1) - 1 : TOTAL_MUSHAF_PAGES];
 
-// The manuscript palette, kept local so the lib has no styling dependency. Gold
-// is the design ornament gold (#D4A843); the ground is a warm vellum and the ink
-// a deep navy, matching the app's light anchors.
-const GOLD = "#D4A843";
-const GROUND = "#FCFAF3";
-const INK = "#131B2E";
-const INK_MUTED = "#555F77";
+export const CERTIFICATE = { width: 1600, height: 1130 };
 
-// Re-derive the medallion as canvas path calls: three concentric rings and the
-// 12-point star from Ornament.tsx (for i in 0..11: a = i*30deg; a spoke from r1
-// to r2). Full-precision trig here — the rounding in the SVG only existed to keep
-// server and client markup byte-identical for hydration, which canvas never has.
-// `r` is the outer ring radius; the inner geometry scales from it (the SVG used
-// 90/65/40 rings and a 25..80 star inside a 100-radius frame).
-function drawMedallion(ctx: CanvasRenderingContext2D, cx: number, cy: number, r: number): void {
-  const ring = (radius: number, width: number, alpha: number) => {
-    ctx.beginPath();
-    ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-    ctx.lineWidth = width;
-    ctx.globalAlpha = alpha;
-    ctx.strokeStyle = GOLD;
-    ctx.stroke();
+const INK = "#111111";
+const SOFT = "#4f4f4f";
+
+/** `family` is the interface's own font, the way the stylesheet names it. */
+export function drawCertificate(context: CanvasRenderingContext2D, certificate: Certificate, map: readonly MapPage[], family: string): void {
+  const { width, height } = CERTIFICATE;
+  const { title, line, name, foot, pages, dir } = certificate;
+  context.fillStyle = "#ffffff";
+  context.fillRect(0, 0, width, height);
+
+  // The frame that the pages of the mushaf have.
+  context.strokeStyle = INK;
+  context.lineWidth = 3;
+  context.strokeRect(40, 40, width - 80, height - 80);
+  context.lineWidth = 1;
+  context.strokeRect(52, 52, width - 104, height - 104);
+
+  context.direction = dir;
+  context.textAlign = "center";
+  const write = (text: string, y: number, size: number, weight: number, colour = INK) => {
+    context.fillStyle = colour;
+    context.font = `${weight} ${size}px ${family}`;
+    context.fillText(text, width / 2, y, width - 220);
   };
+  write(title, 190, 118, 600);
+  write(line, 256, 46, 400, SOFT);
+  if (name) write(name, 338, 62, 500);
+  write(foot, height - 100, 34, 400, SOFT);
 
-  ctx.save();
-  ring(r, Math.max(1, r * 0.012), 0.5);
-  ring(r * 0.72, Math.max(1, r * 0.009), 0.6);
-  ring(r * 0.44, Math.max(1, r * 0.009), 0.7);
+  drawPages(context, map, pages, { top: name ? 392 : 330, bottom: height - 180 });
+}
 
-  // The 12-point star: spokes from 0.28r to 0.89r (the SVG's 25..80 of 100).
-  const r1 = r * 0.28;
-  const r2 = r * 0.89;
-  ctx.globalAlpha = 0.75;
-  ctx.lineWidth = Math.max(0.75, r * 0.008);
-  ctx.strokeStyle = GOLD;
-  for (let i = 0; i < 12; i++) {
-    const a = (i * 30 * Math.PI) / 180;
-    ctx.beginPath();
-    ctx.moveTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1);
-    ctx.lineTo(cx + Math.cos(a) * r2, cy + Math.sin(a) * r2);
-    ctx.stroke();
+function drawPages(context: CanvasRenderingContext2D, map: readonly MapPage[], [first, last]: [number, number], { top, bottom }: { top: number; bottom: number }) {
+  const count = last - first + 1;
+  const across = CERTIFICATE.width - 300;
+  // The number of columns that makes the pages largest. A page is 20 by 28, and the gaps are a fifth of its width.
+  let best = { columns: 1, page: 0 };
+  for (let columns = 1; columns <= count; columns++) {
+    const page = Math.min(across / (columns * 1.2 - 0.2), (bottom - top) / (Math.ceil(count / columns) * 1.65 - 0.25));
+    if (page > best.page) best = { columns, page };
   }
-  ctx.restore();
-}
+  const { columns, page } = { ...best, page: Math.min(best.page, 104) };
+  const tall = page * 1.4;
+  const rows = Math.ceil(count / columns);
+  const block = rows * page * 1.65 - page * 0.25;
+  const y0 = top + (bottom - top - block) / 2;
+  const right = (CERTIFICATE.width + columns * page * 1.2 - page * 0.2) / 2;
 
-// Paint a manuscript-style certificate onto a 2D context: a vellum ground, a
-// gold double-hairline frame, a procedural medallion, and the operational text
-// lines centered. RTL is honored via the data's `dir` (the strings are already
-// localized by the caller). Nothing here is Quranic text.
-export function drawCertificate(
-  ctx: CanvasRenderingContext2D,
-  data: CertificateData,
-  size: { w: number; h: number },
-): void {
-  const { w, h } = size;
-  const { lines, dir } = data;
-
-  ctx.save();
-  ctx.clearRect(0, 0, w, h);
-
-  // Ground.
-  ctx.fillStyle = GROUND;
-  ctx.fillRect(0, 0, w, h);
-
-  // Gold double-hairline frame: an outer rectangle and a finer inner one.
-  const pad = Math.round(Math.min(w, h) * 0.05);
-  ctx.strokeStyle = GOLD;
-  ctx.globalAlpha = 0.85;
-  ctx.lineWidth = Math.max(2, w * 0.0035);
-  ctx.strokeRect(pad, pad, w - pad * 2, h - pad * 2);
-  ctx.globalAlpha = 0.55;
-  ctx.lineWidth = Math.max(1, w * 0.0015);
-  const inner = pad + Math.round(pad * 0.32);
-  ctx.strokeRect(inner, inner, w - inner * 2, h - inner * 2);
-  ctx.globalAlpha = 1;
-
-  // Medallion, centered in the upper third.
-  drawMedallion(ctx, w / 2, h * 0.3, Math.min(w, h) * 0.16);
-
-  // Text block, all centered on the horizontal midline. `direction` mainly
-  // affects how the centered runs shape; alignment stays center for symmetry.
-  ctx.textAlign = "center";
-  ctx.textBaseline = "alphabetic";
-  ctx.direction = dir;
-
-  // Eyebrow.
-  ctx.fillStyle = INK_MUTED;
-  ctx.font = `500 ${Math.round(h * 0.028)}px Spectral, Georgia, serif`;
-  ctx.fillText(lines.eyebrow, w / 2, h * 0.52);
-
-  // Title (the milestone) — the large heading.
-  ctx.fillStyle = INK;
-  ctx.font = `700 ${Math.round(h * 0.085)}px Spectral, Georgia, serif`;
-  ctx.fillText(lines.title, w / 2, h * 0.63);
-
-  // Subtitle (the achievement).
-  ctx.fillStyle = INK_MUTED;
-  ctx.font = `400 ${Math.round(h * 0.034)}px Spectral, Georgia, serif`;
-  ctx.fillText(lines.subtitle, w / 2, h * 0.71);
-
-  // Date line.
-  ctx.fillStyle = INK;
-  ctx.font = `400 ${Math.round(h * 0.03)}px Spectral, Georgia, serif`;
-  ctx.fillText(lines.date, w / 2, h * 0.82);
-
-  // App name, small at the foot as the issuing source.
-  ctx.fillStyle = INK_MUTED;
-  ctx.font = `500 ${Math.round(h * 0.024)}px Spectral, Georgia, serif`;
-  ctx.fillText(lines.app, w / 2, h * 0.9);
-
-  ctx.restore();
-}
-
-// Export the rendered canvas as a PNG blob, in memory. The caller turns this
-// into an object URL, clicks a temporary download link, and revokes the URL;
-// nothing is ever written to storage. Resolves null if
-// the browser cannot produce a blob, which the caller surfaces quietly.
-export function certificateToBlob(canvas: HTMLCanvasElement): Promise<Blob | null> {
-  return new Promise((resolve) => {
-    canvas.toBlob((blob) => resolve(blob), "image/png");
-  });
+  context.strokeStyle = INK;
+  context.lineWidth = Math.max(0.7, (tall / 15) * 0.55);
+  context.beginPath();
+  for (let i = 0; i < count; i++) {
+    const own = map[first + i - 1];
+    const x = right - (i % columns) * page * 1.2;
+    const y = y0 + Math.floor(i / columns) * page * 1.65;
+    const lineHeight = tall / 15;
+    const from = y + ((15 - own.lines.length) / 2 + 0.5) * lineHeight;
+    for (const [line, start, end] of strokes(own, -1, own.ends.length - 1)) {
+      context.moveTo(x - (start / 100) * page, from + line * lineHeight);
+      context.lineTo(x - (end / 100) * page, from + line * lineHeight);
+    }
+  }
+  context.stroke();
 }
