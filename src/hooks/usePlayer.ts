@@ -18,8 +18,8 @@ interface PlayOpts {
   reciter?: ReciterId;
   speed?: number;
   surahName?: string | null;
-  /** Only this stretch of the verse, once. */
-  part?: { startMs: number; endMs: number } | null;
+  /** Only this stretch of the verse, once or `count` times. */
+  part?: { startMs: number; endMs: number; count?: number } | null;
 }
 
 interface PlayerState {
@@ -30,7 +30,9 @@ interface PlayerState {
   currentTime: number;
   duration: number;
   speed: number;
+  /** The reciter somebody chose, and the one who's heard. They differ where the first has no good recording. */
   reciter: ReciterId;
+  voice: ReciterId;
   surahName: string | null;
   // A string key, set when the current verse couldn't load.
   error: string | null;
@@ -108,6 +110,7 @@ export const usePlayer = create<PlayerState>((set, get) => ({
   duration: 0,
   speed: 1,
   reciter: DEFAULT_RECITER_ID,
+  voice: DEFAULT_RECITER_ID,
   surahName: null,
   error: null,
   loadToken: 0,
@@ -147,7 +150,7 @@ export const usePlayer = create<PlayerState>((set, get) => ({
       repeatRange: null,
       rangeLoopsDone: 0,
       loopSelection: false,
-      subVerseLoop: opts.part ? { ...opts.part, count: 1 } : null,
+      subVerseLoop: opts.part ? { count: 1, ...opts.part } : null,
       subVerseLoopsDone: 0,
       error: null,
       loadToken: s.loadToken + 1,
