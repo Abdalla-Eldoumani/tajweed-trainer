@@ -1,9 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { usePlayer } from "@/hooks/usePlayer";
 import { useSettings } from "@/hooks/useSettings";
-import { fetchAudioUrl } from "@/lib/audio-api";
+import { fetchRecording } from "@/lib/audio-api";
 import { subVerseLoopDecision } from "@/lib/follow-along";
 
 // The one <audio> element. iOS only lets the element that was tapped keep playing, so every verse
@@ -16,14 +16,6 @@ export function PlayerHost() {
   // Set when a loop reaches its end, until the seek back lands. Time updates keep coming in
   // between and would count the pass twice.
   const subVerseSeeking = useRef(false);
-  // True for a verse the player reached by itself, false for one somebody picked.
-  const reached = useRef(false);
-  const moveOn = useCallback(() => {
-    const before = usePlayer.getState().loadToken;
-    usePlayer.getState().onEnded();
-    reached.current = usePlayer.getState().loadToken !== before;
-    return reached.current;
-  }, []);
 
   const loadToken = usePlayer((s) => s.loadToken);
   const seekToken = usePlayer((s) => s.seekToken);
@@ -116,11 +108,11 @@ export function PlayerHost() {
           gapTimer.current = null;
           // A pause or stop during the wait wins.
           if (usePlayer.getState().status !== "playing") return;
-          moveOn();
+          usePlayer.getState().onEnded();
         }, st.interVersePause * 1000);
         return;
       }
-      moveOn();
+      usePlayer.getState().onEnded();
     };
     // The file didn't load or won't play.
     audio.onerror = () => {
@@ -142,7 +134,7 @@ export function PlayerHost() {
       audio.onerror = null;
       audioRef.current = null;
     };
-  }, [moveOn]);
+  }, []);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -151,8 +143,6 @@ export function PlayerHost() {
     const s = usePlayer.getState();
     const cur = s.current();
     if (!cur) return;
-    const passing = reached.current;
-    reached.current = false;
     // The player may have been closed, or sent to another verse, during the lookup.
     const stale = () => seq !== loadSeq.current || !audioRef.current || usePlayer.getState().status === "idle";
     const fail = (error: string) => {
@@ -160,16 +150,13 @@ export function PlayerHost() {
       audio.removeAttribute("src");
       usePlayer.setState({ status: "paused", error });
     };
-    fetchAudioUrl(cur.surah, cur.ayah, s.reciter)
-      .then((url) => {
+    fetchRecording(cur.surah, cur.ayah, s.reciter)
+      .then((recording) => {
         if (stale()) return;
-        if (!url) {
-          // Pass over it on the way through a surah. Somebody who picked the verse is told.
-          if (!(passing && moveOn())) fail("audio.unavailable");
-          return;
-        }
+        if (!recording) return fail("audio.unavailable");
         const now = usePlayer.getState();
-        audio.src = url;
+        usePlayer.setState({ voice: recording.reciter });
+        audio.src = recording.url;
         audio.load();
         if (now.status === "loading" || now.status === "playing") {
           audio
@@ -190,13 +177,13 @@ export function PlayerHost() {
         const s2 = usePlayer.getState();
         if (s2.mode === "continuous" && s2.index < s2.queue.length - 1) {
           const nxt = s2.queue[s2.index + 1];
-          fetchAudioUrl(nxt.surah, nxt.ayah, s2.reciter).catch(() => {});
+          fetchRecording(nxt.surah, nxt.ayah, s2.reciter).catch(() => {});
         }
       })
       .catch(() => {
         if (!stale()) fail("audio.failed");
       });
-  }, [loadToken, moveOn]);
+  }, [loadToken]);
 
   useEffect(() => {
     const audio = audioRef.current;
