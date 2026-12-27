@@ -11,12 +11,12 @@ export const questions: Question[] = [
     englishGloss: "in a few years",
     options: [
       { id: "opt-a", label: { en: "Added by scholars to help the reciter", ar: "أضافها العلماء لإعانة القارئ" } },
-      { id: "opt-b", label: { en: "Part of the Quran as it was revealed", ar: "من القرآن كما نزل" } },
+      { id: "opt-b", label: { en: "Part of the Qur'an as it was revealed", ar: "من القرآن كما نزل" } },
       { id: "opt-c", label: { en: "Decoration that has no meaning", ar: "زينة لا معنى لها" } },
       { id: "opt-d", label: { en: "Marks for where each verse begins", ar: "علامات لبداية كلّ آية" } },
     ],
     correctOptionId: "opt-a",
-    explanation: { en: "The signs aren't part of the Quran. Scholars added them to help, and printed mushafs use different sets.", ar: "هذه العلامات ليست من القرآن، بل وضعها العلماء إعانة للقارئ، وتختلف من مصحف مطبوع إلى آخر.", lessonAnchor: "waqf-overview" },
+    explanation: { en: "The signs aren't part of the Qur'an. Scholars added them to help, and printed mushafs use different sets.", ar: "هذه العلامات ليست من القرآن، بل وضعها العلماء إعانة للقارئ، وتختلف من مصحف مطبوع إلى آخر.", lessonAnchor: "waqf-overview" },
     source: { surah: 30, ayah: 4 },
   },
   {
@@ -40,7 +40,7 @@ export const questions: Question[] = [
     id: "waqf-easy-la-symbol",
     moduleId: "waqf",
     difficulty: "easy",
-    prompt: { en: "What does the sign لا tell you?", ar: "على ماذا تدلّ العلامة (لا)؟" },
+    prompt: { en: "Older printings of the Madinah mushaf have the sign لا. What does it tell you?", ar: "في الطبعات الأقدم من مصحف المدينة علامة (لا). على ماذا تدلّ؟" },
     arabicText: "بِٱلصِّدْقِ وَصَدَّقَ بِهِۦٓ‌ۙ أُو۟لَـٰٓئِكَ",
     englishGloss: "the truth and believed in it, those",
     options: [
@@ -462,7 +462,7 @@ export const questions: Question[] = [
       { id: "opt-d", label: { en: "Some of the signs were revealed later than others", ar: "لأنّ بعضها نزل بعد بعض" } },
     ],
     correctOptionId: "opt-a",
-    explanation: { en: "The signs aren't part of the Quran, so scholars could choose their own systems. This app's mushaf has مـ, قلى, ج, صلى, لا, ∴ and س. Mushafs that follow al-Sajawandi also have ط, ز and ص.", ar: "هذه العلامات ليست من القرآن، فتعدّدت طرق العلماء فيها. ففي مصحف هذا التطبيق (مـ) و(قلى) و(ج) و(صلى) و(لا) و(∴) و(س). وفي المصاحف التي تتبع السجاوندي أيضا (ط) و(ز) و(ص).", lessonAnchor: "waqf-overview" },
+    explanation: { en: "The signs aren't part of the Qur'an, so scholars could choose their own systems. This app's mushaf has مـ, قلى, ج, صلى, ∴ and س. Mushafs that follow al-Sajawandi also have ط, ز and ص.", ar: "هذه العلامات ليست من القرآن، فتعدّدت طرق العلماء فيها. ففي مصحف هذا التطبيق (مـ) و(قلى) و(ج) و(صلى) و(∴) و(س). وفي المصاحف التي تتبع السجاوندي أيضا (ط) و(ز) و(ص).", lessonAnchor: "waqf-overview" },
     source: { surah: 3, ayah: 34 },
   },
   {
