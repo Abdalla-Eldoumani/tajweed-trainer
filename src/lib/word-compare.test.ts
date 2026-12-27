@@ -74,3 +74,61 @@ describe("wordsMatch - exact by default, diacritic-insensitive is opt-in", () =>
     expect(stored).toBe("ٱلرَّحِيمِ");
   });
 });
+
+// Quran.com's text_uthmani and text_imlaei of the same word: how the mushaf spells it, and how it's spelled today. Of
+// all 77,429 words, every one but nine was right in both spellings when this was written.
+const SPELLED_TWICE: [place: string, mushaf: string, today: string][] = [
+  ["2:2:2", "ٱلْكِتَـٰبُ", "الْكِتَابُ"],
+  ["2:3:5", "ٱلصَّلَوٰةَ", "الصَّلَاةَ"],
+  ["2:9:4", "ءَامَنُوا۟", "آمَنُوا"],
+  ["2:19:4", "ٱلسَّمَآءِ", "السَّمَاءِ"],
+  ["2:33:2", "يَـٰٓـَٔادَمُ", "يَاآدَمُ"],
+  ["2:48:8", "شَيْـًۭٔا", "شَيْئًا"],
+  ["2:73:5", "يُحْىِ", "يُحْيِي"],
+  ["2:102:64", "ٱلْـَٔاخِرَةِ", "الْآخِرَةِ"],
+  ["2:124:3", "إِبْرَٰهِـۧمَ", "إِبْرَاهِيمَ"],
+  ["2:251:5", "دَاوُۥدُ", "دَاوُودُ"],
+  ["2:259:19", "مِا۟ئَةَ", "مِائَةَ"],
+  ["2:275:3", "ٱلرِّبَوٰا۟", "الرِّبَا"],
+  ["3:3:10", "ٱلتَّوْرَىٰةَ", "التَّوْرَاةَ"],
+  ["4:92:8", "خَطَـًۭٔا", "خَطَأً"],
+  ["6:76:5", "رَءَا", "رَأَىٰ"],
+  ["7:69:22", "بَصْۜطَةًۭ", "بَسْطَةً"],
+  ["14:9:3", "نَبَؤُا۟", "نَبَأُ"],
+  ["17:1:11", "ٱلْأَقْصَا", "الْأَقْصَى"],
+  ["17:101:7", "فَسْـَٔلْ", "فَاسْأَلْ"],
+  ["18:23:3", "لِشَا۟ىْءٍ", "لِشَيْءٍ"],
+  ["21:88:7", "نُـۨجِى", "نُنجِي"],
+  ["51:47:3", "بِأَيْي۟دٍۢ", "بِأَيْدٍ"],
+  ["69:11:3", "طَغَا", "طَغَى"],
+  ["74:33:1", "وَٱلَّيْلِ", "وَاللَّيْلِ"],
+];
+
+describe("wordsMatch - the spelling of the mushaf and the one people type", () => {
+  it.each(SPELLED_TWICE)("%s takes both, with its vowels", (_, mushaf, today) => {
+    expect(wordsMatch(mushaf, mushaf)).toBe(true);
+    expect(wordsMatch(today, mushaf)).toBe(true);
+  });
+
+  it.each(SPELLED_TWICE)("%s takes it without the vowels only when they don't count", (_, mushaf, today) => {
+    const letters = stripArabicDiacritics(today);
+    expect(wordsMatch(letters, mushaf, { diacriticInsensitive: true })).toBe(true);
+    expect(wordsMatch(letters, mushaf)).toBe(false);
+  });
+
+  it("lets a hamza go with the vowels", () => {
+    // 112:1:4, 2:9:4 and 2:3:2
+    for (const [typed, mushaf] of [["احد", "أَحَدٌ"], ["امنوا", "ءَامَنُوا۟"], ["يومنون", "يُؤْمِنُونَ"]]) {
+      expect(wordsMatch(typed, mushaf, { diacriticInsensitive: true })).toBe(true);
+      expect(wordsMatch(typed, mushaf)).toBe(false);
+    }
+  });
+
+  it("takes no other word", () => {
+    for (const [place, mushaf] of SPELLED_TWICE) {
+      for (const [other, , today] of SPELLED_TWICE) {
+        if (other !== place) expect(wordsMatch(today, mushaf, { diacriticInsensitive: true }), `${today} for ${mushaf}`).toBe(false);
+      }
+    }
+  });
+});
