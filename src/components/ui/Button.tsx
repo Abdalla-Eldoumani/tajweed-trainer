@@ -15,11 +15,11 @@ interface Look {
 // One recipe, so a <button> and a link that looks like one are the same.
 function buttonClassName({ variant = "primary", size = "md", className }: Look) {
   return cn(
-    "inline-flex min-h-tap min-w-tap items-center justify-center gap-2.5 rounded border text-center leading-tight transition-colors",
+    "inline-flex min-h-tap min-w-tap items-center justify-center gap-2.5 rounded text-center leading-tight transition-colors",
     "disabled:cursor-default disabled:opacity-40 aria-disabled:pointer-events-none aria-disabled:opacity-40",
-    variant === "primary" && "border-ink bg-ink font-medium text-paper hover:border-soft hover:bg-soft",
-    variant === "outline" && "border-ink hover:bg-wash",
-    variant === "ghost" && "border-transparent px-0 underline decoration-1 underline-offset-[0.22em] hover:decoration-2",
+    variant === "primary" && "border border-ink bg-ink font-medium text-paper hover:border-soft hover:bg-soft",
+    variant === "outline" && "border border-ink hover:bg-wash",
+    variant === "ghost" && "underline decoration-1 underline-offset-[0.22em] hover:decoration-2",
     variant !== "ghost" && (size === "lg" ? "px-6 py-3" : "px-4 py-1.5"),
     className,
   );
