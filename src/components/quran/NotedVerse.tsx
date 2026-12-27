@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useNear } from "@/hooks/useNear";
 import type { GlyphWord, InkedPart } from "@/lib/glyphs";
 import type { Inking } from "@/lib/page-font";
 import { useNoteText } from "@/lib/note-text";
@@ -11,7 +12,7 @@ import { PageFont, usePageFonts } from "./PageFont";
 import { useTextFit } from "./useTextFit";
 import { Word } from "./Word";
 
-interface NotedVerseProps {
+export interface NotedVerseProps {
   page: number;
   words: readonly GlyphWord[];
   /** The words themselves, one for each glyph. */
@@ -134,26 +135,4 @@ export function NotedVerse({
       )}
     </div>
   );
-}
-
-/** True once an element is within a screen or so of the window. A lesson has twenty fonts, and nobody needs them all at once. */
-function useNear(root: React.RefObject<HTMLElement | null>): boolean {
-  const [near, setNear] = useState(false);
-  useEffect(() => {
-    if (!root.current || typeof IntersectionObserver === "undefined") {
-      setNear(true);
-      return;
-    }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        setNear(true);
-        observer.disconnect();
-      },
-      { rootMargin: "900px 0px" },
-    );
-    observer.observe(root.current);
-    return () => observer.disconnect();
-  }, [root]);
-  return near;
 }
