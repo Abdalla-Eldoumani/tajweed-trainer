@@ -221,7 +221,8 @@ interface TafsirApiResponse {
 // Sanitized tafsir HTML for one verse; empty string when none is available.
 export async function getTafsirForVerse(verseKey: string, tafsirId: number): Promise<string> {
   if (!isValidVerseKey(verseKey) || !isValidResourceId(tafsirId)) return "";
-  const url = `${BASE_URL}/quran/tafsirs/${tafsirId}?verse_key=${encodeURIComponent(verseKey)}`;
+  // /quran/tafsirs/{id}?verse_key= answers with an empty list now.
+  const url = `${BASE_URL}/tafsirs/${tafsirId}/by_ayah/${encodeURIComponent(verseKey)}`;
   const data = await fetchWithCache<TafsirApiResponse>(url);
   const text = data.tafsir?.text ?? data.tafsirs?.[0]?.text ?? "";
   return typeof text === "string" ? sanitizeTafsirHtml(text) : "";
