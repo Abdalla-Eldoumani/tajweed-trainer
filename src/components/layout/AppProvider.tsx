@@ -4,7 +4,6 @@ import { useEffect } from "react";
 import { SettingsProvider, useSettings } from "@/hooks/useSettings";
 import { PWARegister } from "./PWARegister";
 import { RouteAnalytics } from "./RouteAnalytics";
-import { OfflineNotice } from "./OfflineNotice";
 import { SaveNotice } from "./SaveNotice";
 import { PlayerHost } from "@/components/ui/PlayerHost";
 import { PlayerBar } from "@/components/ui/PlayerBar";
@@ -44,7 +43,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     <SettingsProvider>
       <PWARegister />
       <RouteAnalytics />
-      <OfflineNotice />
       <SaveNotice />
       <SettingsSync>{children}</SettingsSync>
       <PlayerHost />
