@@ -1,18 +1,21 @@
-// src/app/sw.js/route.ts fills in the version and the lesson names. Every build has its own
-// caches, so nobody keeps reading an old deploy.
+// src/app/sw.js/route.ts fills in the version and the names of the lessons and exercises. Every build has
+// its own caches, so nobody keeps reading an old deploy.
 //
-// Audio and api.quran.com are left to the browser. A bug here should never stop a recitation.
+// Audio, api.quran.com and the fonts of the mushaf are left to the browser. A bug here should never stop a
+// recitation, and the fonts aren't ours to keep copies of.
 const CACHE_VERSION = "__BUILD_VERSION__";
 const SHELL_CACHE = `tajweed-shell-${CACHE_VERSION}`;
 const STATIC_CACHE = `tajweed-static-${CACHE_VERSION}`;
 
 const LESSONS = "__LESSONS__".split(",");
+const EXERCISES = "__EXERCISES__".split(",");
 const SHELL_URLS = [
   "/",
   "/learn",
   "/practice",
   "/practice/mixed",
   "/practice/review",
+  "/memorize",
   "/progress",
   "/search",
   "/settings",
@@ -20,8 +23,10 @@ const SHELL_URLS = [
   "/mushaf/bookmarks",
   // Every page of the mushaf loads the same scripts, so this one brings them all.
   "/mushaf/page/1",
+  "/mushaf/map",
   "/icon.svg",
   ...LESSONS.flatMap((id) => [`/learn/${id}`, `/practice/${id}`]),
+  ...EXERCISES.map((id) => `/memorize/${id}`),
 ];
 
 const NOT_SAVED = `<!doctype html>
@@ -94,6 +99,8 @@ function isHtmlNavigation(request) {
 }
 
 function isStaticFile(url) {
+  // The places of the words on their pages. They only change with a new build.
+  if (url.pathname === "/mushaf/map" || url.pathname.startsWith("/mushaf/glyphs/")) return true;
   return /\.(js|css|svg|png|jpg|jpeg|webp|ico|woff2?|ttf)$/i.test(url.pathname);
 }
 
@@ -138,11 +145,11 @@ self.addEventListener("fetch", (event) => {
   else if (isHtmlNavigation(request)) event.respondWith(networkFirstHtml(request));
 });
 
-// The reminder to revise opens the progress page.
+// The reminder to revise opens the page with what's due.
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
   event.waitUntil((async () => {
-    const target = "/progress";
+    const target = "/memorize";
     const all = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
     const existing = all.find((c) => "focus" in c);
     if (existing) {
