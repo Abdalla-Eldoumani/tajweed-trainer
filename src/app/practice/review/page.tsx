@@ -1,36 +1,11 @@
-"use client";
+import type { Metadata } from "next";
+import { QuizPage } from "@/components/practice/QuizPage";
 
-import Link from "next/link";
-import dynamic from "next/dynamic";
-import { useTranslation } from "@/lib/i18n";
-
-const QuizSession = dynamic(
-  () => import("@/components/practice/QuizSession").then((mod) => ({ default: mod.QuizSession })),
-  {
-    ssr: false,
-    loading: () => <div className="h-64 bg-bg-subtle dark:bg-bg-subtle-dark rounded-xl animate-pulse" />,
-  },
-);
+export const metadata: Metadata = {
+  title: "Questions to go over today | Tajweed Trainer",
+  description: "Questions you've answered before. The ones you missed come back the next day.",
+};
 
 export default function ReviewPracticePage() {
-  const { t, isAr } = useTranslation();
-
-  return (
-    <div className="space-y-6">
-      <Link
-        href="/practice"
-        className="text-sm text-primary dark:text-primary-light hover:underline inline-flex items-center min-h-[44px]"
-      >
-        {isAr ? "→ " : "← "}
-        {t("practice.hub.backToHub")}
-      </Link>
-
-      <div>
-        <h1 className="text-h1 font-bold">{t("review.title")}</h1>
-        <p className="text-sm text-text-muted mt-2">{t("review.subtitle")}</p>
-      </div>
-
-      <QuizSession mode="review" />
-    </div>
-  );
+  return <QuizPage of="review" />;
 }
