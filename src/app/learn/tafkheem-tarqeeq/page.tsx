@@ -1,133 +1,99 @@
 "use client";
 
-import { Card } from "@/components/ui/Card";
-import { ArabicText } from "@/components/ui/ArabicText";
-import { SectionBanner } from "@/components/ui/SectionBanner";
-import { LessonNavigation } from "@/components/learn/LessonNavigation";
-import { LessonProgress } from "@/components/learn/LessonProgress";
-import { useProgress } from "@/hooks/useProgress";
+import { Lesson } from "@/components/learn/Lesson";
+import { alone, LetterLine, Letters, Mistakes, Mnemonic, Paragraph, Section } from "@/components/learn/parts";
+import { placedWord, PlacedWords } from "@/components/learn/PlacedWords";
 import { useTranslation } from "@/lib/i18n";
 import { toArabicIndic } from "@/lib/utils";
-import tafkheemData from "@/data/content/tafkheem-tarqeeq.json";
+import data from "@/data/content/tafkheem-tarqeeq.json";
 
-const SECTIONS = ["always-heavy", "always-light", "variable-letters"];
+const { always_heavy: heavy, always_light: light, variable_letters: variable } = data;
 
 export default function TafkheemTarqeeqPage() {
-  const { markLessonComplete, moduleProgress } = useProgress();
-  const progress = moduleProgress("tafkheem-tarqeeq");
   const { t, isAr } = useTranslation();
+  const num = (n: number) => (isAr ? toArabicIndic(n) : String(n));
+  const mistakes = t("module.commonMistakes");
+  const titles = (part: { title_en: string; title_ar: string }) => ({
+    title: isAr ? part.title_ar : part.title_en,
+    other: isAr ? part.title_en : part.title_ar,
+  });
+  // The mushaf leaves a heavy alif black, and colours a qaf with a sukoon for its bounce.
+  const heavyRule = (black: boolean) => (black ? "heavy-plain" : "heavy");
 
   return (
-    <div className="space-y-8">
-      <div>
-        <SectionBanner
-          title={isAr ? tafkheemData.title_ar : tafkheemData.title_en}
-          subtitle={isAr ? tafkheemData.title_en : tafkheemData.title_ar}
-        />
-        <p className="text-small text-text-muted mt-4">
-          {isAr ? (tafkheemData.introduction_ar ?? tafkheemData.introduction) : tafkheemData.introduction}
-        </p>
-      </div>
+    <Lesson
+      id="tafkheem-tarqeeq"
+      title={isAr ? data.title_ar : data.title_en}
+      other={isAr ? data.title_en : data.title_ar}
+      intro={isAr ? data.introduction_ar : data.introduction}
+      parts={[
+        { id: "always-heavy", title: titles(heavy).title },
+        { id: "always-light", title: titles(light).title },
+        { id: "variable-letters", title: titles(variable).title },
+        { id: "tafkheem-mistakes", title: mistakes },
+      ]}
+      sources={data.id}
+    >
+      <Section id="always-heavy" {...titles(heavy)}>
+        <Letters letters={heavy.letters} ink="heavy" bare />
+        <Mnemonic arabic={heavy.mnemonic_ar} english={heavy.mnemonic_en} />
 
-      {/* Always Heavy */}
-      <Card id="always-heavy" className="scroll-mt-20">
-        <h2 className="font-heading font-semibold text-h2">{isAr ? tafkheemData.always_heavy.title_ar : tafkheemData.always_heavy.title_en}</h2>
-
-        <div className="flex flex-wrap justify-center gap-4 mt-4">
-          {tafkheemData.always_heavy.letters.map((letter) => (
-            <div key={letter.arabic} className="text-center">
-              <ArabicText text={letter.arabic} size="xl" className="block text-primary dark:text-primary-light" />
-              <p className="text-micro text-text-muted mt-1">{isAr && letter.name_ar ? letter.name_ar : letter.name_en}</p>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-4 p-3 rounded-lg bg-gold-light/10 dark:bg-gold-dark/10 border border-gold-light/20 dark:border-gold-dark/20 text-center">
-          <p className="text-micro font-semibold text-text-muted mb-1">{t("module.mnemonic")}</p>
-          <ArabicText text={tafkheemData.always_heavy.mnemonic_ar} size="md" />
-          {!isAr && <p className="text-micro text-text-muted mt-1">{tafkheemData.always_heavy.mnemonic_en}</p>}
-        </div>
-
-        <div className="mt-4">
-          <h3 className="text-micro font-semibold mb-2">{t("tafkheem.levels")}</h3>
-          <ol className="space-y-1">
-            {(isAr && tafkheemData.always_heavy.tafkheem_levels_ar ? tafkheemData.always_heavy.tafkheem_levels_ar : tafkheemData.always_heavy.tafkheem_levels).map((level, i) => (
-              <li key={i} className="text-micro text-text-muted flex gap-2">
-                <span className="text-primary dark:text-primary-light font-bold shrink-0">{isAr ? toArabicIndic(i + 1) : i + 1}.</span>
-                {level}
-              </li>
-            ))}
+        <Section id="tafkheem-levels" nested title={t("tafkheem.levels")}>
+          <ol className="mt-4 border-b border-line">
+            {(isAr ? heavy.tafkheem_levels_ar : heavy.tafkheem_levels).map((level, i) => {
+              const found = placedWord(level);
+              return (
+                <li
+                  key={level}
+                  className="grid grid-cols-[2rem_minmax(0,1fr)] items-baseline gap-x-3 border-t border-line py-3 sm:items-center sm:grid-cols-[2rem_minmax(0,1fr)_minmax(0,1fr)]"
+                >
+                  <span className="text-h3 tabular-nums">{num(i + 1)}</span>
+                  <Paragraph>{found?.before ?? level}</Paragraph>
+                  {found && <PlacedWords words={[found.word]} rule={heavyRule(found.word.text.includes("قْ"))} className="col-start-2 justify-center sm:col-start-3" />}
+                </li>
+              );
+            })}
           </ol>
-          <p className="text-small text-text-muted mt-3 italic">
-            {isAr ? tafkheemData.always_heavy.levels_note_ar : tafkheemData.always_heavy.levels_note}
-          </p>
-        </div>
-      </Card>
+          <Paragraph className="mt-4 text-soft">{isAr ? heavy.levels_note_ar : heavy.levels_note}</Paragraph>
+        </Section>
+      </Section>
 
-      {/* Always Light */}
-      <Card id="always-light" className="scroll-mt-20">
-        <h2 className="font-heading font-semibold text-h2">{isAr ? tafkheemData.always_light.title_ar : tafkheemData.always_light.title_en}</h2>
-        <p className="text-small text-text-muted mt-2">{isAr && tafkheemData.always_light.description_ar ? tafkheemData.always_light.description_ar : tafkheemData.always_light.description}</p>
+      <Section id="always-light" {...titles(light)}>
+        <Paragraph>{isAr ? light.description_ar : light.description}</Paragraph>
+        <LetterLine>{light.letters}</LetterLine>
+        <Paragraph className="mt-3">{isAr ? light.note_ar : light.note}</Paragraph>
+      </Section>
 
-        <div className="mt-3">
-          <ArabicText text={tafkheemData.always_light.letters} size="md" />
-        </div>
-
-        <p className="text-micro text-text-muted mt-2 italic">{isAr && tafkheemData.always_light.note_ar ? tafkheemData.always_light.note_ar : tafkheemData.always_light.note}</p>
-      </Card>
-
-      {/* Variable Letters */}
-      <Card id="variable-letters" className="scroll-mt-20">
-        <h2 className="font-heading font-semibold text-h2">{isAr ? tafkheemData.variable_letters.title_ar : tafkheemData.variable_letters.title_en}</h2>
-
-        <div className="mt-4 space-y-3">
-          {tafkheemData.variable_letters.letters.map((letter) => (
-            <div key={letter.arabic} className="p-3 rounded-lg bg-bg-subtle dark:bg-bg-subtle-dark">
-              <div className="flex items-center gap-3 mb-2">
-                <ArabicText text={letter.arabic} size="lg" />
-                <span className="text-small font-medium">{isAr && letter.name_ar ? letter.name_ar : letter.name_en}</span>
+      <Section id="variable-letters" {...titles(variable)}>
+        <ul className="border-b border-line">
+          {variable.letters.map((letter) => (
+            <li key={letter.arabic} className="grid gap-x-10 gap-y-4 border-t border-line py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+              <div className="flex gap-5">
+                <span className="w-12 text-center font-letter text-[3.5rem] leading-[1.3]" lang="ar">
+                  {alone(letter.arabic)}
+                </span>
+                <div>
+                  <h3 className="text-h3 font-bold">{isAr ? letter.name_ar : letter.name_en}</h3>
+                  <Paragraph className="mt-1">{isAr ? letter.rule_ar : letter.rule}</Paragraph>
+                </div>
               </div>
-              <p className="text-micro text-text-muted">{isAr && letter.rule_ar ? letter.rule_ar : letter.rule}</p>
-              {letter.heavy_example && (
-                <p className="text-micro text-text-muted mt-1">
-                  <span className="text-primary dark:text-primary-light font-medium">{t("tafkheem.alwaysHeavy").split(" ")[0]}:</span> {letter.heavy_example}
-                </p>
-              )}
-              {letter.light_example && (
-                <p className="text-micro text-text-muted mt-1">
-                  <span className="font-medium">{t("tafkheem.alwaysLight").split(" ")[0]}:</span> {letter.light_example}
-                </p>
-              )}
-            </div>
+              <div className="grid grid-cols-2 items-end">
+                {[
+                  { line: letter.heavy_example, rule: heavyRule(letter.arabic === "ا") },
+                  { line: letter.light_example, rule: "light" },
+                ].map(({ line, rule }) => {
+                  const found = placedWord(line);
+                  return found && <PlacedWords key={line} words={[found.word]} rule={rule} lastOnly className="justify-center" />;
+                })}
+              </div>
+            </li>
           ))}
-        </div>
-      </Card>
+        </ul>
+      </Section>
 
-      {tafkheemData.common_mistakes.length > 0 && (
-        <Card>
-          <h2 className="font-heading font-semibold text-h2 text-err mb-3">{t("module.commonMistakes")}</h2>
-          <ul className="space-y-2">
-            {(isAr && tafkheemData.common_mistakes_ar ? tafkheemData.common_mistakes_ar : tafkheemData.common_mistakes).map((mistake, i) => (
-              <li key={i} className="text-small text-text-muted flex gap-2">
-                <span className="text-err shrink-0">x</span>
-                {mistake}
-              </li>
-            ))}
-          </ul>
-        </Card>
-      )}
-
-      <LessonNavigation
-        prevHref="/learn/laam-raa"
-        prevLabel={{ en: "Laam & Raa", ar: "اللام والراء" }}
-        nextHref="/learn/waqf"
-        nextLabel={{ en: "Waqf", ar: "الوقف" }}
-        onMarkComplete={() => markLessonComplete("tafkheem-tarqeeq", "tafkheem-tarqeeq-main")}
-        isComplete={progress.lessonsCompleted.includes("tafkheem-tarqeeq-main")}
-        practiceModuleId="tafkheem-tarqeeq"
-      />
-
-      <LessonProgress moduleId="tafkheem-tarqeeq" sections={SECTIONS} />
-    </div>
+      <Section id="tafkheem-mistakes" title={mistakes}>
+        <Mistakes items={isAr ? data.common_mistakes_ar : data.common_mistakes} bare />
+      </Section>
+    </Lesson>
   );
 }
