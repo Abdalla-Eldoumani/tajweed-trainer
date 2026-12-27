@@ -5,7 +5,7 @@ import { Head } from "@/components/layout/Head";
 import { AppProvider } from "@/components/layout/AppProvider";
 import { Footer } from "@/components/layout/Footer";
 import { PAPERS, papersCss } from "@/lib/inks";
-import { textInksCss } from "@/lib/rules";
+import { textInksCss } from "@/lib/text-inks";
 import "./globals.css";
 
 const markazi = Markazi_Text({
