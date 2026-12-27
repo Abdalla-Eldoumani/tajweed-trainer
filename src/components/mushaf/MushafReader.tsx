@@ -160,16 +160,16 @@ export function MushafReader({ page, glyphs, basmala, data, surahs }: MushafRead
   return (
     <div className="pb-10 lg:grid lg:grid-cols-[minmax(0,1fr)_21rem] lg:gap-x-12 xl:grid-cols-[minmax(0,1fr)_24rem] xl:gap-x-16">
       <div className="min-w-0">
-        <div className="flex min-h-14 items-center justify-between gap-x-2.5 whitespace-nowrap sm:min-h-16 sm:justify-start sm:gap-x-8">
+        <div className="flex min-h-14 items-center justify-between gap-x-3 whitespace-nowrap sm:min-h-16 sm:justify-start sm:gap-x-8">
           <Button variant="ghost" className="no-underline" onClick={play}>
             {playing ? <PauseIcon /> : <PlayIcon />}
-            <span className="underline decoration-1 underline-offset-[0.22em] max-[359px]:sr-only">
+            <span className="underline decoration-1 underline-offset-[0.22em]">
               {playing ? t("player.pause") : halfway ? t("player.play") : <PlayWords t={t} />}
             </span>
           </Button>
-          <div className="flex items-center">
+          <div className="flex items-center max-sm:absolute">
             <span className="hidden sm:contents">{pageLink(page - 1, t("mushaf.previousPage"), <BackIcon />)}</span>
-            <h1 className="whitespace-nowrap font-bold sm:min-w-24 sm:text-center">
+            <h1 className="whitespace-nowrap font-bold max-sm:sr-only sm:min-w-24 sm:text-center">
               {t("mushaf.pageNumber")} {num(page)}
             </h1>
             <span className="hidden sm:contents">{pageLink(page + 1, t("mushaf.nextPage"), <NextIcon />)}</span>
