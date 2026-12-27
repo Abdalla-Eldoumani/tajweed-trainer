@@ -49,10 +49,7 @@ export const metadata: Metadata = {
     "Learn to recite the Qur'an properly, in English and Arabic. Under each coloured letter it says what to do with it. Nine lessons with quizzes, and all 604 pages of the mushaf.",
   applicationName: "Tajweed Trainer",
   appleWebApp: { capable: true, statusBarStyle: "default", title: "Tajweed" },
-  icons: {
-    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
-    apple: [{ url: "/icon.svg", type: "image/svg+xml" }],
-  },
+  icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }] },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
