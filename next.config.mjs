@@ -57,6 +57,11 @@ const nextConfig = {
     unoptimized: true,
   },
   poweredByHeader: false,
+  // Pages that nobody opened yet are built on the server, and it needs the glyphs for that.
+  outputFileTracingIncludes: {
+    "/mushaf/page/[page]": ["./src/data/mushaf-glyphs.jsonl"],
+    "/mushaf/glyphs/[page]": ["./src/data/mushaf-glyphs.jsonl"],
+  },
   reactStrictMode: true,
   // Both write files into the repo root when next dev starts.
   agentRules: false,
