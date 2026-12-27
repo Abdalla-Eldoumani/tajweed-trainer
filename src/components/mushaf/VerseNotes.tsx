@@ -48,7 +48,7 @@ export function VerseNotes({ verseKey }: { verseKey: string }) {
       <textarea
         className="field mt-1 min-h-24 resize-y"
         rows={3}
-        dir="auto"
+        dir={text ? "auto" : undefined}
         maxLength={LONGEST}
         placeholder={t("notes.placeholder")}
         value={text}
