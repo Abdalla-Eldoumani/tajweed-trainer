@@ -1,12 +1,15 @@
 import { notFound } from "next/navigation";
+import { preload } from "react-dom";
 import { MushafReader } from "@/components/mushaf/MushafReader";
-import { getTajweedPage, getChaptersIndex } from "@/lib/quran-api";
+import basmala from "@/data/basmala.json";
+import { rawGlyphPage } from "@/lib/mushaf-glyphs";
+import { TOTAL_MUSHAF_PAGES } from "@/lib/navigation";
+import { pageFontUrl } from "@/lib/page-font";
+import { getChaptersIndex, getTajweedPage } from "@/lib/quran-api";
 
 interface MushafPageRouteProps {
   params: Promise<{ page: string }>;
 }
-
-const TOTAL_PAGES = 604;
 
 export async function generateStaticParams() {
   // The first pages, the start of every juz, and the last ones. The rest are built when somebody opens them.
@@ -18,23 +21,31 @@ export const revalidate = 86400;
 
 export async function generateMetadata({ params }: MushafPageRouteProps) {
   const { page } = await params;
-  const pageNum = parseInt(page, 10);
-  return {
-    title: `Page ${pageNum} | Mushaf | Tajweed Trainer`,
-  };
+  return { title: `Page ${parseInt(page, 10)} | Mushaf | Tajweed Trainer` };
 }
 
 export default async function MushafPageRoute({ params }: MushafPageRouteProps) {
   const { page } = await params;
-  if (!/^[1-9]\d*$/.test(page)) notFound();
-  const pageNum = parseInt(page, 10);
-  if (!Number.isInteger(pageNum) || pageNum < 1 || pageNum > TOTAL_PAGES) {
-    notFound();
-  }
+  const number = Number(page);
+  if (!/^[1-9]\d*$/.test(page) || number > TOTAL_MUSHAF_PAGES) notFound();
 
+  const glyphs = rawGlyphPage(number);
+  const keys = glyphs.v.filter((_, i) => i % 2 === 0).map(String);
   // A failed fetch has to throw. A page that says so would be kept for the whole day.
-  const data = await getTajweedPage(pageNum);
-  const surahs = await getChaptersIndex();
+  const [data, surahs] = await Promise.all([getTajweedPage(number, keys), getChaptersIndex()]);
 
-  return <MushafReader page={pageNum} data={data} surahs={surahs} />;
+  // The basmala over a surah is the first verse's own words, without that verse's marker.
+  const opens = keys.some((key) => key.endsWith(":1") && key !== "1:1" && key !== "9:1");
+  preload(pageFontUrl(number), { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+
+  return (
+    <MushafReader
+      key={number}
+      page={number}
+      glyphs={glyphs}
+      basmala={opens ? { glyphs: rawGlyphPage(1).w.slice(0, 4), text: basmala.text } : null}
+      data={data}
+      surahs={surahs}
+    />
+  );
 }
