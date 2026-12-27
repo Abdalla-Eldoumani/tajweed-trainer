@@ -30,8 +30,8 @@ export function NoteLines({ notes, size, lit = null, drop = false }: NoteLinesPr
         } as CSSProperties
       }
     >
-      {note.lines.map(({ x, from }) => (
-        <i key={x} style={{ left: `${x}px`, top: `${from}px`, height: `${Math.max(0, note.top - 2 - from)}px` }} />
+      {note.lines.map(({ x, from }, k) => (
+        <i key={k} style={{ left: `${x}px`, top: `${from}px`, height: `${Math.max(0, note.top - 2 - from)}px` }} />
       ))}
       {note.lines.length > 1 && <Bar xs={note.lines.map(({ x }) => x)} top={note.top - 2} />}
       <b dir="auto" style={{ left: `${note.left}px`, top: `${note.top}px` }}>
