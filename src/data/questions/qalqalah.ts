@@ -199,7 +199,7 @@ export const questions: Question[] = [
     moduleId: "qalqalah",
     difficulty: "easy",
     prompt: {
-      en: "Which of these letters is NOT a qalqalah letter?",
+      en: "Which of these letters isn't a qalqalah letter?",
       ar: "أيّ هذه الحروف ليس من حروف القلقلة؟",
     },
     arabicText: "تَبَّتْ يَدَآ أَبِى لَهَبٍ وَتَبَّ",
