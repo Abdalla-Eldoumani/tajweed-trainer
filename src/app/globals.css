@@ -167,6 +167,16 @@ dd {
     opacity: 1;
   }
 
+  /* The browser's own cross is blue. */
+  .field::-webkit-search-cancel-button {
+    appearance: none;
+    width: 0.8rem;
+    height: 0.8rem;
+    background: currentColor;
+    clip-path: polygon(9% 0, 0 9%, 41% 50%, 0 91%, 9% 100%, 50% 59%, 91% 100%, 100% 91%, 59% 50%, 100% 9%, 91% 0, 50% 41%);
+    cursor: pointer;
+  }
+
   .sheet {
     width: 100%;
     max-width: 34rem;
