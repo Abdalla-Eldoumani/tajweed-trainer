@@ -26,7 +26,7 @@ export function Word({ page, word, text, inking = "full", blank, markup, space =
       {...rest}
     >
       {blank ? null : markup ? (
-        <span aria-hidden="true" className="q-text-version" dangerouslySetInnerHTML={{ __html: drawn(markup) }} />
+        <span aria-hidden="true" className={`q-text-version ink-${inking}`} dangerouslySetInnerHTML={{ __html: drawn(markup) }} />
       ) : (
         <span aria-hidden="true" className={`q-glyph ${pageFamily(page)} ink-${inking}`}>
           {word.glyph}
