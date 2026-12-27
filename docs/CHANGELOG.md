@@ -13,7 +13,9 @@
 ### Lessons and quizzes
 
 - Every quoted piece of a verse is now cut from the stored verse, vowels included, and the check fails on a missing vowel. Two pieces had lost their last vowel, from 95:6 and 1:4.
-- `content-review.json` records who has read each lesson entry against a book. Nobody has yet. It replaces a "verified" mark that nothing checked.
+- `content-review.json` names the books and pages each of the 47 lesson entries was compared with. It replaces a "verified" mark that nothing checked. No tajweed teacher has gone through the lessons yet.
+- Every quiz question was gone through one by one with the lessons, and 250 of the 276 changed. Four have another right answer now, three on the levels of qalqalah and one on the levels of ghunnah. The waqf questions show a verse with the sign they ask about, when this mushaf has that sign.
+- A word in a lesson table has its verse beside it in the data, and the check looks it up there.
 - The answers to 25 of the 30 makharij questions link to their part of the lesson. The links went nowhere before.
 - The places where letters are made are shown on a side view of the head.
 - The welcome tour is gone.
@@ -22,17 +24,58 @@
 
 - The lessons and quizzes open offline once the site has been opened. They used to show the home page.
 - A small alif in the coloured text is drawn as a small alif. Browsers were drawing an alif with a hamza.
+- The verses have the letters of the plain Quran.com text. The coloured one, which the app used to show, leaves a letter out of 454 words.
+- Word by word shows a tanween as a tanween. It had a small meem beside most of them, which is the sign of iqlab.
+- 78 places have their colour now, such as the 6-beat madd in 6:143 and the hidden noon in 36:28. Two had the colour of another rule, in 17:7 and 75:27.
+- The colour legend says that madd before a hamzah is 4 or 5 beats in one word or two. It had called that colour muttasil only.
 - Search takes a verse number such as 18:10 and opens the page that verse is on.
 - The app says so when the browser won't save progress.
 - The reviews due today and the backup's file name go by the learner's own date.
 - Next.js 16.5.3.
+
+### Rules corrected against the books
+
+[content-review.json](../src/data/content-review.json) has the books and pages.
+
+- Izhar: the noon keeps the base of its ghunnah, and it isn't held. The lesson said it had none.
+- Idgham: Hafs says the noon clearly in يسٓ وَٱلْقُرْءَانِ (36:1-2) and نٓ وَٱلْقَلَمِ (68:1), and pauses on it in مَنْۜ رَاقٍ (75:27). The lesson didn't have these.
+- Idgham into yaa and waw isn't complete, because the ghunnah of the noon stays.
+- Idgham into laam and raa has no ghunnah by the way of al-Shatibiyyah. Al-Nashr also has routes that keep it.
+- Iqlab and ikhfaa shafawi: the meem is said without squeezing the lips. The lesson said the lips must not fully meet, and the books differ on that.
+- Ikhfaa shafawi is the chosen view, and Ibn al-Jazari counts a clear meem before baa as correct too.
+- Izhar shafawi: the mistake before waw and faa is hiding the meem.
+- Ghunnah has five levels. Merging into yaa and waw is the second, and ikhfaa with iqlab the third.
+- Qalqalah: sughra is any one you read on from, also at the end of a word. Wusta is stopping on a letter with no shaddah, and kubra on one with a shaddah. يَلِدْ (112:3) is sughra and ٱلْفَلَقِ (113:1) is wusta.
+- Qalqalah: books differ on which vowel the echo leans to.
+- The letters of qalqalah are gathered in قُطْبُ جَدٍ, as al-Jazariyyah has it.
+- Madd muttasil can be 6 when you stop on its hamzah.
+- Madd munfasil is 4 or 5 by the way of al-Shatibiyyah, and al-Tayyibah also has 2.
+- The small waw and yaa after the haa of "him" (silah) and the alif in place of a double fathah ('iwad) are in the lesson now.
+- Madd lazim has its opening letters now, and the three cases with a second way.
+- Madd badal comes from two hamzahs in most words, not in all of them. It's a permissible madd (jaiz), and Hafs has only 2 beats in it.
+- Madd leen: scholars differ on its shortest way.
+- Makharij: 17 is the count of al-Khalil and Ibn al-Jazari. Sibawayh has 16 and al-Farraa' 14.
+- Laam comes from the front edge of the tongue up to its tip, noon a little below it, and raa by noon but further in.
+- The first moon letter is hamzah, not alif.
+- The laam in the Name of Allah is heavy when you start with it, and light after any kasrah, even a temporary one.
+- Raa with a fathah is light in one word, مَجْر۪ىٰهَا (11:41).
+- Raa with a sukoon stays heavy when the kasrah before it is in another word, as in رَّبِّ ٱرْحَمْهُمَا (17:24).
+- Stopping on raa: light after a soft yaa too. Two ways are read in وَٱلْفَجْرِ (89:1), مِصْرَ (43:51), ٱلْقِطْرِ (34:12), يَسْرِ (89:4) and وَنُذُرِ (54:16).
+- Hamzah is one of the letters that are always light, so there are 19. Their Arabic heading was حروف الاستفال, which takes in alif, laam and raa too.
+- The five levels of tafkheem are the ones Ibn al-Jazari chose in al-Tamhid, and ص ض ط ظ are the heaviest letters.
+- Waqf: ط, ز, ص and قف aren't in this app's mushaf. The lesson says which mushafs have them.
+- The sign ز is called mujawwaz, a stop there's some reason for.
+- The necessary stop is for the meaning, and nobody is punished for leaving it.
+- At لا you can stop if your breath runs out, and then you go back a little.
+- The four saktahs of Hafs are named, with the two he may also make.
+- A tanween with a fathah turns into an alif of 2 beats when you stop.
 
 ### Corrected Qur'an references
 
 Every lesson example and quiz question was checked against api.quran.com, and the ones whose Arabic was not in the verse they cited were fixed.
 
 - Removed the idgham shafawi example "أَنَّهُمْ مُّبْتَلُونَ" (cited as 68:17) and its four questions. The phrase does not occur in the Qur'an.
-- "هُمْ بِهِ" now cites 16:100 instead of 78:3, which reads "هُمْ فِيهِ". Its gloss was written for 78:3 and was removed.
+- The second example of ikhfaa shafawi is وَمَا هُم بِمُؤْمِنِينَ (2:8). It was "هُمْ بِهِ" with 78:3, which reads "هُمْ فِيهِ".
 - Other phrases now cite a verse that contains them: يَقُولُونَ 2:79 (was 2:8), آمَنُوا 2:9 (was 2:3), لَهُمْ مَا يَشَاءُونَ 39:34 (was 16:31), مِنْ أَجْرٍ 26:109 (was 36:21), سَمِيعٌۢ بَصِيرٌ 22:61 (was 17:1, which has no iqlab), يَجْعَلُونَ 2:19 (was 6:136), الْقُرْآنَ 4:82 (was 75:18), بِسْمِ اللَّهِ 1:1 (was 3:26), قَالَ اللَّهُ 3:55 (was 2:30).
 - الصَّاخَّةُ (80:33) carries the damma the verse has.
 - `verify-content.mjs` now fails when a question's Arabic is not in its cited verse.
@@ -40,15 +83,14 @@ Every lesson example and quiz question was checked against api.quran.com, and th
 
 ### Corrected lesson wording
 
-- The ghunnah quiz now uses the four levels the lesson teaches. It had counted five ranks and ranked ikhfaa and iqlab differently from the lesson.
+- The ghunnah quiz uses the levels the lesson teaches. It had ranked ikhfaa and iqlab differently from the lesson.
 - The mu'anaqah entry says you may stop at one of the two marks but not both; the English lesson had said you must. The marks قلى and صلى are spelled with alef maksura.
 - Fixed a wrong letter or label in four quiz items: the alif after the noon in آمَنَّا, noon sakinah (not tanween) in مِنْ ظَهِيرٍ, the word for temporary (عارضة) in the arji'oo question, and the letter count in the makharij explanation (the 28 letters plus hamzah).
-- Ikhfaa is described as the most common of the noon sakinah and tanween rules, not of all rules. Quran.com's tajweed markup counts 5,291 ikhfaa, 4,969 idgham and 562 iqlab.
+- Ikhfaa is described as the most common of the noon sakinah and tanween rules, not of all rules. Counted over the whole Quran, reading on inside each verse, ikhfaa comes 5,300 times, idgham 4,968, izhar about 3,000 and iqlab 562.
 - Removed two claims that did not hold: an incomplete statement of when a sakin raa is heavy, and a circular clause about shortening the madd munfasil to four beats, since the lesson already gives the range as four to five.
-- Short notes on the lesson pages say that teachers differ on lip closeness in ikhfaa shafawi and iqlab, on the three levels of qalqalah and the ranking of the heavy letters, and that printed mushafs use different sets of waqf marks. They do not pick a side and point to a local imam or teacher.
+- The lessons say that teachers differ on lip closeness in ikhfaa shafawi and iqlab, on the levels of qalqalah and the ranking of the heavy letters, and that printed mushafs use different sets of waqf marks.
 - The laam-raa lesson now covers two more Hafs cases for a sakin raa. After an original kasrah it is heavy when an isti'la letter follows in the same word (مِرْصَادًا, 78:21, with the other four such words and the فِرْقٍ exception noted). When you stop on it after a sakin letter that follows a kasrah it is light (ٱلذِّكْرِ, 38:1). The quiz option that said "preceded by another sakin letter" now says which sakin letters it means.
 - The tafkheem lesson notes that teachers count the levels differently and names the schemes reported by Ibn al-Jazari, Ibn al-Tahhan and al-Mutawalli. The two final-vowel examples carry the vowel on their last letter (قَبْلُ, يَقْطَعُونَ), and the level questions say they use the lesson's five levels.
-- The waqf lesson says where ط, ز and ص are used: the six marks of al-Sajawandi appear in printings that follow his system, the Madinah Mushaf uses a different set, and printed Warsh and Qalun mushafs use a single mark.
 - The English lesson and quiz text no longer uses em dashes. Arabic fields are unchanged.
 
 ### Fixed
