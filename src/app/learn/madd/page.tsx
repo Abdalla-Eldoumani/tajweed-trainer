@@ -1,118 +1,140 @@
 "use client";
 
-import { RuleCard } from "@/components/learn/RuleCard";
-import { Card } from "@/components/ui/Card";
-import { ArabicText } from "@/components/ui/ArabicText";
-import { SectionBanner } from "@/components/ui/SectionBanner";
-import { LessonNavigation } from "@/components/learn/LessonNavigation";
-import { LessonProgress } from "@/components/learn/LessonProgress";
-import { useProgress } from "@/hooks/useProgress";
+import { useState } from "react";
+import { Hold } from "@/components/learn/Hold";
+import { Lesson } from "@/components/learn/Lesson";
+import { alone, Examples, Paragraph, Section } from "@/components/learn/parts";
+import { Button } from "@/components/ui/Button";
+import { beatsOf, beatsPhrase } from "@/lib/beats";
 import { useTranslation } from "@/lib/i18n";
-import { toArabicIndic } from "@/lib/utils";
-import { ruleColor } from "@/lib/tajweed-colors";
-import maddData from "@/data/content/madd-rules.json";
+import type { Ink } from "@/lib/inks";
+import { curly, toArabicIndic } from "@/lib/utils";
+import data from "@/data/content/madd-rules.json";
 
-// Isolated, or "4-5" would turn into "5-4" in an Arabic line.
-function beatsLabel(beats: number | string, isAr: boolean): string {
-  const text = String(beats);
-  if (!isAr) return text;
-  const arabic = toArabicIndic(text.replace(/, or |,\s*|\//g, " أو ").replace("-", "–"));
-  return `\u2068${arabic}\u2069`;
-}
-
-const SECTIONS = ["madd-letters", ...maddData.types.map((t) => t.id)];
-
-// Badal and leen have no class of their own in the text, so their colours are only used here.
-const MADD_COLORS: Record<string, string> = {
-  "madd-tabeeee": ruleColor("madda_normal"),
-  "madd-muttasil": ruleColor("madda_obligatory"),
-  "madd-munfasil": ruleColor("madda_obligatory"),
-  "madd-arid": ruleColor("madda_permissible"),
-  "madd-lazim": ruleColor("madda_necessary"),
-  "madd-badal": "#E06050",
-  "madd-leen": "#E8567F",
+const INKS: Record<string, Ink> = {
+  "madd-tabeeee": "hold2",
+  "madd-muttasil": "hold45",
+  "madd-munfasil": "hold45",
+  "madd-arid": "hold246",
+  "madd-lazim": "hold6",
+  "madd-badal": "hold2",
+  "madd-leen": "hold246",
 };
+// The order of the table's rows, to give each its ink.
+const TABLE_INKS: Record<string, Ink> = {
+  natural: "hold2",
+  connected_hamzah: "hold45",
+  separated_hamzah: "hold45",
+  temporary_sukoon: "hold246",
+  permanent_sukoon: "hold6",
+  preceded_hamzah: "hold2",
+  soft_letters: "hold246",
+};
+// Lengths of a beat in ms. The second is the book's.
+const PACES = [400, 500, 650, 800, 1000];
 
 export default function MaddPage() {
-  const { markLessonComplete, moduleProgress } = useProgress();
-  const progress = moduleProgress("madd");
   const { t, isAr } = useTranslation();
+  const [pace, setPace] = useState(1);
+  const seconds = String(PACES[pace] / 1000);
+
+  const parts = [
+    { id: "madd-letters", title: t("madd.letters") },
+    { id: "madd-beat", title: t("madd.beat") },
+    ...data.types.map(({ id, title_en, title_ar }) => ({ id, title: isAr ? title_ar : title_en })),
+    { id: "madd-table", title: t("madd.summaryTable") },
+  ];
 
   return (
-    <div className="space-y-8">
-      <div>
-        <SectionBanner
-          title={isAr ? maddData.title_ar : maddData.title_en}
-          subtitle={isAr ? maddData.title_en : maddData.title_ar}
-        />
-        <p className="text-small text-text-muted mt-4">
-          {isAr ? (maddData.introduction_ar ?? maddData.introduction) : maddData.introduction}
-        </p>
-      </div>
-
-      <Card id="madd-letters" className="scroll-mt-20">
-        <h2 className="font-heading font-semibold text-h2 mb-3">{t("madd.letters")}</h2>
-        <div className="flex flex-wrap justify-center gap-6">
-          {maddData.madd_letters.map((letter) => (
-            <div key={letter.arabic} className="text-center">
-              <ArabicText text={letter.arabic} size="xl" className="block" />
-              <p className="text-micro font-medium mt-1">{isAr ? (letter.name_ar ?? letter.name_en) : letter.name_en}</p>
-              <p className="text-micro text-text-muted">{isAr ? (letter.condition_ar ?? letter.condition) : letter.condition}</p>
-            </div>
+    <Lesson
+      id="madd"
+      title={isAr ? data.title_ar : data.title_en}
+      other={isAr ? data.title_en : data.title_ar}
+      intro={isAr ? data.introduction_ar : data.introduction}
+      parts={parts}
+      sources={data.id}
+    >
+      <Section id="madd-letters" title={t("madd.letters")}>
+        <ul className="flex flex-wrap gap-x-14 gap-y-4">
+          {data.madd_letters.map((letter) => (
+            <li key={letter.arabic} className="flex items-center gap-4">
+              <span className="font-letter text-[3.5rem] leading-[1.5]" lang="ar">
+                {alone(letter.arabic)}
+              </span>
+              <span>
+                <span className="block font-bold">{isAr ? letter.name_ar : letter.name_en}</span>
+                <span className="block text-soft">{isAr ? letter.condition_ar : letter.condition}</span>
+              </span>
+            </li>
           ))}
+        </ul>
+      </Section>
+
+      <Section id="madd-beat" title={t("madd.beat")}>
+        <Paragraph>{t("madd.beatText")}</Paragraph>
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <Button variant="outline" onClick={() => setPace(pace + 1)} disabled={pace === PACES.length - 1}>
+            {t("madd.slower")}
+          </Button>
+          <Button variant="outline" onClick={() => setPace(pace - 1)} disabled={pace === 0}>
+            {t("madd.faster")}
+          </Button>
+          <p aria-live="polite">{t("madd.pace").replace("{n}", isAr ? toArabicIndic(seconds).replace(".", "٫") : seconds)}</p>
         </div>
-      </Card>
+      </Section>
 
-      <div className="space-y-4">
-        {maddData.types.map((type) => (
-          <div key={type.id} id={type.id} className="scroll-mt-20">
-            <RuleCard
-              titleEn={`${type.title_en} (${beatsLabel(type.beats, false)} beats)`}
-              titleAr={`${type.title_ar} (${beatsLabel(type.beats, true)} ${t("ghunnah.beats")})`}
-              description={type.description}
-              descriptionAr={type.description_ar}
-              examples={type.examples}
-              color={MADD_COLORS[type.id]}
-            />
-          </div>
-        ))}
-      </div>
+      {data.types.map((type) => {
+        const beats = beatsOf(type.beats);
+        const kinds = type.subtypes ?? [];
+        const plain = type.examples.filter((example) => !kinds.some((kind) => kind.example_arabic === example.arabic));
+        return (
+          <Section key={type.id} id={type.id} title={isAr ? type.title_ar : type.title_en} other={isAr ? type.title_en : type.title_ar}>
+            <p className="mb-2 text-h3">
+              <strong className="font-bold" style={{ color: `var(--note-${INKS[type.id]})` }}>
+                {beatsPhrase(beats, isAr)}
+              </strong>
+              <span className="text-soft">
+                {isAr ? "، " : ", "}
+                {isAr ? type.obligation_ar : type.obligation.replace(/^./, (first) => first.toLowerCase())}
+              </span>
+            </p>
+            <Paragraph>{isAr ? type.description_ar : type.description}</Paragraph>
+            <Hold beats={beats} ink={INKS[type.id]} pace={PACES[pace]} explain={type.order === 1} />
+            {plain.length > 0 && <Examples examples={plain} rule={type.id} />}
+            {kinds.map((kind) => (
+              <Section key={kind.id} id={kind.id} nested title={isAr ? kind.title_ar : kind.title_en} other={isAr ? kind.title_en : kind.title_ar}>
+                <Paragraph>{isAr ? kind.description_ar : kind.description}</Paragraph>
+                <Examples examples={type.examples.filter((example) => example.arabic === kind.example_arabic)} rule={type.id} />
+              </Section>
+            ))}
+          </Section>
+        );
+      })}
 
-      <Card variant="ornate">
-        <h2 className="font-heading font-semibold text-h2 mb-3">{t("madd.summaryTable")}</h2>
+      <Section id="madd-table" title={t("madd.summaryTable")}>
         <div className="overflow-x-auto">
-          <table className="w-full text-micro">
+          <table className="w-full">
             <thead>
-              <tr className="border-b border-gold-light/30 dark:border-gold-dark/20">
-                <th className="text-start py-2 pe-4 font-semibold">{t("madd.type")}</th>
-                <th className="text-center py-2 pe-4 font-semibold">{t("madd.beats")}</th>
-                <th className="text-start py-2 font-semibold">{t("madd.trigger")}</th>
+              <tr className="border-b border-ink">
+                <th className="py-2 pe-6 text-start font-bold">{t("madd.type")}</th>
+                <th className="py-2 pe-6 text-start font-bold">{t("madd.beats")}</th>
+                <th className="py-2 text-start font-bold">{t("madd.trigger")}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gold-light/20 dark:divide-gold-dark/10">
-              {Object.entries(maddData.summary_table).map(([key, val]) => (
-                <tr key={key}>
-                  <td className="py-2 pe-4 font-medium">{isAr && val.type_ar ? val.type_ar : val.type}</td>
-                  <td className="py-2 pe-4 text-center">{beatsLabel(val.beats, isAr)}</td>
-                  <td className="py-2 text-text-muted">{isAr && val.trigger_ar ? val.trigger_ar : val.trigger}</td>
+            <tbody>
+              {Object.entries(data.summary_table).map(([key, row]) => (
+                <tr key={key} className="border-b border-line align-baseline">
+                  <td className="py-2 pe-6">{curly(isAr ? row.type_ar : row.type)}</td>
+                  <td className="whitespace-nowrap py-2 pe-6 font-bold" style={{ color: `var(--note-${TABLE_INKS[key]})` }}>
+                    {beatsPhrase(beatsOf(row.beats), isAr)}
+                  </td>
+                  <td className="py-2">{isAr ? row.trigger_ar : row.trigger}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-      </Card>
-
-      <LessonNavigation
-        prevHref="/learn/qalqalah"
-        prevLabel={{ en: "Qalqalah", ar: "القلقلة" }}
-        nextHref="/learn/laam-raa"
-        nextLabel={{ en: "Laam & Raa", ar: "اللام والراء" }}
-        onMarkComplete={() => markLessonComplete("madd", "madd-main")}
-        isComplete={progress.lessonsCompleted.includes("madd-main")}
-        practiceModuleId="madd"
-      />
-
-      <LessonProgress moduleId="madd" sections={SECTIONS} />
-    </div>
+      </Section>
+    </Lesson>
   );
 }
