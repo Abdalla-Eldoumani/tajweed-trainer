@@ -469,7 +469,7 @@ export const questions: Question[] = [
     id: "madd-hard-mukhaffaf-rarity",
     moduleId: "madd",
     difficulty: "hard",
-    prompt: { en: "How many times does Madd Lazim Kalimi Mukhaffaf come in the Quran for Hafs?", ar: "كم مرّة وقع المدّ اللازم الكلمي المخفّف في القرآن عند حفص؟" },
+    prompt: { en: "How many times does Madd Lazim Kalimi Mukhaffaf come in the Qur'an for Hafs?", ar: "كم مرّة وقع المدّ اللازم الكلمي المخفّف في القرآن عند حفص؟" },
     arabicText: "ءَآلْـَٔـٰنَ",
     englishGloss: "now?",
     options: [
