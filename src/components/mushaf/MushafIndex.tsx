@@ -1,206 +1,208 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { Card } from "@/components/ui/Card";
-import { ArabicText } from "@/components/ui/ArabicText";
-import { YounesNarrationPanel } from "@/components/mushaf/YounesNarrationPanel";
+import { SurahName } from "@/components/quran/SurahName";
+import { ButtonLink } from "@/components/ui/Button";
+import { Pick, Sentence } from "@/components/ui/Sentence";
+import { useBookmarks } from "@/hooks/useBookmarks";
 import { useSettings } from "@/hooks/useSettings";
 import { useTranslation } from "@/lib/i18n";
-import { useBookmarks } from "@/hooks/useBookmarks";
+import { pageForJuz, pageForSurah, pageForVerse, TOTAL_JUZ } from "@/lib/navigation";
 import { getProgress } from "@/lib/storage";
-import { pageForVerse } from "@/lib/navigation";
-import { toArabicIndic, cn } from "@/lib/utils";
+import { cn, surahName, toArabicIndic } from "@/lib/utils";
 import type { SurahHeader, VerseLocation } from "@/lib/types";
+import { StoppedListening } from "./StoppedListening";
+import { Warsh } from "./Warsh";
 
-interface MushafIndexProps {
-  surahs: SurahHeader[];
-}
+const PLACES = ["all", "makkah", "madinah"] as const;
+type Place = (typeof PLACES)[number];
 
-type FilterPlace = "all" | "makkah" | "madinah";
+/** So many bookmarks fit here. The rest are on their own page. */
+const FEW = 8;
 
-const VERSE_BOOKMARK_PREVIEW = 8;
-
-export function MushafIndex({ surahs }: MushafIndexProps) {
+/** The list of surahs, like the one at the back of a printed mushaf. */
+export function MushafIndex({ surahs }: { surahs: SurahHeader[] }) {
   const { settings } = useSettings();
   const { t, isAr } = useTranslation();
   const [search, setSearch] = useState("");
-  const [filter, setFilter] = useState<FilterPlace>("all");
-
+  const [place, setPlace] = useState<Place>("all");
   const num = (n: number) => (isAr ? toArabicIndic(n) : String(n));
-  const lastPage = settings.lastMushafPage ?? 0;
-  const bookmarks = settings.mushafBookmarks ?? [];
-  const { list: verseBookmarks, mounted: bmMounted } = useBookmarks();
 
-  const orderedVerseBookmarks = useMemo(
-    () =>
-      [...verseBookmarks].sort((a, b) => {
-        const [sa, aa] = a.split(":").map(Number);
-        const [sb, ab] = b.split(":").map(Number);
-        return sa - sb || aa - ab;
-      }),
-    [verseBookmarks],
-  );
+  const [stopped, setStopped] = useState<Record<number, VerseLocation>>({});
+  useEffect(() => setStopped(getProgress().lastReadBySurah ?? {}), []);
 
-  const [resumeBySurah, setResumeBySurah] = useState<Record<number, VerseLocation>>({});
-  useEffect(() => setResumeBySurah(getProgress().lastReadBySurah ?? {}), []);
+  const found = useMemo(() => {
+    const typed = search.trim().replace(/[\u0660-\u0669]/g, (digit) => String(digit.charCodeAt(0) - 0x0660));
+    const words = typed.toLowerCase();
+    return surahs.filter(
+      (surah) =>
+        (place === "all" || surah.revelationPlace === place) &&
+        (words === "" || surah.nameSimple.toLowerCase().includes(words) || surah.nameArabic.includes(typed) || String(surah.number) === typed),
+    );
+  }, [surahs, search, place]);
 
-  const filteredSurahs = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return surahs.filter((s) => {
-      if (filter !== "all" && s.revelationPlace !== filter) return false;
-      if (!q) return true;
-      return (
-        s.nameSimple.toLowerCase().includes(q) ||
-        s.nameArabic.includes(search.trim()) ||
-        String(s.number) === q
-      );
-    });
-  }, [surahs, search, filter]);
+  const half = Math.ceil(found.length / 2);
+  const last = settings.lastMushafPage ?? 1;
 
   return (
-    <div className="space-y-6">
+    <div className="pb-10 pt-8 sm:pt-10 xl:grid xl:grid-cols-[minmax(0,1fr)_24rem] xl:grid-rows-[auto_auto_1fr] xl:gap-x-16">
       <div>
         <h1 className="text-h1 font-bold">{t("mushaf.title")}</h1>
-        <p className="text-text-muted mt-2">{t("mushaf.subtitle")}</p>
+        <p className="mt-2 text-soft">{t("mushaf.subtitle")}</p>
+        {last > 1 && (
+          <ButtonLink href={`/mushaf/page/${last}`} className="mt-5">
+            {t("index.goOn").replace("{page}", num(last))}
+          </ButtonLink>
+        )}
       </div>
 
-      {lastPage > 1 && (
-        <Card>
-          <div className="flex items-center justify-between gap-3">
-            <p>{t("mushaf.continueReading").replace("{page}", num(lastPage))}</p>
-            <Link
-              href={`/mushaf/page/${lastPage}`}
-              className="px-4 py-2 min-h-[44px] inline-flex items-center rounded-lg bg-primary text-on-primary text-sm font-medium hover:bg-primary-weak dark:bg-gold dark:text-ink dark:hover:bg-gold-deep"
-            >
-              {t("mushaf.openReader")}
-            </Link>
-          </div>
-        </Card>
-      )}
+      <Bookmarks surahs={surahs} />
 
-      <div className="flex flex-col sm:flex-row gap-3">
-        <input
-          type="search"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder={t("mushaf.searchSurah")}
-          className="flex-1 min-h-[44px] px-3 py-2 rounded-lg bg-bg-card border border-border"
-          aria-label={t("mushaf.searchSurah")}
-        />
-        <div className="flex gap-1 rounded-lg bg-bg-subtle dark:bg-bg-subtle-dark p-1">
-          {(["all", "makkah", "madinah"] as const).map((k) => (
-            <button
-              key={k}
-              type="button"
-              onClick={() => setFilter(k)}
-              className={cn(
-                "px-3 py-2 text-sm rounded min-h-[44px] font-medium transition-colors",
-                filter === k ? "bg-bg-card dark:bg-bg-card-dark text-primary dark:text-primary-light shadow-sm" : "text-text-muted hover:text-text"
-              )}
-              aria-pressed={filter === k}
-            >
-              {k === "all" ? t("mushaf.allSurahs") : k === "makkah" ? t("mushaf.makkahSurahs") : t("mushaf.madinahSurahs")}
-            </button>
-          ))}
+      <div className="min-w-0 xl:row-span-2">
+        <div className="mb-3 mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
+          <input
+            type="search"
+            className="field w-full sm:w-80"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            placeholder={t("index.find")}
+            aria-label={t("index.find")}
+          />
+          <p>
+            <Sentence
+              text={t("index.show")}
+              parts={{
+                which: (
+                  <Pick label={t("index.which")} value={place} options={PLACES.map((value) => ({ value, label: t(`index.show.${value}`) }))} onChange={setPlace} />
+                ),
+              }}
+            />
+          </p>
         </div>
-      </div>
 
-      {bookmarks.length > 0 && (
-        <div>
-          <h2 className="text-h3 font-bold mb-2">{t("mushaf.bookmarks")}</h2>
-          <div className="flex flex-wrap gap-2">
-            {bookmarks.map((p) => (
-              <Link
-                key={p}
-                href={`/mushaf/page/${p}`}
-                className="inline-flex items-center px-3 min-h-[44px] rounded-lg bg-primary/10 text-primary dark:text-primary-light text-sm font-medium hover:bg-primary/20"
-              >
-                {t("mushaf.pageNumber")} {num(p)}
-              </Link>
+        {found.length === 0 ? (
+          <p className="border-t border-line py-6">{t("index.none")}</p>
+        ) : (
+          <div className="gap-x-10 md:grid md:grid-cols-2 xl:gap-x-14">
+            {[found.slice(0, half), found.slice(half)].map((column, i) => (
+              <div key={i}>
+                <p aria-hidden="true" className={`flex justify-between py-1 text-small text-soft ${i === 1 ? "max-md:hidden" : ""}`}>
+                  <span>{t("index.surah")}</span>
+                  <span>{t("mushaf.pageNumber")}</span>
+                </p>
+                <ol>
+                  {column.map((surah) => (
+                    <SurahRow key={surah.number} surah={surah} stopped={stopped[surah.number]} />
+                  ))}
+                </ol>
+              </div>
             ))}
           </div>
-        </div>
-      )}
+        )}
+      </div>
 
-      {bmMounted && verseBookmarks.length > 0 && (
-        <div>
-          <div className="flex items-center justify-between gap-2 mb-2">
-            <h2 className="text-h3 font-bold">{t("mushaf.verseBookmarks")}</h2>
-            <Link
-              href="/mushaf/bookmarks"
-              className="inline-flex items-center min-h-[44px] text-xs font-medium text-primary dark:text-primary-light hover:underline underline-offset-2"
-            >
-              {t("mushaf.bookmarksViewAll")}
-            </Link>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {orderedVerseBookmarks.slice(0, VERSE_BOOKMARK_PREVIEW).map((vk) => {
-              const [sv, av] = vk.split(":").map(Number);
-              const meta = surahs.find((s) => s.number === sv);
-              const label = meta
-                ? `${isAr ? meta.nameArabic : meta.nameSimple} ${num(av)}`
-                : vk;
-              return (
-                <Link
-                  key={vk}
-                  href={`/mushaf/page/${pageForVerse(sv, av)}?v=${vk}`}
-                  className="inline-flex items-center gap-1 px-3 min-h-[44px] rounded-lg bg-primary/10 text-primary dark:bg-primary-light/15 dark:text-primary-light text-sm font-medium hover:bg-primary/20"
-                >
-                  {label}
+      <div className="mt-14 gap-x-16 space-y-12 md:max-xl:grid md:max-xl:grid-cols-2 md:max-xl:space-y-0 xl:mt-12">
+        <section>
+          <h2 className="text-h3 font-bold">{t("mushaf.juz")}</h2>
+          <ul className="mt-2 grid grid-cols-6">
+            {Array.from({ length: TOTAL_JUZ }, (_, i) => i + 1).map((juz) => (
+              <li key={juz}>
+                <Link href={`/mushaf/page/${pageForJuz(juz)}`} aria-label={`${t("mushaf.juz")} ${num(juz)}`} className="grid min-h-tap place-items-center hover:bg-wash">
+                  {num(juz)}
                 </Link>
-              );
-            })}
-            {verseBookmarks.length > VERSE_BOOKMARK_PREVIEW && (
-              <Link
-                href="/mushaf/bookmarks"
-                className="inline-flex items-center gap-1 px-3 min-h-[44px] rounded-lg bg-bg-subtle dark:bg-bg-subtle-dark text-text-muted text-xs font-medium hover:text-text"
-              >
-                +{num(verseBookmarks.length - VERSE_BOOKMARK_PREVIEW)}
-              </Link>
-            )}
-          </div>
-        </div>
-      )}
-
-      <YounesNarrationPanel surahs={surahs} />
-
-      <ol className="grid gap-x-8 sm:grid-cols-2">
-        {filteredSurahs.map((s) => {
-          // Going back to the surah's own first page isn't worth a second link.
-          const resume = resumeBySurah[s.number];
-          const canResume = !!resume && resume.page > s.pages[0];
-          return (
-            <li key={s.number} className="border-b border-border">
-              <Link href={`/mushaf/page/${s.pages[0]}`} className="group flex items-center gap-3 py-3">
-                <span className="w-8 shrink-0 text-text-muted tabular-nums">{num(s.number)}</span>
-                <span className="min-w-0 flex-1">
-                  {!isAr && <span className="block font-bold group-hover:underline underline-offset-4">{s.nameSimple}</span>}
-                  {isAr && <ArabicText text={s.nameArabic} quran size="sm" className="block" />}
-                  <span className="block text-sm text-text-muted">
-                    {[
-                      t("mushaf.versesCount").replace("{count}", num(s.versesCount)),
-                      t(`mushaf.revealedIn.${s.revelationPlace}`),
-                      `${t("mushaf.pageNumber")} ${num(s.pages[0])}`,
-                    ].join(isAr ? "، " : ", ")}
-                  </span>
-                </span>
-                {!isAr && <ArabicText text={s.nameArabic} quran size="sm" className="shrink-0" />}
-              </Link>
-              {canResume && (
-                <Link
-                  href={`/mushaf/page/${resume.page}?v=${resume.verseKey}`}
-                  className="mb-3 ms-11 inline-flex items-center min-h-[44px] text-sm font-medium text-primary dark:text-primary-light underline underline-offset-4"
-                >
-                  {t("mushaf.resumeSurah")
-                    .replace("{name}", isAr ? s.nameArabic : s.nameSimple)
-                    .replace("{page}", num(resume.page))}
-                </Link>
-              )}
-            </li>
-          );
-        })}
-      </ol>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <Warsh surahs={surahs} />
+      </div>
     </div>
   );
+}
+
+function SurahRow({ surah, stopped }: { surah: SurahHeader; stopped?: VerseLocation }) {
+  const { t, isAr } = useTranslation();
+  const num = (n: number) => (isAr ? toArabicIndic(n) : String(n));
+  const page = pageForSurah(surah.number);
+  const facts = [t("mushaf.versesCount").replace("{count}", num(surah.versesCount)), t(`mushaf.revealedIn.${surah.revelationPlace}`)].join(isAr ? "، " : ", ");
+
+  return (
+    <li className="border-t border-line">
+      <Link href={`/mushaf/page/${page}`} className="group grid grid-cols-[2rem_minmax(0,1fr)_auto_2.25rem] items-center gap-x-1.5 py-2 hover:bg-wash">
+        <span className="tabular-nums">{num(surah.number)}</span>
+        <span className="min-w-0">
+          {!isAr && <span className="block font-bold leading-tight underline-offset-4 group-hover:underline">{surah.nameSimple}</span>}
+          {isAr && <SurahName surah={surah} className="py-1 text-[2.5rem]" />}
+          <span className="block text-small text-soft">{facts}</span>
+        </span>
+        <span>{!isAr && <SurahName surah={surah} className="text-[2.3rem]" />}</span>
+        <span className="text-end tabular-nums">{num(page)}</span>
+      </Link>
+      {/* Its own first page isn't worth a second link. */}
+      {stopped && stopped.page > page && (
+        <Link href={`/mushaf/page/${stopped.page}?v=${stopped.verseKey}`} className="link -mt-1 mb-1 ms-[2.4rem] inline-flex min-h-tap items-center">
+          {t("index.stopped").replace("{page}", num(stopped.page))}
+        </Link>
+      )}
+    </li>
+  );
+}
+
+function Bookmarks({ surahs }: { surahs: SurahHeader[] }) {
+  const { settings } = useSettings();
+  const { list, mounted } = useBookmarks();
+  const { t, isAr } = useTranslation();
+  const pages = settings.mushafBookmarks ?? [];
+  const verses = useMemo(() => inOrder(list), [list]);
+  const comma = isAr ? "، " : ", ";
+
+  return (
+    // On a phone it stands over the list of surahs, and with nothing in it only in the way.
+    <section className={cn("mt-8 space-y-3 xl:row-span-2 xl:mt-2", !mounted && "invisible", pages.length + verses.length === 0 && "max-xl:hidden")}>
+      <h2 className="text-h3 font-bold">{t("mushaf.bookmarks")}</h2>
+      {pages.length === 0 && verses.length === 0 && <p className="text-soft">{t("index.noBookmarks")}</p>}
+      {pages.length > 0 && (
+        <p>
+          {t(pages.length === 1 ? "mushaf.pageNumber" : "index.pages")}{" "}
+          {pages.map((page, i) => (
+            <Fragment key={page}>
+              {i > 0 && comma}
+              <Link className="link" href={`/mushaf/page/${page}`}>
+                {isAr ? toArabicIndic(page) : page}
+              </Link>
+            </Fragment>
+          ))}
+        </p>
+      )}
+      {verses.length > 0 && (
+        <>
+          <ul>
+            {verses.slice(0, FEW).map((key) => {
+              const [surah, ayah] = key.split(":").map(Number);
+              return (
+                <li key={key}>
+                  <Link className="link inline-flex min-h-9 items-center" href={`/mushaf/page/${pageForVerse(surah, ayah)}?v=${key}`}>
+                    {surahName(surahs[surah - 1], isAr)} {isAr ? toArabicIndic(key) : key}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+          <ButtonLink variant="ghost" href="/mushaf/bookmarks">
+            {verses.length > FEW ? t("index.allBookmarks").replace("{n}", isAr ? toArabicIndic(verses.length) : String(verses.length)) : t("index.readBookmarks")}
+          </ButtonLink>
+        </>
+      )}
+    </section>
+  );
+}
+
+/** Verse keys in the order of the mushaf. */
+export function inOrder(keys: readonly string[]): string[] {
+  return [...keys].sort((a, b) => {
+    const [surah, ayah] = a.split(":").map(Number);
+    const [otherSurah, otherAyah] = b.split(":").map(Number);
+    return surah - otherSurah || ayah - otherAyah;
+  });
 }
