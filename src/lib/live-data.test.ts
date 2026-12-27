@@ -55,7 +55,7 @@ describe.runIf(import.meta.env.MODE === "live")("Quran.com still sends", { timeo
   });
 
   it("verses for a search", async () => {
-    expect((await searchVerses("mercy")).length).toBeGreaterThan(5);
+    expect((await searchVerses("mercy")).verses.length).toBeGreaterThan(5);
   });
 
   it("the time of each word in a recitation", async () => {
