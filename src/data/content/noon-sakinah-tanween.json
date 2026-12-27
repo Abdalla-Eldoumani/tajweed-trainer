@@ -3,16 +3,16 @@
   "title_en": "Rules of Noon Sakinah & Tanween",
   "title_ar": "أحكام النون الساكنة والتنوين",
   "category": "noon-sakinah",
-  "introduction": "Noon Sakinah is the letter Noon (ن) with a sukoon (نْ). Tanween is the double vowel marks (ـًـ ـٍـ ـٌـ) at the end of nouns, producing the same 'n' sound. Both follow the same four rules depending on the letter that comes after them.",
-  "introduction_ar": "النون الساكنة هي النون الخالية من الحركة (نْ). والتنوين هو نون ساكنة زائدة تلحق آخر الاسم لفظا لا خطا (ـًـ ـٍـ ـٌـ). وكلاهما يخضع لأربعة أحكام بحسب الحرف الذي يأتي بعدهما.",
+  "introduction": "Noon Sakinah is the letter Noon (ن) with a sukoon (نْ). Tanween is an extra noon sound at the end of a noun, written as a doubled vowel mark (ـًـ ـٍـ ـٌـ). It's said when you read on and dropped when you stop. Both follow the same four rules, depending on the letter that comes after them.",
+  "introduction_ar": "النون الساكنة هي النون الخالية من الحركة (نْ). والتنوين نون ساكنة زائدة تلحق آخر الاسم لفظًا ووصلًا، لا خطًّا ووقفًا (ـًـ ـٍـ ـٌـ). ولهما أربعة أحكام بحسب الحرف الذي يأتي بعدهما.",
   "rules": [
     {
       "id": "izhar-halqi",
       "order": 1,
       "title_en": "Izhar (Clear Pronunciation)",
       "title_ar": "الإظهار الحلقي",
-      "description": "When Noon Sakinah or Tanween is followed by one of six throat letters, pronounce the Noon/Tanween clearly without any nasalization (ghunnah) or merging.",
-      "description_ar": "إذا وقعت النون الساكنة أو التنوين قبل أحد حروف الحلق الستة، تُنطق النون أو التنوين نطقا واضحا بلا غنّة ولا إدغام.",
+      "description": "When Noon Sakinah or Tanween is followed by one of the six throat letters, say the Noon clearly from its own place. Don't merge it, and don't hold a ghunnah on it.",
+      "description_ar": "إذا وقعت النون الساكنة أو التنوين قبل أحد حروف الحلق الستة، تُنطق النون واضحة من مخرجها، من غير إدغام ولا غنّة ممدودة.",
       "arabic_definition": "إظهار النون الساكنة والتنوين عند حروف الحلق",
       "letters": [
         {
@@ -105,14 +105,14 @@
         }
       ],
       "common_mistakes": [
-        "Adding ghunnah (nasalization), when Izhar must be completely clear",
+        "Holding a ghunnah on the Noon. In Izhar it's short and clear",
         "Merging the Noon sound into the following letter",
         "Not distinguishing between ح (Haa) and هـ (Haa). Both trigger Izhar but have different makhraj"
       ],
       "common_mistakes_ar": [
-        "إضافة الغنّة: الإظهار يجب أن يكون واضحا تامّا بلا أي غنّة",
+        "إطالة الغنّة على النون: النون في الإظهار قصيرة واضحة",
         "إدغام صوت النون في الحرف الذي بعدها",
-        "عدم التمييز بين الحاء (ح) والهاء (هـ): كلاهما يستوجب الإظهار لكن مخرجاهما مختلفان"
+        "عدم التمييز بين الحاء (ح) والهاء (هـ): كلاهما يستوجب الإظهار لكنّ مخرجيهما مختلفان"
       ]
     },
     {
@@ -120,8 +120,8 @@
       "order": 2,
       "title_en": "Idgham (Merging)",
       "title_ar": "الإدغام",
-      "description": "When Noon Sakinah or Tanween is followed by one of six letters (يرملون), the Noon/Tanween merges into the following letter. This ONLY occurs between two separate words, not within a single word.",
-      "description_ar": "إذا وقعت النون الساكنة أو التنوين قبل أحد حروف (يرملون) الستة، أُدغمت النون أو التنوين في الحرف الذي بعدها. ولا يكون الإدغام إلا في كلمتين منفصلتين، لا في كلمة واحدة.",
+      "description": "When Noon Sakinah or Tanween is followed by one of the six letters of يَرْمَلُون, it merges into that letter. The two have to be in separate words. In ٱلدُّنْيَا, بُنْيَـٰنٌ, صِنْوَانٌ and قِنْوَانٌ, the only four words where they meet inside one word, the Noon stays clear. Hafs also says it clearly in يسٓ وَٱلْقُرْءَانِ (36:1-2) and نٓ وَٱلْقَلَمِ (68:1), and in مَنْۜ رَاقٍ (75:27), where he pauses after the Noon.",
+      "description_ar": "إذا وقعت النون الساكنة أو التنوين قبل أحد حروف (يَرْمَلُون) الستة، أُدغمت النون في الحرف الذي بعدها، بشرط أن يكونا في كلمتين. فإن اجتمعا في كلمة واحدة وجب الإظهار، ولم يقع ذلك في القرآن إلا في أربع كلمات: ٱلدُّنْيَا، بُنْيَـٰنٌ، صِنْوَانٌ، قِنْوَانٌ. ويُظهر حفص النون كذلك في يسٓ وَٱلْقُرْءَانِ (٣٦:١-٢) وفي نٓ وَٱلْقَلَمِ (٦٨:١)، وفي مَنْۜ رَاقٍ (٧٥:٢٧) لأنه يسكت على النون.",
       "arabic_definition": "إدخال النون الساكنة أو التنوين في الحرف الذي بعده",
       "subtypes": [
         {
@@ -151,8 +151,8 @@
             }
           ],
           "mnemonic_en": "Letters of Idgham with Ghunnah: يَنْمُو (yanmoo, 'it grows')",
-          "description": "The Noon Sakinah/Tanween merges into the following letter WITH a 2-beat nasal sound (ghunnah).",
-          "description_ar": "تُدغَم النون الساكنة أو التنوين في الحرف الذي بعدها مع بقاء الغنّة بمقدار حركتين.",
+          "description": "The Noon Sakinah or Tanween merges into the following letter WITH a 2-beat nasal sound (ghunnah). Before Yaa and Waw the merge isn't complete, because the ghunnah of the Noon stays.",
+          "description_ar": "تُدغَم النون الساكنة أو التنوين في الحرف الذي بعدها مع بقاء الغنّة بمقدار حركتين. والإدغام في الياء والواو ناقص، لبقاء غنّة النون معه.",
           "examples": [
             {
               "arabic": "مَن يَقُولُ",
@@ -196,8 +196,8 @@
               "transliteration": "r"
             }
           ],
-          "description": "The Noon Sakinah/Tanween merges COMPLETELY into the following letter with NO nasal sound. The merge is total.",
-          "description_ar": "تُدغَم النون الساكنة أو التنوين في الحرف الذي بعدها إدغاما تامّا بلا غنّة، فيختفي صوت النون كلّيّا.",
+          "description": "The Noon Sakinah or Tanween merges completely into the following letter, with no ghunnah. This is Hafs by the way of al-Shatibiyyah, which this app follows. Ibn al-Jazari's al-Nashr also passes on routes that keep a ghunnah here.",
+          "description_ar": "تُدغَم النون الساكنة أو التنوين في الحرف الذي بعدها إدغامًا كاملًا بلا غنّة، فلا يبقى من النون شيء. هذا لحفص من طريق الشاطبية، وهو الطريق المتّبع في هذا التطبيق. وذكر ابن الجزري في النشر طرقًا أخرى تبقى فيها الغنّة.",
           "examples": [
             {
               "arabic": "مِّن رَّبِّهِمْ",
@@ -228,17 +228,17 @@
       ],
       "mnemonic_ar": "يَرْمَلُون",
       "mnemonic_en": "All six Idgham letters are collected in the word يَرْمَلُون (yarmaloon).",
-      "critical_condition": "Idgham ONLY occurs when the Noon Sakinah/Tanween and the Idgham letter are in TWO SEPARATE WORDS. If they are within one word, the rule is Izhar Mutlaq (absolute clarity). There are only four such words in the entire Quran: دُنْيَا، بُنْيَان، صِنْوَان، قِنْوَان.",
-      "critical_condition_ar": "لا يقع الإدغام إلا إذا كانت النون الساكنة أو التنوين والحرف المدغَم فيه في كلمتين منفصلتين. وإذا اجتمعا في كلمة واحدة فالحكم هو الإظهار المطلق. وقد وردت أربع كلمات فقط في القرآن الكريم: دُنْيَا، بُنْيَان، صِنْوَان، قِنْوَان.",
+      "critical_condition": "Idgham only happens when the Noon and the letter it merges into are in two separate words. Inside one word the rule is Izhar Mutlaq, and the Noon is said clearly. Only four words in the Quran have this: ٱلدُّنْيَا, بُنْيَـٰنٌ, صِنْوَانٌ, قِنْوَانٌ.",
+      "critical_condition_ar": "لا يقع الإدغام إلا إذا كانت النون والحرف المدغَم فيه في كلمتين. فإن اجتمعا في كلمة واحدة فالحكم الإظهار المطلق. ولم يقع ذلك في القرآن الكريم إلا في أربع كلمات: ٱلدُّنْيَا، بُنْيَـٰنٌ، صِنْوَانٌ، قِنْوَانٌ.",
       "common_mistakes": [
-        "Applying Idgham within a single word (e.g., reading دُنْيَا with Idgham is WRONG)",
-        "Adding ghunnah with Laam and Raa, since these two are WITHOUT ghunnah",
-        "Not merging completely: the Noon sound must disappear entirely"
+        "Merging inside one word, as in ٱلدُّنْيَا. The Noon there is said clearly",
+        "Adding a ghunnah with Laam and Raa",
+        "Leaving a clear Noon behind. Before Laam and Raa nothing of it stays, and before Yaa and Waw only its ghunnah does"
       ],
       "common_mistakes_ar": [
-        "تطبيق الإدغام في كلمة واحدة (مثل: قراءة دُنْيَا بالإدغام: وهذا خطأ)",
-        "إضافة الغنّة مع اللام والراء: وكلاهما إدغام بلا غنّة",
-        "عدم استكمال الإدغام: يجب أن يختفي صوت النون كلّيّا"
+        "الإدغام في كلمة واحدة، كما في ٱلدُّنْيَا: النون فيها مظهرة",
+        "إضافة الغنّة مع اللام والراء",
+        "إبقاء نون ظاهرة: لا يبقى منها شيء مع اللام والراء، ولا يبقى مع الياء والواو إلا غنّتها"
       ]
     },
     {
@@ -246,8 +246,8 @@
       "order": 3,
       "title_en": "Iqlab (Conversion)",
       "title_ar": "الإقلاب",
-      "description": "When Noon Sakinah or Tanween is followed by the letter Baa (ب), the Noon/Tanween sound is converted into a hidden Meem (م) sound, pronounced with ghunnah for 2 beats.",
-      "description_ar": "إذا وقعت النون الساكنة أو التنوين قبل الباء (ب)، قُلب صوت النون أو التنوين ميما مخفاة، تُنطق مع الغنّة بمقدار حركتين.",
+      "description": "When Noon Sakinah or Tanween is followed by the letter Baa (ب), the Noon turns into a hidden Meem (م), held with ghunnah for 2 beats. Say the Meem gently, without squeezing the lips.",
+      "description_ar": "إذا وقعت النون الساكنة أو التنوين قبل الباء (ب)، قُلبت النون ميمًا مخفاة، تُنطق مع الغنّة بمقدار حركتين، وتُلفظ الميم بلطف من غير كزّ الشفتين.",
       "arabic_definition": "قلب النون الساكنة أو التنوين ميمًا مخفاة عند الباء",
       "letters": [
         {
@@ -256,8 +256,8 @@
           "transliteration": "b"
         }
       ],
-      "description_detailed": "Only ONE letter triggers Iqlab: Baa (ب). The sound of Noon changes to a light Meem, and you pronounce the Meem with ghunnah (nasalization) for 2 beats before saying the Baa. In many Mushafs, a small Meem (مۢ) is written above the Noon to indicate this rule. Teachers differ on how closely the lips meet while the Meem is hidden. A local imam or teacher can explain the details.",
-      "description_detailed_ar": "حرف واحد فقط يستدعي الإقلاب وهو الباء (ب). فيُقلب صوت النون ميما خفيفة، وتُنطق الميم مع الغنّة بمقدار حركتين قبل النطق بالباء. وفي كثير من المصاحف تُكتب ميم صغيرة (مۢ) فوق النون للدلالة على هذا الحكم. ويختلف المعلّمون في مقدار تقارب الشفتين عند إخفاء الميم، ويستطيع إمام أو معلّم قريب أن يشرح التفاصيل.",
+      "description_detailed": "Only one letter triggers Iqlab: Baa (ب). The Noon changes to a light Meem, and you hold its ghunnah for 2 beats before saying the Baa. The mushaf writes a small Meem over the Noon (نۢ), or beside the vowel of a Tanween, to show it. Teachers differ on how closely the lips should meet, so ask yours.",
+      "description_detailed_ar": "حرف واحد فقط يستدعي الإقلاب وهو الباء (ب). تُقلب النون ميمًا خفيفة، وتُمدّ غنّتها بمقدار حركتين قبل النطق بالباء. وتُكتب في المصحف ميم صغيرة فوق النون (نۢ)، أو مع حركة التنوين، للدلالة على هذا الحكم. ويختلف المعلّمون في مقدار تقارب الشفتين، فاسأل معلّمك.",
       "examples": [
         {
           "arabic": "مِنۢ بَعْدِ",
@@ -298,12 +298,12 @@
       ],
       "common_mistakes": [
         "Pronouncing a full, clear Meem instead of a hidden Meem",
-        "Pressing the lips fully together. The lips should only come close, not fully shut",
+        "Squeezing the lips on the Meem. It's said gently. Teachers differ on how closely the lips should meet, so ask yours",
         "Forgetting the ghunnah, which must be held for 2 beats"
       ],
       "common_mistakes_ar": [
         "نطق الميم نطقا تامّا واضحا بدلا من إخفائها",
-        "إطباق الشفتين تماما: الشفتان تتقاربان فحسب ولا تنغلقان",
+        "كزّ الشفتين على الميم: بل تُنطق بلطف. ويختلف المعلّمون في مقدار تقارب الشفتين، فاسأل معلّمك",
         "إغفال الغنّة: يجب الحفاظ عليها بمقدار حركتين"
       ]
     },
@@ -446,15 +446,15 @@
       ],
       "common_mistakes": [
         "Pronouncing the Noon too clearly (like Izhar), when it must be hidden",
-        "Merging completely (like Idgham): the Noon sound should still be faintly present",
+        "Merging completely, like Idgham. The letter after it takes no shaddah, and the ghunnah is still heard",
         "Not adjusting the ghunnah quality for heavy vs. light following letters",
         "Tongue touching the articulation point of the Noon. It should hover near the following letter's position"
       ],
       "common_mistakes_ar": [
         "النطق بالنون نطقا واضحا (كالإظهار): بل يجب إخفاؤها",
-        "الإدغام التامّ (كالإدغام): صوت النون يجب أن يبقى موجودا خفيّا",
+        "الإدغام التامّ: لا يُشدَّد الحرف الذي بعد النون، وتبقى الغنّة مسموعة",
         "عدم تعديل صفة الغنّة بحسب تفخيم أو ترقيق الحرف الذي بعدها",
-        "تلامس اللسان مع مخرج النون: بل ينبغي أن يكون قريبا من مخرج الحرف الذي بعدها"
+        "إلصاق اللسان بمخرج النون: بل يكون قريبًا من مخرج الحرف الذي بعدها"
       ]
     }
   ],
