@@ -80,6 +80,10 @@ export interface UserSettings {
   reciter: ReciterId;
   playbackSpeed: number;
   fontSize: 'normal' | 'large' | 'xlarge';
+  /** The mushaf with a note under each coloured letter. */
+  mushafNotes?: boolean;
+  /** The printed lines on a phone too, where the words otherwise flow at a size that's easier to read. */
+  mushafPrinted?: boolean;
   theme: Theme;
   // Retained only for backward-compatible import this release: the sanitizer
   // migrates a stored darkMode into `theme`, and old backups still carry it.
