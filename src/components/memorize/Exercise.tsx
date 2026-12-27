@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { ButtonLink } from "@/components/ui/Button";
+import { Button, ButtonLink } from "@/components/ui/Button";
 import { PlayVerse } from "@/components/ui/PlayVerse";
 import { WholeVerse } from "@/components/quran/WholeVerse";
 import { useMemorization } from "@/hooks/useMemorization";
@@ -22,11 +22,13 @@ interface ExerciseProps {
   id: ExerciseId;
   /** How far it is, as in "3 of 10". */
   at?: string;
+  /** For learning, so it works with a verse that nobody knows yet. */
+  any?: boolean;
   children: ReactNode;
 }
 
-/** The page around an exercise. Without a verse that somebody knows there's nothing to do on it. */
-export function Exercise({ id, at, children }: ExerciseProps) {
+/** The page around an exercise. Most of them have nothing to do without a verse that somebody knows. */
+export function Exercise({ id, at, any, children }: ExerciseProps) {
   const { t } = useTranslation();
   const { count, mounted } = useMemorization();
   return (
@@ -35,7 +37,7 @@ export function Exercise({ id, at, children }: ExerciseProps) {
         <h1 className="text-h3 font-bold">{t(`heart.${id}`)}</h1>
         {at && <p className="shrink-0">{at}</p>}
       </div>
-      {!mounted || count > 0 ? (
+      {any || !mounted || count > 0 ? (
         <>
           {children}
           <p className="mt-14">
@@ -89,6 +91,18 @@ export const Actions = ({ children }: { children: ReactNode }) => (
     {children}
   </div>
 );
+
+/** For a verse that has just been learned. From then on it comes back to be gone over. */
+export function KnowIt({ verseKey, ...look }: { verseKey: string; variant?: "outline" | "ghost" }) {
+  const { t } = useTranslation();
+  const { isMemorized, setMany } = useMemorization();
+  if (isMemorized(verseKey)) return null;
+  return (
+    <Button size="lg" onClick={() => setMany([verseKey], true)} {...look}>
+      {t("heart.knowIt")}
+    </Button>
+  );
+}
 
 /** Which verse it is, and its sound. */
 export function VersePlace({ verseKey, silent }: { verseKey: string; silent?: boolean }) {
