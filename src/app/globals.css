@@ -2,365 +2,91 @@
 @tailwind components;
 @tailwind utilities;
 
-/* One block per theme, stamped on <html data-theme>. The white theme's rule
-   colours are the published ones in src/lib/tajweed-colors.ts, and the others
-   are shades of those that can be read on their own ground. "gold" is the
-   ornament colour: gold leaf on four of the themes, blue ink on white paper. */
-:root,
-[data-theme="vellum"] {
-  --primary: #1E4279;
-  --accent: #B0552F;
-  --bg: #FFFFFF;
-  --bg-card: #FFFFFF;
-  --bg-subtle: #F1F4F7;
-  --bg-subtle-rgb: 241 244 247;
-  --text: #14181F;
-  --text-muted: #545D69;
-  --border: #D8DEE4;
-
-  --gold: #1E4279;
-  --gold-hairline: rgba(30, 66, 121, 0.24);
-  --gold-rgb: 30 66 121;
-  --gold-light-rgb: 30 66 121;
-  --gold-dark-rgb: 30 66 121;
-
-  --elevation: 0 1px 2px rgba(20, 24, 31, 0.06), 0 12px 28px -18px rgba(20, 24, 31, 0.22);
-
-  --tajweed-ham_wasl: #AAAAAA;
-  --tajweed-slnt: #AAAAAA;
-  --tajweed-laam_shamsiyah: #AAAAAA;
-  --tajweed-idgham_mutajanisayn: #A1A1A1;
-  --tajweed-idgham_mutaqaribayn: #A1A1A1;
-  --tajweed-ghunnah: #FF7E1E;
-  --tajweed-madda_normal: #537FFF;
-  --tajweed-madda_permissible: #F38E02;
-  --tajweed-madda_necessary: #A9045C;
-  --tajweed-madda_obligatory: #F2007F;
-  --tajweed-qalaqah: #009EE6;
-  --tajweed-ikhafa: #9400A8;
-  --tajweed-ikhafa_shafawi: #D500B7;
-  --tajweed-iqlab: #26BFFD;
-  --tajweed-idgham_shafawi: #58B800;
-  --tajweed-idgham_ghunnah: #169200;
-  --tajweed-idgham_wo_ghunnah: #169200;
-}
-
-[data-theme="pearl"] {
-  --primary: #16487A;
-  --accent: #16487A;
-  --bg: #F4F6F8;
-  --bg-card: #FFFFFF;
-  --bg-subtle: #E7ECF1;
-  --bg-subtle-rgb: 231 236 241;
-  --text: #1B2733;
-  --text-muted: #5B6B7B;
-  --border: #D5DBE1;
-
-  --gold: #A8801F;
-  --gold-hairline: rgba(168, 128, 31, 0.38);
-  --gold-rgb: 168 128 31;
-  --gold-light-rgb: 227 199 127;
-  --gold-dark-rgb: 143 111 30;
-
-  --elevation: 0 1px 2px rgba(27, 39, 51, 0.05), 0 12px 28px -18px rgba(27, 39, 51, 0.20);
-
-  --tajweed-ham_wasl: #949494;
-  --tajweed-slnt: #949494;
-  --tajweed-laam_shamsiyah: #949494;
-  --tajweed-idgham_mutajanisayn: #8C8C8C;
-  --tajweed-idgham_mutaqaribayn: #8C8C8C;
-  --tajweed-ghunnah: #E56200;
-  --tajweed-madda_normal: #3A6BFF;
-  --tajweed-madda_permissible: #C97500;
-  --tajweed-madda_necessary: #A9045C;
-  --tajweed-madda_obligatory: #D6006F;
-  --tajweed-qalaqah: #0090D2;
-  --tajweed-ikhafa: #9400A8;
-  --tajweed-ikhafa_shafawi: #BC00A1;
-  --tajweed-iqlab: #0A78A8;
-  --tajweed-idgham_shafawi: #4A9C00;
-  --tajweed-idgham_ghunnah: #169200;
-  --tajweed-idgham_wo_ghunnah: #169200;
-}
-
-[data-theme="night"] {
-  --primary: #D4A843;
-  --accent: #C9714A;
-  --bg: #0A0F1C;
-  --bg-card: #121A2E;
-  --bg-subtle: #1A2336;
-  --bg-subtle-rgb: 26 35 54;
-  --text: #EDEAE0;
-  --text-muted: #99A2B6;
-  --border: #232E47;
-
-  --gold: #D4A843;
-  --gold-hairline: rgba(212, 168, 67, 0.30);
-  --gold-rgb: 212 168 67;
-  --gold-light-rgb: 227 199 127;
-  --gold-dark-rgb: 143 111 30;
-
-  --elevation: 0 1px 2px rgba(0, 0, 0, 0.30), 0 12px 28px -14px rgba(0, 0, 0, 0.45);
-
-  --tajweed-ham_wasl: #B7BCC6;
-  --tajweed-slnt: #B7BCC6;
-  --tajweed-laam_shamsiyah: #B7BCC6;
-  --tajweed-idgham_mutajanisayn: #B0B0B0;
-  --tajweed-idgham_mutaqaribayn: #B0B0B0;
-  --tajweed-ghunnah: #FF8C36;
-  --tajweed-madda_normal: #6E92FF;
-  --tajweed-madda_permissible: #FBA53A;
-  --tajweed-madda_necessary: #E0529A;
-  --tajweed-madda_obligatory: #FF4DA6;
-  --tajweed-qalaqah: #38B6F5;
-  --tajweed-ikhafa: #C95BDC;
-  --tajweed-ikhafa_shafawi: #F45AD8;
-  --tajweed-iqlab: #5BD0FF;
-  --tajweed-idgham_shafawi: #7FD63A;
-  --tajweed-idgham_ghunnah: #38C21F;
-  --tajweed-idgham_wo_ghunnah: #38C21F;
-}
-
-[data-theme="sepia"] {
-  --primary: #D8A24A;
-  --accent: #C98A3C;
-  --bg: #1C1812;
-  --bg-card: #26201A;
-  --bg-subtle: #2F2820;
-  --bg-subtle-rgb: 47 40 32;
-  --text: #ECE0CC;
-  --text-muted: #B6A88C;
-  --border: #3A3328;
-
-  --gold: #D8A24A;
-  --gold-hairline: rgba(216, 162, 74, 0.30);
-  --gold-rgb: 216 162 74;
-  --gold-light-rgb: 227 199 127;
-  --gold-dark-rgb: 143 111 30;
-
-  --elevation: 0 1px 2px rgba(0, 0, 0, 0.30), 0 12px 28px -14px rgba(0, 0, 0, 0.45);
-
-  --tajweed-ham_wasl: #B3AEA2;
-  --tajweed-slnt: #B3AEA2;
-  --tajweed-laam_shamsiyah: #B3AEA2;
-  --tajweed-idgham_mutajanisayn: #ABA69A;
-  --tajweed-idgham_mutaqaribayn: #ABA69A;
-  --tajweed-ghunnah: #FF9442;
-  --tajweed-madda_normal: #7E9DFF;
-  --tajweed-madda_permissible: #FFB04A;
-  --tajweed-madda_necessary: #EA6AAA;
-  --tajweed-madda_obligatory: #FF63B0;
-  --tajweed-qalaqah: #4FC0F7;
-  --tajweed-ikhafa: #D26FE2;
-  --tajweed-ikhafa_shafawi: #F86FDE;
-  --tajweed-iqlab: #72D7FF;
-  --tajweed-idgham_shafawi: #90DB55;
-  --tajweed-idgham_ghunnah: #4ACC34;
-  --tajweed-idgham_wo_ghunnah: #4ACC34;
-}
-
-[data-theme="mihrab"] {
-  --primary: #CBA85A;
-  --accent: #1E8A6E;
-  --bg: #08110D;
-  --bg-card: #0F1D17;
-  --bg-subtle: #16261E;
-  --bg-subtle-rgb: 22 38 30;
-  --text: #E6E9DF;
-  --text-muted: #92A89A;
-  --border: #243A30;
-
-  --gold: #CBA85A;
-  --gold-hairline: rgba(203, 168, 90, 0.30);
-  --gold-rgb: 203 168 90;
-  --gold-light-rgb: 227 199 127;
-  --gold-dark-rgb: 143 111 30;
-
-  --elevation: 0 1px 2px rgba(0, 0, 0, 0.30), 0 12px 28px -14px rgba(0, 0, 0, 0.45);
-
-  --tajweed-ham_wasl: #A8B0A6;
-  --tajweed-slnt: #A8B0A6;
-  --tajweed-laam_shamsiyah: #A8B0A6;
-  --tajweed-idgham_mutajanisayn: #A0A89E;
-  --tajweed-idgham_mutaqaribayn: #A0A89E;
-  --tajweed-ghunnah: #FF9038;
-  --tajweed-madda_normal: #7896FF;
-  --tajweed-madda_permissible: #FCAB42;
-  --tajweed-madda_necessary: #E85FA2;
-  --tajweed-madda_obligatory: #FF5AAB;
-  --tajweed-qalaqah: #45BBF6;
-  --tajweed-ikhafa: #CF66DF;
-  --tajweed-ikhafa_shafawi: #F766DC;
-  --tajweed-iqlab: #68D4FF;
-  --tajweed-idgham_shafawi: #88D94D;
-  --tajweed-idgham_ghunnah: #43C92D;
-  --tajweed-idgham_wo_ghunnah: #43C92D;
-}
+/* Paper and ink. src/lib/inks.ts writes a block of variables for each paper, and it's the only place with
+   colour values. A colour always means a rule of recitation, so nothing here uses --letter-* or --note-*
+   for anything else. */
 
 :root {
-  --motion-micro: 120ms;
-  --motion-short: 200ms;
-  --motion-medium: 320ms;
-  --motion-page: 420ms;
-  --ease-out: cubic-bezier(0.2, 0, 0, 1);
-  --ease-in: cubic-bezier(0.4, 0, 1, 1);
-  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
-
-  /* Right, wrong and in between, as channels so they take an alpha. */
-  --ok-rgb: 42 106 74;
-  --err-rgb: 163 40 27;
-  --warn-rgb: 138 79 14;
+  --quick: 120ms;
+  --slow: 260ms;
+  --out: cubic-bezier(0.2, 0, 0, 1);
+  /* The bar of words at the bottom of a phone. */
+  --bar: 0px;
 }
 
-[data-theme="night"],
-[data-theme="sepia"],
-[data-theme="mihrab"] {
-  --ok-rgb: 134 205 165;
-  --err-rgb: 242 155 139;
-  --warn-rgb: 232 168 98;
+@font-face {
+  font-family: "KFGQPC Hafs";
+  src: url("https://verses.quran.foundation/fonts/quran/hafs/uthmanic_hafs/UthmanicHafs1Ver18.woff2") format("woff2");
+  font-display: swap;
+}
+
+@media (max-width: 47.99rem) {
+  :root {
+    --bar: calc(3.5rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+html {
+  scroll-padding-top: 1.5rem;
+  scrollbar-gutter: stable;
 }
 
 body {
-  font-family: var(--font-body), 'Alegreya Sans', var(--font-amiri), 'Amiri', sans-serif;
-  /* Alegreya Sans defaults to old-style figures, and its zero reads as an o. */
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.3125rem / 1.4 var(--font-markazi), "Markazi Text", serif;
   font-variant-numeric: lining-nums;
-  background-color: var(--bg);
-  color: var(--text);
+  /* clip, because hidden would make <body> a scroller and nothing could stick. */
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
 }
 
-*:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 2px;
-  border-radius: 4px;
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+/* Vowel marks need the room. */
+:is(h1, h2, h3):lang(ar) {
+  line-height: 1.2;
+}
+
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+[dir="rtl"] {
+  overflow-wrap: break-word;
 }
 
 /* Off screen until it takes focus. */
 .skip-link:not(:focus) {
   position: absolute;
-  transform: translateY(-200%);
+  transform: translateY(-300%);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+@layer components {
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
   }
-}
-
-@keyframes route-enter {
-  from {
-    opacity: 0;
-    transform: scale(0.995);
+  .link:hover {
+    text-decoration-thickness: 2px;
   }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.route-enter {
-  animation: route-enter var(--motion-page) var(--ease-out) both;
-}
-
-/* withThemeFade() puts this on <html> for the length of a theme change. */
-.theme-fade,
-.theme-fade *,
-.theme-fade *::before,
-.theme-fade *::after {
-  transition:
-    background-color var(--motion-page) var(--ease-standard),
-    border-color var(--motion-page) var(--ease-standard),
-    color var(--motion-page) var(--ease-standard),
-    fill var(--motion-page) var(--ease-standard),
-    stroke var(--motion-page) var(--ease-standard),
-    box-shadow var(--motion-page) var(--ease-standard) !important;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .route-enter {
-    animation: none;
-  }
-  .theme-fade,
-  .theme-fade *,
-  .theme-fade *::before,
-  .theme-fade *::after {
-    transition: none !important;
-  }
-}
-
-/* The class names are the ones the Quran.com API puts in the verse markup. */
-.ham_wasl { color: var(--tajweed-ham_wasl); }
-.slnt { color: var(--tajweed-slnt); }
-.laam_shamsiyah { color: var(--tajweed-laam_shamsiyah); }
-.idgham_mutajanisayn { color: var(--tajweed-idgham_mutajanisayn); }
-.idgham_mutaqaribayn { color: var(--tajweed-idgham_mutaqaribayn); }
-.ghunnah { color: var(--tajweed-ghunnah); }
-.madda_normal { color: var(--tajweed-madda_normal); }
-.madda_permissible { color: var(--tajweed-madda_permissible); }
-.madda_necessary { color: var(--tajweed-madda_necessary); }
-.madda_obligatory { color: var(--tajweed-madda_obligatory); }
-.qalaqah { color: var(--tajweed-qalaqah); }
-.ikhafa { color: var(--tajweed-ikhafa); }
-.ikhafa_shafawi { color: var(--tajweed-ikhafa_shafawi); }
-.iqlab { color: var(--tajweed-iqlab); }
-.idgham_shafawi { color: var(--tajweed-idgham_shafawi); }
-.idgham_ghunnah { color: var(--tajweed-idgham_ghunnah); }
-.idgham_wo_ghunnah { color: var(--tajweed-idgham_wo_ghunnah); }
-
-/* The reader's rule filter: the page goes grey and one rule keeps its colour. */
-[data-tajweed-drill] .tajweed-text,
-[data-tajweed-drill] .tajweed-text tajweed {
-  color: #b9b9b9;
-  transition: color 0.15s ease;
-}
-[data-theme="night"] [data-tajweed-drill] .tajweed-text,
-[data-theme="night"] [data-tajweed-drill] .tajweed-text tajweed,
-[data-theme="sepia"] [data-tajweed-drill] .tajweed-text,
-[data-theme="sepia"] [data-tajweed-drill] .tajweed-text tajweed,
-[data-theme="mihrab"] [data-tajweed-drill] .tajweed-text,
-[data-theme="mihrab"] [data-tajweed-drill] .tajweed-text tajweed {
-  color: #4a5160;
-}
-[data-tajweed-drill="ghunnah"] .tajweed-text .ghunnah { color: var(--tajweed-ghunnah); }
-[data-tajweed-drill="idgham_ghunnah"] .tajweed-text .idgham_ghunnah { color: var(--tajweed-idgham_ghunnah); }
-[data-tajweed-drill="idgham_wo_ghunnah"] .tajweed-text .idgham_wo_ghunnah { color: var(--tajweed-idgham_wo_ghunnah); }
-[data-tajweed-drill="idgham_shafawi"] .tajweed-text .idgham_shafawi { color: var(--tajweed-idgham_shafawi); }
-[data-tajweed-drill="idgham_mutajanisayn"] .tajweed-text .idgham_mutajanisayn { color: var(--tajweed-idgham_mutajanisayn); }
-[data-tajweed-drill="idgham_mutaqaribayn"] .tajweed-text .idgham_mutaqaribayn { color: var(--tajweed-idgham_mutaqaribayn); }
-[data-tajweed-drill="ikhafa"] .tajweed-text .ikhafa { color: var(--tajweed-ikhafa); }
-[data-tajweed-drill="ikhafa_shafawi"] .tajweed-text .ikhafa_shafawi { color: var(--tajweed-ikhafa_shafawi); }
-[data-tajweed-drill="iqlab"] .tajweed-text .iqlab { color: var(--tajweed-iqlab); }
-[data-tajweed-drill="qalaqah"] .tajweed-text .qalaqah { color: var(--tajweed-qalaqah); }
-[data-tajweed-drill="madda_normal"] .tajweed-text .madda_normal { color: var(--tajweed-madda_normal); }
-[data-tajweed-drill="madda_permissible"] .tajweed-text .madda_permissible { color: var(--tajweed-madda_permissible); }
-[data-tajweed-drill="madda_necessary"] .tajweed-text .madda_necessary { color: var(--tajweed-madda_necessary); }
-[data-tajweed-drill="madda_obligatory"] .tajweed-text .madda_obligatory { color: var(--tajweed-madda_obligatory); }
-[data-tajweed-drill="ham_wasl"] .tajweed-text .ham_wasl { color: var(--tajweed-ham_wasl); }
-[data-tajweed-drill="slnt"] .tajweed-text .slnt { color: var(--tajweed-slnt); }
-[data-tajweed-drill="laam_shamsiyah"] .tajweed-text .laam_shamsiyah { color: var(--tajweed-laam_shamsiyah); }
-
-[class^="tajweed"] span,
-.tajweed-text span {
-  font-family: inherit;
-}
-
-/* Room for the tallest marks, a shadda with a damma over it, so they don't clip. */
-.tajweed-text {
-  padding-block-start: 0.15em;
-  word-spacing: 0.05em;
-}
-
-/* The word a lesson example is about, and the word being recited. The letters
-   keep their rule colours. Amiri Quran's line box is far taller than its
-   letters, so the wash is drawn over the middle of it only. */
-.tajweed-text mark,
-.mushaf-word-active {
-  --wash: color-mix(in srgb, var(--primary) 13%, transparent);
-  color: inherit;
-  background:
-    linear-gradient(var(--gold), var(--gold)) 0 88% / 100% 2px no-repeat,
-    linear-gradient(var(--wash), var(--wash)) 0 68% / 100% 62% no-repeat;
 }
 
 @layer utilities {
@@ -370,167 +96,126 @@ body {
   }
 }
 
-/* clip, because hidden would make <body> a scroller and nothing could stick. */
-body {
-  overflow-x: clip;
+/* --- The Qur'an ------------------------------------------------------------------------------------ */
+
+.q-line {
+  position: relative;
+  white-space: nowrap;
 }
 
-[dir="rtl"] {
-  overflow-wrap: break-word;
+.q-word {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+  text-align: center;
+  white-space: nowrap;
+  transition: opacity var(--slow) var(--out);
 }
 
-@supports (padding-bottom: env(safe-area-inset-bottom)) {
-  .safe-bottom {
-    padding-bottom: env(safe-area-inset-bottom);
+/* Stands on the baseline, so every page sits at one height whatever its font says about itself. Its height
+   is ABOVE in src/lib/verse-layout.ts. */
+.q-word::before {
+  content: "";
+  display: inline-block;
+  height: 1.35em;
+}
+
+/* The glyphs are pictures of words, and copying one gives a character nobody can read. */
+.q-glyph,
+.q-text-version {
+  user-select: none;
+}
+
+/* The words themselves lie over the glyphs, where search and selection find them. */
+.q-text {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  font: 0.5em / 2.7em var(--font-quran), "Amiri Quran", serif;
+  color: transparent;
+}
+.q-text::selection {
+  background: color-mix(in srgb, var(--ink) 22%, transparent);
+  color: transparent;
+}
+
+/* Amiri Quran draws the same word a little larger than its box here. */
+.q-text-version {
+  font-family: var(--font-small-alif), var(--font-quran), "Amiri Quran", serif;
+  font-size: 0.72em;
+}
+
+.q-note > i {
+  position: absolute;
+  width: 1px;
+  background: var(--note);
+}
+.q-note > b {
+  position: absolute;
+  font: 500 1em / 1.2 var(--font-markazi), "Markazi Text", serif;
+  color: var(--note);
+}
+.q-note {
+  transition: opacity var(--slow) var(--out);
+}
+
+.q-verse[data-reciting] :is(.q-word, .q-note):not([data-lit]) {
+  opacity: 0.3;
+}
+
+.q-drop > i {
+  transform-origin: top;
+  animation: drop 420ms var(--out) both;
+  animation-delay: calc(var(--turn) * 70ms + 250ms);
+}
+.q-drop > b {
+  animation: appear 300ms var(--out) both;
+  animation-delay: calc(var(--turn) * 70ms + 520ms);
+}
+
+@keyframes drop {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
   }
 }
 
-/* A ruled box round Qur'an text, one line on the edge and a fainter one inside. */
-.quran-frame {
-  position: relative;
-  background: var(--bg-card);
-  border: 1px solid var(--gold);
-  border-radius: 4px;
-  padding: 1.5rem;
+/* The class names are the ones the Quran.com API puts on letters. The page fonts replace this text when they
+   arrive. A few rules are drawn on both of the letters they join here, and on one of them in the mushaf. */
+:is(.ham_wasl, .slnt, .laam_shamsiyah, .idgham_mutajanisayn, .idgham_mutaqaribayn, .idgham_wo_ghunnah) {
+  color: var(--letter-silent);
 }
-
-.quran-frame::before {
-  content: "";
-  position: absolute;
-  inset: 4px;
-  border: 1px solid var(--gold-hairline);
-  border-radius: 2px;
-  pointer-events: none;
+.madda_normal {
+  color: var(--letter-hold2);
 }
-
-.gold-divider {
-  height: 1px;
-  background: var(--gold-hairline);
-  margin: 1rem 0;
+.madda_permissible {
+  color: var(--letter-hold246);
 }
-
-/* The rub el hizb, the eight-point mark that divides the mushaf into quarters. */
-.rub-el-hizb {
-  background: var(--gold);
-  -webkit-mask: var(--rub-el-hizb) center / contain no-repeat;
-  mask: var(--rub-el-hizb) center / contain no-repeat;
+.madda_obligatory {
+  color: var(--letter-hold45);
 }
-
-:root {
-  --rub-el-hizb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.6'%3E%3Crect x='6' y='6' width='16' height='16'/%3E%3Crect x='6' y='6' width='16' height='16' transform='rotate(45 14 14)'/%3E%3C/g%3E%3C/svg%3E");
+.madda_necessary {
+  color: var(--letter-hold6);
 }
-
-.mushaf-frame {
-  position: relative;
-  background: var(--bg-card);
-  border: 1px solid var(--gold);
-  border-radius: 4px;
-  padding: 12px;
+:is(.ghunnah, .ikhafa, .ikhafa_shafawi, .iqlab, .idgham_shafawi, .idgham_ghunnah) {
+  color: var(--letter-nose);
 }
-
-.mushaf-frame::before {
-  content: "";
-  position: absolute;
-  inset: 5px;
-  border: 1px solid var(--gold-hairline);
-  border-radius: 2px;
-  pointer-events: none;
-}
-
-.surah-cartouche {
-  position: relative;
-  text-align: center;
-  padding: 14px 32px;
-  margin: 12px 0 10px;
-  border: 1px solid var(--gold-hairline);
-  border-radius: 4px;
-}
-
-.surah-cartouche::before,
-.surah-cartouche::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  width: 22px;
-  height: 22px;
-  margin-top: -11px;
-  background: var(--gold);
-  -webkit-mask: var(--rub-el-hizb) center / contain no-repeat;
-  mask: var(--rub-el-hizb) center / contain no-repeat;
-}
-
-.surah-cartouche::before { inset-inline-start: 8px; }
-.surah-cartouche::after { inset-inline-end: 8px; }
-
-.mushaf-verse {
-  cursor: pointer;
-}
-
-.mushaf-verse:hover,
-.mushaf-verse-playing {
-  --wash: color-mix(in srgb, var(--primary) 7%, transparent);
-  background: linear-gradient(var(--wash), var(--wash)) 0 62% / 100% 74% no-repeat;
-}
-
-/* A verse picked for a selection. */
-.mushaf-verse-selected,
-.mushaf-verse-selected:hover {
-  border-inline-end: 2px dashed var(--primary);
-}
-
-.mushaf-verse-dimmed,
-.mushaf-verse-dimmed:hover {
-  opacity: 0.35;
-  transition: opacity var(--motion-short) var(--ease-standard);
-}
-
-/* A word still covered. Same blur as the whole-verse cover (blur-md opacity-60). */
-.mushaf-word-blurred {
-  filter: blur(12px);
-  opacity: 0.6;
-  transition: filter 300ms var(--ease-standard), opacity 300ms var(--ease-standard);
-}
-
-/* Once words are covered one by one, the whole-verse cover has to come off. */
-.mushaf-reveal-active {
-  filter: none;
-  opacity: 1;
+.qalaqah {
+  color: var(--letter-bounce);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mushaf-verse-dimmed,
-  .mushaf-word-blurred {
-    transition: none;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
-}
-
-.verse-tail {
-  white-space: nowrap;
-}
-
-/* The verse number, <span class="end"> in the API's markup. */
-.tajweed-text .end {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  min-width: 1.6em;
-  height: 1.6em;
-  /* The digits sit low in the font's line box. */
-  padding: 0 0.3em 0.25em;
-  margin: 0 0.25em;
-  border-radius: 9999px;
-  border: 1px solid var(--gold-hairline);
-  background: var(--bg-subtle);
-  color: var(--primary);
-  font-size: 0.6em;
-  font-weight: 600;
-  vertical-align: middle;
-  line-height: 1;
-  font-family: var(--font-quran), 'Amiri Quran', serif;
-  white-space: nowrap;
-}
-
-.card-elevated {
-  box-shadow: var(--elevation);
 }
