@@ -1,19 +1,8 @@
-export const MODULES = [
-  { id: "makharij", label: "Makharij", labelAr: "مخارج الحروف" },
-  { id: "noon-sakinah", label: "Noon Sakinah", labelAr: "النون الساكنة" },
-  { id: "meem-sakinah", label: "Meem Sakinah", labelAr: "الميم الساكنة" },
-  { id: "ghunnah", label: "Ghunnah", labelAr: "الغنّة" },
-  { id: "qalqalah", label: "Qalqalah", labelAr: "القلقلة" },
-  { id: "madd", label: "Madd", labelAr: "المدّ" },
-  { id: "laam-raa", label: "Laam & Raa", labelAr: "اللام والراء" },
-  { id: "tafkheem-tarqeeq", label: "Heavy & Light", labelAr: "التفخيم والترقيق" },
-  { id: "waqf", label: "Waqf", labelAr: "الوقف" },
-];
-
-export const NAV_ITEMS = [
+/** `also` is a place that belongs to this one and has its own address. */
+export const NAV_ITEMS: { href: string; label: string; labelAr: string; also?: string }[] = [
   { href: "/learn", label: "Learn", labelAr: "تعلّم" },
   { href: "/mushaf", label: "Mushaf", labelAr: "المصحف" },
-  { href: "/practice", label: "Practice", labelAr: "تدريب" },
+  { href: "/practice", label: "Practice", labelAr: "تدريب", also: "/memorize" },
   { href: "/progress", label: "Progress", labelAr: "تقدّم" },
   { href: "/search", label: "Search", labelAr: "بحث" },
 ];
