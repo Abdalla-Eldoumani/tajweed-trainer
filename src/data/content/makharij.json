@@ -3,16 +3,16 @@
   "title_en": "Makharij Al-Huroof (Articulation Points)",
   "title_ar": "مخارج الحروف",
   "category": "makharij",
-  "introduction": "Makhraj (plural: Makharij) refers to the specific point in the mouth, throat, or nasal cavity where a letter's sound originates. According to Imam Ibn Al-Jazari and Imam Al-Khalil, there are 17 articulation points grouped into 5 major regions. Mastering these is the foundation of all Tajweed.",
-  "introduction_ar": "المخرج (وجمعه: مخارج) هو الموضع الذي يخرج منه الحرف من الفم أو الحلق أو التجويف الأنفي. وعند الإمام ابن الجزري والإمام الخليل: سبعة عشر مخرجا مقسّمة على خمس مناطق رئيسية. وإتقان المخارج هو أساس علم التجويد.",
+  "introduction": "Makhraj (plural: Makharij) refers to the specific point in the mouth, throat, or nasal cavity where a letter's sound originates. Al-Khalil and Ibn al-Jazari count 17 of them, in 5 regions, and this lesson follows them. Sibawayh counts 16, because he has no Jawf. Al-Farraa' counts 14, because he also puts Laam, Noon and Raa at one point. The rest of tajweed is built on these places.",
+  "introduction_ar": "المخرج (وجمعه: مخارج) هو الموضع الذي يخرج منه الحرف من الفم أو الحلق أو التجويف الأنفي. وهي عند الخليل وابن الجزري سبعة عشر مخرجًا في خمس مناطق، وعلى ذلك هذا الدرس. وهي عند سيبويه ستة عشر بإسقاط الجوف، وعند الفرّاء أربعة عشر لأنه جعل اللام والنون والراء من مخرج واحد أيضًا. وإتقان المخارج هو أساس علم التجويد.",
   "regions": [
     {
       "id": "al-jawf",
       "order": 1,
       "title_en": "Al-Jawf (Empty Space / Oral Cavity)",
       "title_ar": "الجوف",
-      "description": "The open space in the mouth and throat. The three Madd (lengthened) letters originate from here. Their sound continues until the breath runs out.",
-      "description_ar": "الفضاء المفتوح داخل الفم والحلق. ومنه تخرج حروف المدّ الثلاثة. ويستمرّ صوتها حتى ينقطع النفَس.",
+      "description": "The open space in the mouth and throat. The three Madd letters come from here. They don't touch any one place, and their sound ends when the air does.",
+      "description_ar": "الخلاء الواقع داخل الحلق والفم. ومنه تخرج حروف المدّ الثلاثة. ولا تعتمد على موضع بعينه، وتنتهي بانقطاع الهواء.",
       "points_count": 1,
       "letters": [
         { "arabic": "ا", "name_en": "Alif", "name_ar": "ألف", "condition": "Sakinah preceded by Fathah", "condition_ar": "ساكنة بعد فتحة" },
@@ -26,7 +26,7 @@
       "title_en": "Al-Halq (The Throat)",
       "title_ar": "الحلق",
       "description": "The throat contains 3 articulation points for 6 letters, from deepest to closest to the mouth.",
-      "description_ar": "في الحلق ثلاثة مخارج لستة حروف، من أقصاه قربا إلى الصدر إلى أدناه قربا إلى الفم.",
+      "description_ar": "في الحلق ثلاثة مخارج لستة حروف، من أقصاه مما يلي الصدر إلى أدناه مما يلي الفم.",
       "points_count": 3,
       "sub_points": [
         {
@@ -63,25 +63,25 @@
       "order": 3,
       "title_en": "Al-Lisan (The Tongue)",
       "title_ar": "اللسان",
-      "description": "The tongue has 10 articulation points producing 18 letters. This is the largest and most complex region.",
-      "description_ar": "في اللسان عشرة مخارج تخرج منها ثمانية عشر حرفا. وهو أوسع مناطق المخارج وأكثرها تنوّعا.",
+      "description": "The tongue has 10 articulation points for 18 letters, more than any other region.",
+      "description_ar": "في اللسان عشرة مخارج تخرج منها ثمانية عشر حرفًا، وهو أكثر المناطق مخارج.",
       "points_count": 10,
       "sub_points": [
         {
           "id": "aqsa-lisan-1",
-          "title_en": "Back of tongue against soft palate",
-          "title_ar": "أقصى اللسان مع ما يحاذيه من الحنك اللين",
+          "title_en": "Back of the tongue, next to the throat, against the palate above it",
+          "title_ar": "أقصى اللسان مما يلي الحلق مع ما يحاذيه من الحنك الأعلى",
           "letters": [{ "arabic": "ق", "name_en": "Qaaf", "name_ar": "قاف" }]
         },
         {
           "id": "aqsa-lisan-2",
-          "title_en": "Back of tongue (slightly forward) against hard palate",
-          "title_ar": "أقصى اللسان مع ما يحاذيه من الحنك الصلب",
+          "title_en": "Back of the tongue, a little further forward than Qaaf, against the palate above it",
+          "title_ar": "أقصى اللسان أسفل من مخرج القاف قليلًا مع ما يحاذيه من الحنك الأعلى",
           "letters": [{ "arabic": "ك", "name_en": "Kaaf", "name_ar": "كاف" }]
         },
         {
           "id": "wasat-lisan",
-          "title_en": "Middle of tongue against hard palate",
+          "title_en": "Middle of the tongue against the palate above it",
           "title_ar": "وسط اللسان مع ما يحاذيه من الحنك الأعلى",
           "letters": [
             { "arabic": "ج", "name_en": "Jeem", "name_ar": "جيم" },
@@ -91,33 +91,33 @@
         },
         {
           "id": "hafat-lisan",
-          "title_en": "Side(s) of tongue against upper molars",
+          "title_en": "One side of the tongue, or both, against the upper molars",
           "title_ar": "إحدى حافتي اللسان أو كلتاهما مع الأضراس العليا",
           "letters": [{ "arabic": "ض", "name_en": "Daad", "name_ar": "ضاد" }],
-          "note": "Daad is the most unique Arabic letter: it can emerge from either or both sides of the tongue.",
-          "note_ar": "الضاد أصعب حروف العربية وأكثرها تميّزا؛ تخرج من إحدى الحافتين أو من كلتيهما."
+          "note": "Scholars call Daad the hardest letter on the tongue. It comes from the left side, the right, or both, and the left is the easiest.",
+          "note_ar": "الضاد أصعب الحروف على اللسان. تخرج من الحافة اليسرى أو اليمنى أو منهما معًا، واليسرى أيسر."
         },
         {
           "id": "adna-hafat-lisan",
-          "title_en": "Nearest edge of tongue against upper gums (canines to front)",
-          "title_ar": "أدنى حافتي اللسان مع لثة الثنايا والرباعيات العلويّة",
+          "title_en": "Front edge of the tongue up to its tip, against the gums of the upper teeth from the first premolar to the front teeth",
+          "title_ar": "أدنى حافة اللسان إلى منتهى طرفه مع ما يحاذيها من لثة الضاحك والناب والرباعية والثنية",
           "letters": [{ "arabic": "ل", "name_en": "Laam", "name_ar": "لام" }]
         },
         {
           "id": "taraf-lisan-noon",
-          "title_en": "Tip of tongue against upper gums (behind Laam's point)",
-          "title_ar": "طرف اللسان مع لثة الثنايا العليا (خلف مخرج اللام)",
+          "title_en": "Tip of the tongue, a little below Laam's point, against the gums of the upper front teeth",
+          "title_ar": "طرف اللسان تحت مخرج اللام قليلًا مع ما يحاذيه من لثة الثنايا العليا",
           "letters": [{ "arabic": "ن", "name_en": "Noon", "name_ar": "نون" }]
         },
         {
           "id": "taraf-lisan-raa",
-          "title_en": "Tip of tongue against upper gums (behind Noon's point)",
-          "title_ar": "طرف اللسان مع لثة الثنايا العليا (خلف مخرج النون)",
+          "title_en": "Tip of the tongue by Noon's point, but further in towards the top of the tongue, against the same gums",
+          "title_ar": "طرف اللسان بقرب مخرج النون وأدخل منه إلى ظهر اللسان، مع ما يحاذيه من لثة الثنايا العليا",
           "letters": [{ "arabic": "ر", "name_en": "Raa", "name_ar": "راء" }]
         },
         {
           "id": "taraf-lisan-upper-teeth",
-          "title_en": "Broad tip of tongue against base of upper front teeth gums",
+          "title_en": "Top of the tongue's tip against the roots of the upper front teeth",
           "title_ar": "ظهر طرف اللسان مع أصول الثنايا العليا",
           "letters": [
             { "arabic": "ط", "name_en": "Taa", "name_ar": "طاء" },
@@ -127,8 +127,8 @@
         },
         {
           "id": "taraf-lisan-teeth-edge",
-          "title_en": "Tip of tongue against edge of upper front incisors",
-          "title_ar": "طرف اللسان مع أطراف الثنايا العليا",
+          "title_en": "Top of the tongue's tip against the edges of the upper front teeth",
+          "title_ar": "ظهر طرف اللسان مع أطراف الثنايا العليا",
           "letters": [
             { "arabic": "ظ", "name_en": "Dhaa", "name_ar": "ظاء" },
             { "arabic": "ذ", "name_en": "Dhaal", "name_ar": "ذال" },
@@ -137,8 +137,8 @@
         },
         {
           "id": "taraf-lisan-lower-teeth",
-          "title_en": "Tip of tongue near lower front teeth (whistling letters)",
-          "title_ar": "طرف اللسان مع ما فوق الثنايا السفلى (حروف الصفير)",
+          "title_en": "Tip of the tongue just above the lower front teeth, with a small gap (the whistling letters)",
+          "title_ar": "طرف اللسان مع ما فوق الثنايا السفلى، مع فرجة قليلة بينهما (حروف الصفير)",
           "letters": [
             { "arabic": "ص", "name_en": "Saad", "name_ar": "صاد" },
             { "arabic": "ز", "name_en": "Zaay", "name_ar": "زاي" },
@@ -158,7 +158,7 @@
       "sub_points": [
         {
           "id": "inner-lower-lip",
-          "title_en": "Inner lower lip against upper front teeth",
+          "title_en": "Inside of the lower lip against the edges of the upper front teeth",
           "title_ar": "باطن الشفة السفلى مع أطراف الثنايا العليا",
           "letters": [{ "arabic": "ف", "name_en": "Faa", "name_ar": "فاء" }]
         },
@@ -171,8 +171,8 @@
             { "arabic": "م", "name_en": "Meem", "name_ar": "ميم" },
             { "arabic": "و", "name_en": "Waw (consonant)", "name_ar": "واو غير مدّيّة" }
           ],
-          "note": "Waw consonant is formed by rounding the lips slightly, while Baa and Meem require pressing them together.",
-          "note_ar": "الواو غير المدّيّة تُنطق بضمّ الشفتين قليلا، في حين أن الباء والميم تتطلّبان إطباق الشفتين."
+          "note": "The lips close on Baa and Meem. For Waw they round and stay a little open.",
+          "note_ar": "تنطبق الشفتان في الباء والميم. أما الواو غير المدّيّة فتنضمّان فيها مع انفراج قليل."
         }
       ]
     },
@@ -181,12 +181,12 @@
       "order": 5,
       "title_en": "Al-Khayshoom (The Nasal Cavity)",
       "title_ar": "الخيشوم",
-      "description": "The nasal passage produces the Ghunnah (nasal resonance) sound, which accompanies Noon and Meem in certain tajweed rules.",
-      "description_ar": "التجويف الأنفي ومنه تخرج الغنّة المصاحبة للنون والميم في عدد من أحكام التجويد.",
+      "description": "The top of the nose, on the inside. The Ghunnah comes from here. It's always in Noon and Meem, and in rules like Idgham and Ikhfaa it's held.",
+      "description_ar": "أقصى الأنف من الداخل، ومنه تخرج الغنّة. وهي ملازمة للنون والميم، وتُمدّ في أحكام كالإدغام والإخفاء.",
       "points_count": 1,
       "letters": [
-        { "arabic": "ن", "name_en": "Noon (ghunnah component)", "name_ar": "نون (مكوّن الغنّة)" },
-        { "arabic": "م", "name_en": "Meem (ghunnah component)", "name_ar": "ميم (مكوّن الغنّة)" }
+        { "arabic": "ن", "name_en": "the Ghunnah of Noon", "name_ar": "غنّة النون" },
+        { "arabic": "م", "name_en": "the Ghunnah of Meem", "name_ar": "غنّة الميم" }
       ]
     }
   ],
