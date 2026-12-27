@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Copies every verse that a lesson or a quiz question quotes from api.quran.com into
+// Copies every verse that a lesson or a quiz question quotes a word of from api.quran.com into
 // src/data/verse-snapshots.json, so they can be read offline. Nothing else writes that file.
 //
 //   node scripts/prefetch-tajweed-snapshots.mjs           fetch the ones that are missing or changed
@@ -49,7 +49,7 @@ if (process.argv.includes("--check")) {
   );
   finish();
 } else {
-  const quoted = new Set(Object.keys(stored));
+  const quoted = new Set([...Object.keys(stored), ...(await namedWords()).flatMap(({ verses }) => verses)]);
   const collect = (node) => {
     if (node === null || typeof node !== "object") return;
     if (typeof node.surah === "number" && typeof node.ayah === "number") quoted.add(`${node.surah}:${node.ayah}`);
