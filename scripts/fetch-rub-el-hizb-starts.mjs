@@ -1,9 +1,8 @@
 #!/usr/bin/env node
 // One-shot dev script: captures the first [surah, ayah] of every one of the 240
 // rub' al-hizb from the Quran.com Foundation API v4 and writes the checked-in
-// src/lib/rub-el-hizb-starts.ts (the offline RUB_EL_HIZB_STARTS table). Mirrors
-// fetch-page-starts.mjs: fetch, validate shape and structure, throw on any
-// mismatch, write a checked-in generated file.
+// src/lib/rub-el-hizb-starts.ts (the offline RUB_EL_HIZB_STARTS table). It throws
+// when the answer doesn't have the right shape or number.
 //
 // Run manually (this environment blocks plain node fetch; --use-system-ca fixes
 // it, same as the mushaf SSG build):
