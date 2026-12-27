@@ -138,6 +138,14 @@ dd {
   .pick:hover {
     box-shadow: 0 1px 0 0 currentColor;
   }
+  /* The arrows would take more room than the number. */
+  .pick[type="number"] {
+    appearance: textfield;
+    text-align: center;
+  }
+  .pick::-webkit-inner-spin-button {
+    display: none;
+  }
   .pick option {
     background: var(--paper);
     color: var(--ink);
@@ -284,6 +292,14 @@ html:has(.sheet[open]) {
   height: 1.35em;
 }
 
+/* A word to be said by heart: only the line it stands on. */
+.q-covered::after {
+  content: "";
+  position: absolute;
+  inset: 1.35em 0.14em auto;
+  border-bottom: 1px solid var(--soft);
+}
+
 /* The glyphs are pictures of words, and copying one gives a character nobody can read. */
 .q-glyph,
 .q-text-version {
@@ -355,7 +371,8 @@ html:has(.sheet[open]) {
     animation-duration: 0.01ms !important;
     animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    /* None at all, because a short one would still go over every property, and a size set now is only there later. */
+    transition: none !important;
     scroll-behavior: auto !important;
   }
 }
