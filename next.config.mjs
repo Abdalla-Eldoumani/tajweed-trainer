@@ -1,5 +1,5 @@
-// verses.quran.com and quranicaudio.com carry the audio the Quran.com API links to, everyayah.com
-// has the other reciters, and server16.mp3quran.net has the Warsh recording.
+// verses.quran.foundation has the mushaf's fonts. verses.quran.com and quranicaudio.com carry the audio the
+// Quran.com API links to, everyayah.com has the other reciters, and server16.mp3quran.net the Warsh recording.
 const isDev = process.env.NODE_ENV !== "production";
 const csp = [
   "default-src 'self'",
@@ -7,7 +7,7 @@ const csp = [
   // changes per request and most pages are built ahead of time.
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  "font-src 'self' data:",
+  "font-src 'self' data: https://verses.quran.foundation",
   "img-src 'self' data: blob:",
   "media-src 'self' https://verses.quran.com https://*.quranicaudio.com https://audio.qurancdn.com https://everyayah.com https://server16.mp3quran.net",
   "connect-src 'self' https://api.quran.com",
