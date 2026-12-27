@@ -1,11 +1,7 @@
 import type { TranslationResource } from "./types";
 
-// A small, conservative set of well-established Quran.com Foundation API v4
-// resource ids so the reading-depth selectors are usable offline. The full
-// catalogue is merged in from /resources/* when online (and those names win).
-// These are catalogue identifiers only; the translation and tafsir TEXT is
-// always fetched from the API by id, never generated here. Ids omitted where
-// uncertain, per the source-everything rule.
+// The few that are always there, with their ids at Quran.com. The others come from its list when there's a connection,
+// and the texts themselves always do.
 
 export const CURATED_TRANSLATIONS: TranslationResource[] = [
   { id: 20, name: "Saheeh International", authorName: "Saheeh International", languageName: "english" },
@@ -13,17 +9,12 @@ export const CURATED_TRANSLATIONS: TranslationResource[] = [
 ];
 
 export const CURATED_TAFSIRS: TranslationResource[] = [
-  { id: 169, name: "Tafsir Ibn Kathir (abridged)", authorName: "Ibn Kathir", languageName: "english" },
-  { id: 14, name: "Tafsir Ibn Kathir", authorName: "Ibn Kathir", languageName: "arabic" },
+  { id: 169, name: "Ibn Kathir (abridged)", authorName: "Ibn Kathir", languageName: "english" },
+  { id: 14, name: "تفسير ابن كثير", authorName: "ابن كثير", languageName: "arabic" },
 ];
 
-// Merge curated and fetched resources by id; fetched (API) names take precedence.
-export function mergeResources(
-  curated: TranslationResource[],
-  fetched: TranslationResource[],
-): TranslationResource[] {
-  const byId = new Map<number, TranslationResource>();
-  for (const r of curated) byId.set(r.id, r);
-  for (const r of fetched) byId.set(r.id, r);
-  return Array.from(byId.values()).sort((a, b) => a.id - b.id);
+/** Both lists in one, by id. Where both have one, the name from here stays. */
+export function mergeResources(own: TranslationResource[], fetched: TranslationResource[]): TranslationResource[] {
+  const byId = new Map([...fetched, ...own].map((resource) => [resource.id, resource]));
+  return [...byId.values()].sort((a, b) => a.id - b.id);
 }
