@@ -10,7 +10,7 @@ import { useSmall } from "@/hooks/useSmall";
 import { useTranslation } from "@/lib/i18n";
 import { DAILY_VERSES } from "@/lib/daily-verses";
 import { quotedVerse } from "@/lib/quoted-verses";
-import { getRecitation } from "@/lib/reciters";
+import { getRecitation, reciterName } from "@/lib/reciters";
 import { formatSurahReference } from "@/lib/utils";
 import surahIndex from "@/data/content/surah-index.json";
 import type { SurahHeader } from "@/lib/types";
@@ -62,7 +62,7 @@ export function DailyVerse() {
         <PlayVerse surah={surah} ayah={ayah} surahName={isAr ? name.nameArabic : name.nameSimple} variant="solid" />
         <p>
           {formatSurahReference({ en: name.nameSimple, ar: name.nameArabic }, surah, ayah, lang)}
-          {reciter && <span className="text-soft">{t("home.readBy").replace("{name}", isAr ? reciter.nameAr : reciter.nameEn)}</span>}
+          {reciter && <span className="text-soft">{t("home.readBy").replace("{name}", reciterName(reciter, isAr))}</span>}
         </p>
         <Link href={`/mushaf/page/${verse.page}?v=${verseKey}`} className="link inline-flex min-h-tap items-center lg:ms-auto">
           {t("home.openInMushaf")}
