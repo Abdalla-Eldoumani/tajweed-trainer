@@ -4,6 +4,7 @@
 
 import { readFileSync, readdirSync } from "node:fs";
 import { check, finish } from "./lib/checks.mjs";
+import { misquoted, namedWords } from "./lib/named-words.mjs";
 import { locateWords } from "../src/lib/verse-words.ts";
 
 const data = new URL("../src/data/", import.meta.url);
@@ -73,12 +74,19 @@ check(
   [...wrong].map(([key, from]) => `${key} (${from.length > 1 ? `${from.length} times, first in ` : ""}${from[0]})`),
 );
 
+// prefetch-tajweed-snapshots.mjs --check also does the ones whose verse isn't stored.
+const readable = (await namedWords()).filter((word) => word.verses.every((verse) => verses[verse]));
+check(
+  `${readable.length} words with a stored verse beside them are in that verse, vowels included`,
+  misquoted(readable, (verse) => verses[verse].arabic),
+);
+
 check(
   "The opening basmala is the stored text of 1:1",
   json("basmala.json").text === verses["1:1"].arabic ? [] : ["basmala.json differs"],
 );
 
-// Readings
+// What each lesson entry was compared with
 
 const { entries } = json("content-review.json");
 const lessonEntries = lessons.flatMap(([file, lesson]) => [
@@ -89,15 +97,16 @@ const lessonEntries = lessons.flatMap(([file, lesson]) => [
     .filter((item) => item?.id)
     .map((item) => `${file}/${item.id}`),
 ]);
-const readings = Object.entries(entries).filter(([, reading]) => reading);
+const compared = Object.entries(entries).filter(([, entry]) => entry);
+const books = (entry) => [entry.book].flat().filter((book) => typeof book === "string" && book.trim());
 check("Every lesson entry has a line in content-review.json", [
   ...lessonEntries.filter((id) => !(id in entries)).map((id) => `${id}: no line`),
   ...Object.keys(entries).filter((id) => !lessonEntries.includes(id)).map((id) => `${id}: no such entry`),
-  ...readings
-    .filter(([, r]) => !r.reader || !r.book || !/^\d{4}-\d{2}-\d{2}$/.test(r.date))
-    .map(([id]) => `${id}: needs a reader, a book and a date`),
+  ...compared
+    .filter(([, entry]) => books(entry).length === 0 || !/^\d{4}-\d{2}-\d{2}$/.test(entry.date))
+    .map(([id]) => `${id}: needs a book and a date`),
 ]);
-console.log(`  ${readings.length} of ${lessonEntries.length} read against a book so far`);
+console.log(`  ${compared.length} of ${lessonEntries.length} compared with a book`);
 
 // Answer lengths
 
