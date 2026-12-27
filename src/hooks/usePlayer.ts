@@ -18,6 +18,8 @@ interface PlayOpts {
   reciter?: ReciterId;
   speed?: number;
   surahName?: string | null;
+  /** Only this stretch of the verse, once. */
+  part?: { startMs: number; endMs: number } | null;
 }
 
 interface PlayerState {
@@ -139,13 +141,13 @@ export const usePlayer = create<PlayerState>((set, get) => ({
       surahName: opts.surahName ?? null,
       currentTime: 0,
       duration: 0,
-      pendingOffset: 0,
+      pendingOffset: opts.part ? opts.part.startMs / 1000 : 0,
       repeatOne: 0,
       repeatsDone: 0,
       repeatRange: null,
       rangeLoopsDone: 0,
       loopSelection: false,
-      subVerseLoop: null,
+      subVerseLoop: opts.part ? { ...opts.part, count: 1 } : null,
       subVerseLoopsDone: 0,
       error: null,
       loadToken: s.loadToken + 1,
