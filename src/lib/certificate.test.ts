@@ -1,14 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { getCompletedJuz, isKhatmahComplete } from "@/lib/certificate";
+import { getCompletedJuz, pagesOf } from "@/lib/certificate";
 import { versesForJuz } from "@/lib/navigation";
-import type { KhatmahPlan } from "@/lib/types";
-
-const plan = (over: Partial<KhatmahPlan> = {}): KhatmahPlan => ({
-  startDate: "2026-06-01",
-  targetDate: "2026-06-30",
-  startPage: 1,
-  ...over,
-});
 
 describe("getCompletedJuz - a juz counts only when fully memorized", () => {
   it("an empty memorized set completes nothing", () => {
@@ -33,12 +25,14 @@ describe("getCompletedJuz - a juz counts only when fully memorized", () => {
   });
 });
 
-describe("isKhatmahComplete - passes through the pace model's finish flag", () => {
-  it("is true once the reader reaches the final mushaf page (604)", () => {
-    expect(isKhatmahComplete(plan(), 604, "2026-06-29")).toBe(true);
+describe("the pages of a picture", () => {
+  it("has a juz's own pages, and all of them for the whole mushaf", () => {
+    expect(pagesOf(1)).toEqual([1, 21]);
+    expect(pagesOf(30)).toEqual([582, 604]);
+    expect(pagesOf(null)).toEqual([1, 604]);
   });
 
-  it("is false partway through (page 300)", () => {
-    expect(isKhatmahComplete(plan(), 300, "2026-06-15")).toBe(false);
+  it("leaves no page out between one juz and the next", () => {
+    for (let juz = 2; juz <= 30; juz++) expect(pagesOf(juz)[0]).toBe(pagesOf(juz - 1)[1] + 1);
   });
 });
