@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Tajweed Trainer",
     short_name: "Tajweed",
     description:
-      "Learn the rules of reciting the Quran, in English and Arabic: nine lessons with quizzes, and all 604 pages of the mushaf with the tajweed rules in colour.",
+      "Learn the rules of reciting the Qur'an, in English and Arabic: nine lessons with quizzes, and all 604 pages of the mushaf with the tajweed rules in colour.",
     start_url: "/",
     scope: "/",
     display: "standalone",
