@@ -46,3 +46,6 @@ afterEach(() => {
   cleanup();
   localStorage.clear();
 });
+
+// jsdom has no canvas, and says so on every call.
+HTMLCanvasElement.prototype.getContext = () => null;
