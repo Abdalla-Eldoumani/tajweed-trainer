@@ -27,6 +27,8 @@ export interface NotedVerseProps {
   notes?: (part: InkedPart, word: number) => boolean | string;
   /** Keeps the notes' room under the words and doesn't write them yet. */
   waiting?: boolean;
+  /** The words from one place up to another, counted from 0, are only a line to say them on. */
+  covered?: readonly [from: number, to: number];
   spread?: boolean;
   align?: "center" | "start";
   inking?: Inking;
@@ -38,6 +40,7 @@ export interface NotedVerseProps {
 }
 
 const NONE: number[] = [];
+const NOTHING = [0, 0] as const;
 const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 /** Words of the Qur'an as large as they fit, with what to do written under each coloured letter. */
@@ -51,6 +54,7 @@ export function NotedVerse({
   noteSize = 18,
   notes,
   waiting = false,
+  covered = NOTHING,
   spread = false,
   align = "center",
   inking = "full",
@@ -64,7 +68,7 @@ export function NotedVerse({
   const drawn = usePageFonts(near ? [page] : NONE);
   const noteText = useNoteText();
   const measure = useMeasure(root, noteSize);
-  const filled = useTextFit(root, drawn, `${page} ${words.length} ${words[0]?.glyph} ${width}`);
+  const places = useTextFit(root, drawn, `${page} ${words.length} ${words[0]?.glyph} ${width}`, words);
 
   useIsomorphicLayoutEffect(() => {
     const el = root.current;
@@ -87,7 +91,7 @@ export function NotedVerse({
       spread,
       align,
       measure,
-      filled,
+      places,
       noteFor:
         notes &&
         ((part, word) => {
@@ -95,7 +99,7 @@ export function NotedVerse({
           return says === true ? noteText(part) : says || null;
         }),
     });
-  }, [words, width, min, max, noteSize, spread, align, measure, filled, notes, noteText]);
+  }, [words, width, min, max, noteSize, spread, align, measure, places, notes, noteText]);
 
   return (
     <div ref={root} className={cn("q-verse", className)} data-reciting={lit !== null || undefined}>
@@ -106,13 +110,15 @@ export function NotedVerse({
             <div key={line.start} className="q-line" style={{ height: `${line.height}px`, textAlign: align }}>
               {words.slice(line.start, line.start + line.words).map((word, i) => {
                 const at = line.start + i;
+                const hidden = at >= covered[0] && at < covered[1];
                 return (
                   <Word
                     key={at}
+                    className={hidden ? "q-covered" : undefined}
                     page={page}
                     word={word}
-                    blank={!near}
-                    text={texts?.[at]}
+                    blank={!near || hidden}
+                    text={hidden ? undefined : texts?.[at]}
                     inking={inking}
                     markup={drawn === "text" ? (markup?.[at] ?? texts?.[at]) : null}
                     space={i > 0 ? line.space : 0}
