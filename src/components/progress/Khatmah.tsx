@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { Certificate } from "@/components/memorize/Certificate";
 import { Pick, Sentence } from "@/components/ui/Sentence";
 import { useKhatmah } from "@/hooks/useKhatmah";
@@ -26,18 +26,18 @@ export function Khatmah() {
   const count = useCount();
   const { plan, currentPage, save, clear, mounted } = useKhatmah();
   // Somebody who picks "some day" by mistake gets the same plan back.
-  const before = useRef<KhatmahPlan | null>(null);
+  const [before, setBefore] = useState<KhatmahPlan | null>(null);
   const [own, setOwn] = useState(false);
   if (!mounted) return null;
 
   const today = localDay();
   const when = own && plan ? "date" : whenOf(plan);
-  const from = plan ?? before.current ?? { startDate: today, startPage: currentPage, targetDate: today };
+  const from = plan ?? before ?? { startDate: today, startPage: currentPage, targetDate: today };
   const until = (targetDate: string) => save({ startDate: from.startDate, startPage: from.startPage, targetDate });
 
   const choose = (value: When) => {
     setOwn(value === "date");
-    if (plan) before.current = plan;
+    if (plan) setBefore(plan);
     if (value === "open") clear();
     else if (value === "date") until(plan?.targetDate ?? targetDateForDuration(from.startDate, 30));
     else until(targetDateForDuration(from.startDate, Number(value)));
