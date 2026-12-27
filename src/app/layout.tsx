@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import { Head } from "@/components/layout/Head";
 import { AppProvider } from "@/components/layout/AppProvider";
 import { Footer } from "@/components/layout/Footer";
+import { OfflineNotice } from "@/components/layout/OfflineNotice";
 import { PAPERS, papersCss } from "@/lib/inks";
 import { textInksCss } from "@/lib/text-inks";
 import "./globals.css";
@@ -70,6 +71,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <AppProvider>
           <div className="flex min-h-screen flex-col">
             <Head />
+            <OfflineNotice />
             <main id="content" tabIndex={-1} className="mx-auto w-full max-w-page flex-1 px-4 focus:outline-none sm:px-8">
               {children}
             </main>
