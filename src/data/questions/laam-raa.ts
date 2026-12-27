@@ -248,7 +248,7 @@ export const questions: Question[] = [
     difficulty: "medium",
     prompt: { en: "Why is the Raa Sakinah in ٱلْقُرْءَانَ heavy?", ar: "لماذا فُخّمت الراء الساكنة في ٱلْقُرْءَانَ؟" },
     arabicText: "ٱلْقُرْءَانَ",
-    englishGloss: "the Quran",
+    englishGloss: "the Qur'an",
     options: [
       { id: "opt-a", label: { en: "It comes after a dammah", ar: "لأنّها بعد ضمّة" } },
       { id: "opt-b", label: { en: "It comes after an original kasrah", ar: "لأنّها بعد كسرة أصلية" } },
