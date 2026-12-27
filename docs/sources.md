@@ -10,7 +10,7 @@ This page lists what the site uses and who made it. If you reuse the project, ke
 - **Two rules are named again.** A madd at the end of a word with its hamzah in the next word is munfasil. Quran.com calls 495 of those muttasil, and 240 more in words like يَـٰٓأَيُّهَا (2:21) and هَـٰٓؤُلَآءِ (2:31), which are two words in one (al-Marsafi, Hidayat al-Qari 1:283). The site says munfasil.
 - **A saad read as a seen.** In 2:245 and 7:69 the mushaf prints a small seen over the saad and the saad in grey. By the way of al-Shatibiyyah, Hafs says a seen there (Hidayat al-Qari 2:577), so the note says that.
 - **The thin box is off.** The fonts can draw a box round what changes when you stop on a word. I found nobody who says that this is what it means, so the site doesn't draw it.
-- **Small things in the fonts.** In ten words a coloured shape lies under another one and can't be seen, so it has no note. In 40:77 two words are one glyph, so they light up together. The raa at the end of 89:4 and in 54:16 is printed heavy, and scholars allow both when you stop on them.
+- **Small things in the fonts.** In ten words a coloured shape lies under another one and can't be seen, so it has no note. In 40:77 two words are one glyph, so they light up together. The raa of the last word of 89:4 and of 54:16 is printed heavy. Both ways are read when you stop there, and the lesson says which one is preferred.
 
 ## The text behind the pages
 
