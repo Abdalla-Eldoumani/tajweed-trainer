@@ -1,6 +1,11 @@
 import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
+import { extendTailwindMerge } from "tailwind-merge";
 import type { Language } from "./types";
+
+// Without the names of our own sizes it takes text-small for a colour and drops it.
+const twMerge = extendTailwindMerge({
+  extend: { classGroups: { "font-size": [{ text: ["small", "body", "h3", "h2", "h1"] }] } },
+});
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -21,7 +26,16 @@ export function formatSurahReference(
       ? name.ar
       : name.en;
   const ref = locale === "ar" ? `${toArabicIndic(surah)}:${toArabicIndic(ayah)}` : `${surah}:${ayah}`;
-  return `${surahName} (${ref})`;
+  return `${curly(surahName)} (${ref})`;
+}
+
+/** Printed quotes for typewriter ones. A word that starts with one has an ayn, as in 'Asim, and that's an opening quote too. */
+export function curly(text: string): string {
+  return text
+    .replace(/(^|[\s([])'/g, "$1\u2018")
+    .replace(/'/g, "\u2019")
+    .replace(/(^|[\s([])"/g, "$1\u201c")
+    .replace(/"/g, "\u201d");
 }
 
 const ARABIC_INDIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
