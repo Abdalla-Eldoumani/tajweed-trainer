@@ -2,8 +2,6 @@
 
 import { useEffect, useState } from "react";
 
-import { READER_PANEL_BREAKPOINT } from "@/lib/player-position";
-
 // Reports whether the viewport is at or above the reader's panel/sheet boundary
 // (READER_PANEL_BREAKPOINT): true = centered dialog, false = bottom sheet.
 // Returns null until the post-mount effect measures, so the first client paint
@@ -18,7 +16,7 @@ export function useIsDesktop(): boolean | null {
     if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
       return;
     }
-    const mq = window.matchMedia(`(min-width: ${READER_PANEL_BREAKPOINT}px)`);
+    const mq = window.matchMedia(`(min-width: 1024px)`);
     setIsDesktop(mq.matches);
     const onChange = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
     mq.addEventListener("change", onChange);
