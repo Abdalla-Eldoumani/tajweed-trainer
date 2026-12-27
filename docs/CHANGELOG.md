@@ -38,7 +38,7 @@
 [content-review.json](../src/data/content-review.json) has the books and pages.
 
 - Izhar: the noon keeps the base of its ghunnah, and it isn't held. The lesson said it had none.
-- Idgham: Hafs says the noon clearly in يسٓ وَٱلْقُرْءَانِ (36:1-2) and نٓ وَٱلْقَلَمِ (68:1), and pauses on it in مَنْۜ رَاقٍ (75:27). The lesson didn't have these.
+- Idgham: by the way of al-Shatibiyyah, Hafs says the noon clearly in يسٓ وَٱلْقُرْءَانِ (36:1-2) and نٓ وَٱلْقَلَمِ (68:1), and pauses on it in مَنْۜ رَاقٍ (75:27). The lesson didn't have these.
 - Idgham into yaa and waw isn't complete, because the ghunnah of the noon stays.
 - Idgham into laam and raa has no ghunnah by the way of al-Shatibiyyah. Al-Nashr also has routes that keep it.
 - Iqlab and ikhfaa shafawi: the meem is said without squeezing the lips. The lesson said the lips must not fully meet, and the books differ on that.
