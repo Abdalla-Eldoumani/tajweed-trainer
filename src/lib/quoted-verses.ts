@@ -2,14 +2,14 @@
 // there offline.
 
 import verseGlyphs from "@/data/verse-glyphs.json";
-import { parseWord, type GlyphVerse, type RawWord } from "./glyphs";
+import { parseWords, type GlyphVerse, type RawWord } from "./glyphs";
+import { markerText, textWords } from "./text-inks";
 import { getVerseSnapshotByKey } from "./verse-snapshots";
-import { spokenWords } from "./verse-words";
 
-const GLYPHS = verseGlyphs as unknown as Record<string, { p: number; w: RawWord[] }>;
+const GLYPHS = verseGlyphs as unknown as Record<string, { p: number; o?: number[]; w: RawWord[] }>;
 
 export interface QuotedVerse extends GlyphVerse {
-  /** Each word's own letters, and the same with the coloured markup. The marker has none. */
+  /** Each word's own letters, and how it's drawn when the font isn't here. The marker only has the second. */
   texts: string[];
   markup: string[];
 }
@@ -18,11 +18,15 @@ export function quotedVerse(key: string): QuotedVerse | undefined {
   const glyphs = GLYPHS[key];
   const snapshot = getVerseSnapshotByKey(key);
   if (!glyphs || !snapshot) return undefined;
-  const spoken = spokenWords(snapshot.tajweedHtml);
+  return wholeVerse(key, { page: glyphs.p, words: parseWords(glyphs.w, glyphs.o) }, snapshot.tajweedHtml);
+}
+
+/** A verse's glyphs together with its text. */
+export function wholeVerse(key: string, glyphs: GlyphVerse, html: string): QuotedVerse {
+  const words = textWords(html, glyphs.words);
   return {
-    page: glyphs.p,
-    words: glyphs.w.map(parseWord),
-    texts: spoken.map(({ text }) => text),
-    markup: spoken.map(({ html }) => html),
+    ...glyphs,
+    texts: words.map(({ text }) => text),
+    markup: [...words.map(({ markup }) => markup), markerText(Number(key.split(":")[1]))],
   };
 }
