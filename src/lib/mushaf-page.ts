@@ -1,8 +1,8 @@
 // A page of the mushaf as lines of words. Each word has its glyph, its own letters and its place in a verse.
 
 import type { GlyphPage, GlyphWord } from "./glyphs";
+import { markerText, textWords } from "./text-inks";
 import { toArabicIndic } from "./utils";
-import { spokenWords } from "./verse-words";
 
 /** The widest line of all 604 pages is 17 em, so every line is given that much and its words are spread over it. */
 const FULL = 17.02;
@@ -20,7 +20,7 @@ export interface PageWord {
   marker: boolean;
   glyph: GlyphWord;
   text: string;
-  /** The word in coloured text, for when the font isn't here. */
+  /** How the word is drawn when the font isn't here. */
   markup: string;
 }
 
@@ -36,14 +36,11 @@ export interface PageSetting {
 
 const natural = (words: readonly PageWord[]) => words.reduce((sum, { glyph }) => sum + glyph.width, 0);
 
-/** What a verse's marker reads as when its own glyph can't be drawn. */
-export const markerText = (ayah: number) => `\u06dd${toArabicIndic(ayah)}`;
-
 /** `markup` is the coloured text of each verse on the page. */
 export function setPage(page: GlyphPage, markup: Readonly<Record<string, string>>): PageSetting {
   const words: PageWord[] = [];
   for (const { key, words: count } of page.verses) {
-    const spoken = spokenWords(markup[key] ?? "");
+    const spoken = textWords(markup[key] ?? "", page.words.slice(words.length, words.length + count));
     const ayah = Number(key.split(":")[1]);
     for (let word = 0; word < count; word++) {
       const marker = word === count - 1;
@@ -54,7 +51,7 @@ export function setPage(page: GlyphPage, markup: Readonly<Record<string, string>
         marker,
         glyph: page.words[words.length],
         text: marker ? toArabicIndic(ayah) : (spoken[word]?.text ?? ""),
-        markup: marker ? markerText(ayah) : (spoken[word]?.html ?? ""),
+        markup: marker ? markerText(ayah) : (spoken[word]?.markup ?? ""),
       });
     }
   }
