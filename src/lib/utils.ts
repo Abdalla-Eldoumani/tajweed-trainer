@@ -1,6 +1,6 @@
 import { clsx, type ClassValue } from "clsx";
 import { extendTailwindMerge } from "tailwind-merge";
-import type { Language } from "./types";
+import type { Language, SurahHeader } from "./types";
 
 // Without the names of our own sizes it takes text-small for a colour and drops it.
 const twMerge = extendTailwindMerge({
@@ -37,6 +37,9 @@ export function curly(text: string): string {
     .replace(/(^|[\s([])"/g, "$1\u201c")
     .replace(/"/g, "\u201d");
 }
+
+export const surahName = (surah: Pick<SurahHeader, "nameArabic" | "nameSimple">, isAr: boolean): string =>
+  isAr ? surah.nameArabic : curly(surah.nameSimple);
 
 const ARABIC_INDIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
 
