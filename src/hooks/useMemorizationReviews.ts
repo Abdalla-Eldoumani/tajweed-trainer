@@ -3,6 +3,8 @@
 import { useState, useEffect, useCallback } from "react";
 import {
   getMemorizationReviews,
+  getProgress,
+  getSettings,
   setMemorizationReview,
   getNewVersesIntroducedToday,
   recordNewVerseIntroduced,
@@ -15,6 +17,17 @@ import { gradeRecall, previewIntervals } from "@/lib/recall-scheduler";
 import { composeDailyQueue } from "@/lib/murajaah-queue";
 import { useSettings } from "@/hooks/useSettings";
 import type { RecallGrade, Sm2State } from "@/lib/types";
+
+/** Today's verses to go over, straight from storage, for an exercise that takes its list once. */
+export function dueToday(): string[] {
+  const reviews = getMemorizationReviews();
+  return composeDailyQueue({
+    dueKeys: getDueFromUniverse(getProgress().memorizedVerses, reviews),
+    reviews,
+    newVersesIntroducedToday: getNewVersesIntroducedToday(),
+    newVerseCap: getSettings().newVerseCap ?? 5,
+  }).order;
+}
 
 // SM-2 recall over memorized verses, reading and writing the separate
 // `memorizationReviews` map (keyed by verseKey), never the rule-quiz `reviews`
