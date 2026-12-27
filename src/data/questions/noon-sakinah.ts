@@ -80,7 +80,7 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-c",
     explanation: {
-      en: "Fifteen letters trigger Ikhfaa: ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك. This is the most common of the Noon Sakinah and Tanween rules in the Quran.",
+      en: "Fifteen letters trigger Ikhfaa: ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك. This is the most common of the Noon Sakinah and Tanween rules in the Qur'an.",
       ar: "خمسة عشر حرفا يستوجب الإخفاء: ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك. وهو أكثر أحكام النون الساكنة والتنوين ورودا في القرآن.",
       lessonAnchor: "ikhfaa",
     },
@@ -483,7 +483,7 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: {
-      en: "Idgham of the Noon only happens between two words. Inside one word the rule is Izhar Mutlaq, and the Noon is said clearly. Only four words in the Quran have this: ٱلدُّنْيَا, بُنْيَـٰنٌ, صِنْوَانٌ, قِنْوَانٌ.",
+      en: "Idgham of the Noon only happens between two words. Inside one word the rule is Izhar Mutlaq, and the Noon is said clearly. Only four words in the Qur'an have this: ٱلدُّنْيَا, بُنْيَـٰنٌ, صِنْوَانٌ, قِنْوَانٌ.",
       ar: "لا يقع إدغام النون إلا بين كلمتين. وإذا اجتمعا في كلمة واحدة فالحكم هو الإظهار المطلق، ولم يرد في القرآن إلا في أربع كلمات: ٱلدُّنْيَا، بُنْيَـٰنٌ، صِنْوَانٌ، قِنْوَانٌ.",
       lessonAnchor: "idgham",
     },
@@ -504,7 +504,7 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: {
-      en: "Idgham only happens between two words. In four words of the Quran the Noon meets an Idgham letter inside one word: a Yaa in ٱلدُّنْيَا and بُنْيَـٰنٌ, and a Waw in صِنْوَانٌ and قِنْوَانٌ. The rule there is Izhar Mutlaq, so the Noon stays clear.",
+      en: "Idgham only happens between two words. In four words of the Qur'an the Noon meets an Idgham letter inside one word: a Yaa in ٱلدُّنْيَا and بُنْيَـٰنٌ, and a Waw in صِنْوَانٌ and قِنْوَانٌ. The rule there is Izhar Mutlaq, so the Noon stays clear.",
       ar: "لا يكون الإدغام إلا بين كلمتين. واجتمعت النون وحرف الإدغام في كلمة واحدة في أربع كلمات من القرآن: الياء في ٱلدُّنْيَا، بُنْيَـٰنٌ، والواو في صِنْوَانٌ، قِنْوَانٌ. والحكم فيها الإظهار المطلق، فتبقى النون واضحة.",
       lessonAnchor: "idgham",
     },
@@ -598,7 +598,7 @@ export const questions: Question[] = [
     id: "noon-hard-most-common-rule",
     moduleId: "noon-sakinah",
     difficulty: "hard",
-    prompt: { en: "Which of the four rules is the most common in the Quran?", ar: "أيّ الأحكام الأربعة أكثر ورودا في القرآن؟" },
+    prompt: { en: "Which of the four rules is the most common in the Qur'an?", ar: "أيّ الأحكام الأربعة أكثر ورودا في القرآن؟" },
     arabicText: "أَنتُمْ",
     englishGloss: "you (plural)",
     options: [
@@ -609,7 +609,7 @@ export const questions: Question[] = [
     ],
     correctOptionId: "opt-a",
     explanation: {
-      en: "Counted over the whole Quran, reading on inside each verse, Ikhfaa comes about 5,300 times, Idgham about 5,000, Izhar about 3,000 and Iqlab about 560.",
+      en: "Counted over the whole Qur'an, reading on inside each verse, Ikhfaa comes about 5,300 times, Idgham about 5,000, Izhar about 3,000 and Iqlab about 560.",
       ar: "بالعدّ في القرآن كلّه، مع وصل الكلمات داخل الآية، يأتي الإخفاء نحو ٥٣٠٠ مرّة، والإدغام نحو ٥٠٠٠، والإظهار نحو ٣٠٠٠، والإقلاب نحو ٥٦٠.",
       lessonAnchor: "ikhfaa",
     },
