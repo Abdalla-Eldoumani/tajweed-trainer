@@ -14,6 +14,7 @@ export const CURATED_TRANSLATIONS: TranslationResource[] = [
 
 export const CURATED_TAFSIRS: TranslationResource[] = [
   { id: 169, name: "Tafsir Ibn Kathir (abridged)", authorName: "Ibn Kathir", languageName: "english" },
+  { id: 14, name: "Tafsir Ibn Kathir", authorName: "Ibn Kathir", languageName: "arabic" },
 ];
 
 // Merge curated and fetched resources by id; fetched (API) names take precedence.
