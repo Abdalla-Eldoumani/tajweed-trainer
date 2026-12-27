@@ -1,11 +1,15 @@
 import { describe, expect, it } from "vitest";
 import snapshots from "@/data/verse-snapshots.json";
+import { quotedVerse } from "./quoted-verses";
 import { drawn, isQuranWord } from "./quran-text";
 
 const SUKOON = "\u0652";
 const HEAD_OF_KHAA = "\u06e1";
 const SILENT_CIRCLE = "\u06df";
+const TANWEEN = "\u064b\u064c\u064d";
+const OPEN = "\u08f0\u08f1\u08f2";
 const count = (text: string, char: string) => text.split(char).length - 1;
+const closed = (text: string) => text.replace(/[\u08f0-\u08f2]/g, (mark) => TANWEEN[OPEN.indexOf(mark)]);
 
 describe("drawn", () => {
   it("draws the sukoon as the mushaf does, not as the circle of a silent letter", () => {
@@ -19,8 +23,29 @@ describe("drawn", () => {
       expect(count(shown, HEAD_OF_KHAA)).toBe(count(arabic, SUKOON));
       expect(count(shown, SUKOON)).toBe(0);
       expect(count(shown, SILENT_CIRCLE)).toBe(count(arabic, SILENT_CIRCLE));
-      expect(shown.replaceAll(HEAD_OF_KHAA, SUKOON)).toBe(arabic);
+      expect(closed(shown).replaceAll(HEAD_OF_KHAA, SUKOON)).toBe(arabic);
     }
+  });
+
+  // The glyph data has them from the King Fahd Complex's own text.
+  it("opens the same tanweens as the mushaf", () => {
+    for (const key of Object.keys(snapshots)) {
+      const { texts, words } = quotedVerse(key)!;
+      const isOpen = (word: string) => /[\u08f0-\u08f2]/.test(word);
+      const inVerse = drawn(texts.join(" ")).split(" ").map(isOpen);
+      // Two words that a reciter says as one have a space in them.
+      const expected = texts.flatMap((text, i) => text.split(" ").map((_, k, all) => words[i].open && k === all.length - 1));
+      // The last word goes by the verse after it.
+      expect(inVerse.slice(0, -1), key).toEqual(expected.slice(0, -1));
+      expect(texts.map((text, i) => isOpen(drawn(text, words[i].open))), key).toEqual(texts.map((_, i) => words[i].open));
+    }
+  });
+
+  it("draws a clear tanween closed and a hidden one open", () => {
+    const said = (key: string, first: number, last: number) => quotedVerse(key)!.texts.slice(first - 1, last).join(" ");
+    // A tanween before haa, and one before meem.
+    expect(drawn(said("9:109", 16, 17))).not.toMatch(/[\u08f0-\u08f2]/);
+    expect(drawn(said("105:4", 2, 3))).toMatch(/\u08f2/);
   });
 });
 
