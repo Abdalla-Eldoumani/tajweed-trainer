@@ -347,6 +347,7 @@ export interface AnalyticsEvent {
 export interface QuranApiVerse {
   id: number;
   verse_key: string;
+  text_uthmani?: string;
   text_uthmani_tajweed: string;
   page_number?: number;
   juz_number?: number;
@@ -436,13 +437,13 @@ export interface Question {
 // "<surah>:<ayah>" at the top level. Populated by
 // scripts/prefetch-tajweed-snapshots.mjs from the authenticated Quran.com API.
 export interface VerseSnapshot {
-  // text_uthmani_tajweed HTML; sanitized at render to color lesson example
-  // verses exactly like the mushaf.
+  // text_uthmani with the colours of text_uthmani_tajweed, from colourVerse();
+  // sanitized at render to color lesson example verses exactly like the mushaf.
   tajweedHtml: string;
-  // Plain uthmani text (tags stripped) for reference and provenance.
+  // The same letters without the colours. Every quote has to be found in it.
   arabic: string;
   // ISO timestamp of the fetch; preserved across idempotent re-runs.
   fetchedAt: string | null;
-  // Provenance, e.g. "api.quran.com/api/v4 uthmani_tajweed".
+  // Provenance, e.g. "api.quran.com/api/v4 text_uthmani, text_uthmani_tajweed".
   source: string;
 }
