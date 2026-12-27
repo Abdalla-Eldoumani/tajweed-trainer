@@ -1,5 +1,5 @@
-import { describe, it, expect } from "vitest";
-import { toRealVerseWords } from "@/lib/quran-api";
+import { afterEach, describe, it, expect, vi } from "vitest";
+import { getTafsir, toRealVerseWords } from "@/lib/quran-api";
 
 // The pure half of getWordsForChapter, tested by direct import. quran-api.ts is
 // coverage-excluded (its network half — fetch/cache/retry — is covered by e2e), so
@@ -106,5 +106,33 @@ describe("toRealVerseWords - spelling", () => {
   it("keeps the word list's own spelling when the counts differ", () => {
     const words = toRealVerseWords(raw, "alpha beta gamma");
     expect(words.map((w) => w.textUthmani)).toEqual(["w1", "w2"]);
+  });
+});
+
+// live-data.test.ts asks the API itself.
+describe("getTafsir", () => {
+  const answer = (body: unknown) => {
+    const fetched = vi.fn(async (_url: string) => new Response(JSON.stringify(body)));
+    vi.stubGlobal("fetch", fetched);
+    return fetched;
+  };
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("asks for the verse by its key", async () => {
+    const fetched = answer({ tafsir: { text: "<p>Tafsir of the verse.</p>" } });
+    expect(await getTafsir("2:255", 169)).toBe("<p>Tafsir of the verse.</p>");
+    expect(fetched.mock.calls[0][0]).toBe("https://api.quran.com/api/v4/tafsirs/169/by_ayah/2:255");
+  });
+
+  it("says there's none when the answer is empty", async () => {
+    answer({ tafsirs: [] });
+    expect(await getTafsir("2:256", 169)).toBeNull();
+  });
+
+  it("asks for nothing without a real verse and a real tafsir", async () => {
+    const fetched = answer({});
+    expect(await getTafsir("2-255", 169)).toBeNull();
+    expect(await getTafsir("2:255", 0)).toBeNull();
+    expect(fetched).not.toHaveBeenCalled();
   });
 });
