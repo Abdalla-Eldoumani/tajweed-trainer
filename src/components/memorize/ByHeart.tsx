@@ -2,10 +2,11 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { Sentence } from "@/components/ui/Sentence";
 import { useMemorization } from "@/hooks/useMemorization";
 import { useProgress } from "@/hooks/useProgress";
 import { useCount } from "@/lib/count";
-import { EXERCISES } from "@/lib/exercises";
+import { EXERCISES, type ExerciseId } from "@/lib/exercises";
 import { useTranslation } from "@/lib/i18n";
 import { memorizedPercent } from "@/lib/memorization-scope";
 import { daysInARow } from "@/lib/streak";
@@ -22,6 +23,11 @@ export function ByHeart() {
   const { memorized, count: known, mounted } = useMemorization();
   const { progress } = useProgress();
   const percent = String(memorizedPercent(known));
+  const link = (id: ExerciseId) => (
+    <Link href={`/memorize/${id}`} className="link">
+      {t(`heart.learnNew.${id}`)}
+    </Link>
+  );
 
   const [days, setDays] = useState(0);
   const { currentStreak = 0, longestStreak = 0, lastRevisionDate = "" } = progress.memorizationStreak ?? {};
@@ -58,7 +64,12 @@ export function ByHeart() {
           </section>
         </>
       ) : (
-        <Change title={t("heart.add")} className="mt-8" />
+        <>
+          <Change title={t("heart.add")} className="mt-8" />
+          <p className="mt-6 max-w-read">
+            <Sentence text={t("heart.learnNew")} parts={{ pieces: link("pieces"), repeat: link("repeat") }} />
+          </p>
+        </>
       )}
 
       <WholeMushaf known={memorized} />
