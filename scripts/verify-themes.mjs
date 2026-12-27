@@ -1,41 +1,65 @@
 #!/usr/bin/env node
-// Checks that the five themes in globals.css are complete and can be read.
+// Checks that the text and every ink can be read on each of the five papers, that no two inks look alike, and that
+// a colour is only ever written down in src/lib/inks.ts, where each one stands for a rule.
 
-import { readFileSync } from "node:fs";
-import { check, contrast, finish, THEMES, themeVariables } from "./lib/checks.mjs";
+import { readdirSync, readFileSync } from "node:fs";
+import { INKS, PAPERS, THEMES } from "../src/lib/inks.ts";
+import { ruleFor } from "../src/lib/rules.ts";
+import { check, contrast, difference, finish } from "./lib/checks.mjs";
 
-const css = readFileSync(new URL("../src/app/globals.css", import.meta.url), "utf8");
-const themes = THEMES.map((theme) => [theme, themeVariables(css, theme)]);
+const SRC = new URL("../src/", import.meta.url);
+const read = (path) => readFileSync(new URL(path, SRC), "utf8");
+const everywhere = (test) => THEMES.flatMap((theme) => test(PAPERS[theme], theme));
 
-const names = [...new Set(themes.flatMap(([, vars]) => Object.keys(vars)))];
+const tooPale = (least, colours) =>
+  everywhere((paper, theme) =>
+    colours(paper).flatMap(([name, colour, ground]) => {
+      const ratio = contrast(colour, ground);
+      return ratio < least ? [`${theme} ${name} ${ratio.toFixed(2)}:1`] : [];
+    }),
+  );
+
 check(
-  `${THEMES.length} themes set the same ${names.length} variables`,
-  themes.flatMap(([theme, vars]) => names.filter((name) => !vars[name]).map((name) => `${theme} has no --${name}`)),
+  "text has at least 4.5:1 contrast on the paper and behind a lit word",
+  tooPale(4.5, ({ ink, soft, paper, wash }) => [["ink", ink, paper], ["ink on wash", ink, wash], ["soft", soft, paper], ["soft on wash", soft, wash]]),
+);
+check(
+  "the letters have at least 3:1 in every ink",
+  tooPale(3, ({ letters, paper }) => INKS.map((ink) => [ink, letters[ink], paper])),
+);
+check(
+  "the small words under them have at least 4.5:1",
+  tooPale(4.5, ({ notes, paper }) => INKS.map((ink) => [ink, notes[ink], paper])),
 );
 
-// Tailwind needs bare channels to mix in an alpha, so two colours are written twice.
+const ALIKE = 25;
 check(
-  "the channels match the colours they repeat",
-  themes.flatMap(([theme, vars]) =>
-    ["bg-subtle", "gold"]
-      .filter((name) => {
-        const channels = [1, 3, 5].map((i) => parseInt(vars[name].slice(i, i + 2), 16)).join(" ");
-        return vars[`${name}-rgb`] !== channels;
-      })
-      .map((name) => `${theme} --${name}-rgb`),
-  ),
-);
-
-check(
-  "text has at least 4.5:1 contrast on every ground",
-  themes.flatMap(([theme, vars]) =>
-    ["text", "text-muted"].flatMap((ink) =>
-      ["bg", "bg-card", "bg-subtle"]
-        .map((ground) => [ground, contrast(vars[ink], vars[ground])])
-        .filter(([, ratio]) => ratio < 4.5)
-        .map(([ground, ratio]) => `${theme} --${ink} on --${ground} ${ratio.toFixed(2)}:1`),
+  "no two inks look alike on the same paper",
+  everywhere(({ letters }, theme) =>
+    INKS.flatMap((a, i) =>
+      INKS.slice(i + 1)
+        .map((b) => [b, difference(letters[a], letters[b])])
+        .filter(([, apart]) => apart < ALIKE)
+        .map(([b, apart]) => `${theme} ${a} and ${b} are ${apart.toFixed(0)} apart`),
     ),
   ),
+);
+
+// The picture of a juz is on white whatever the paper is, and an installed app wants its colour before the page is there.
+const MAY = new Set(["lib/inks.ts", "lib/certificate.ts", "app/manifest.ts"]);
+const COLOUR = /#(?:[\da-f]{6}|[\da-f]{3})\b(?!\d)|\b(?:rgba?|hsla?|oklch)\((?!0 0 0)/gi;
+const files = readdirSync(SRC, { recursive: true }).filter((path) => /\.(tsx?|css)$/.test(path) && !/\.test\./.test(path) && !path.startsWith("data"));
+check(
+  "a colour is only written in src/lib/inks.ts",
+  files
+    .filter((path) => !MAY.has(path))
+    .flatMap((path) => (read(path).replace(/\/\/.*|\/\*[^]*?\*\//g, "").match(COLOUR) ?? []).map((colour) => `${path} has ${colour}`)),
+);
+
+const inVerses = new Set(Array.from(read("data/verse-snapshots.json").matchAll(/<tajweed class=\W*(\w+)/g), (m) => m[1]));
+check(
+  `the ${inVerses.size} rules named in the stored verses all have an ink`,
+  [...inVerses].filter((id) => !ruleFor(id)),
 );
 
 finish();
