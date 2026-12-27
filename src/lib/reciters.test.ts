@@ -5,6 +5,7 @@ import {
   DEFAULT_RECITER_ID,
   getRecitation,
   normalizeReciterId,
+  resolveReciterIdOrNull,
   isEveryAyahReciter,
   styleGroup,
 } from "@/lib/reciters";
@@ -110,6 +111,13 @@ describe("reciter catalogue — legacy aliases normalize to real ids", () => {
     expect(normalizeReciterId("not-a-reciter")).toBe(DEFAULT_RECITER_ID);
     expect(normalizeReciterId(undefined)).toBe(DEFAULT_RECITER_ID);
     expect(normalizeReciterId(42)).toBe(DEFAULT_RECITER_ID);
+  });
+
+  // His two channels cancel each other out on a phone with one speaker, so he was taken off the list.
+  it("a saved choice of Al-Juhani becomes the default, and never a missing reciter", () => {
+    expect(getRecitation("ea-juhani")).toBeUndefined();
+    expect(normalizeReciterId("ea-juhani")).toBe(DEFAULT_RECITER_ID);
+    expect(resolveReciterIdOrNull("ea-juhani")).toBeNull();
   });
 });
 
