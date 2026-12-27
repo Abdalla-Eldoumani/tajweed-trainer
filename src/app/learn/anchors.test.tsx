@@ -2,7 +2,7 @@ import type { ComponentType } from "react";
 import { describe, expect, it } from "vitest";
 import { render } from "@testing-library/react";
 import { SettingsProvider } from "@/hooks/useSettings";
-import { TAJWEED_RULE_LINKS } from "@/lib/tajweed-rule-links";
+import { INK_LESSONS, RULES } from "@/lib/rules";
 import learningPath from "@/data/content/learning-path.json";
 import type { Question } from "@/lib/types";
 
@@ -13,7 +13,8 @@ const questions = Object.values(
 
 const links = [
   ...questions.map(({ moduleId, explanation }) => `/learn/${moduleId}#${explanation.lessonAnchor}`),
-  ...Object.values(TAJWEED_RULE_LINKS).filter((link) => link.includes("#")),
+  ...RULES.flatMap(({ lesson }) => (lesson?.includes("#") ? [lesson] : [])),
+  ...Object.values(INK_LESSONS).filter((link) => link.includes("#")),
 ];
 
 describe("links into the lessons", () => {
