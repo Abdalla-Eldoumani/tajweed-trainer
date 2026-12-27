@@ -12,7 +12,9 @@ export function Head() {
   const pathname = usePathname();
   const { settings, updateSettings } = useSettings();
   const { t, isAr } = useTranslation();
-  const at = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const at = (href?: string) => !!href && (pathname === href || pathname.startsWith(`${href}/`));
+
+  const places = NAV_ITEMS.map(({ href, label, labelAr, also }) => ({ href, name: isAr ? labelAr : label, here: at(href) || at(also) }));
 
   return (
     <>
@@ -31,15 +33,15 @@ export function Head() {
             <span suppressHydrationWarning>{t("app.title")}</span>
           </Link>
           <nav aria-label={t("nav.main")} className="hidden items-stretch gap-6 md:flex lg:gap-9">
-            {NAV_ITEMS.map(({ href, label, labelAr }) => (
+            {places.map(({ href, name, here }) => (
               <Link
                 key={href}
                 href={href}
-                aria-current={at(href) ? "page" : undefined}
-                className={cn("-mb-px flex items-center border-b-[3px] pt-[3px]", at(href) ? "border-ink" : "border-transparent hover:border-line")}
+                aria-current={here ? "page" : undefined}
+                className={cn("-mb-px flex items-center border-b-[3px] pt-[3px]", here ? "border-ink" : "border-transparent hover:border-line")}
                 suppressHydrationWarning
               >
-                {isAr ? labelAr : label}
+                {name}
               </Link>
             ))}
           </nav>
@@ -71,15 +73,15 @@ export function Head() {
         className="fixed inset-x-0 bottom-0 z-40 flex justify-between border-t border-ink bg-paper px-2 md:hidden"
         style={{ height: "var(--bar)", paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
       >
-        {NAV_ITEMS.map(({ href, label, labelAr }) => (
+        {places.map(({ href, name, here }) => (
           <Link
             key={href}
             href={href}
-            aria-current={at(href) ? "page" : undefined}
-            className={cn("-mt-px flex min-w-tap flex-auto items-center justify-center border-t-[3px] px-1 pb-[3px]", at(href) ? "border-ink" : "border-transparent")}
+            aria-current={here ? "page" : undefined}
+            className={cn("-mt-px flex min-w-tap flex-auto items-center justify-center border-t-[3px] px-1 pb-[3px]", here ? "border-ink" : "border-transparent")}
             suppressHydrationWarning
           >
-            {isAr ? labelAr : label}
+            {name}
           </Link>
         ))}
       </nav>
