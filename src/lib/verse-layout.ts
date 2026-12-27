@@ -54,11 +54,8 @@ export interface VerseLayoutOptions {
   /** The words for a part, or null to leave it without a note. */
   noteFor?: (part: InkedPart, word: number) => string | null;
   measure: (text: string) => number;
-  /**
-   * How much of its glyph's width each word takes when it's drawn as text. The letters are in the same order there
-   * and stand closer together, so the thin lines move in with them.
-   */
-  filled?: readonly number[] | null;
+  /** Where each part's letter is, in em from the left of its word, when the words are drawn as text and not as glyphs. */
+  places?: readonly (readonly number[] | undefined)[] | null;
 }
 
 // One more line makes the letters larger, and past this size the verse gets too tall for the page.
@@ -89,7 +86,7 @@ function setIn(least: number, words: readonly GlyphWord[], options: VerseLayoutO
   return { size, lines: set, dropped: set.reduce((sum, { dropped }) => sum + dropped, 0) };
 }
 
-export interface LineOptions extends Pick<VerseLayoutOptions, "width" | "noteSize" | "align" | "noteFor" | "measure" | "filled"> {
+export interface LineOptions extends Pick<VerseLayoutOptions, "width" | "noteSize" | "align" | "noteFor" | "measure" | "places"> {
   /** Letter size in px. */
   size: number;
   /** Between two words, in em. */
@@ -100,7 +97,7 @@ export interface LineOptions extends Pick<VerseLayoutOptions, "width" | "noteSiz
 
 /** One line of words with its notes under it. */
 export function layOutLine(words: readonly GlyphWord[], options: LineOptions): VerseLine {
-  const { width, size, noteSize, space, start = 0, align = "center", noteFor, measure, filled } = options;
+  const { width, size, noteSize, space, start = 0, align = "center", noteFor, measure, places } = options;
   const natural = words.reduce((sum, word) => sum + word.width, 0);
   const free = width / size - natural - space * (words.length - 1);
 
@@ -109,12 +106,10 @@ export function layOutLine(words: readonly GlyphWord[], options: LineOptions): V
   const found: Found[] = [];
   words.forEach((word, i) => {
     edge -= word.width * size;
-    for (const part of word.parts) {
+    for (const [k, part] of word.parts.entries()) {
       const text = noteFor?.(part, start + i);
       if (!text) continue;
-      const middle = word.width / 2;
-      const x = middle + (part.x - middle) * (filled?.[start + i] ?? 1);
-      const line = { x: edge + x * size, from: baseline + part.y * size + 5 };
+      const line = { x: edge + (places?.[start + i]?.[k] ?? part.x) * size, from: baseline + part.y * size + 5 };
       const before = found.at(-1);
       // Neighbours in one word that say the same share one note.
       if (before?.word === start + i && before.text === text) {
