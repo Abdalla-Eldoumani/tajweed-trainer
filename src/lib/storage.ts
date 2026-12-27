@@ -15,7 +15,6 @@ import type {
   CertificateRecord,
 } from "./types";
 import { normalizeReciterId, resolveReciterIdOrNull, DEFAULT_RECITER_ID } from "./reciters";
-import { sanitizePlayerPosition, type PlayerPosition } from "./player-position";
 import { setSaveFailed } from "./progress-events";
 // The migration function and the SM-2 bounds live with the pure recall curve;
 // storage -> recall-scheduler is one-directional (the lib imports only a type),
@@ -40,7 +39,6 @@ export const DEFAULT_SETTINGS: UserSettings = {
   tafsirId: 169,
   showWordByWord: false,
   diacriticInsensitive: false,
-  playerMinimized: false,
   reviewIntervalModifier: 1.0,
   peekBudget: 3,
   newVerseCap: 5,
@@ -258,11 +256,6 @@ function sanitizeSettings(input: unknown): UserSettings {
       typeof input.diacriticInsensitive === "boolean"
         ? input.diacriticInsensitive
         : (DEFAULT_SETTINGS.diacriticInsensitive ?? false),
-    // Validated for shape only; the live viewport clamp runs at mount, since
-    // storage cannot know the viewport a value was saved on.
-    playerPosition: sanitizePlayerPosition(input.playerPosition),
-    playerMinimized:
-      typeof input.playerMinimized === "boolean" ? input.playerMinimized : false,
     // Balanced SM-2 review-interval modifier: clamp to the [0.5, 2.0] band (0.5
     // halves the gaps between reviews, 2.0 doubles them); a non-number / NaN /
     // absent value falls back to 1.0. Clamp to the nearest bound rather than
@@ -866,20 +859,6 @@ export function setPlayerResume(resume: PlayerResume | null): void {
   setProgress({ ...getProgress(), playerResume: resume });
 }
 
-export function getPlayerPosition(): PlayerPosition | null {
-  return getProgress().settings.playerPosition ?? null;
-}
-
-// Persist the dragged player's top-left corner inside the consolidated settings
-// so export / import / reset cover it (no standalone localStorage key). The
-// stored value is shape-checked here and on read; the on-screen clamp against
-// the live viewport is the caller's job at mount.
-export function setPlayerPosition(position: PlayerPosition | null): void {
-  const progress = getProgress();
-  progress.settings = { ...progress.settings, playerPosition: position };
-  setProgress(progress);
-}
-
 // False when the browser refuses, because its storage is full or turned off. SaveNotice says so.
 export function setProgress(progress: TajweedProgress): boolean {
   if (!isBrowser()) return false;
@@ -891,16 +870,6 @@ export function setProgress(progress: TajweedProgress): boolean {
   }
   setSaveFailed(!saved);
   return saved;
-}
-
-export function getPlayerMinimized(): boolean {
-  return getProgress().settings.playerMinimized ?? false;
-}
-
-export function setPlayerMinimized(minimized: boolean): void {
-  const progress = getProgress();
-  progress.settings = { ...progress.settings, playerMinimized: minimized };
-  setProgress(progress);
 }
 
 export function getWarshDisclaimerAck(): boolean {
