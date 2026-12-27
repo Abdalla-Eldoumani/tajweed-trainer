@@ -46,7 +46,7 @@ There's no account, and your progress stays in your browser. The lessons and qui
 
 No tajweed teacher has gone through the lessons. The 47 of 47 above means that each entry was compared with books. A book can't tell you how your own reciting sounds, so learn with a teacher if you can.
 
-Some reciters have files on the audio site that are missing or hold the wrong verse. The app skips them and asks you to pick another reciter. They're listed in [reciters.ts](src/lib/reciters.ts).
+Some reciters have files on the audio sites that are missing, are cut short, or hold another verse. For those verses the default reciter reads instead, and the player says so. The ones that are known are listed in [reciters.ts](src/lib/reciters.ts), and most files haven't been listened to.
 
 ## More
 
