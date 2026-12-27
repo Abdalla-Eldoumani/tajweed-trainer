@@ -2,6 +2,7 @@
 
 import { useSettings } from "@/hooks/useSettings";
 import type { Language } from "./types";
+import { curly } from "./utils";
 
 const translations: Record<string, { en: string; ar: string }> = {
   // App
@@ -9,7 +10,7 @@ const translations: Record<string, { en: string; ar: string }> = {
   "app.titleAr": { en: "تجويد القرآن", ar: "تجويد القرآن" },
 
   // Navigation
-  "nav.allModules": { en: "All Modules", ar: "جميع الوحدات" },
+  "nav.allModules": { en: "All nine lessons", ar: "كل الدروس التسعة" },
   "nav.closeMenu": { en: "Close menu", ar: "إغلاق القائمة" },
   "nav.toggleMenu": { en: "Toggle menu", ar: "فتح القائمة" },
   "nav.sidebar": { en: "Main navigation", ar: "التنقل الرئيسي" },
@@ -28,11 +29,8 @@ const translations: Record<string, { en: string; ar: string }> = {
   },
 
   // Home page
-  "home.title": { en: "Learn the rules of reciting the Quran", ar: "تعلّم أحكام تلاوة القرآن" },
-  "home.subtitle": {
-    en: "Nine lessons with a quiz each, and the whole mushaf with every rule in its own colour. Press play on a verse and each word lights up as the reciter says it.",
-    ar: "تسعة دروس لكل منها اختبار، والمصحف كاملًا ولكل حكم فيه لون. شغّل أي آية تُضئ كلماتها كلمة كلمة مع القارئ.",
-  },
+  "home.title": { en: "Learn to recite the Qur'an properly", ar: "تعلّم أحكام تلاوة القرآن" },
+  "home.subtitle": { en: "The words under the coloured letters say what to do with them.", ar: "الكلمات تحت الحروف الملوّنة تخبرك بما تفعله بكل حرف." },
   "home.startLearning": { en: "Start Learning", ar: "ابدأ التعلّم" },
   "home.yourProgress": { en: "Your Progress", ar: "تقدّمك" },
   "home.riwaya": { en: "Rules follow the recitation of Hafs 'an 'Asim.", ar: "الأحكام وفق رواية حفص عن عاصم." },
@@ -42,6 +40,57 @@ const translations: Record<string, { en: string; ar: string }> = {
   "home.resumeReading": { en: "Continue reading", ar: "تابع القراءة" },
   "home.resumePage": { en: "Page", ar: "صفحة" },
 
+  "nav.main": { en: "Main", ar: "التنقّل الرئيسي" },
+  "nav.settings": { en: "Settings", ar: "إعدادات" },
+  "footer.font": { en: "The Qur'an is drawn with the King Fahd Complex's tajweed fonts, provided by the Quran Foundation.", ar: "يُعرض القرآن بخطوط التجويد لمجمع الملك فهد، من مؤسسة القرآن (Quran Foundation)." },
+  "home.readBy": { en: ", read by {name}", ar: "، بصوت {name}" },
+  "home.openInMushaf": { en: "Open it in the mushaf", ar: "افتحها في المصحف" },
+  "home.fourColours": { en: "What the colours mean", ar: "معنى الألوان" },
+  "home.nineLessons": { en: "The nine lessons", ar: "الدروس التسعة" },
+  "home.hearWord": { en: "Hear this word", ar: "استمع إلى الكلمة" },
+  "home.whereYouAre": { en: "Where you stopped", ar: "حيث توقفت" },
+  "home.stoppedAt": { en: "You were on page {n} of the mushaf.", ar: "كنت في صفحة {n} من المصحف." },
+  "home.carryOn": { en: "Carry on reading", ar: "تابع القراءة" },
+  "home.lessonsDone": { en: "You have finished {n} of {total} lessons.", ar: "أنهيت {n} من {total} دروس." },
+  "home.oneDay": { en: "You practised today or yesterday.", ar: "تدرّبت اليوم أو أمس." },
+  "home.daysInARow": { en: "You have practised {n} days in a row.", ar: "تدرّبت {n} أيام متتالية." },
+  "home.practiseToday": { en: "Practise", ar: "تدرّب" },
+  "lesson.done": { en: "Finished", ar: "أنهيته" },
+  "lesson.contents": { en: "In this lesson", ar: "في هذا الدرس" },
+  "lesson.read": { en: "Read", ar: "قرأته" },
+  "lesson.partsRead": { en: "{n} of {total} read", ar: "قرأت {n} من {total}" },
+  "lesson.before": { en: "The lesson before this:", ar: "الدرس السابق:" },
+  "lesson.after": { en: "The next lesson:", ar: "الدرس التالي:" },
+  "lesson.hearIt": { en: "Hear it", ar: "استمع" },
+  "lesson.hearVerse": { en: "Hear the whole verse", ar: "استمع إلى الآية كاملة" },
+  "lesson.lastQuiz": { en: "last quiz {n}%", ar: "آخر اختبار {n}٪" },
+  "key.red": { en: "Red", ar: "الأحمر" },
+  "key.red.means": { en: "Hold it. The darker the red, the longer you hold.", ar: "مدّ. وكلما اشتدّ الأحمر طال المدّ." },
+  "key.green": { en: "Green", ar: "الأخضر" },
+  "key.green.means": { en: "Say it through the nose, for two counts.", ar: "غنّة تخرج من الأنف، مقدارها حركتان." },
+  "key.blue": { en: "Blue", ar: "الأزرق" },
+  "key.blue.means": { en: "Dark blue is heavy, said with a full mouth. Light blue bounces.", ar: "الأزرق الغامق تفخيم، والأزرق الفاتح قلقلة." },
+  "key.grey": { en: "Grey", ar: "الرمادي" },
+  "key.grey.means": { en: "It's written, but you don't say it.", ar: "يُكتب ولا يُلفظ." },
+  "note.silent": { en: "silent", ar: "لا يُلفظ" },
+  "note.hold2": { en: "hold 2", ar: "مدّ ٢" },
+  "note.hold246": { en: "hold 2, 4 or 6", ar: "مدّ ٢ أو ٤ أو ٦" },
+  "note.hold45": { en: "hold 4 or 5", ar: "مدّ ٤ أو ٥" },
+  "note.hold6": { en: "hold 6", ar: "مدّ ٦" },
+  "note.nose": { en: "nose, 2", ar: "غنّة ٢" },
+  "note.heavy": { en: "heavy", ar: "تفخيم" },
+  "note.bounce": { en: "bounce", ar: "قلقلة" },
+  "note.clear": { en: "clear", ar: "إظهار" },
+  "note.light": { en: "light", ar: "ترقيق" },
+  "note.short.silent": { en: "silent", ar: "لا يُلفظ" },
+  "note.short.hold2": { en: "2", ar: "٢" },
+  "note.short.hold246": { en: "2, 4, 6", ar: "٢، ٤، ٦" },
+  "note.short.hold45": { en: "4, 5", ar: "٤، ٥" },
+  "note.short.hold6": { en: "6", ar: "٦" },
+  "note.short.nose": { en: "nose", ar: "غنّة" },
+  "note.short.heavy": { en: "heavy", ar: "تفخيم" },
+  "note.short.bounce": { en: "bounce", ar: "قلقلة" },
+  "player.playTheVerse": { en: "Play the verse", ar: "تشغيل الآية" },
   // Learn page
   "learn.title": { en: "Learn Tajweed", ar: "تعلّم التجويد" },
   "learn.description": {
@@ -1106,7 +1155,7 @@ const translations: Record<string, { en: string; ar: string }> = {
 export function t(key: string, lang: Language): string {
   const entry = translations[key];
   if (!entry) return key;
-  return entry[lang] ?? entry.en ?? key;
+  return curly(entry[lang] ?? entry.en ?? key);
 }
 
 export function useTranslation() {
