@@ -75,7 +75,7 @@ export function Khatmah() {
         </p>
       )}
       {pace?.isComplete && (
-        <Certificate juz={null}>
+        <Certificate juz={null} read>
           {t("certificate.youRead")} {t("khatmah.amen")}
         </Certificate>
       )}
