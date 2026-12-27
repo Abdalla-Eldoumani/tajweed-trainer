@@ -25,6 +25,8 @@ export interface NotedVerseProps {
   noteSize?: number;
   /** Which coloured parts get a note, or the note itself. None do without it. */
   notes?: (part: InkedPart, word: number) => boolean | string;
+  /** Keeps the notes' room under the words and doesn't write them yet. */
+  waiting?: boolean;
   spread?: boolean;
   align?: "center" | "start";
   inking?: Inking;
@@ -48,6 +50,7 @@ export function NotedVerse({
   max,
   noteSize = 18,
   notes,
+  waiting = false,
   spread = false,
   align = "center",
   inking = "full",
@@ -117,12 +120,12 @@ export function NotedVerse({
                   />
                 );
               })}
-              <NoteLines notes={line.notes} size={noteSize} lit={lit} drop={drop} />
+              {!waiting && <NoteLines notes={line.notes} size={noteSize} lit={lit} drop={drop} />}
             </div>
           ))}
         </div>
       )}
-      {layout && notes && (
+      {layout && notes && !waiting && (
         <ul className="sr-only">
           {layout.lines.flatMap((line) =>
             line.notes.map((note, i) => (
