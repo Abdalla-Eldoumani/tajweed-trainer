@@ -13,6 +13,7 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:live": "vitest run --mode live src/lib/live-data.test.ts",
     "e2e": "playwright test",
     "coverage": "vitest run --coverage",
     "verify": "tsc --noEmit && eslint . && vitest run --coverage && npm run verify:audits",
