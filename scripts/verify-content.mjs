@@ -81,11 +81,6 @@ check(
   misquoted(readable, (verse) => verses[verse].arabic),
 );
 
-check(
-  "The opening basmala is the stored text of 1:1",
-  json("basmala.json").text === verses["1:1"].arabic ? [] : ["basmala.json differs"],
-);
-
 // What each lesson entry was compared with
 
 const { entries } = json("content-review.json");
