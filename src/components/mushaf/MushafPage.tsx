@@ -82,6 +82,10 @@ export function MushafPage({ page, setting, juz, surahs, basmala, basmalaText, l
       ))}
       <div className="mb-2 flex justify-between gap-4">
         <p>{first && surahName(first, isAr)}</p>
+        {/* The heading over the page, where a phone's row has no room for it. */}
+        <p aria-hidden="true" className="font-bold sm:hidden">
+          {t("mushaf.pageNumber")} {num(page)}
+        </p>
         <p>
           {t("mushaf.juz")} {num(juz)}
         </p>
