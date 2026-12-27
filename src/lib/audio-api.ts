@@ -1,5 +1,5 @@
 import type { ReciterId } from "./types";
-import { BAD_FILES, DEFAULT_RECITER_ID, EVERYAYAH_FOLDER, isEveryAyahReciter, normalizeReciterId } from "./reciters";
+import { DEFAULT_RECITER_ID, EVERYAYAH_FOLDER, hasGoodRecording, isEveryAyahReciter, normalizeReciterId } from "./reciters";
 import { toSafeAudioUrl } from "./media-url";
 import { clampSurah, clampAyah } from "./validate";
 
@@ -25,21 +25,37 @@ export function getAudioEndpoint(surah: number, ayah: number, reciter: ReciterId
   return `${QURAN_API}/recitations/${normalizeReciterId(reciter)}/by_ayah/${clampSurah(surah)}:${clampAyah(ayah)}`;
 }
 
-// Null for a file that holds the wrong thing, so nobody reads one verse and hears another.
-function getEveryAyahUrl(folder: string, surah: number, ayah: number): string | null {
-  const s = clampSurah(surah);
-  const a = clampAyah(ayah);
-  const bad = BAD_FILES.some(([f, inSurah, first, last]) => f === folder && inSurah === s && a >= first && a <= last);
-  return bad ? null : `${EVERYAYAH_BASE}${folder}/${pad3(s)}${pad3(a)}.mp3`;
+const getEveryAyahUrl = (folder: string, surah: number, ayah: number): string =>
+  `${EVERYAYAH_BASE}${folder}/${pad3(clampSurah(surah))}${pad3(clampAyah(ayah))}.mp3`;
+
+export interface Recording {
+  url: string;
+  /** Whose voice it is. */
+  reciter: ReciterId;
 }
 
-// Null when the reciter has no usable recording of the verse. Throws when the lookup itself fails.
+/**
+ * What to play for a verse. When the reciter has no good recording of it, the default reciter reads it instead,
+ * and whoever plays it says so. Null when there's nothing to play at all.
+ */
+export async function fetchRecording(surah: number, ayah: number, reciter: ReciterId): Promise<Recording | null> {
+  const chosen = normalizeReciterId(reciter);
+  for (const voice of new Set([chosen, DEFAULT_RECITER_ID])) {
+    const url = await fetchAudioUrl(surah, ayah, voice);
+    if (url) return { url, reciter: voice };
+  }
+  return null;
+}
+
+// Null when the reciter has no usable recording of the verse, so nobody reads one verse and hears another. Throws
+// when the lookup itself fails.
 export async function fetchAudioUrl(
   surah: number,
   ayah: number,
   reciter: ReciterId = DEFAULT_RECITER_ID,
 ): Promise<string | null> {
   const id = normalizeReciterId(reciter);
+  if (!hasGoodRecording(clampSurah(surah), clampAyah(ayah), id)) return null;
   if (isEveryAyahReciter(id)) return toSafeAudioUrl(getEveryAyahUrl(EVERYAYAH_FOLDER[id], surah, ayah), "");
 
   const cacheKey = `${surah}:${ayah}:${id}`;
@@ -73,7 +89,7 @@ export async function fetchSegments(
   reciter: ReciterId = DEFAULT_RECITER_ID,
 ): Promise<WordSegment[] | null> {
   const id = normalizeReciterId(reciter);
-  if (isEveryAyahReciter(id)) return null;
+  if (isEveryAyahReciter(id) || !hasGoodRecording(clampSurah(surah), clampAyah(ayah), id)) return null;
 
   const cacheKey = `${surah}:${ayah}:${id}`;
   const cached = segmentCache.get(cacheKey);
