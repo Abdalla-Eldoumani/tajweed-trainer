@@ -79,7 +79,7 @@ const pages = new Map<number, Promise<GlyphPage>>();
 export function loadGlyphPage(page: number): Promise<GlyphPage> {
   let loading = pages.get(page);
   if (!loading) {
-    loading = fetch(`/mushaf/${page}.json`).then((response) => {
+    loading = fetch(`/mushaf/glyphs/${page}`).then((response) => {
       if (!response.ok) throw new Error(`No glyphs for page ${page}: ${response.status}`);
       return response.json().then(parsePage);
     });
