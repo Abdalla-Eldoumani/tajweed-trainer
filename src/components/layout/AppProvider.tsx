@@ -1,22 +1,14 @@
 "use client";
 
 import { useEffect } from "react";
-import { usePathname } from "next/navigation";
 import { SettingsProvider, useSettings } from "@/hooks/useSettings";
 import { PWARegister } from "./PWARegister";
 import { RouteAnalytics } from "./RouteAnalytics";
 import { OfflineNotice } from "./OfflineNotice";
 import { SaveNotice } from "./SaveNotice";
 import { PlayerHost } from "@/components/ui/PlayerHost";
-import { MiniPlayer } from "@/components/ui/MiniPlayer";
+import { PlayerBar } from "@/components/ui/PlayerBar";
 import { RevisionReminder } from "./RevisionReminder";
-
-// The reader has its own transport.
-function GlobalMiniPlayer() {
-  const pathname = usePathname();
-  if (pathname?.startsWith("/mushaf")) return null;
-  return <MiniPlayer />;
-}
 
 function SettingsSync({ children }: { children: React.ReactNode }) {
   const { settings, mounted } = useSettings();
@@ -35,6 +27,15 @@ function SettingsSync({ children }: { children: React.ReactNode }) {
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   }, [settings.language, mounted]);
 
+  // How the mushaf is set. mushaf.css reads these.
+  useEffect(() => {
+    if (!mounted) return;
+    const root = document.documentElement;
+    root.setAttribute("data-letters", settings.fontSize);
+    root.toggleAttribute("data-notes", !!settings.mushafNotes);
+    root.toggleAttribute("data-printed", !!settings.mushafPrinted);
+  }, [settings.fontSize, settings.mushafNotes, settings.mushafPrinted, mounted]);
+
   return <>{children}</>;
 }
 
@@ -47,7 +48,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       <SaveNotice />
       <SettingsSync>{children}</SettingsSync>
       <PlayerHost />
-      <GlobalMiniPlayer />
+      <PlayerBar />
       <RevisionReminder />
     </SettingsProvider>
   );
