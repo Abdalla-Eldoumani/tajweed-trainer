@@ -13,7 +13,7 @@ import surahIndex from "@/data/content/surah-index.json";
 import { colourVerse, verseText } from "./coloured-verse";
 import { sanitizeTafsirHtml } from "./sanitize";
 import { toSafeAudioUrl } from "./media-url";
-import { clampSurah, isValidResourceId, isValidVerseKey, sanitizeSearchQuery } from "./validate";
+import { isValidResourceId, isValidVerseKey, sanitizeSearchQuery } from "./validate";
 import { splitWords } from "./verse-words";
 
 const BASE_URL = "https://api.quran.com/api/v4";
@@ -93,15 +93,6 @@ export async function getTajweedVerse(verseKey: string): Promise<string> {
   if (!isValidVerseKey(verseKey)) throw new Error(`Not a verse: ${verseKey}`);
   const { verse } = await fetchWithCache<{ verse: QuranApiVerse }>(`${BASE_URL}/verses/by_key/${verseKey}?words=false&fields=text_uthmani,text_uthmani_tajweed`);
   return colouredText(verse);
-}
-
-export async function getTajweedSurah(surah: number): Promise<{ verseKey: string; tajweedHtml: string }[]> {
-  const url = `${BASE_URL}/verses/by_chapter/${surah}?words=false&fields=text_uthmani,text_uthmani_tajweed&per_page=286`;
-  const data = await fetchWithCache<QuranApiResponse>(url);
-  return data.verses.map((v) => ({
-    verseKey: v.verse_key,
-    tajweedHtml: colouredText(v),
-  }));
 }
 
 const BUNDLED_SURAH_INDEX = surahIndex as SurahHeader[];
@@ -259,19 +250,6 @@ export function toRealVerseWords(rawWords: RawVerseWord[], verse?: string): Vers
     translation: w.translation?.text ?? null,
     audioUrl: toWordAudioUrl(w.audio_url),
   }));
-}
-
-// verse_key -> ordered REAL words with per-word transliteration, gloss and audio
-// URL. The ayah-number "end" marker the API appends is filtered out by
-// toRealVerseWords so the word count matches the visual grouping.
-export async function getWordsForChapter(surah: number): Promise<Record<string, VerseWord[]>> {
-  const url = `${BASE_URL}/verses/by_chapter/${clampSurah(surah)}?words=true&word_fields=text_uthmani,transliteration,char_type_name&fields=text_uthmani&per_page=286`;
-  const data = await fetchWithCache<WordsApiResponse>(url);
-  const out: Record<string, VerseWord[]> = {};
-  for (const v of data.verses ?? []) {
-    out[v.verse_key] = toRealVerseWords(v.words ?? [], v.text_uthmani);
-  }
-  return out;
 }
 
 /** The words of one verse, with how each one sounds and what it means. */
