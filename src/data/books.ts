@@ -1,0 +1,22 @@
+/** The works content-review.json names. The Arabic names are the ones on shamela.ws, and docs/sources.md says more. */
+export const BOOKS: Record<string, { title: string; author: string; shamela?: number }> = {
+  "Mushaf al-Tajweed": { title: "مصحف التجويد", author: "دار المعرفة" },
+  "al-Nashr": { title: "النشر في القراءات العشر", author: "ابن الجزري", shamela: 22642 },
+  "al-Tamhid": { title: "التمهيد في علم التجويد", author: "ابن الجزري", shamela: 8194 },
+  "al-Muqaddimah al-Jazariyyah": { title: "المقدمة الجزرية", author: "ابن الجزري", shamela: 581 },
+  "Tuhfat al-Atfal": { title: "تحفة الأطفال والغلمان في تجويد القرآن", author: "سليمان الجمزوري", shamela: 9632 },
+  "Hidayat al-Qari": { title: "هداية القاري إلى تجويد كلام الباري", author: "عبد الفتاح المرصفي", shamela: 22869 },
+  "Ghayat al-Murid": { title: "غاية المريد في علم التجويد", author: "عطية قابل نصر", shamela: 7311 },
+  "Ilal al-Wuquf": { title: "علل الوقوف", author: "السجاوندي", shamela: 30007 },
+  "al-Muharrar fi Ulum al-Quran": { title: "المحرر في علوم القرآن", author: "مساعد الطيار", shamela: 13896 },
+  "Liqa'at Multaqa Ahl al-Hadith": { title: "لقاءات ملتقى أهل الحديث بالعلماء", author: "إجابات مساعد الطيار", shamela: 4382 },
+  "Qawa'id al-Tajweed": { title: "قواعد التجويد على رواية حفص عن عاصم بن أبي النجود", author: "عبد العزيز القارئ", shamela: 11301 },
+  "Mu'jam Ulum al-Quran": { title: "معجم علوم القرآن", author: "إبراهيم الجرمي", shamela: 38068 },
+  "al-Mizan fi Ahkam Tajweed al-Quran": { title: "الميزان في أحكام تجويد القرآن", author: "فريال زكريا العبد", shamela: 38104 },
+  "Fath Rabb al-Bariyyah": { title: "فتح رب البرية شرح المقدمة الجزرية في علم التجويد", author: "صفوت محمود سالم", shamela: 21580 },
+  "al-Wafi fi Kayfiyyat Tartil al-Quran": { title: "الوافي في كيفية ترتيل القرآن الكريم", author: "أحمد الحفيان", shamela: 37615 },
+  "Lata'if al-Isharat": { title: "لطائف الإشارات لفنون القراءات", author: "القسطلاني", shamela: 30041 },
+  "al-Durr al-Nathir": { title: "الدر النثير والعذب النمير", author: "عبد الواحد المالقي", shamela: 16999 },
+  "al-Rawdah al-Nadiyyah": { title: "الروضة الندية شرح متن الجزرية", author: "محمود بن محمد العبد", shamela: 17065 },
+  "Safahat fi Ulum al-Qira'at": { title: "صفحات في علوم القراءات", author: "عبد القيوم السندي", shamela: 8639 },
+};
