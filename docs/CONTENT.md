@@ -9,7 +9,7 @@ The lessons read `src/data/content/`, one JSON file for each. The questions are 
 ## Adding a question
 
 1. Copy the id style of the questions around it. Give it four options and one right answer.
-2. Set `source` to the surah and ayah. If the verse isn't stored yet, run `node scripts/prefetch-tajweed-snapshots.mjs`, which fetches every verse the lessons and questions cite.
+2. Set `source` to the surah and ayah. If the verse isn't stored yet, run `node scripts/prefetch-tajweed-snapshots.mjs`, which fetches every verse the lessons and questions cite. Then run `python3 scripts/mushaf-glyphs.py <a folder> --quoted`, which adds where its colours are. That one needs fontTools and brotli.
 3. Copy `arabicText` out of the verse's `arabic` in `verse-snapshots.json`. Do the same for any Quran word in the prompt, the options and the explanation.
 4. Take the explanation from the lesson. A question can't teach something the lesson doesn't say.
 5. Point `lessonAnchor` at the `id` of a section on that lesson's page. A test fails if there's no such section.
