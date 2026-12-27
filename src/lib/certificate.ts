@@ -1,11 +1,9 @@
 // A picture for somebody who knows a whole juz by heart, or who has read to the end of the mushaf: the pages
 // themselves, small, with every line in ink. It has none of the Qur'an's words on it, and it never leaves the browser.
 
-import { computeKhatmahPace } from "./khatmah";
 import { countInScope, versesForJuz } from "./memorization-scope";
 import { strokes, type MapPage } from "./mushaf-map";
 import { pageForJuz, TOTAL_JUZ, TOTAL_MUSHAF_PAGES } from "./navigation";
-import type { KhatmahPlan } from "./types";
 
 /** The juz of which somebody knows every verse. */
 export function getCompletedJuz(memorized: Set<string>): number[] {
@@ -15,10 +13,6 @@ export function getCompletedJuz(memorized: Set<string>): number[] {
     if (countInScope(memorized, verses) === verses.length) done.push(juz);
   }
   return done;
-}
-
-export function isKhatmahComplete(plan: KhatmahPlan, currentPage: number, today: string): boolean {
-  return computeKhatmahPace(plan, currentPage, today).isComplete;
 }
 
 export interface Certificate {
