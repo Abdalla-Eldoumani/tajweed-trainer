@@ -79,7 +79,7 @@ export function Letters({ letters, ink, bare }: { letters: ArabicLetter[]; ink?:
         {letters.map((letter) => (
           <li key={letter.arabic + letter.name_en} className="min-w-[2.75rem] text-center">
             <span
-              className="block font-letter text-[2.75rem] leading-[1.7]"
+              className="block font-letter text-[2.75rem] leading-[1.85]"
               lang="ar"
               style={ink && { color: `var(--letter-${ink})` }}
             >
