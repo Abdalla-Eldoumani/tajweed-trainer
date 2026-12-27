@@ -10,8 +10,12 @@
   --quick: 120ms;
   --slow: 260ms;
   --out: cubic-bezier(0.2, 0, 0, 1);
-  /* The bar of words at the bottom of a phone. */
+  /* The bar of words at the bottom of a phone, and the player when it's there. */
   --bar: 0px;
+  --player: 0px;
+}
+[data-player] {
+  --player: 3.75rem;
 }
 
 @font-face {
@@ -87,6 +91,160 @@ dd {
   .link:hover {
     text-decoration-thickness: 2px;
   }
+
+  .check {
+    appearance: none;
+    flex: none;
+    width: 1.15rem;
+    height: 1.15rem;
+    border: 1.5px solid currentColor;
+    border-radius: 2px;
+    cursor: inherit;
+  }
+  .check:checked {
+    background: currentColor;
+  }
+  .check:checked::before {
+    content: "";
+    display: block;
+    height: 100%;
+    background: var(--paper);
+    clip-path: polygon(14% 50%, 26% 38%, 43% 56%, 76% 18%, 88% 30%, 43% 80%);
+  }
+
+  /* A <select> that reads as part of its sentence. */
+  .pick {
+    appearance: none;
+    /* As wide as what's chosen, where the browser can do that. */
+    field-sizing: content;
+    max-width: 100%;
+    padding: 0.1em 0 0;
+    background: none;
+    border-bottom: 1px solid currentColor;
+    border-radius: 0;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    line-height: 1.35;
+    text-overflow: ellipsis;
+    cursor: pointer;
+  }
+  .pick:hover {
+    box-shadow: 0 1px 0 0 currentColor;
+  }
+  .pick option {
+    background: var(--paper);
+    color: var(--ink);
+    font-weight: 400;
+  }
+
+  .field {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.4rem 0.75rem;
+    background: transparent;
+    border: 1px solid var(--soft);
+    border-radius: 3px;
+    color: inherit;
+    font: inherit;
+  }
+  .field::placeholder {
+    color: var(--soft);
+    opacity: 1;
+  }
+
+  .sheet {
+    width: 100%;
+    max-width: 34rem;
+    max-height: min(85dvh, 50rem);
+    margin: auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    border-radius: 3px;
+    color: var(--ink);
+  }
+  .sheet::backdrop {
+    background: rgb(0 0 0 / 0.45);
+  }
+}
+
+/* On a phone it stands on the bottom of the screen. */
+@media (max-width: 47.99rem) {
+  .sheet {
+    max-width: none;
+    max-height: 74dvh;
+    margin: auto 0 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    border-width: 1px 0 0;
+    border-radius: 0;
+  }
+}
+.sheet[open] {
+  animation: lay-down 180ms var(--out);
+}
+@keyframes lay-down {
+  from {
+    transform: translateY(1.5rem);
+    opacity: 0;
+  }
+}
+html:has(.sheet[open]) {
+  overflow: hidden;
+}
+
+/* The recitation along the bottom, over a phone's bar of words. */
+.player {
+  position: fixed;
+  z-index: 40;
+  inset: auto 0 var(--bar);
+  background: var(--paper);
+}
+@media (min-width: 48rem) {
+  .player {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+/* Its upper edge is the rule that shows how far the verse is, and can be dragged. */
+.player-line {
+  position: absolute;
+  inset: 0 0 auto;
+  border-top: 1px solid var(--line);
+}
+.player-line > i {
+  position: absolute;
+  top: -2px;
+  inset-inline-start: 0;
+  width: var(--at);
+  height: 3px;
+  background: var(--ink);
+}
+.player-line > input {
+  appearance: none;
+  position: absolute;
+  inset: -0.7rem 0 auto;
+  width: 100%;
+  height: 1.4rem;
+  margin: 0;
+  background: none;
+  cursor: pointer;
+}
+.player-line > input::-webkit-slider-thumb {
+  appearance: none;
+  width: 0.35rem;
+  height: 1rem;
+  background: var(--ink);
+}
+.player-line > input::-moz-range-thumb {
+  width: 0.35rem;
+  height: 1rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--ink);
+}
+.player-line > input::-moz-range-track {
+  background: none;
 }
 
 @layer utilities {
@@ -142,7 +300,7 @@ dd {
 /* Amiri Quran draws the same word a little larger than its box here. */
 .q-text-version {
   font-family: var(--font-small-alif), var(--font-quran), "Amiri Quran", serif;
-  font-size: 0.72em;
+  font-size: 0.87em;
 }
 
 .q-note > i {
@@ -182,30 +340,6 @@ dd {
   from {
     opacity: 0;
   }
-}
-
-/* The class names are the ones the Quran.com API puts on letters. The page fonts replace this text when they
-   arrive. A few rules are drawn on both of the letters they join here, and on one of them in the mushaf. */
-:is(.ham_wasl, .slnt, .laam_shamsiyah, .idgham_mutajanisayn, .idgham_mutaqaribayn, .idgham_wo_ghunnah) {
-  color: var(--letter-silent);
-}
-.madda_normal {
-  color: var(--letter-hold2);
-}
-.madda_permissible {
-  color: var(--letter-hold246);
-}
-.madda_obligatory {
-  color: var(--letter-hold45);
-}
-.madda_necessary {
-  color: var(--letter-hold6);
-}
-:is(.ghunnah, .ikhafa, .ikhafa_shafawi, .iqlab, .idgham_shafawi, .idgham_ghunnah) {
-  color: var(--letter-nose);
-}
-.qalaqah {
-  color: var(--letter-bounce);
 }
 
 @media (prefers-reduced-motion: reduce) {
