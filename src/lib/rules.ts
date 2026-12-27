@@ -1,7 +1,7 @@
 // The rules api.quran.com names on the letters of the Qur'an, over all 6,236 verses, and the ink the mushaf
 // prints each one in. It has no name for a heavy letter, so that one is only an ink.
 
-import { INKS, type Ink } from "./inks";
+import type { Ink } from "./inks";
 
 export interface Rule {
   /** The name in the API's coloured text and in the glyph data. */
@@ -35,16 +35,10 @@ export const RULES: Rule[] = [
   { id: "qalaqah", ink: "bounce", nameEn: "Qalqalah", nameAr: "قلقلة", lesson: "/learn/qalqalah" },
 ];
 
-/** The text version in the same inks as the glyphs, and in only one of them where only one is asked for. */
-export const textInksCss = (): string =>
-  INKS.map((ink) => {
-    const ids = RULES.flatMap((rule) => (rule.ink === ink ? [`.${rule.id}`] : []));
-    // An example with two inks has a class like ink-silent_nose.
-    const shown = `.ink-full,.ink-${ink},[class*="ink-${ink}_"],[class$="_${ink}"]`;
-    return ids.length > 0 ? `.q-text-version:is(${shown}) :is(${ids.join()}){color:var(--letter-${ink})}` : "";
-  }).join("");
+/** The saad of 2:245 and 7:69. The API has no name for it. */
+const SEEN: Rule = { id: "seen", ink: "silent", nameEn: "A saad that's read with a seen", nameAr: "صاد تُقرأ بالسين" };
 
-const BY_ID = new Map(RULES.map((rule) => [rule.id, rule]));
+const BY_ID = new Map([...RULES, SEEN].map((rule) => [rule.id, rule]));
 
 export const ruleFor = (id: string): Rule | undefined => BY_ID.get(id);
 
