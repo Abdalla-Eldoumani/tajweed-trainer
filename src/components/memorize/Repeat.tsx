@@ -13,7 +13,7 @@ import { logTikrarReps } from "@/lib/storage";
 import { surahName, toArabicIndic } from "@/lib/utils";
 import surahIndex from "@/data/content/surah-index.json";
 import type { SurahHeader } from "@/lib/types";
-import { Actions, BigVerse, Exercise } from "./Exercise";
+import { Actions, BigVerse, Exercise, KnowIt } from "./Exercise";
 import { useVersePick } from "./useVersePick";
 
 const SURAHS = surahIndex as SurahHeader[];
@@ -25,7 +25,7 @@ export function Repeat() {
   const count = useCount();
   const { settings } = useSettings();
   const { progress } = useProgress();
-  const { verseKey, parts } = useVersePick();
+  const { verseKey, parts } = useVersePick(true);
   const [chosen, setTimes] = useState<number | null>(null);
   const times = chosen ?? Math.min(MOST, Math.max(1, settings.tikrarTarget ?? 5));
   const [done, setDone] = useState({ verseKey, times: 0 });
@@ -77,7 +77,7 @@ export function Repeat() {
   };
 
   return (
-    <Exercise id="repeat">
+    <Exercise id="repeat" any>
       <p className="mt-3 leading-loose">
         <Sentence
           text={t("heart.repeatPick")}
@@ -105,6 +105,7 @@ export function Repeat() {
             <Button size="lg" variant="outline" onClick={() => add(verseKey, 1)}>
               {t("heart.saidOnce")}
             </Button>
+            {inAll > 0 && <KnowIt verseKey={verseKey} variant="ghost" />}
           </Actions>
         </>
       )}
