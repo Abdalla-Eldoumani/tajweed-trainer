@@ -44,7 +44,10 @@ export function PlayerHost() {
         gapTimer.current = null;
       }
     };
-    audio.ontimeupdate = () => {
+    // Time updates come four times a second, which is long enough to hear the start of the word after.
+    let cut: ReturnType<typeof setTimeout> | undefined;
+    const onTime = () => {
+      clearTimeout(cut);
       get().onTime(audio.currentTime, audio.duration || 0);
       // The element only says when the file ends, so a loop over a few words is watched here.
       const st = get();
@@ -58,7 +61,11 @@ export function PlayerHost() {
         { ...loop, done: st.subVerseLoopsDone },
         audio.currentTime * 1000,
       );
-      if (decision.kind === "playing") return;
+      if (decision.kind === "playing") {
+        const left = (loop.endMs - audio.currentTime * 1000) / audio.playbackRate;
+        if (left < 300) cut = setTimeout(onTime, left);
+        return;
+      }
       if (decision.kind === "loop") {
         // More passes to go. Wait out the pause first, if there is one.
         subVerseSeeking.current = true;
@@ -84,6 +91,7 @@ export function PlayerHost() {
       get().clearSubVerseLoop();
       get().pause();
     };
+    audio.ontimeupdate = onTime;
     audio.onloadedmetadata = () => {
       const { pendingOffset } = get();
       if (pendingOffset > 0 && Number.isFinite(audio.duration)) {
@@ -125,6 +133,7 @@ export function PlayerHost() {
     // verse.
     return () => {
       clearGap();
+      clearTimeout(cut);
       audio.pause();
       audio.removeAttribute("src");
       audio.ontimeupdate = null;
