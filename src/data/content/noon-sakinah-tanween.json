@@ -131,27 +131,31 @@
           "letters": [
             {
               "arabic": "ي",
+              "name_ar": "ياء",
               "name_en": "Yaa",
               "transliteration": "y"
             },
             {
               "arabic": "ن",
+              "name_ar": "نون",
               "name_en": "Noon",
               "transliteration": "n"
             },
             {
               "arabic": "م",
+              "name_ar": "ميم",
               "name_en": "Meem",
               "transliteration": "m"
             },
             {
               "arabic": "و",
+              "name_ar": "واو",
               "name_en": "Waw",
               "transliteration": "w"
             }
           ],
           "mnemonic_en": "Letters of Idgham with Ghunnah: يَنْمُو (yanmoo, 'it grows')",
-          "description": "The Noon Sakinah or Tanween merges into the following letter WITH a 2-beat nasal sound (ghunnah). Before Yaa and Waw the merge isn't complete, because the ghunnah of the Noon stays.",
+          "description": "The Noon Sakinah or Tanween merges into the following letter with a 2-beat nasal sound (ghunnah). Before Yaa and Waw the merge isn't complete, because the ghunnah of the Noon stays.",
           "description_ar": "تُدغَم النون الساكنة أو التنوين في الحرف الذي بعدها مع بقاء الغنّة بمقدار حركتين. والإدغام في الياء والواو ناقص، لبقاء غنّة النون معه.",
           "examples": [
             {
@@ -187,11 +191,13 @@
           "letters": [
             {
               "arabic": "ل",
+              "name_ar": "لام",
               "name_en": "Laam",
               "transliteration": "l"
             },
             {
               "arabic": "ر",
+              "name_ar": "راء",
               "name_en": "Raa",
               "transliteration": "r"
             }
@@ -228,7 +234,7 @@
       ],
       "mnemonic_ar": "يَرْمَلُون",
       "mnemonic_en": "All six Idgham letters are collected in the word يَرْمَلُون (yarmaloon).",
-      "critical_condition": "Idgham only happens when the Noon and the letter it merges into are in two separate words. Inside one word the rule is Izhar Mutlaq, and the Noon is said clearly. Only four words in the Quran have this: ٱلدُّنْيَا, بُنْيَـٰنٌ, صِنْوَانٌ, قِنْوَانٌ.",
+      "critical_condition": "Idgham only happens when the Noon and the letter it merges into are in two separate words. Inside one word the rule is Izhar Mutlaq, and the Noon is said clearly. Only four words in the Qur'an have this: ٱلدُّنْيَا, بُنْيَـٰنٌ, صِنْوَانٌ, قِنْوَانٌ.",
       "critical_condition_ar": "لا يقع الإدغام إلا إذا كانت النون والحرف المدغَم فيه في كلمتين. فإن اجتمعا في كلمة واحدة فالحكم الإظهار المطلق. ولم يقع ذلك في القرآن الكريم إلا في أربع كلمات: ٱلدُّنْيَا، بُنْيَـٰنٌ، صِنْوَانٌ، قِنْوَانٌ.",
       "common_mistakes": [
         "Merging inside one word, as in ٱلدُّنْيَا. The Noon there is said clearly",
@@ -252,6 +258,7 @@
       "letters": [
         {
           "arabic": "ب",
+          "name_ar": "باء",
           "name_en": "Baa",
           "transliteration": "b"
         }
@@ -318,81 +325,96 @@
       "letters": [
         {
           "arabic": "ت",
+          "name_ar": "تاء",
           "name_en": "Taa",
           "transliteration": "t"
         },
         {
           "arabic": "ث",
+          "name_ar": "ثاء",
           "name_en": "Thaa",
           "transliteration": "th"
         },
         {
           "arabic": "ج",
+          "name_ar": "جيم",
           "name_en": "Jeem",
           "transliteration": "j"
         },
         {
           "arabic": "د",
+          "name_ar": "دال",
           "name_en": "Daal",
           "transliteration": "d"
         },
         {
           "arabic": "ذ",
+          "name_ar": "ذال",
           "name_en": "Dhaal",
           "transliteration": "dh"
         },
         {
           "arabic": "ز",
+          "name_ar": "زاي",
           "name_en": "Zaay",
           "transliteration": "z"
         },
         {
           "arabic": "س",
+          "name_ar": "سين",
           "name_en": "Seen",
           "transliteration": "s"
         },
         {
           "arabic": "ش",
+          "name_ar": "شين",
           "name_en": "Sheen",
           "transliteration": "sh"
         },
         {
           "arabic": "ص",
+          "name_ar": "صاد",
           "name_en": "Saad",
           "transliteration": "ṣ"
         },
         {
           "arabic": "ض",
+          "name_ar": "ضاد",
           "name_en": "Daad",
           "transliteration": "ḍ"
         },
         {
           "arabic": "ط",
+          "name_ar": "طاء",
           "name_en": "Taa",
           "transliteration": "ṭ"
         },
         {
           "arabic": "ظ",
+          "name_ar": "ظاء",
           "name_en": "Dhaa",
           "transliteration": "ẓ"
         },
         {
           "arabic": "ف",
+          "name_ar": "فاء",
           "name_en": "Faa",
           "transliteration": "f"
         },
         {
           "arabic": "ق",
+          "name_ar": "قاف",
           "name_en": "Qaaf",
           "transliteration": "q"
         },
         {
           "arabic": "ك",
+          "name_ar": "كاف",
           "name_en": "Kaaf",
           "transliteration": "k"
         }
       ],
-      "description_detailed": "Ikhfaa is the most common of the Noon Sakinah and Tanween rules in the Quran. The quality of the ghunnah (nasal sound) varies. It takes on a heavier or lighter quality depending on whether the following letter is heavy (mufakhham) or light (muraqqaq). For example, Ikhfaa before ط (heavy letter) has a heavier ghunnah than Ikhfaa before ت (light letter).",
+      "description_detailed": "Ikhfaa is the most common of the Noon Sakinah and Tanween rules in the Qur'an. The quality of the ghunnah (nasal sound) varies. It takes on a heavier or lighter quality depending on whether the following letter is heavy (mufakhham) or light (muraqqaq). For example, Ikhfaa before ط (heavy letter) has a heavier ghunnah than Ikhfaa before ت (light letter).",
       "description_detailed_ar": "الإخفاء أكثر أحكام النون الساكنة والتنوين ورودا في القرآن. وتتغيّر صفة الغنّة تفخيما أو ترقيقا بحسب الحرف الذي يأتي بعدها: فإذا كان مفخّما (كالطاء) كانت الغنّة أثقل، وإذا كان مرقّقا (كالتاء) كانت أرقّ.",
       "examples": [
         {
