@@ -1,52 +1,442 @@
 {
-  "_readme": "Who has read each lesson entry against a book. null means nobody has written down a reading yet. When somebody reads one, replace null with {\"reader\": \"their name\", \"book\": \"title and page\", \"date\": \"YYYY-MM-DD\"}.",
+  "_readme": "What each lesson entry was compared with. The entry was read next to these pages on this date and corrected where they said something else. It isn't a teacher's approval: no tajweed teacher has gone through the lessons yet. null means the entry hasn't been compared with a book. To fill one in, write {\"book\": \"title, author, page\", \"date\": \"YYYY-MM-DD\"}, or a list under \"book\" when it took more than one. docs/sources.md has the full titles. The pages of Mushaf al-Tajweed are the ones printed in its appendix.",
   "entries": {
-    "ghunnah": null,
-    "ghunnah/noon-mushaddad": null,
-    "ghunnah/meem-mushaddad": null,
-    "laam-raa-rules": null,
-    "laam-raa-rules/laam-shamsiyyah-qamariyyah": null,
-    "laam-raa-rules/laam-lafzul-jalalah": null,
-    "laam-raa-rules/raa-rules": null,
-    "madd-rules": null,
-    "madd-rules/madd-tabeeee": null,
-    "madd-rules/madd-muttasil": null,
-    "madd-rules/madd-munfasil": null,
-    "madd-rules/madd-arid": null,
-    "madd-rules/madd-lazim": null,
-    "madd-rules/madd-badal": null,
-    "madd-rules/madd-leen": null,
-    "makharij": null,
-    "makharij/al-jawf": null,
-    "makharij/al-halq": null,
-    "makharij/al-lisan": null,
-    "makharij/ash-shafataan": null,
-    "makharij/al-khayshoom": null,
-    "meem-sakinah": null,
-    "meem-sakinah/ikhfaa-shafawi": null,
-    "meem-sakinah/idgham-shafawi": null,
-    "meem-sakinah/izhar-shafawi": null,
-    "noon-sakinah-tanween": null,
-    "noon-sakinah-tanween/izhar-halqi": null,
-    "noon-sakinah-tanween/idgham": null,
-    "noon-sakinah-tanween/iqlab": null,
-    "noon-sakinah-tanween/ikhfaa": null,
-    "qalqalah": null,
-    "qalqalah/qalqalah-sughra": null,
-    "qalqalah/qalqalah-wusta": null,
-    "qalqalah/qalqalah-kubra": null,
-    "tafkheem-tarqeeq": null,
-    "waqf-symbols": null,
-    "waqf-symbols/waqf-lazim": null,
-    "waqf-symbols/waqf-mutlaq": null,
-    "waqf-symbols/waqf-jaiz": null,
-    "waqf-symbols/waqf-mujaawaz": null,
-    "waqf-symbols/waqf-murakhkhas": null,
-    "waqf-symbols/la-taqif": null,
-    "waqf-symbols/mu-anaqah": null,
-    "waqf-symbols/saktah": null,
-    "waqf-symbols/qif": null,
-    "waqf-symbols/waqf-aula": null,
-    "waqf-symbols/wasl-aula": null
+    "ghunnah": {
+      "book": [
+        "Ghayat al-Murid, Atiyyah Qabil Nasr, p. 71-73",
+        "Hidayat al-Qari, al-Marsafi, 1/177-181, 1/187",
+        "Lata'if al-Isharat, al-Qastallani, 1/351",
+        "al-Muqaddimah al-Jazariyyah, Ibn al-Jazari, p. 76",
+        "Mushaf al-Tajweed, Dar al-Ma'rifah, p. 49, 52"
+      ],
+      "date": "2026-12-27"
+    },
+    "ghunnah/noon-mushaddad": {
+      "book": [
+        "Ghayat al-Murid, Atiyyah Qabil Nasr, p. 71-73",
+        "Hidayat al-Qari, al-Marsafi, 1/178-179",
+        "al-Muqaddimah al-Jazariyyah, Ibn al-Jazari, p. 76",
+        "Tuhfat al-Atfal, al-Jamzuri, p. 4",
+        "Mushaf al-Tajweed, Dar al-Ma'rifah, p. 61 (rule 20)"
+      ],
+      "date": "2026-12-27"
+    },
+    "ghunnah/meem-mushaddad": {
+      "book": [
+        "Ghayat al-Murid, Atiyyah Qabil Nasr, p. 71-73",
+        "Hidayat al-Qari, al-Marsafi, 1/178-179",
+        "al-Muqaddimah al-Jazariyyah, Ibn al-Jazari, p. 76",
+        "Tuhfat al-Atfal, al-Jamzuri, p. 4",
+        "Mushaf al-Tajweed, Dar al-Ma'rifah, p. 61 (rule 21)"
+      ],
+      "date": "2026-12-27"
+    },
+    "laam-raa-rules": {
+      "book": [
+        "Ghayat al-Murid, Atiyyah Qabil Nasr, p. 82-86, 159-170",
+        "Hidayat al-Qari, al-Marsafi, 1/118-135, 1/204-208",
+        "al-Muqaddimah al-Jazariyyah, Ibn al-Jazari, p. 68-69",
+        "al-Nashr, Ibn al-Jazari, 1/221-222"
+      ],
+      "date": "2026-12-27"
+    },
+    "laam-raa-rules/laam-shamsiyyah-qamariyyah": {
+      "book": [
+        "Ghayat al-Murid, Atiyyah Qabil Nasr, p. 82-86",
+        "Hidayat al-Qari, al-Marsafi, 1/204-208",
+        "al-Nashr, Ibn al-Jazari, 1/221-222",
+        "Tuhfat al-Atfal, al-Jamzuri, p. 5",
+        "Mushaf al-Tajweed, Dar al-Ma'rifah, p. 50, 52, 60 (rule 1)"
+      ],
+      "date": "2026-12-27"
+    },
+    "laam-raa-rules/laam-lafzul-jalalah": {
+      "book": [
+        "Ghayat al-Murid, Atiyyah Qabil Nasr, p. 159-160",
+        "Hidayat al-Qari, al-Marsafi, 1/118-121",
+        "al-Muqaddimah al-Jazariyyah, Ibn al-Jazari, p. 69",
+        "al-Tamhid, Ibn al-Jazari, p. 143"
+      ],
+      "date": "2026-12-27"
+    },
+    "laam-raa-rules/raa-rules": {
+      "book": [
+        "Ghayat al-Murid, Atiyyah Qabil Nasr, p. 160-170",
+        "Hidayat al-Qari, al-Marsafi, 1/121-135",
+        "al-Muqaddimah al-Jazariyyah, Ibn al-Jazari, p. 68",
+        "Mushaf al-Tajweed, Dar al-Ma'rifah, p. 50, 53, 61 (rules 26-27)"
+      ],
+      "date": "2026-12-27"
+    },
+    "madd-rules": {
+      "book": [
+        "Ghayat al-Murid, Atiyyah Qabil Nasr, p. 91-119",
+        "Hidayat al-Qari, al-Marsafi, 1/268-349",
+        "al-Muqaddimah al-Jazariyyah, Ibn al-Jazari, p. 80",
+        "al-Tamhid, Ibn al-Jazari, p. 161-163",
+        "Tuhfat al-Atfal, al-Jamzuri, p. 6-8",
+        "Mushaf al-Tajweed, Dar al-Ma'rifah, p. 49, 51-52, 60 (rules 8-18)"
+      ],
+      "date": "2026-12-27"
+    },
+    "madd-rules/madd-tabeeee": {
+      "book": [
+        "Ghayat al-Murid, Atiyyah Qabil Nasr, p. 91-93, 117-118",
+        "Hidayat al-Qari, al-Marsafi, 1/268-270",
+        "Tuhfat al-Atfal, al-Jamzuri, p. 6",
+        "Mushaf al-Tajweed, Dar al-Ma'rifah, p. 49, 60 (rules 16-18)"
+      ],
+      "date": "2026-12-27"
+    },
+    "madd-rules/madd-muttasil": {
+      "book": [
+        "Ghayat al-Murid, Atiyyah Qabil Nasr, p. 96-97",
+        "Hidayat al-Qari, al-Marsafi, 1/280-282",
+        "Tuhfat al-Atfal, al-Jamzuri, p. 7",
+        "Mushaf al-Tajweed, Dar al-Ma'rifah, p. 49, 60 (rule 11)"
+      ],
+      "date": "2026-12-27"
+    },
+    "madd-rules/madd-munfasil": {
+      "book": [
+        "Ghayat al-Murid, Atiyyah Qabil Nasr, p. 98-101",
+        "Hidayat al-Qari, al-Marsafi, 1/283-299",
+        "Tuhfat al-Atfal, al-Jamzuri, p. 7",
+        "Mushaf al-Tajweed, Dar al-Ma'rifah, p. 49, 51, 60 (rules 12-13)"
+      ],
+      "date": "2026-12-27"
+    },
+    "madd-rules/madd-arid": {
+      "book": [
+        "Ghayat al-Murid, Atiyyah Qabil Nasr, p. 103-106",
+        "Hidayat al-Qari, al-Marsafi, 1/304-310",
+        "Tuhfat al-Atfal, al-Jamzuri, p. 7",
+        "Mushaf al-Tajweed, Dar al-Ma'rifah, p. 49, 52, 60 (rule 14)"
+      ],
+      "date": "2026-12-27"
+    },
+    "madd-rules/madd-lazim": {
+      "book": [
+        "Ghayat al-Murid, Atiyyah Qabil Nasr, p. 106-111",
+        "Hidayat al-Qari, al-Marsafi, 1/337-349",
+        "Tuhfat al-Atfal, al-Jamzuri, p. 7-8",
+        "Mushaf al-Tajweed, Dar al-Ma'rifah, p. 49, 51, 60 (rules 8-10)"
+      ],
+      "date": "2026-12-27"
+    },
+    "madd-rules/madd-badal": {
+      "book": [
+        "Ghayat al-Murid, Atiyyah Qabil Nasr, p. 101-102",
+        "Hidayat al-Qari, al-Marsafi, 1/330-335",
+        "Tuhfat al-Atfal, al-Jamzuri, p. 7"
+      ],
+      "date": "2026-12-27"
+    },
+    "madd-rules/madd-leen": {
+      "book": [
+        "Ghayat al-Murid, Atiyyah Qabil Nasr, p. 105",
+        "Hidayat al-Qari, al-Marsafi, 1/304-310",
+        "Tuhfat al-Atfal, al-Jamzuri, p. 6",
+        "Mushaf al-Tajweed, Dar al-Ma'rifah, p. 49, 52, 60 (rule 15)"
+      ],
+      "date": "2026-12-27"
+    },
+    "makharij": {
+      "book": [
+        "al-Nashr, Ibn al-Jazari, 1/198-201",
+        "al-Muqaddimah al-Jazariyyah, Ibn al-Jazari, p. 56-58",
+        "al-Tamhid, Ibn al-Jazari, p. 105-106",
+        "Hidayat al-Qari, al-Marsafi, 1/63-70",
+        "Ghayat al-Murid, Atiyyah Qabil Nasr, p. 126-133"
+      ],
+      "date": "2026-12-27"
+    },
+    "makharij/al-jawf": {
+      "book": [
+        "al-Nashr, Ibn al-Jazari, 1/199",
+        "al-Muqaddimah al-Jazariyyah, Ibn al-Jazari, p. 56-58",
+        "Hidayat al-Qari, al-Marsafi, 1/63-70",
+        "Ghayat al-Murid, Atiyyah Qabil Nasr, p. 126-133"
+      ],
+      "date": "2026-12-27"
+    },
+    "makharij/al-halq": {
+      "book": [
+        "al-Nashr, Ibn al-Jazari, 1/199",
+        "al-Muqaddimah al-Jazariyyah, Ibn al-Jazari, p. 56-58",
+        "Hidayat al-Qari, al-Marsafi, 1/63-70",
+        "Ghayat al-Murid, Atiyyah Qabil Nasr, p. 126-133"
+      ],
+      "date": "2026-12-27"
+    },
+    "makharij/al-lisan": {
+      "book": [
+        "al-Nashr, Ibn al-Jazari, 1/199-201, 1/219",
+        "al-Muqaddimah al-Jazariyyah, Ibn al-Jazari, p. 56-58",
+        "Hidayat al-Qari, al-Marsafi, 1/63-70",
+        "Ghayat al-Murid, Atiyyah Qabil Nasr, p. 126-133"
+      ],
+      "date": "2026-12-27"
+    },
+    "makharij/ash-shafataan": {
+      "book": [
+        "al-Nashr, Ibn al-Jazari, 1/201",
+        "al-Muqaddimah al-Jazariyyah, Ibn al-Jazari, p. 56-58",
+        "Hidayat al-Qari, al-Marsafi, 1/63-70",
+        "Ghayat al-Murid, Atiyyah Qabil Nasr, p. 126-133"
+      ],
+      "date": "2026-12-27"
+    },
+    "makharij/al-khayshoom": {
+      "book": [
+        "al-Nashr, Ibn al-Jazari, 1/201",
+        "al-Muqaddimah al-Jazariyyah, Ibn al-Jazari, p. 56-58",
+        "Hidayat al-Qari, al-Marsafi, 1/63-70, 1/177",
+        "Ghayat al-Murid, Atiyyah Qabil Nasr, p. 126-133"
+      ],
+      "date": "2026-12-27"
+    },
+    "meem-sakinah": {
+      "book": [
+        "Ghayat al-Murid, Atiyyah Qabil Nasr, p. 74-78",
+        "Hidayat al-Qari, al-Marsafi, 1/191-200",
+        "al-Muqaddimah al-Jazariyyah, Ibn al-Jazari, p. 76-77",
+        "Tuhfat al-Atfal, al-Jamzuri, p. 4"
+      ],
+      "date": "2026-12-27"
+    },
+    "meem-sakinah/ikhfaa-shafawi": {
+      "book": [
+        "Ghayat al-Murid, Atiyyah Qabil Nasr, p. 74-75",
+        "al-Nashr, Ibn al-Jazari, 1/222",
+        "al-Tamhid, Ibn al-Jazari, p. 144-145",
+        "Hidayat al-Qari, al-Marsafi, 1/191-200",
+        "al-Durr al-Nathir, al-Malaqi, 3/140",
+        "al-Rawdah al-Nadiyyah, Mahmud al-Abd, p. 73",
+        "Safahat fi Ulum al-Qira'at, Abd al-Qayyum al-Sindi, p. 255",
+        "Mushaf al-Tajweed, Dar al-Ma'rifah, p. 61 (rule 19)"
+      ],
+      "date": "2026-12-27"
+    },
+    "meem-sakinah/idgham-shafawi": {
+      "book": [
+        "Ghayat al-Murid, Atiyyah Qabil Nasr, p. 74-78",
+        "Hidayat al-Qari, al-Marsafi, 1/191-200",
+        "Tuhfat al-Atfal, al-Jamzuri, p. 4",
+        "Mushaf al-Tajweed, Dar al-Ma'rifah, p. 61 (rule 24)"
+      ],
+      "date": "2026-12-27"
+    },
+    "meem-sakinah/izhar-shafawi": {
+      "book": [
+        "Ghayat al-Murid, Atiyyah Qabil Nasr, p. 74-78",
+        "Hidayat al-Qari, al-Marsafi, 1/191-200",
+        "al-Muqaddimah al-Jazariyyah, Ibn al-Jazari, p. 76-77",
+        "Tuhfat al-Atfal, al-Jamzuri, p. 4"
+      ],
+      "date": "2026-12-27"
+    },
+    "noon-sakinah-tanween": {
+      "book": [
+        "Ghayat al-Murid, Atiyyah Qabil Nasr, p. 51-52",
+        "al-Nashr, Ibn al-Jazari, 2/22-28",
+        "Tuhfat al-Atfal, al-Jamzuri, p. 2-3",
+        "Mushaf al-Tajweed, Dar al-Ma'rifah, p. 50, 61"
+      ],
+      "date": "2026-12-27"
+    },
+    "noon-sakinah-tanween/izhar-halqi": {
+      "book": [
+        "Ghayat al-Murid, Atiyyah Qabil Nasr, p. 54-56",
+        "al-Tamhid, Ibn al-Jazari, p. 153-155",
+        "al-Nashr, Ibn al-Jazari, 2/22",
+        "Tuhfat al-Atfal, al-Jamzuri, p. 2",
+        "Mushaf al-Tajweed, Dar al-Ma'rifah, p. 61 (rule 28)"
+      ],
+      "date": "2026-12-27"
+    },
+    "noon-sakinah-tanween/idgham": {
+      "book": [
+        "Ghayat al-Murid, Atiyyah Qabil Nasr, p. 57-61",
+        "al-Nashr, Ibn al-Jazari, 2/23-25, 2/27-28",
+        "Hidayat al-Qari, al-Marsafi, 1/409",
+        "al-Tamhid, Ibn al-Jazari, p. 155-157",
+        "Tuhfat al-Atfal, al-Jamzuri, p. 3",
+        "Mushaf al-Tajweed, Dar al-Ma'rifah, p. 60-61 (rules 5, 23, 24)"
+      ],
+      "date": "2026-12-27"
+    },
+    "noon-sakinah-tanween/iqlab": {
+      "book": [
+        "Ghayat al-Murid, Atiyyah Qabil Nasr, p. 63",
+        "al-Nashr, Ibn al-Jazari, 2/26",
+        "al-Tamhid, Ibn al-Jazari, p. 157",
+        "Tuhfat al-Atfal, al-Jamzuri, p. 3",
+        "Safahat fi Ulum al-Qira'at, Abd al-Qayyum al-Sindi, p. 255",
+        "Mushaf al-Tajweed, Dar al-Ma'rifah, p. 50, 61 (rule 22)"
+      ],
+      "date": "2026-12-27"
+    },
+    "noon-sakinah-tanween/ikhfaa": {
+      "book": [
+        "Ghayat al-Murid, Atiyyah Qabil Nasr, p. 66-68",
+        "al-Nashr, Ibn al-Jazari, 2/26-27",
+        "Hidayat al-Qari, al-Marsafi, 1/169, 1/184-188",
+        "al-Tamhid, Ibn al-Jazari, p. 158-159",
+        "Tuhfat al-Atfal, al-Jamzuri, p. 3",
+        "Mushaf al-Tajweed, Dar al-Ma'rifah, p. 61 (rule 19)"
+      ],
+      "date": "2026-12-27"
+    },
+    "qalqalah": {
+      "book": [
+        "Ghayat al-Murid, Atiyyah Qabil Nasr, p. 145-146",
+        "Hidayat al-Qari, al-Marsafi, 1/84-87",
+        "al-Nashr, Ibn al-Jazari, 1/203-204",
+        "al-Muqaddimah al-Jazariyyah, Ibn al-Jazari, p. 60, 66",
+        "Mushaf al-Tajweed, Dar al-Ma'rifah, p. 53, 61 (rule 25)"
+      ],
+      "date": "2026-12-27"
+    },
+    "qalqalah/qalqalah-sughra": {
+      "book": [
+        "Ghayat al-Murid, Atiyyah Qabil Nasr, p. 145-146",
+        "Mu'jam Ulum al-Quran, Ibrahim al-Jarmi, p. 225",
+        "al-Mizan fi Ahkam Tajweed al-Quran, Faryal al-Abd, p. 80",
+        "Fath Rabb al-Bariyyah, Safwat Mahmud Salim, p. 45",
+        "Hidayat al-Qari, al-Marsafi, 1/84-87"
+      ],
+      "date": "2026-12-27"
+    },
+    "qalqalah/qalqalah-wusta": {
+      "book": [
+        "Ghayat al-Murid, Atiyyah Qabil Nasr, p. 145-146",
+        "Mu'jam Ulum al-Quran, Ibrahim al-Jarmi, p. 225",
+        "al-Mizan fi Ahkam Tajweed al-Quran, Faryal al-Abd, p. 80",
+        "Fath Rabb al-Bariyyah, Safwat Mahmud Salim, p. 45",
+        "Hidayat al-Qari, al-Marsafi, 1/84-87"
+      ],
+      "date": "2026-12-27"
+    },
+    "qalqalah/qalqalah-kubra": {
+      "book": [
+        "Ghayat al-Murid, Atiyyah Qabil Nasr, p. 145-146",
+        "Mu'jam Ulum al-Quran, Ibrahim al-Jarmi, p. 225",
+        "al-Mizan fi Ahkam Tajweed al-Quran, Faryal al-Abd, p. 80",
+        "Hidayat al-Qari, al-Marsafi, 1/84-87",
+        "Mushaf al-Tajweed, Dar al-Ma'rifah, p. 53"
+      ],
+      "date": "2026-12-27"
+    },
+    "tafkheem-tarqeeq": {
+      "book": [
+        "al-Tamhid, Ibn al-Jazari, p. 119-120",
+        "al-Nashr, Ibn al-Jazari, 1/202-203, 1/218",
+        "Hidayat al-Qari, al-Marsafi, 1/104-108",
+        "Ghayat al-Murid, Atiyyah Qabil Nasr, p. 141-142, 157-159",
+        "al-Muqaddimah al-Jazariyyah, Ibn al-Jazari, p. 59"
+      ],
+      "date": "2026-12-27"
+    },
+    "waqf-symbols": {
+      "book": [
+        "al-Muharrar fi Ulum al-Quran, Musa'id al-Tayyar, p. 257-260",
+        "al-Nashr, Ibn al-Jazari, 1/226, 1/231-232",
+        "Ghayat al-Murid, Atiyyah Qabil Nasr, p. 230",
+        "Liqa'at Multaqa Ahl al-Hadith, answers of Musa'id al-Tayyar, 13/14-15",
+        "Mushaf al-Tajweed, Dar al-Ma'rifah, p. 51, 62"
+      ],
+      "date": "2026-12-27"
+    },
+    "waqf-symbols/waqf-lazim": {
+      "book": [
+        "al-Muharrar fi Ulum al-Quran, Musa'id al-Tayyar, p. 257",
+        "al-Nashr, Ibn al-Jazari, 1/232",
+        "al-Muqaddimah al-Jazariyyah, Ibn al-Jazari, p. 83",
+        "Ghayat al-Murid, Atiyyah Qabil Nasr, p. 222, 225-226",
+        "Mushaf al-Tajweed, Dar al-Ma'rifah, p. 51, 62"
+      ],
+      "date": "2026-12-27"
+    },
+    "waqf-symbols/waqf-mutlaq": {
+      "book": [
+        "al-Muharrar fi Ulum al-Quran, Musa'id al-Tayyar, p. 257",
+        "Ilal al-Wuquf, al-Sajawandi, 1/169-170",
+        "Qawa'id al-Tajweed, Abd al-Aziz al-Qari, p. 114"
+      ],
+      "date": "2026-12-27"
+    },
+    "waqf-symbols/waqf-jaiz": {
+      "book": [
+        "al-Muharrar fi Ulum al-Quran, Musa'id al-Tayyar, p. 258",
+        "Qawa'id al-Tajweed, Abd al-Aziz al-Qari, p. 114",
+        "Mushaf al-Tajweed, Dar al-Ma'rifah, p. 62"
+      ],
+      "date": "2026-12-27"
+    },
+    "waqf-symbols/waqf-mujaawaz": {
+      "book": [
+        "al-Muharrar fi Ulum al-Quran, Musa'id al-Tayyar, p. 258",
+        "Ilal al-Wuquf, al-Sajawandi, 1/169",
+        "Qawa'id al-Tajweed, Abd al-Aziz al-Qari, p. 114-115"
+      ],
+      "date": "2026-12-27"
+    },
+    "waqf-symbols/waqf-murakhkhas": {
+      "book": [
+        "al-Muharrar fi Ulum al-Quran, Musa'id al-Tayyar, p. 258",
+        "Ilal al-Wuquf, al-Sajawandi, 1/169",
+        "Qawa'id al-Tajweed, Abd al-Aziz al-Qari, p. 115"
+      ],
+      "date": "2026-12-27"
+    },
+    "waqf-symbols/la-taqif": {
+      "book": [
+        "al-Muharrar fi Ulum al-Quran, Musa'id al-Tayyar, p. 259",
+        "al-Nashr, Ibn al-Jazari, 1/231",
+        "al-Muqaddimah al-Jazariyyah, Ibn al-Jazari, p. 82",
+        "Ghayat al-Murid, Atiyyah Qabil Nasr, p. 233",
+        "Qawa'id al-Tajweed, Abd al-Aziz al-Qari, p. 115",
+        "Mushaf al-Tajweed, Dar al-Ma'rifah, p. 62"
+      ],
+      "date": "2026-12-27"
+    },
+    "waqf-symbols/mu-anaqah": {
+      "book": [
+        "al-Muharrar fi Ulum al-Quran, Musa'id al-Tayyar, p. 260",
+        "Qawa'id al-Tajweed, Abd al-Aziz al-Qari, p. 115",
+        "Mushaf al-Tajweed, Dar al-Ma'rifah, p. 62"
+      ],
+      "date": "2026-12-27"
+    },
+    "waqf-symbols/saktah": {
+      "book": [
+        "Hidayat al-Qari, al-Marsafi, 1/407-411",
+        "al-Nashr, Ibn al-Jazari, 1/240-243",
+        "Ghayat al-Murid, Atiyyah Qabil Nasr, p. 234-235",
+        "Mushaf al-Tajweed, Dar al-Ma'rifah, p. 62 (the small seen over a saad)"
+      ],
+      "date": "2026-12-27"
+    },
+    "waqf-symbols/qif": {
+      "book": "al-Wafi fi Kayfiyyat Tartil al-Quran, Ahmad al-Hafyan, p. 158",
+      "date": "2026-12-27"
+    },
+    "waqf-symbols/waqf-aula": {
+      "book": [
+        "al-Muharrar fi Ulum al-Quran, Musa'id al-Tayyar, p. 260",
+        "Mu'jam Ulum al-Quran, Ibrahim al-Jarmi, p. 194",
+        "Mushaf al-Tajweed, Dar al-Ma'rifah, p. 62"
+      ],
+      "date": "2026-12-27"
+    },
+    "waqf-symbols/wasl-aula": {
+      "book": [
+        "al-Muharrar fi Ulum al-Quran, Musa'id al-Tayyar, p. 260",
+        "Mu'jam Ulum al-Quran, Ibrahim al-Jarmi, p. 194",
+        "Mushaf al-Tajweed, Dar al-Ma'rifah, p. 62"
+      ],
+      "date": "2026-12-27"
+    }
   }
 }
