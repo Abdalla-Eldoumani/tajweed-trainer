@@ -5,6 +5,7 @@ import { usePlayer } from "@/hooks/usePlayer";
 import { useSettings } from "@/hooks/useSettings";
 import { useTranslation } from "@/lib/i18n";
 import { playPart } from "@/lib/play-part";
+import type { ReciterId } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 interface PlayWordsProps {
@@ -19,10 +20,12 @@ interface PlayWordsProps {
   label: string;
   /** Only the words, for the second choice beside another button. It doesn't turn into a pause button. */
   quiet?: boolean;
+  /** Somebody else than the reader's own reciter. */
+  reciter?: ReciterId;
   className?: string;
 }
 
-export function PlayWords({ label, quiet, className, ...part }: PlayWordsProps) {
+export function PlayWords({ label, quiet, reciter, className, ...part }: PlayWordsProps) {
   const { settings } = useSettings();
   const { t } = useTranslation();
   const playing = usePlayer((s) => {
@@ -33,7 +36,7 @@ export function PlayWords({ label, quiet, className, ...part }: PlayWordsProps) 
   return (
     <button
       type="button"
-      onClick={() => (playing ? usePlayer.getState().pause() : void playPart(part, settings))}
+      onClick={() => (playing ? usePlayer.getState().pause() : void playPart(part, reciter ? { ...settings, reciter } : settings))}
       className={cn("inline-flex min-h-tap items-center gap-2.5 underline decoration-1 underline-offset-[0.22em] hover:decoration-2", className)}
     >
       {!quiet && (playing ? <PauseIcon /> : <PlayIcon />)}
