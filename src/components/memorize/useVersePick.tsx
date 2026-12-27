@@ -11,26 +11,31 @@ import type { SurahHeader } from "@/lib/types";
 
 const SURAHS = surahIndex as SurahHeader[];
 
-/** One of the verses somebody knows, chosen inside a sentence. */
-export function useVersePick(): { verseKey: string | null; parts: Record<"verse" | "surah", ReactNode> } {
+/** A verse chosen inside a sentence: one that somebody knows, or any at all. */
+export function useVersePick(any = false): { verseKey: string | null; parts: Record<"verse" | "surah", ReactNode> } {
   const { t, isAr } = useTranslation();
   const { memorized } = useMemorization();
   const [chosen, setChosen] = useState<string | null>(null);
 
   const bySurah = useMemo(() => {
+    if (any) return new Map(SURAHS.map(({ number, versesCount }) => [number, Array.from({ length: versesCount }, (_, i) => i + 1)]));
     const own = new Map<number, number[]>();
     for (const key of inOrder([...memorized])) {
       const [surah, ayah] = key.split(":").map(Number);
       own.set(surah, [...(own.get(surah) ?? []), ayah]);
     }
     return own;
-  }, [memorized]);
+  }, [any, memorized]);
 
   // One that isn't known any more gives way to the first that is.
-  const first = [...bySurah][0];
-  const verseKey = chosen && memorized.has(chosen) ? chosen : first ? `${first[0]}:${first[1][0]}` : null;
+  const verseKey = chosen && (any || memorized.has(chosen)) ? chosen : (inOrder([...memorized])[0] ?? (any ? "1:1" : null));
   const [surah, ayah] = (verseKey ?? "1:1").split(":").map(Number);
   const num = (n: number) => (isAr ? toArabicIndic(n) : String(n));
+  const open = (to: number) => {
+    const verses = bySurah.get(to)!;
+    // Out of all of them, the next one to learn.
+    setChosen(`${to}:${(any && verses.find((own) => !memorized.has(`${to}:${own}`))) || verses[0]}`);
+  };
 
   return {
     verseKey,
@@ -40,7 +45,7 @@ export function useVersePick(): { verseKey: string | null; parts: Record<"verse"
           label={t("heart.surah")}
           value={surah}
           options={[...bySurah.keys()].map((value) => ({ value, label: surahName(SURAHS[value - 1], isAr) }))}
-          onChange={(value) => setChosen(`${value}:${bySurah.get(value)![0]}`)}
+          onChange={open}
         />
       ),
       verse: (
