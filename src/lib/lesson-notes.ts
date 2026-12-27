@@ -45,6 +45,17 @@ export const RULE_LETTERS: Record<string, RuleLetters> = {
   light: { plain: "light" },
 };
 
+/** What a whole lesson is about: names of rules, whole inks, and notes of letters that stay black. */
+const LESSON_LETTERS: Record<string, string[]> = {
+  "noon-sakinah": ["iqlab", "ikhafa", "idgham_ghunnah", "idgham_wo_ghunnah", "clear"],
+  "meem-sakinah": ["ikhafa_shafawi", "idgham_shafawi", "clear"],
+  ghunnah: ["nose"],
+  qalqalah: ["bounce"],
+  madd: ["hold2", "hold246", "hold45", "hold6"],
+  "laam-raa": ["heavy", "light", "laam_shamsiyah", "clear"],
+  "tafkheem-tarqeeq": ["heavy", "light"],
+};
+
 export const inkingOf = ({ inks }: RuleLetters): Inking => (inks ? (inks.join("_") as Inking) : "plain");
 
 /** The parts of some words that a rule is about. `first` and `last` are the words the example marks. */
@@ -95,4 +106,21 @@ export function findQuote(verseKey: string, quote: string, rule?: string, marked
     letters,
     noted: lettersOf(letters, verse.words, mark.first, mark.last),
   };
+}
+
+export interface Answered extends Quoted {
+  inking: Inking;
+}
+
+/**
+ * The words of a question, with the letters to note once it's answered: those of the rule its explanation is about,
+ * or else all that the lesson is about. A question on the makharij or the stops has none.
+ */
+export function answeredWords(moduleId: string, verseKey: string, quote: string, rule: string): Answered | null {
+  const own = findQuote(verseKey, quote, rule);
+  if (!own) return null;
+  if (own.noted.size > 0) return { ...own, inking: inkingOf(own.letters) };
+  const about = LESSON_LETTERS[moduleId] ?? [];
+  const noted = own.words.flatMap(({ parts }) => parts.filter(({ ink, rules }) => about.includes(ink) || rules.some((name) => about.includes(name))));
+  return { ...own, noted: new Set(noted), inking: "full" };
 }
