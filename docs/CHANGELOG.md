@@ -1,13 +1,63 @@
 # Changelog
 
-## Unreleased
+## 3.0.0 (2026-12-27)
+
+The site is drawn again from the first page to the last. Under every coloured letter a word or two says what to do with it, joined to the letter by a thin line, in a verse, in a lesson, in the answer to a question and on a page of the mushaf.
+
+### The look
+
+- A colour always means a rule of recitation. Buttons, links, progress and borders are ink on paper.
+- The verses are drawn in the King Fahd Complex's own fonts for the tajweed mushaf it printed in 1441 AH, with its eight colours. They used to be set in Amiri with seventeen.
+- The themes are five papers: white, grey, sepia, night and black. The one you had chosen stays, and black takes the place of the green one.
+- The home page opens with a verse and its notes, another one each day. Under it are the colours in four lines, with words you can hear.
+- The menu is a line at the top, and a bar of words at the bottom of a phone.
+- The icon is the letter noon with its dot in green, and a shared link has a picture.
+
+### The mushaf
+
+- Each page has the lines of the printed one, 15 to a page. 22 pages begin with another verse than before, because the older table was for an older printing.
+- "Notes" writes what to do under every coloured letter of the page.
+- Pressing a word opens it large with its notes, its sound and its meaning, and everything there is to do with its verse.
+- On a phone the words flow at a size you can read. "Lines as printed" is in the menu.
+- "Jump to" takes a page, a surah, a juz or a verse, also with Ctrl+K.
+- The rest of a page can be printed in black while one rule or one colour stays.
+
+### Lessons and practice
+
+- A lesson reads from top to bottom like a page of a book, with nothing folded away. An example shows only the rule it's there for.
+- The lesson on madd has a button to hold while you say it. It counts the beats and says whether that was enough.
+- The 17 places where letters are made have drawings of their own. Pressing a letter fills its place.
+- A quiz shows one question at a time, and the keys 1 to 4 answer it. The notes appear after the answer, and at the end there are the words you missed.
+
+### By heart
+
+- Everything about memorizing is on a page of its own, and each of the six exercises has its own address.
+- One drawing of all 604 pages shows what you know, when you last went over it and where you make mistakes. The same is under it as a list, by surah, juz, hizb, quarter or page.
+- A verse can be learned in pieces or by repeating it before it's on your list, and added at the end.
+- Writing a verse out takes the mushaf's spelling or today's. Before, no keyboard could type a word that begins with a hamzat al-wasl, so most verses couldn't be finished.
+- The picture for a whole juz is its own pages, with every line in ink. There's one for the whole mushaf too, for reading it or for knowing it.
+
+### Fixed
+
+- The tafsir is back. Quran.com had moved it, and the panel said there was none for any verse. Every week a check asks for one of everything the site shows.
+- 735 madds that are munfasil were called muttasil.
+- A run of days ends when it's broken. It used to stay until the next quiz.
+- The icon shows on an iPhone's home screen.
+
+### Gone
+
+- The player stays at the bottom. It can't be dragged or made small any more, but it can be hidden while it plays.
+- The names for how well a rule is known, such as "Strong". The page says how many questions you know and how many are due.
+- The list of the screens you visit most, the search field over the list of reciters, and the fade between two themes.
+- Abdullah Awad al-Juhani. In most of his files the left and the right channel cancel each other, so a phone with one speaker is almost silent.
+- A link to a verse opens it without starting the sound.
 
 ### Listening
 
 - Slow playback plays slowly. The speed used to go back to 1x when each verse loaded.
 - Words light up in 1,171 of 1,175 sampled verses. It was 392 before, because a colour that runs from one word into the next stopped the whole verse from lighting.
 - A pause button in the reader, and a message there when a recording can't be played.
-- Some recordings on everyayah.com are missing, damaged or hold another verse. The app doesn't play those. The longest run is Khalifa al-Tunaiji's surah 14, where files 1 to 50 hold the verse after the one they're named for.
+- Some recordings on everyayah.com are missing, damaged or hold another verse. The app has another reciter read those and says so. The longest run is Khalifa al-Tunaiji's surah 14, where files 1 to 50 hold the verse after the one they're named for.
 - Pressing play after a recording fails no longer plays the verse before it.
 
 ### Lessons and quizzes
