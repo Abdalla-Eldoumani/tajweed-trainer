@@ -3,14 +3,11 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { useSettings } from "@/hooks/useSettings";
+import { useSources } from "@/hooks/useSources";
 import { useTranslation } from "@/lib/i18n";
-import { getResourceTafsirs, getResourceTranslations, getTafsir, getTranslation } from "@/lib/quran-api";
-import { CURATED_TAFSIRS, CURATED_TRANSLATIONS, mergeResources } from "@/lib/reading-resources";
+import { getTafsir, getTranslation } from "@/lib/quran-api";
 import type { TranslationResource } from "@/lib/types";
 
-const SAHEEH = 20;
-const IBN_KATHIR = 169;
-const IBN_KATHIR_ARABIC = 14;
 const MUYASSAR = 16;
 
 /** A text from the API that belongs to one place, so an old one is never shown under a new verse. */
@@ -39,13 +36,7 @@ export function VerseMeaning({ verseKey }: { verseKey: string }) {
   const { settings, updateSettings } = useSettings();
   const { t, isAr } = useTranslation();
   const [open, setOpen] = useState(false);
-  const translations = useSources(getResourceTranslations, CURATED_TRANSLATIONS, "english");
-  const tafsirs = useSources(getResourceTafsirs, CURATED_TAFSIRS, isAr ? "arabic" : "english");
-
-  const source = settings.translationId ?? SAHEEH;
-  // A tafsir chosen in the other language gives way to Ibn Kathir in this one.
-  const chosen = settings.tafsirId ?? IBN_KATHIR;
-  const longer = tafsirs.some(({ id }) => id === chosen) ? chosen : isAr ? IBN_KATHIR_ARABIC : IBN_KATHIR;
+  const { translations, translation: source, tafsirs, tafsir: longer } = useSources();
 
   const short = useText(settings.showTranslation ? `${verseKey} ${isAr ? "ar" : source}` : null, () =>
     isAr ? getTafsir(verseKey, MUYASSAR) : getTranslation(verseKey, source),
@@ -106,19 +97,4 @@ function Source({ label, value, list, onChange }: SourceProps) {
       ))}
     </select>
   );
-}
-
-/** The API's list in one language, and until it's here the few that are known to be on it. */
-function useSources(load: () => Promise<TranslationResource[]>, known: TranslationResource[], language: string): TranslationResource[] {
-  const [all, setAll] = useState(known);
-  useEffect(() => {
-    let alive = true;
-    load()
-      .then((list) => alive && list.length > 0 && setAll(mergeResources(known, list)))
-      .catch(() => {});
-    return () => {
-      alive = false;
-    };
-  }, [load, known]);
-  return all.filter(({ languageName }) => languageName === language);
 }
