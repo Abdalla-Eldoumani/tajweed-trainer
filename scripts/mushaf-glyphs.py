@@ -7,12 +7,12 @@ The fonts and the words come from the Quran Foundation and are kept in that fold
 repo. Needs fontTools and brotli, and takes a few minutes. --quoted only does the second file again,
 for when a lesson or a quiz quotes a new verse. Writes:
 
-  public/mushaf/<page>.json     every word of the page: its glyph, width and coloured parts
+  src/data/mushaf-glyphs.jsonl  a line for each page, with every word: its glyph, width and coloured parts
   src/data/verse-glyphs.json    the same for the verses in verse-snapshots.json, so they work offline,
                                 with an ink 0 part for each black letter a lesson points at
   src/lib/page-starts.ts        the first verse of each page in this edition
 
-A page file is {l, v, w}. `l` is the number of words on each line, 0 for a surah's name or basmala.
+A page is {l, v, w}. `l` is the number of words on each line, 0 for a surah's name or basmala.
 `v` is each verse and its number of words. `w` is one array for each word: glyph, width, how far it goes
 below the baseline, then an [ink, x, y, ...rules] for each coloured part. Lengths are hundredths of an
 em, x from the left of the word and y down from the baseline to the last mark under that part.
@@ -39,6 +39,7 @@ WORDS = "https://api.quran.com/api/v4/verses/by_page/{}?" + urllib.parse.urlenco
     "fields": "text_uthmani_tajweed,text_qpc_hafs,text_uthmani",
 })
 PAGES = range(1, 605)
+GLYPHS = f"{ROOT}/src/data/mushaf-glyphs.jsonl"
 EM = 2500
 
 # What each colour of the font's palette stands for. 1 and 15 are the two hamzat al-wasl greys and 2
@@ -371,15 +372,15 @@ def black_parts(folder, pages, page_of):
 def write_quoted(folder, pages):
     with open(f"{ROOT}/src/data/verse-snapshots.json", encoding="utf8") as f:
         quoted = json.load(f)
+    with open(GLYPHS, encoding="utf8") as f:
+        glyphs = [json.loads(line)["w"] for line in f]
     page_of = {key: p for p in PAGES for key, _ in pages[p]}
     black = black_parts(folder, pages, page_of)
     rows = {}
     for key in sorted(quoted, key=lambda k: tuple(map(int, k.split(":")))):
         p = page_of[key]
-        with open(f"{ROOT}/public/mushaf/{p}.json", encoding="utf8") as f:
-            glyphs = json.load(f)["w"]
         own = []
-        for glyph, (k, word) in zip(glyphs, pages[p], strict=True):
+        for glyph, (k, word) in zip(glyphs[p - 1], pages[p], strict=True):
             if k == key:
                 own.append(glyph[:3] + sorted(glyph[3:] + black[f"{key}:{word['position']}"], key=lambda part: -part[1]))
         rows[key] = {"p": p, "w": own}
@@ -402,11 +403,8 @@ def main(folder, only_quoted):
             last_ayah[surah] = max(last_ayah.get(surah, 0), ayah)
     last_ayah = {f"{s}:{a}" for s, a in last_ayah.items()}
 
-    out_dir = f"{ROOT}/public/mushaf"
-    os.makedirs(out_dir, exist_ok=True)
-
-    seen, named, sizes, wide = collections.Counter(), collections.Counter(), [], []
-    page_starts = []
+    seen, named, wide = collections.Counter(), collections.Counter(), []
+    page_starts, written = [], []
     for p in PAGES:
         font, tables = open_font(folder, p)
         rows, widths = [], []
@@ -449,17 +447,17 @@ def main(folder, only_quoted):
 
         verses = list(collections.Counter(key for key, _ in pages[p]).items())
         page_starts.append(verses[0][0])
-        text = json.dumps({"l": lines, "v": [x for verse in verses for x in verse], "w": rows},
-                          ensure_ascii=False, separators=(",", ":"))
-        with open(f"{out_dir}/{p}.json", "w", encoding="utf8", newline="\n") as f:
-            f.write(text)
-        sizes.append(len(text.encode()))
+        written.append(json.dumps({"l": lines, "v": [x for verse in verses for x in verse], "w": rows},
+                                  ensure_ascii=False, separators=(",", ":")))
         if p % 50 == 0:
             print(f"page {p}", flush=True)
 
+    with open(GLYPHS, "w", encoding="utf8", newline="\n") as f:
+        f.write("\n".join(written) + "\n")
     write_page_starts(page_starts)
     write_quoted(folder, pages)
 
+    sizes = [len(page.encode()) for page in written]
     print(f"{len(sizes)} pages, {sum(sizes) / 1e6:.1f} MB, {statistics.mean(sizes) / 1000:.1f} kB on average, {max(sizes) / 1000:.1f} at most")
     full = [w for w, p, _ in wide if p not in (1, 2)]
     print(f"{len(full)} lines, median {statistics.median(full):.2f} em, widest {max(wide)}")
