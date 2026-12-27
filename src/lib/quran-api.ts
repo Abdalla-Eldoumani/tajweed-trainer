@@ -143,43 +143,39 @@ function parseVerseKey(verseKey: string): { surah: number; ayah: number } {
   return { surah: s, ayah: a };
 }
 
-export async function getTajweedPage(pageNumber: number): Promise<MushafPageData> {
+async function versesByApiPage(page: number): Promise<VerseTajweed[]> {
+  const url = `${BASE_URL}/verses/by_page/${page}?words=false&fields=text_uthmani,text_uthmani_tajweed,page_number,juz_number&per_page=50`;
+  const data = await fetchWithCache<QuranApiResponse>(url);
+  return data.verses.map((v: QuranApiVerse) => ({
+    verseKey: v.verse_key,
+    ...parseVerseKey(v.verse_key),
+    tajweedHtml: colouredText(v),
+    juzNumber: v.juz_number ?? 0,
+  }));
+}
+
+/**
+ * The verses of a page. `keys` are the ones the page fonts have on it. The API goes by an older printing, and on
+ * 25 pages it has some of them on the page before or after.
+ */
+export async function getTajweedPage(pageNumber: number, keys: readonly string[]): Promise<MushafPageData> {
   if (pageNumber < 1 || pageNumber > 604) {
     throw new Error(`Invalid Mushaf page number: ${pageNumber}`);
   }
-  const url = `${BASE_URL}/verses/by_page/${pageNumber}?words=false&fields=text_uthmani,text_uthmani_tajweed,page_number,juz_number&per_page=50`;
-  const data = await fetchWithCache<QuranApiResponse>(url);
-
-  const verses: VerseTajweed[] = data.verses.map((v: QuranApiVerse) => {
-    const { surah, ayah } = parseVerseKey(v.verse_key);
-    return {
-      verseKey: v.verse_key,
-      surah,
-      ayah,
-      tajweedHtml: colouredText(v),
-      juzNumber: v.juz_number ?? 0,
-    };
+  const found = new Map<string, VerseTajweed>();
+  for (const page of [pageNumber, pageNumber - 1, pageNumber + 1]) {
+    if (page < 1 || page > 604 || keys.every((key) => found.has(key))) continue;
+    for (const verse of await versesByApiPage(page)) found.set(verse.verseKey, verse);
+  }
+  const verses = keys.map((key) => {
+    const verse = found.get(key);
+    if (!verse) throw new Error(`Quran API: ${key} isn't near page ${pageNumber}`);
+    return verse;
   });
 
   // A surah "starts on this page" when its first ayah appears here.
-  const surahsOnPage: SurahHeader[] = [];
-  const seen = new Set<number>();
-  for (const v of verses) {
-    if (v.ayah === 1 && !seen.has(v.surah)) {
-      seen.add(v.surah);
-      const meta = BUNDLED_SURAH_INDEX.find((s) => s.number === v.surah);
-      if (meta) surahsOnPage.push(meta);
-    }
-  }
-
-  const juzNumber = verses[0]?.juzNumber ?? 0;
-
-  return {
-    pageNumber,
-    juzNumber,
-    verses,
-    surahsOnPage,
-  };
+  const surahsOnPage = verses.flatMap(({ surah, ayah }) => (ayah === 1 ? BUNDLED_SURAH_INDEX.filter((s) => s.number === surah) : []));
+  return { pageNumber, juzNumber: verses[0]?.juzNumber ?? 0, verses, surahsOnPage };
 }
 
 export function getStartPageForSurah(surahNumber: number): number {
@@ -187,45 +183,24 @@ export function getStartPageForSurah(surahNumber: number): number {
   return meta?.pages[0] ?? 1;
 }
 
-// --- Reading depth: translations, tafsir, word-by-word -----------------------
-// Every field is fetched from the authenticated Quran.com API and never
-// generated. Requests are made per chapter (not per ayah) and cached, per the
-// rate-limit edge case. Tafsir and translation HTML pass through the shared
-// sanitizer before they can reach a renderer.
+// --- What a verse means -----------------------------------------------------
+// Translations and tafsir come from the API as HTML and go through the sanitizer before anything draws them.
 
-interface TranslationsApiResponse {
-  verses: Array<{ verse_key: string; translations?: Array<{ text?: string }> }>;
+/** One verse's translation, or null when the API has none. */
+export async function getTranslation(verseKey: string, translationId: number): Promise<string | null> {
+  if (!isValidVerseKey(verseKey) || !isValidResourceId(translationId)) return null;
+  const data = await fetchWithCache<{ verse?: { translations?: { text?: string }[] } }>(
+    `${BASE_URL}/verses/by_key/${verseKey}?translations=${translationId}`,
+  );
+  const text = data.verse?.translations?.[0]?.text;
+  return typeof text === "string" ? sanitizeTafsirHtml(text) : null;
 }
 
-// verse_key ("s:a") -> sanitized translation text, for a whole chapter in one call.
-export async function getTranslationsForChapter(
-  surah: number,
-  translationId: number,
-): Promise<Record<string, string>> {
-  if (!isValidResourceId(translationId)) return {};
-  const url = `${BASE_URL}/verses/by_chapter/${clampSurah(surah)}?translations=${translationId}&fields=text_uthmani&per_page=286`;
-  const data = await fetchWithCache<TranslationsApiResponse>(url);
-  const out: Record<string, string> = {};
-  for (const v of data.verses ?? []) {
-    const text = v.translations?.[0]?.text;
-    if (typeof text === "string") out[v.verse_key] = sanitizeTafsirHtml(text);
-  }
-  return out;
-}
-
-interface TafsirApiResponse {
-  tafsir?: { text?: string };
-  tafsirs?: Array<{ text?: string }>;
-}
-
-// Sanitized tafsir HTML for one verse; empty string when none is available.
-export async function getTafsirForVerse(verseKey: string, tafsirId: number): Promise<string> {
-  if (!isValidVerseKey(verseKey) || !isValidResourceId(tafsirId)) return "";
-  // /quran/tafsirs/{id}?verse_key= answers with an empty list now.
-  const url = `${BASE_URL}/tafsirs/${tafsirId}/by_ayah/${encodeURIComponent(verseKey)}`;
-  const data = await fetchWithCache<TafsirApiResponse>(url);
-  const text = data.tafsir?.text ?? data.tafsirs?.[0]?.text ?? "";
-  return typeof text === "string" ? sanitizeTafsirHtml(text) : "";
+/** The tafsir of a verse, or of the few verses it's written for together. Null when there's none. */
+export async function getTafsir(verseKey: string, tafsirId: number): Promise<string | null> {
+  if (!isValidVerseKey(verseKey) || !isValidResourceId(tafsirId)) return null;
+  const data = await fetchWithCache<{ tafsir?: { text?: string } }>(`${BASE_URL}/tafsirs/${tafsirId}/by_ayah/${verseKey}`);
+  return data.tafsir?.text ? sanitizeTafsirHtml(data.tafsir.text) : null;
 }
 
 // One raw word from the by_chapter (words=true) response. char_type_name is
@@ -290,6 +265,14 @@ export async function getWordsForChapter(surah: number): Promise<Record<string, 
     out[v.verse_key] = toRealVerseWords(v.words ?? [], v.text_uthmani);
   }
   return out;
+}
+
+/** The words of one verse, with how each one sounds and what it means. */
+export async function getWordsForVerse(verseKey: string): Promise<VerseWord[]> {
+  if (!isValidVerseKey(verseKey)) return [];
+  const url = `${BASE_URL}/verses/by_key/${verseKey}?words=true&word_fields=text_uthmani&fields=text_uthmani`;
+  const { verse } = await fetchWithCache<{ verse?: WordsApiResponse["verses"][number] }>(url);
+  return toRealVerseWords(verse?.words ?? [], verse?.text_uthmani);
 }
 
 interface ResourceApiResponse {
