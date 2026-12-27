@@ -1,0 +1,37 @@
+{
+ "search": {
+  "query": "mercy",
+  "total_results": 3,
+  "current_page": 1,
+  "total_pages": 1,
+  "results": [
+   {
+    "verse_key": "1:1",
+    "translations": [
+     {
+      "text": "In the name of Allāh, the Entirely <em>Merciful</em>, the Especially <em>Merciful</em>.",
+      "resource_id": 20
+     }
+    ]
+   },
+   {
+    "verse_key": "1:3",
+    "translations": [
+     {
+      "text": "The Entirely <em>Merciful</em>, the Especially <em>Merciful</em>,",
+      "resource_id": 20
+     }
+    ]
+   },
+   {
+    "verse_key": "17:24",
+    "translations": [
+     {
+      "text": "And lower to them the wing of humility out of <em>mercy</em> and say, \"My Lord, have <em>mercy</em> upon them as they brought me up [when I was] small.\"",
+      "resource_id": 20
+     }
+    ]
+   }
+  ]
+ }
+}
