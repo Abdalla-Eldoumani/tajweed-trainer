@@ -41,7 +41,7 @@ export function useFollowAlong(): FollowAlongState {
   // is the only place that reads it broadly; consumers scope to verseKey so a
   // time tick does not re-render the whole page.
   const currentTime = usePlayer((s) => s.currentTime);
-  const reciter = usePlayer((s) => s.reciter);
+  const reciter = usePlayer((s) => s.voice);
 
   const [segments, setSegments] = useState<WordSegment[] | null>(null);
 
