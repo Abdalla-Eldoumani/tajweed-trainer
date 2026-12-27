@@ -1,12 +1,7 @@
 import { afterEach, describe, it, expect, vi } from "vitest";
-import { getTafsir, toRealVerseWords } from "@/lib/quran-api";
+import { getTafsir, searchVerses, toRealVerseWords } from "@/lib/quran-api";
 
-// The pure half of getWordsForChapter, tested by direct import. quran-api.ts is
-// coverage-excluded (its network half — fetch/cache/retry — is covered by e2e), so
-// only this mapper is exercised here, exactly as audio-api.test.ts imports and
-// tests only the pure activeWordIndex.
-//
-// The Quran.com by_chapter (words=true) response appends a trailing
+// The Quran.com by_key (words=true) response appends a trailing
 // char_type_name:"end" pseudo-word carrying the ayah number (verified live:
 // 112:1 -> 5 words, the 5th is end = "١"). toRealVerseWords must drop that marker
 // and re-index positions 1..N over the surviving real words. The word TEXT in
@@ -110,14 +105,30 @@ describe("toRealVerseWords - spelling", () => {
 });
 
 // live-data.test.ts asks the API itself.
-describe("getTafsir", () => {
-  const answer = (body: unknown) => {
-    const fetched = vi.fn(async (_url: string) => new Response(JSON.stringify(body)));
-    vi.stubGlobal("fetch", fetched);
-    return fetched;
-  };
-  afterEach(() => vi.unstubAllGlobals());
+const answer = (body: unknown) => {
+  const fetched = vi.fn(async (_url: string) => new Response(JSON.stringify(body)));
+  vi.stubGlobal("fetch", fetched);
+  return fetched;
+};
+afterEach(() => vi.unstubAllGlobals());
 
+describe("searchVerses", () => {
+  it("asks for one page in the chosen translation, and says how many there are in all", async () => {
+    const fetched = answer({ search: { total_results: 47, results: [{ verse_key: "1:3", translations: [{ text: "a <em>b</em>" }] }, { verse_key: "nowhere" }] } });
+    expect(await searchVerses("mercy", 85, 2)).toEqual({ verses: [{ verseKey: "1:3", text: "a <em>b</em>" }], total: 47 });
+    const asked = new URL(fetched.mock.calls[0][0]).searchParams;
+    expect(Object.fromEntries(asked)).toEqual({ q: "mercy", size: "20", page: "2", translations: "85" });
+  });
+
+  it("doesn't ask for less than two letters, and finds nothing in an empty answer", async () => {
+    const fetched = answer({});
+    expect(await searchVerses("a")).toEqual({ verses: [], total: 0 });
+    expect(fetched).not.toHaveBeenCalled();
+    expect(await searchVerses("nothing at all")).toEqual({ verses: [], total: 0 });
+  });
+});
+
+describe("getTafsir", () => {
   it("asks for the verse by its key", async () => {
     const fetched = answer({ tafsir: { text: "<p>Tafsir of the verse.</p>" } });
     expect(await getTafsir("2:255", 169)).toBe("<p>Tafsir of the verse.</p>");
