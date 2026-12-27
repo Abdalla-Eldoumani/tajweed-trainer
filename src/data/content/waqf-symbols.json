@@ -3,8 +3,8 @@
   "title_en": "Waqf Symbols (Stopping Marks)",
   "title_ar": "علامات الوقف",
   "category": "waqf",
-  "introduction": "The mushaf has small signs that tell you where to stop, pause, or read on. They aren't part of the Quran. Scholars added them to help, and printed mushafs use different sets. The mushaf in this app has seven of the signs below: مـ, قلى, ج, صلى, لا, ∴ and س. It's the set of the Egyptian mushaf, which the Madinah mushaf follows. The other four aren't in it. ط, ز and ص come from al-Sajawandi (died 560 AH), and you'll see them in Turkish and Indo-Pak mushafs. قف is in some other printings. Whichever mushaf you use, many scholars count stopping at the end of a verse as a Sunnah.",
-  "introduction_ar": "في المصحف علامات صغيرة تدلّ القارئ على مواضع الوقف والسكت والوصل. وهي ليست من القرآن، بل وضعها العلماء إعانة للقارئ، وتختلف من مصحف مطبوع إلى آخر. وفي مصحف هذا التطبيق سبع من العلامات الآتية: مـ وقلى وج وصلى ولا و∴ وس، وهي علامات المصحف المصري الذي تبعه مصحف المدينة النبوية. أما الأربع الأخرى فليست فيه: فعلامات ط وز وص من وضع السجاوندي (ت ٥٦٠ هـ)، وتجدها في مصاحف الأتراك والقارة الهندية، وعلامة قف في مصاحف أخرى. وفي كل المصاحف عدّ كثير من العلماء الوقف على رؤوس الآي سنّة.",
+  "introduction": "The mushaf has small signs that tell you where to stop, pause, or read on. They aren't part of the Qur'an. Scholars added them to help, and printed mushafs use different sets. The mushaf in this app is a newer printing of the Madinah mushaf, and it has six of the signs below: مـ, قلى, ج, صلى, ∴ and س. Older printings also have لا, which makes the set of the Egyptian mushaf that the Madinah mushaf follows. The other four aren't in either. ط, ز and ص come from al-Sajawandi (died 560 AH), and you'll see them in Turkish and Indo-Pak mushafs. قف is in some other printings. Whichever mushaf you use, many scholars count stopping at the end of a verse as a Sunnah.",
+  "introduction_ar": "في المصحف علامات صغيرة تدلّ القارئ على مواضع الوقف والسكت والوصل. وهي ليست من القرآن، بل وضعها العلماء إعانة للقارئ، وتختلف من مصحف مطبوع إلى آخر. ومصحف هذا التطبيق طبعة حديثة من مصحف المدينة النبوية، وفيه ستّ من العلامات الآتية: مـ وقلى وج وصلى و∴ وس. وفي الطبعات الأقدم علامة لا أيضًا، وبها تتمّ علامات المصحف المصري الذي تبعه مصحف المدينة. أما الأربع الأخرى فليست فيهما: فعلامات ط وز وص من وضع السجاوندي (ت ٥٦٠ هـ)، وتجدها في مصاحف الأتراك والقارة الهندية، وعلامة قف في مصاحف أخرى. وفي كل المصاحف عدّ كثير من العلماء الوقف على رؤوس الآي سنّة.",
   "symbols": [
     {
       "id": "waqf-lazim",
@@ -60,9 +60,9 @@
       "symbol": "لا",
       "title_en": "La (Do Not Stop)",
       "title_ar": "الوقف الممنوع",
-      "description": "Don't choose to stop here, because the meaning isn't complete yet. If your breath runs out, stop, then go back a little and read on. See 39:33. Newer printings of the Madinah mushaf leave this sign out.",
-      "description_ar": "لا تتعمّد الوقف هنا، لأنّ المعنى لم يتمّ. فإن انقطع نفَسك فقف، ثمّ ارجع قليلًا وأكمل. انظر ٣٩:٣٣. وقد تركت طبعات مصحف المدينة الأحدث هذه العلامة.",
-      "in_app_mushaf": true,
+      "description": "Don't choose to stop here, because the meaning isn't complete yet. If your breath runs out, stop, then go back a little and read on. Older printings of the Madinah mushaf have this sign, as at 39:33. Newer ones leave it out, and so does the mushaf in this app.",
+      "description_ar": "لا تتعمّد الوقف هنا، لأنّ المعنى لم يتمّ. فإن انقطع نفَسك فقف، ثمّ ارجع قليلًا وأكمل. وهذه العلامة في الطبعات الأقدم من مصحف المدينة، كما في ٣٩:٣٣. وتركتها الطبعات الأحدث، ومنها مصحف هذا التطبيق.",
+      "in_app_mushaf": false,
       "example": "بِهِۦٓ‌ۙ",
       "ref": "39:33"
     },
