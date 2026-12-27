@@ -3,8 +3,8 @@
   "title_en": "Rules of Madd (Elongation)",
   "title_ar": "أحكام المد",
   "category": "madd",
-  "introduction": "Madd means 'to stretch' or 'lengthen.' It refers to elongating the sound of one of three Madd letters: Alif (ا), Waw (و), or Yaa (ي). The length depends on what follows the Madd letter, specifically whether a Hamzah (ء) or Sukoon follows.",
-  "introduction_ar": "المد لغة: الزيادة. واصطلاحا: إطالة الصوت بحرف من حروف المد الثلاثة: الألف (ا)، والواو (و)، والياء (ي). ويتفاوت مقدار المد بحسب ما يأتي بعد حرف المد، خاصّة عند وجود الهمزة (ء) أو السكون.",
+  "introduction": "Madd means 'to stretch' or 'lengthen.' It's holding the sound of one of three Madd letters: Alif (ا), Waw (و), or Yaa (ي). How long you hold it depends on what comes after the letter, a Hamzah (ء) or a Sukoon. The counts here are for Hafs by the way of al-Shatibiyyah. Whatever count you choose for a kind of Madd, keep to it for the whole recitation.",
+  "introduction_ar": "المد لغة: الزيادة. واصطلاحًا: إطالة الصوت بحرف من حروف المد الثلاثة: الألف (ا)، والواو (و)، والياء (ي). ويتفاوت مقداره بحسب ما يأتي بعد حرف المد من همزة (ء) أو سكون. والمقادير هنا لحفص من طريق الشاطبية. وإذا اخترت مقدارًا لنوع من المدود فالتزمه في القراءة كلها.",
   "madd_letters": [
     {
       "arabic": "ا",
@@ -35,10 +35,10 @@
       "title_en": "Madd Tabee'i (Natural Madd)",
       "title_ar": "المد الطبيعي",
       "beats": 2,
-      "obligation": "Required",
-      "obligation_ar": "أصلي لازم",
-      "description": "The basic, natural elongation. Occurs when a Madd letter is NOT followed by a Hamzah or Sukoon. Always exactly 2 beats.",
-      "description_ar": "المد الأصلي الذي لا تقوم ذات حرف المد إلا به. يقع عندما لا يأتي بعد حرف المد همزة ولا سكون. ومقداره حركتان دائما.",
+      "obligation": "Original (Asli)",
+      "obligation_ar": "أصلي",
+      "description": "The basic, natural elongation, with no Hamzah or Sukoon after the Madd letter. Always 2 beats. The small waw and yaa written after the Haa of 'him' or 'it' (Silah) are held the same way, and so is the Alif you stop on in place of a double fathah (Madd 'Iwad).",
+      "description_ar": "المد الأصلي الذي لا تقوم ذات حرف المد إلا به. يقع عندما لا يأتي بعد حرف المد همزة ولا سكون. ومقداره حركتان دائمًا. ويُلحق به مدّ الصلة الصغرى، وهو الواو والياء الصغيرتان بعد هاء الضمير، ومدّ العوض، وهو الألف التي يوقف عليها بدلًا من تنوين الفتح.",
       "trigger": "Madd letter with no Hamzah or Sukoon after it",
       "trigger_ar": "حرف مدّ لا يليه همزة ولا سكون",
       "examples": [
@@ -65,6 +65,18 @@
           "rule_applied": "Madd Tabee'i: Waw after Dammah, 2 beats",
           "rule_applied_ar": "مدّ طبيعي: واو بعد ضمّة، حركتان",
           "surah_name_ar": "البقرة"
+        },
+        {
+          "arabic": "فِيهَا",
+          "transliteration": "feehaa",
+          "translation": "in it",
+          "surah": 2,
+          "ayah": 39,
+          "surah_name_en": "Al-Baqarah",
+          "highlight_word": "فِيهَا",
+          "rule_applied": "Madd Tabee'i: Yaa after Kasrah, 2 beats",
+          "rule_applied_ar": "مدّ طبيعي: ياء بعد كسرة، حركتان",
+          "surah_name_ar": "البقرة"
         }
       ]
     },
@@ -76,8 +88,8 @@
       "beats": "4-5",
       "obligation": "Obligatory (Wajib)",
       "obligation_ar": "واجب",
-      "description": "When a Madd letter is followed by a Hamzah (ء) WITHIN THE SAME WORD. Must be elongated for 4-5 beats.",
-      "description_ar": "إذا جاء بعد حرف المدّ همزة (ء) في الكلمة نفسها. ومقداره أربع أو خمس حركات وجوبا.",
+      "description": "When a Madd letter is followed by a Hamzah (ء) in the same word. It has to be held for 4 or 5 beats. If the Hamzah is the last letter and you stop on it, 6 is allowed too.",
+      "description_ar": "إذا جاء بعد حرف المدّ همزة (ء) في الكلمة نفسها. ومقداره أربع أو خمس حركات وجوبًا. وإذا كانت الهمزة آخر الكلمة ووقفت عليها جاز فيه ستّ حركات أيضًا.",
       "trigger": "Madd letter + Hamzah in same word",
       "trigger_ar": "حرف مدّ تليه همزة في الكلمة ذاتها",
       "examples": [
@@ -95,7 +107,7 @@
         },
         {
           "arabic": "ٱلسُّوٓءَ",
-          "transliteration": "soo'a",
+          "transliteration": "as-soo'a",
           "translation": "evil",
           "surah": 4,
           "ayah": 17,
@@ -115,8 +127,8 @@
       "beats": "4-5",
       "obligation": "Permissible (Jaiz)",
       "obligation_ar": "جائز",
-      "description": "When a Madd letter is at the END of one word and the NEXT word begins with a Hamzah. Elongated for 4-5 beats.",
-      "description_ar": "إذا جاء حرف المدّ في آخر كلمة وكانت الكلمة التي بعدها تبدأ بهمزة. ومقداره أربع أو خمس حركات.",
+      "description": "When a Madd letter ends one word and the next word begins with a Hamzah. Held for 4 or 5 beats by the way of al-Shatibiyyah. In al-Tayyibah Hafs also has 2 beats here, but that way of reading has rules of its own, so don't mix it in without a teacher. A small waw or yaa (Silah) with a Hamzah after it is held like Munfasil.",
+      "description_ar": "إذا جاء حرف المدّ في آخر كلمة وكانت الكلمة التي بعدها تبدأ بهمزة. ومقداره أربع أو خمس حركات من طريق الشاطبية. وورد القصر لحفص بحركتين من طريق طيبة النشر، وله أحكام تترتّب عليه، فلا تخلطه بغيره من غير معلّم. ومثله مدّ الصلة الكبرى، وهو الواو أو الياء الصغيرة بعد هاء الضمير إذا جاءت بعدها همزة.",
       "trigger": "Madd letter at end of word + Hamzah at start of next word",
       "trigger_ar": "حرف مدّ في آخر كلمة وهمزة في أوّل الكلمة التي بعدها",
       "examples": [
@@ -133,13 +145,13 @@
           "surah_name_ar": "البقرة"
         },
         {
-          "arabic": "قَالُوٓاْ ءَامَنَّا",
+          "arabic": "قَالُوٓا۟ ءَامَنَّا",
           "transliteration": "qaaloo aamannaa",
           "translation": "they said: we believe",
           "surah": 2,
           "ayah": 14,
           "surah_name_en": "Al-Baqarah",
-          "highlight_word": "قَالُوٓاْ ءَامَنَّا",
+          "highlight_word": "قَالُوٓا۟ ءَامَنَّا",
           "rule_applied": "Madd Munfasil: Waw at end of first word, Hamzah at start of second",
           "rule_applied_ar": "مدّ جائز منفصل: واو في آخر الأولى وهمزة في أوّل الثانية",
           "surah_name_ar": "البقرة"
@@ -154,8 +166,8 @@
       "beats": "2, 4, or 6",
       "obligation": "Permissible",
       "obligation_ar": "جائز",
-      "description": "When a Madd letter is followed by a letter that receives a temporary Sukoon because the reciter pauses or stops. Can be held for 2, 4, or 6 beats. If not stopping, it reverts to Madd Tabee'i (2 beats).",
-      "description_ar": "إذا جاء بعد حرف المدّ حرف سكنّاه عارضا بسبب الوقف. ومقداره حركتان أو أربع أو ستّ حركات. وإن وُصل عاد مدّا طبيعيا بمقدار حركتين.",
+      "description": "When the letter after a Madd letter loses its vowel because you stop on it. Held for 2, 4, or 6 beats. If you read on, it goes back to Madd Tabee'i (2 beats).",
+      "description_ar": "إذا جاء بعد حرف المدّ حرف سكن سكونًا عارضًا بسبب الوقف. ومقداره حركتان أو أربع أو ستّ حركات. وإن وُصل عاد مدًّا طبيعيًّا بمقدار حركتين.",
       "trigger": "Madd letter + letter given temporary Sukoon when stopping",
       "trigger_ar": "حرف مدّ يليه حرف سُكِّن عارضا للوقف",
       "examples": [
@@ -191,12 +203,12 @@
       "title_en": "Madd Lazim (Necessary Elongation)",
       "title_ar": "المد اللازم",
       "beats": 6,
-      "obligation": "Obligatory (Wajib)",
-      "obligation_ar": "لازم واجب",
-      "description": "When a Madd letter is followed by a PERMANENT Sukoon (or Shaddah) in the same word. Always exactly 6 beats. This is the longest Madd. Subdivided into Kalimi (word-based) and Harfi (letter-based, in Muqatta'at letters at beginnings of surahs).",
-      "description_ar": "إذا جاء بعد حرف المدّ سكون أصلي (أو شدّة) في الكلمة نفسها. ومقداره ستّ حركات لزوما، وهو أطول المدود. ويُقسم إلى كلمي (في الكلمة) وحرفي (في الحروف المقطّعة في أوائل السور).",
+      "obligation": "Necessary (Lazim)",
+      "obligation_ar": "لازم",
+      "description": "When a Madd letter is followed by a permanent Sukoon or a Shaddah in the same word. Held for 6 beats, the longest Madd. It's Kalimi in a word, and Harfi in the letters that open some surahs. Three cases have a second way. The 'Ayn that opens Maryam (19:1) and comes in Ash-Shura (42:2) can be 6 or 4, and 6 is preferred. The Meem of الٓمٓ at the start of Aal 'Imran can be 6 or 2 if you join it to ٱللَّهُ. And in ءَآلذَّكَرَيْنِ (6:143, 6:144), ءَآلْـَٔـٰنَ (10:51, 10:91) and ءَآللَّهُ (10:59, 27:59) the second Hamzah can be softened (Tas-heel) with no Madd.",
+      "description_ar": "إذا جاء بعد حرف المدّ سكون أصلي أو شدّة في الكلمة نفسها. ومقداره ستّ حركات، وهو أطول المدود. ويكون كلميًّا في الكلمة، وحرفيًّا في الحروف المقطّعة في أوائل السور. وفي ثلاثة مواضع وجه آخر: ففي العين من فاتحة مريم (١٩:١) ومن الشورى (٤٢:٢) ستّ أو أربع، والستّ مقدّمة. وفي الميم من الٓمٓ أوّل آل عمران ستّ أو حركتان إذا وُصلت بلفظ الجلالة ٱللَّهُ. وفي الكلمات الثلاث ءَآلذَّكَرَيْنِ (٦:١٤٣، ٦:١٤٤)، ءَآلْـَٔـٰنَ (١٠:٥١، ١٠:٩١)، ءَآللَّهُ (١٠:٥٩، ٢٧:٥٩) يجوز تسهيل الهمزة الثانية من غير مدّ.",
       "trigger": "Madd letter + permanent Sukoon/Shaddah in same word",
-      "trigger_ar": "حرف مدّ يليه سكون أصلي أو شدّة في الكلمة نفسها",
+      "trigger_ar": "حرف مدّ بعده سكون أصلي أو شدّة في الكلمة نفسها",
       "subtypes": [
         {
           "id": "kalimi-muthaqqal",
@@ -204,7 +216,7 @@
           "title_ar": "كلمي مثقّل",
           "description": "Madd letter followed by a letter with Shaddah within the same word.",
           "description_ar": "يأتي بعد حرف المدّ حرف مشدّد في الكلمة نفسها.",
-          "example_arabic": "الصَّاخَّةُ",
+          "example_arabic": "ٱلصَّآخَّةُ",
           "example_surah": 80,
           "example_ayah": 33
         },
@@ -212,11 +224,81 @@
           "id": "kalimi-mukhaffaf",
           "title_en": "Kalimi Mukhaffaf (Light Word Madd)",
           "title_ar": "كلمي مخفّف",
-          "description": "Madd letter followed by Sukoon (no Shaddah) in same word. Very rare. Occurs only in آلْآنَ (twice in Surah Yunus).",
-          "description_ar": "يأتي بعد حرف المدّ حرف ساكن غير مشدّد في الكلمة نفسها. ولم يقع في القرآن إلا في كلمة آلْآنَ (مرّتين في سورة يونس).",
-          "example_arabic": "آلْآنَ",
+          "description": "Madd letter followed by a Sukoon with no Shaddah in the same word. It's only in ءَآلْـَٔـٰنَ, twice in Surah Yunus.",
+          "description_ar": "يأتي بعد حرف المدّ حرف ساكن غير مشدّد في الكلمة نفسها. ولم يقع في القرآن إلا في كلمة ءَآلْـَٔـٰنَ، مرّتين في سورة يونس.",
+          "example_arabic": "ءَآلْـَٔـٰنَ",
           "example_surah": 10,
           "example_ayah": 51
+        },
+        {
+          "id": "harfi-muthaqqal",
+          "title_en": "Harfi Muthaqqal (Heavy Letter Madd)",
+          "title_ar": "حرفي مثقّل",
+          "description": "An opening letter whose name ends in a letter that merges into the next one, like the Laam before Meem.",
+          "description_ar": "يأتي في حرف من حروف أوائل السور يُدغم آخر اسمه في الذي بعده، كاللام قبل الميم.",
+          "example_arabic": "الٓمٓر",
+          "example_surah": 13,
+          "example_ayah": 1
+        },
+        {
+          "id": "harfi-mukhaffaf",
+          "title_en": "Harfi Mukhaffaf (Light Letter Madd)",
+          "title_ar": "حرفي مخفّف",
+          "description": "An opening letter whose name ends in a letter that doesn't merge.",
+          "description_ar": "يأتي في حرف من حروف أوائل السور لا يُدغم آخر اسمه فيما بعده.",
+          "example_arabic": "نٓ",
+          "example_surah": 68,
+          "example_ayah": 1
+        }
+      ],
+      "examples": [
+        {
+          "arabic": "ٱلصَّآخَّةُ",
+          "transliteration": "aṣ-ṣaakhkhah",
+          "translation": "the deafening blast",
+          "surah": 80,
+          "ayah": 33,
+          "surah_name_en": "'Abasa",
+          "highlight_word": "ٱلصَّآخَّةُ",
+          "rule_applied": "Kalimi Muthaqqal: Alif followed by Khaa (خ) with a shaddah, 6 beats",
+          "rule_applied_ar": "كلمي مثقّل: ألف بعدها خاء (خ) مشدّدة، ستّ حركات",
+          "surah_name_ar": "عبس"
+        },
+        {
+          "arabic": "ءَآلْـَٔـٰنَ",
+          "transliteration": "aal-aan",
+          "translation": "now?",
+          "surah": 10,
+          "ayah": 51,
+          "surah_name_en": "Yunus",
+          "highlight_word": "ءَآلْـَٔـٰنَ",
+          "rule_applied": "Kalimi Mukhaffaf: Alif followed by Laam (ل) with a permanent sukoon, 6 beats",
+          "rule_applied_ar": "كلمي مخفّف: ألف بعدها لام (ل) ساكنة سكونًا أصليًّا، ستّ حركات",
+          "surah_name_ar": "يونس"
+        },
+        {
+          "arabic": "الٓمٓر",
+          "transliteration": "alif laam meem raa",
+          "translation": "Alif Laam Meem Raa",
+          "surah": 13,
+          "ayah": 1,
+          "surah_name_en": "Ar-Ra'd",
+          "highlight_word": "الٓمٓر",
+          "rule_applied": "Harfi Muthaqqal: the Laam is held for 6 beats, and the end of its name merges into Meem",
+          "rule_applied_ar": "حرفي مثقّل: تُمدّ اللام ستّ حركات ويُدغم آخر اسمها في الميم",
+          "surah_name_ar": "الرعد"
+        },
+        {
+          "arabic": "نٓ",
+          "transliteration": "noon",
+          "translation": "Noon",
+          "surah": 68,
+          "ayah": 1,
+          "surah_name_en": "Al-Qalam",
+          "highlight_word": "نٓ",
+          "rule_applied": "Harfi Mukhaffaf: Noon is held for 6 beats and nothing merges",
+          "rule_applied_ar": "حرفي مخفّف: تُمدّ النون ستّ حركات من غير إدغام",
+          "surah_name_ar": "القلم"
         }
       ]
     },
@@ -226,22 +308,22 @@
       "title_en": "Madd Badal (Substitute Madd)",
       "title_ar": "مد البدل",
       "beats": 2,
-      "obligation": "Required",
-      "obligation_ar": "أصلي",
-      "description": "When a Hamzah PRECEDES a Madd letter (the reverse of Muttasil/Munfasil). The original form had two Hamzahs, but the second was replaced by a Madd letter. Held for 2 beats.",
-      "description_ar": "إذا تقدّمت الهمزة على حرف المدّ (عكس المتصل والمنفصل). وأصله همزتان، أُبدلت الثانية حرف مدّ. ومقداره حركتان.",
+      "obligation": "Permissible (Jaiz), and Hafs has only 2 beats",
+      "obligation_ar": "جائز، وليس لحفص فيه إلا القصر",
+      "description": "When a Hamzah comes before a Madd letter, the reverse of Muttasil and Munfasil. Most of these words first had two Hamzahs, and the second turned into a Madd letter. Hafs holds it for 2 beats.",
+      "description_ar": "إذا تقدّمت الهمزة على حرف المدّ (عكس المتصل والمنفصل). وأصله في الغالب همزتان، أُبدلت الثانية حرف مدّ. ومقداره حركتان عند حفص.",
       "trigger": "Hamzah + Madd letter (Hamzah comes first)",
       "trigger_ar": "همزة قبل حرف المدّ",
       "examples": [
         {
-          "arabic": "ءَامَنُواْ",
+          "arabic": "ءَامَنُوا۟",
           "transliteration": "aamanoo",
           "translation": "they believed",
           "surah": 2,
           "ayah": 9,
           "surah_name_en": "Al-Baqarah",
-          "highlight_word": "ءَامَنُواْ",
-          "rule_applied": "Madd Badal: Hamzah preceded the Alif, 2 beats",
+          "highlight_word": "ءَامَنُوا۟",
+          "rule_applied": "Madd Badal: Hamzah before the Alif, 2 beats",
           "rule_applied_ar": "مدّ بدل: همزة قبل الألف، حركتان",
           "surah_name_ar": "البقرة"
         },
@@ -253,7 +335,7 @@
           "ayah": 4,
           "surah_name_en": "Al-Fath",
           "highlight_word": "إِيمَـٰنًا",
-          "rule_applied": "Madd Badal: Hamzah preceded the Yaa, 2 beats",
+          "rule_applied": "Madd Badal: Hamzah before the Yaa, 2 beats",
           "rule_applied_ar": "مدّ بدل: همزة قبل الياء، حركتان",
           "surah_name_ar": "الفتح"
         }
@@ -267,8 +349,8 @@
       "beats": "2, 4, or 6",
       "obligation": "Permissible (only when stopping)",
       "obligation_ar": "جائز عند الوقف",
-      "description": "Applies to Waw Sakinah or Yaa Sakinah preceded by Fathah (not their matching vowels). Only elongated when stopping on the word. These are the Leen letters (soft letters).",
-      "description_ar": "يقع في الواو الساكنة أو الياء الساكنة المسبوقتين بفتحة (لا بضمّة أو كسرة). ولا يُمدّ إلا عند الوقف على الكلمة. وهما حرفا اللين.",
+      "description": "Waw Sakinah or Yaa Sakinah after a Fathah, with one letter after it that you stop on. Held for 2, 4, or 6 beats when you stop, and with no Madd when you read on. Scholars differ on the shortest way. Many say 2 beats, as in 'Arid, and some say no Madd at all.",
+      "description_ar": "يقع في الواو الساكنة أو الياء الساكنة بعد فتحة، إذا كان بعدها حرف يوقف عليه. ومقداره حركتان أو أربع أو ستّ عند الوقف، ولا مدّ فيه عند الوصل. واختلف العلماء في وجه القصر فيه: فكثير منهم يجعله حركتين كالعارض للسكون، وبعضهم يجعله ترك المدّ.",
       "trigger": "Waw/Yaa Sakinah preceded by Fathah, when stopping",
       "trigger_ar": "واو أو ياء ساكنة بعد فتحة، عند الوقف",
       "examples": [
