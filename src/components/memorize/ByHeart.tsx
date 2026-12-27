@@ -29,6 +29,10 @@ export function ByHeart() {
     </Link>
   );
 
+  // Somebody who starts from nothing adds one surah after another, so for them the form stays at the top.
+  const [starting, setStarting] = useState<boolean | null>(null);
+  if (mounted && starting === null) setStarting(known === 0);
+
   const [days, setDays] = useState(0);
   const { currentStreak = 0, longestStreak = 0, lastRevisionDate = "" } = progress.memorizationStreak ?? {};
   useEffect(() => setDays(daysInARow(currentStreak, lastRevisionDate)), [currentStreak, lastRevisionDate]);
@@ -46,6 +50,7 @@ export function ByHeart() {
         {days > 0 && longestStreak > days && ` ${t("practice.longest").replace("{days}", count("day", longestStreak))}`}
       </p>
 
+      {starting && <Change title={t("heart.add")} className="mt-8" />}
       {known > 0 ? (
         <>
           <Today known={memorized} />
@@ -64,17 +69,14 @@ export function ByHeart() {
           </section>
         </>
       ) : (
-        <>
-          <Change title={t("heart.add")} className="mt-8" />
-          <p className="mt-6 max-w-read">
-            <Sentence text={t("heart.learnNew")} parts={{ pieces: link("pieces"), repeat: link("repeat") }} />
-          </p>
-        </>
+        <p className="mt-6 max-w-read">
+          <Sentence text={t("heart.learnNew")} parts={{ pieces: link("pieces"), repeat: link("repeat") }} />
+        </p>
       )}
 
       <WholeMushaf known={memorized} />
       <Milestones known={memorized} />
-      {known > 0 && <Change title={t("heart.change")} className="mt-14" />}
+      {starting === false && <Change title={t("heart.change")} className="mt-14" />}
     </div>
   );
 }
