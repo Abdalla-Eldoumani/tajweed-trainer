@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { GlyphWord, InkedPart } from "@/lib/glyphs";
 import type { Inking } from "@/lib/page-font";
 import { useNoteText } from "@/lib/note-text";
 import { layOutVerse } from "@/lib/verse-layout";
 import { cn } from "@/lib/utils";
+import { NoteLines, useMeasure } from "./NoteLines";
 import { PageFont, usePageFonts } from "./PageFont";
+import { useTextFit } from "./useTextFit";
 import { Word } from "./Word";
 
 interface NotedVerseProps {
@@ -58,6 +60,7 @@ export function NotedVerse({
   const drawn = usePageFonts(near ? [page] : NONE);
   const noteText = useNoteText();
   const measure = useMeasure(root, noteSize);
+  const filled = useTextFit(root, drawn, `${page} ${words.length} ${words[0]?.glyph} ${width}`);
 
   useIsomorphicLayoutEffect(() => {
     const el = root.current;
@@ -80,6 +83,7 @@ export function NotedVerse({
       spread,
       align,
       measure,
+      filled,
       noteFor:
         notes &&
         ((part, word) => {
@@ -87,9 +91,7 @@ export function NotedVerse({
           return says === true ? noteText(part) : says || null;
         }),
     });
-  }, [words, width, min, max, noteSize, spread, align, measure, notes, noteText]);
-
-  let order = 0;
+  }, [words, width, min, max, noteSize, spread, align, measure, filled, notes, noteText]);
 
   return (
     <div ref={root} className={cn("q-verse", className)} data-reciting={lit !== null || undefined}>
@@ -114,29 +116,7 @@ export function NotedVerse({
                   />
                 );
               })}
-              {line.notes.map((note, i) => (
-                <span
-                  key={i}
-                  aria-hidden="true"
-                  className={cn("q-note", drop && "q-drop")}
-                  data-lit={note.word === lit || undefined}
-                  style={
-                    {
-                      "--note": note.parts[0].ink === "plain" ? "var(--ink)" : `var(--note-${note.parts[0].ink})`,
-                      "--turn": drop ? order++ : undefined,
-                      fontSize: `${noteSize}px`,
-                    } as CSSProperties
-                  }
-                >
-                  {note.lines.map(({ x, from }) => (
-                    <i key={x} style={{ left: `${x}px`, top: `${from}px`, height: `${Math.max(0, note.top - 2 - from)}px` }} />
-                  ))}
-                  {note.lines.length > 1 && <Bar xs={note.lines.map(({ x }) => x)} top={note.top - 2} />}
-                  <b dir="auto" style={{ left: `${note.left}px`, top: `${note.top}px` }}>
-                    {note.text}
-                  </b>
-                </span>
-              ))}
+              <NoteLines notes={line.notes} size={noteSize} lit={lit} drop={drop} />
             </div>
           ))}
         </div>
@@ -176,33 +156,4 @@ function useNear(root: React.RefObject<HTMLElement | null>): boolean {
     return () => observer.disconnect();
   }, [root]);
   return near;
-}
-
-/** Joins the lines of letters that share a note, like the beam over a group of notes. */
-function Bar({ xs, top }: { xs: number[]; top: number }) {
-  const left = Math.min(...xs);
-  return <i style={{ left: `${left}px`, top: `${top}px`, width: `${Math.max(...xs) - left + 1}px`, height: "1px" }} />;
-}
-
-/** Widths in the notes' own font, measured again once that font has loaded. */
-function useMeasure(root: React.RefObject<HTMLElement | null>, noteSize: number): (text: string) => number {
-  const [font, setFont] = useState<string | null>(null);
-  useEffect(() => {
-    if (!root.current) return;
-    const own = `500 ${noteSize}px ${getComputedStyle(root.current).fontFamily}`;
-    let alive = true;
-    const done = () => alive && setFont(own);
-    if (document.fonts?.load) document.fonts.load(own, "2 م").then(done, done);
-    else done();
-    return () => {
-      alive = false;
-    };
-  }, [root, noteSize]);
-
-  return useMemo(() => {
-    const context = font ? document.createElement("canvas").getContext("2d") : null;
-    if (context && font) context.font = font;
-    // Good enough for the frame before the font is known.
-    return (text: string) => (context ? context.measureText(text).width : text.length * noteSize * 0.42);
-  }, [font, noteSize]);
 }
