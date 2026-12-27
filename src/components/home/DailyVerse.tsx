@@ -1,22 +1,22 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { AudioPlayer } from "@/components/ui/AudioPlayer";
-import { QuranFrame } from "@/components/ui/QuranFrame";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { TajweedFollowText } from "@/components/ui/TajweedFollowText";
-import { RulesInVerse } from "@/components/learn/ColorLegend";
-import { useFollowAlong } from "@/hooks/useFollowAlong";
+import { NotedVerse } from "@/components/quran/NotedVerse";
+import { PlayVerse } from "@/components/ui/PlayVerse";
+import { useLitWord } from "@/hooks/useLitWord";
+import { useSettings } from "@/hooks/useSettings";
+import { useSmall } from "@/hooks/useSmall";
 import { useTranslation } from "@/lib/i18n";
-import { wordCount } from "@/lib/follow-along";
-import { getSnapshotKeys, getVerseSnapshotByKey } from "@/lib/verse-snapshots";
-import { pageForVerse } from "@/lib/navigation";
+import { DAILY_VERSES } from "@/lib/daily-verses";
+import { quotedVerse } from "@/lib/quoted-verses";
+import { getRecitation } from "@/lib/reciters";
 import { formatSurahReference } from "@/lib/utils";
 import surahIndex from "@/data/content/surah-index.json";
 import type { SurahHeader } from "@/lib/types";
 
 const INDEX = surahIndex as SurahHeader[];
+const every = () => true;
 
 function dayOfYear(d: Date): number {
   const start = new Date(d.getFullYear(), 0, 0);
@@ -24,51 +24,53 @@ function dayOfYear(d: Date): number {
 }
 
 export function DailyVerse() {
-  const { t, lang } = useTranslation();
-  const playing = useFollowAlong();
+  const { t, lang, isAr } = useTranslation();
+  const { settings } = useSettings();
   const [verseKey, setVerseKey] = useState<string | null>(null);
+  const small = useSmall();
 
   // After mount, because the page was built on some other day.
-  useEffect(() => {
-    const keys = getSnapshotKeys();
-    setVerseKey(keys[dayOfYear(new Date()) % keys.length]);
-  }, []);
+  useEffect(() => setVerseKey(DAILY_VERSES[dayOfYear(new Date()) % DAILY_VERSES.length]), []);
 
-  const verse = verseKey ? getVerseSnapshotByKey(verseKey) : undefined;
-  if (!verseKey || !verse) return null;
+  const verse = useMemo(() => (verseKey ? quotedVerse(verseKey) : undefined), [verseKey]);
+  const [surah, ayah] = (verseKey ?? "0:0").split(":").map(Number);
+  // The last glyph is the verse's number.
+  const lit = useLitWord(surah, ayah, (verse?.words.length ?? 0) - 1);
+  if (!verse) return null;
 
-  const [surah, ayah] = verseKey.split(":").map(Number);
-  const meta = INDEX.find((s) => s.number === surah);
-  const isPlaying = playing.verseKey === verseKey;
+  const name = INDEX[surah - 1];
+  const reciter = getRecitation(settings.reciter);
 
   return (
     <>
-      <SectionHeading className="mb-3">{t("home.dailyVerse")}</SectionHeading>
-      <QuranFrame>
-        <p className="text-center">
-          <TajweedFollowText
-            tajweedHtml={verse.tajweedHtml}
-            activeIdx={isPlaying ? playing.activeIdx : -1}
-            segmentCount={isPlaying ? wordCount(playing.segments ?? []) : 0}
-            size="xl"
-          />
+      <div className={HEIGHT}>
+        <NotedVerse
+          page={verse.page}
+          words={verse.words}
+          texts={verse.texts}
+          markup={verse.markup}
+          min={42}
+          max={128}
+          noteSize={small ? 17 : 20}
+          notes={every}
+          spread
+          drop
+          lit={lit}
+        />
+      </div>
+      <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
+        <PlayVerse surah={surah} ayah={ayah} surahName={isAr ? name.nameArabic : name.nameSimple} variant="solid" />
+        <p>
+          {formatSurahReference({ en: name.nameSimple, ar: name.nameArabic }, surah, ayah, lang)}
+          {reciter && <span className="text-soft">{t("home.readBy").replace("{name}", isAr ? reciter.nameAr : reciter.nameEn)}</span>}
         </p>
-        <div className="mt-4 flex flex-wrap items-center gap-x-4">
-          <AudioPlayer surah={surah} ayah={ayah} compact />
-          <span className="text-small text-text-muted">
-            {meta && formatSurahReference({ en: meta.nameSimple, ar: meta.nameArabic }, surah, ayah, lang)}
-          </span>
-          <Link
-            href={`/mushaf/page/${pageForVerse(surah, ayah)}?v=${verseKey}`}
-            className="ms-auto inline-flex items-center min-h-[44px] text-small text-primary dark:text-primary-light underline underline-offset-4 decoration-border hover:decoration-current"
-          >
-            {t("lesson.openInReader")}
-          </Link>
-        </div>
-      </QuranFrame>
-      <div className="mt-3">
-        <RulesInVerse tajweedHtml={verse.tajweedHtml} />
+        <Link href={`/mushaf/page/${verse.page}?v=${verseKey}`} className="link inline-flex min-h-tap items-center lg:ms-auto">
+          {t("home.openInMushaf")}
+        </Link>
       </div>
     </>
   );
 }
+
+// Room for the tallest of the verses, so the page under it stays where it is.
+const HEIGHT = "flex min-h-[26rem] flex-col justify-center py-4 sm:min-h-[20rem]";
