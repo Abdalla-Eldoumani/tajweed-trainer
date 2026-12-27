@@ -88,6 +88,13 @@ function colouredText(v: QuranApiVerse): string {
   return v.text_uthmani ? colourVerse(v.text_uthmani, v.text_uthmani_tajweed) : v.text_uthmani_tajweed;
 }
 
+/** One verse's letters with the colours on them. */
+export async function getTajweedVerse(verseKey: string): Promise<string> {
+  if (!isValidVerseKey(verseKey)) throw new Error(`Not a verse: ${verseKey}`);
+  const { verse } = await fetchWithCache<{ verse: QuranApiVerse }>(`${BASE_URL}/verses/by_key/${verseKey}?words=false&fields=text_uthmani,text_uthmani_tajweed`);
+  return colouredText(verse);
+}
+
 export async function getTajweedSurah(surah: number): Promise<{ verseKey: string; tajweedHtml: string }[]> {
   const url = `${BASE_URL}/verses/by_chapter/${surah}?words=false&fields=text_uthmani,text_uthmani_tajweed&per_page=286`;
   const data = await fetchWithCache<QuranApiResponse>(url);
