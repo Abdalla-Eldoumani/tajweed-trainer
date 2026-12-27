@@ -15,6 +15,7 @@ import { useBookmarks } from "@/hooks/useBookmarks";
 import { useMemorization } from "@/hooks/useMemorization";
 import { usePlayer } from "@/hooks/usePlayer";
 import { useSettings } from "@/hooks/useSettings";
+import { isInked } from "@/lib/glyphs";
 import { useTranslation } from "@/lib/i18n";
 import type { PageWord } from "@/lib/mushaf-page";
 import { getWordsForVerse } from "@/lib/quran-api";
@@ -30,7 +31,6 @@ import { VerseRepeat } from "./VerseRepeat";
 import { WordRules } from "./WordRules";
 
 const SPEEDS = [0.5, 0.75, 1] as const;
-const every = () => true;
 
 interface WordPanelProps {
   page: number;
@@ -72,7 +72,7 @@ export function WordPanel({ page, word, verse, surah, onMove }: WordPanelProps) 
             min={72}
             max={120}
             noteSize={20}
-            notes={every}
+            notes={isInked}
           />
           <div className="mt-3 flex items-start justify-between gap-4">
             <div>
