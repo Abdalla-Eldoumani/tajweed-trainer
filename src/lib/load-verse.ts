@@ -2,9 +2,8 @@
 // and the others are fetched once.
 
 import { loadGlyphVerse } from "./glyphs";
-import { quotedVerse, type QuotedVerse } from "./quoted-verses";
+import { quotedVerse, wholeVerse, type QuotedVerse } from "./quoted-verses";
 import { getTajweedVerse } from "./quran-api";
-import { spokenWords } from "./verse-words";
 
 const here = new Map<string, QuotedVerse>();
 const coming = new Map<string, Promise<QuotedVerse>>();
@@ -20,8 +19,7 @@ export function loadVerse(key: string): Promise<QuotedVerse> {
   let verse = coming.get(key);
   if (!verse) {
     verse = Promise.all([loadGlyphVerse(key), getTajweedVerse(key)]).then(([glyphs, html]) => {
-      const spoken = spokenWords(html);
-      const whole = { ...glyphs, texts: spoken.map(({ text }) => text), markup: spoken.map(({ html }) => html) };
+      const whole = wholeVerse(key, glyphs, html);
       here.set(key, whole);
       return whole;
     });
