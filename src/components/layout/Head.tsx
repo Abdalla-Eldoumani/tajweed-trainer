@@ -1,0 +1,88 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useSettings } from "@/hooks/useSettings";
+import { useTranslation } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
+import { NAV_ITEMS } from "./nav-data";
+
+/** The line at the top of every page, like the running head of a mushaf page. The five places move to the bottom on a phone. */
+export function Head() {
+  const pathname = usePathname();
+  const { settings, updateSettings } = useSettings();
+  const { t, isAr } = useTranslation();
+  const at = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+
+  return (
+    <>
+      <a
+        href="#content"
+        className="skip-link fixed start-3 top-3 z-50 bg-ink px-4 py-2 text-paper"
+        suppressHydrationWarning
+      >
+        {t("nav.skip")}
+      </a>
+
+      <header className="border-b border-ink" style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}>
+        <div className="mx-auto flex h-14 max-w-page items-stretch px-4 sm:px-8 md:h-16">
+          <Link href="/" className="me-6 flex items-center whitespace-nowrap text-body font-bold lg:me-12">
+            {/* The server renders English, and the stored language can be Arabic. */}
+            <span suppressHydrationWarning>{t("app.title")}</span>
+          </Link>
+          <nav aria-label={t("nav.main")} className="hidden items-stretch gap-6 md:flex lg:gap-9">
+            {NAV_ITEMS.map(({ href, label, labelAr }) => (
+              <Link
+                key={href}
+                href={href}
+                aria-current={at(href) ? "page" : undefined}
+                className={cn("-mb-px flex items-center border-b-[3px] pt-[3px]", at(href) ? "border-ink" : "border-transparent hover:border-line")}
+                suppressHydrationWarning
+              >
+                {isAr ? labelAr : label}
+              </Link>
+            ))}
+          </nav>
+          <div className="ms-auto flex items-stretch gap-5 lg:gap-7">
+            <button
+              type="button"
+              onClick={() => updateSettings({ language: isAr ? "en" : "ar" })}
+              className="flex min-w-tap items-center justify-center hover:underline"
+              lang={isAr ? "en" : "ar"}
+              aria-label={isAr ? "Switch to English" : "التبديل إلى العربية"}
+              suppressHydrationWarning
+            >
+              {isAr ? "English" : "عربي"}
+            </button>
+            <Link
+              href="/settings"
+              aria-current={at("/settings") ? "page" : undefined}
+              className={cn("-mb-px flex items-center border-b-[3px] pt-[3px]", at("/settings") ? "border-ink" : "border-transparent hover:border-line")}
+              suppressHydrationWarning
+            >
+              {t("nav.settings")}
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      <nav
+        aria-label={t("nav.main")}
+        className="fixed inset-x-0 bottom-0 z-40 flex justify-between border-t border-ink bg-paper px-2 md:hidden"
+        style={{ height: "var(--bar)", paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
+      >
+        {NAV_ITEMS.map(({ href, label, labelAr }) => (
+          <Link
+            key={href}
+            href={href}
+            aria-current={at(href) ? "page" : undefined}
+            className={cn("-mt-px flex min-w-tap flex-auto items-center justify-center border-t-[3px] px-1 pb-[3px]", at(href) ? "border-ink" : "border-transparent")}
+            suppressHydrationWarning
+          >
+            {isAr ? labelAr : label}
+          </Link>
+        ))}
+      </nav>
+    </>
+  );
+}
