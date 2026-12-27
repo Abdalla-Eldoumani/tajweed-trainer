@@ -7,6 +7,7 @@ import { PlayVerse } from "@/components/ui/PlayVerse";
 import { useLitWord } from "@/hooks/useLitWord";
 import { useSettings } from "@/hooks/useSettings";
 import { useSmall } from "@/hooks/useSmall";
+import { isInked } from "@/lib/glyphs";
 import { useTranslation } from "@/lib/i18n";
 import { DAILY_VERSES } from "@/lib/daily-verses";
 import { quotedVerse } from "@/lib/quoted-verses";
@@ -16,7 +17,6 @@ import surahIndex from "@/data/content/surah-index.json";
 import type { SurahHeader } from "@/lib/types";
 
 const INDEX = surahIndex as SurahHeader[];
-const every = () => true;
 
 function dayOfYear(d: Date): number {
   const start = new Date(d.getFullYear(), 0, 0);
@@ -52,7 +52,7 @@ export function DailyVerse() {
           min={42}
           max={128}
           noteSize={small ? 17 : 20}
-          notes={every}
+          notes={isInked}
           spread
           drop
           lit={lit}
