@@ -11,7 +11,7 @@ import {
   getResourceTranslations,
   getTafsir,
   getTajweedPage,
-  getTajweedSurah,
+  getTajweedVerse,
   getTranslation,
   getWordsForVerse,
   searchVerses,
@@ -36,10 +36,8 @@ describe.runIf(import.meta.env.MODE === "live")("Quran.com still sends", { timeo
     expect(verses[0].tajweedHtml).toContain("<tajweed class=");
   });
 
-  it("a surah's verses with their colours", async () => {
-    const verses = await getTajweedSurah(112);
-    expect(verses).toHaveLength(4);
-    expect(verses[0].tajweedHtml).toContain("<tajweed class=");
+  it("one verse with its colours", async () => {
+    expect(await getTajweedVerse("112:1")).toContain("<tajweed class=");
   });
 
   it("the words of a verse, with their sound and meaning", async () => {
