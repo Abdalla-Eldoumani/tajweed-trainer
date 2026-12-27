@@ -1,11 +1,12 @@
 import { notFound } from "next/navigation";
 import { preload } from "react-dom";
 import { MushafReader } from "@/components/mushaf/MushafReader";
-import basmala from "@/data/basmala.json";
 import { rawGlyphPage } from "@/lib/mushaf-glyphs";
 import { TOTAL_MUSHAF_PAGES } from "@/lib/navigation";
 import { pageFontUrl } from "@/lib/page-font";
 import { getChaptersIndex, getTajweedPage } from "@/lib/quran-api";
+import { textWords } from "@/lib/text-inks";
+import { getVerseSnapshot } from "@/lib/verse-snapshots";
 
 interface MushafPageRouteProps {
   params: Promise<{ page: string }>;
@@ -43,7 +44,7 @@ export default async function MushafPageRoute({ params }: MushafPageRouteProps) 
       key={number}
       page={number}
       glyphs={glyphs}
-      basmala={opens ? { glyphs: rawGlyphPage(1).w.slice(0, 4), text: basmala.text } : null}
+      basmala={opens ? { glyphs: rawGlyphPage(1).w.slice(0, 4), words: textWords(getVerseSnapshot(1, 1)!.tajweedHtml) } : null}
       data={data}
       surahs={surahs}
     />
