@@ -47,17 +47,13 @@ export function InkKey() {
   return (
     <dl>
       {LINES.map(({ name, inks, words }) => (
-        <div
-          key={name}
-          className="grid items-center gap-x-10 gap-y-1 border-t border-line py-4 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
-        >
-          <div className="max-w-[24rem]">
-            <dt className="text-h2">
-              <Inked ink={inks[0]}>{t(`key.${name}`)}</Inked>
-            </dt>
-            <dd>{t(`key.${name}.means`)}</dd>
-          </div>
-          <dd className="grid grid-cols-2 gap-x-2 gap-y-3 sm:grid-cols-4">
+        <div key={name} className="grid gap-x-10 border-t border-line py-4 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+          {/* These two meet in the middle, beside the words. */}
+          <dt className="max-w-[24rem] self-end text-h2">
+            <Inked ink={inks[0]}>{t(`key.${name}`)}</Inked>
+          </dt>
+          <dd className="max-w-[24rem] self-start max-md:mb-1">{t(`key.${name}.means`)}</dd>
+          <dd className="grid grid-cols-2 gap-x-2 gap-y-3 sm:grid-cols-4 md:col-start-2 md:row-span-2 md:row-start-1">
             {words.map((word) => (
               <KeyWordButton key={word.ink} {...word} />
             ))}
