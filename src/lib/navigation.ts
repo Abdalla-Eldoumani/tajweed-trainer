@@ -145,6 +145,13 @@ export function versesForHizb(hizb: number): string[] {
   return versesBetween(startSurah, startAyah, endSurah, endAyah);
 }
 
+/** Every verse of a page of the mushaf. */
+export function versesForPage(page: number): string[] {
+  const p = clampPage(page);
+  const [endSurah, endAyah] = p < TOTAL_MUSHAF_PAGES ? PAGE_STARTS[p] : [115, 1];
+  return versesBetween(...PAGE_STARTS[p - 1], endSurah, endAyah);
+}
+
 // Ayah count for a surah, from the bundled index. Used to build a continuous
 // playback queue when switching the player into full-surah mode.
 export function ayahCountForSurah(surah: number): number {
