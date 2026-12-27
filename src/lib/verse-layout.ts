@@ -29,6 +29,8 @@ export interface VerseLine {
   space: number;
   height: number;
   notes: PlacedNote[];
+  /** Notes that there was no room for. */
+  dropped: number;
 }
 
 export interface VerseLayout {
@@ -52,6 +54,11 @@ export interface VerseLayoutOptions {
   /** The words for a part, or null to leave it without a note. */
   noteFor?: (part: InkedPart, word: number) => string | null;
   measure: (text: string) => number;
+  /**
+   * How much of its glyph's width each word takes when it's drawn as text. The letters are in the same order there
+   * and stand closer together, so the thin lines move in with them.
+   */
+  filled?: readonly number[] | null;
 }
 
 // One more line makes the letters larger, and past this size the verse gets too tall for the page.
@@ -66,56 +73,73 @@ export function layOutVerse(words: readonly GlyphWord[], options: VerseLayoutOpt
 }
 
 function setIn(least: number, words: readonly GlyphWord[], options: VerseLayoutOptions): VerseLayout {
-  const { width, min, max, noteSize, spread, align = "center", noteFor, measure } = options;
+  const { width, min, max, spread } = options;
   const { size, lines } = fitVerse(words.map((word) => word.width), width, min, max, SPACE, least);
   const full = width / size;
 
   let start = 0;
-  let dropped = 0;
   const set = lines.map((count) => {
     const own = words.slice(start, start + count);
     const natural = own.reduce((sum, word) => sum + word.width, 0);
     const space = spread && count > 1 && natural / full > 0.8 ? (full - natural) / (count - 1) : SPACE;
-    const free = full - natural - space * (count - 1);
-
-    const baseline = ABOVE * size;
-    let edge = width - (align === "center" ? (free / 2) * size : 0);
-    const found: Found[] = [];
-    own.forEach((word, i) => {
-      edge -= word.width * size;
-      for (const part of word.parts) {
-        const text = noteFor?.(part, start + i);
-        if (!text) continue;
-        const line = { x: edge + part.x * size, from: baseline + part.y * size + 5 };
-        const before = found.at(-1);
-        // Neighbours in one word that say the same share one note.
-        if (before?.word === start + i && before.text === text) {
-          before.parts.push(part);
-          before.lines.push(line);
-        } else {
-          found.push({ word: start + i, parts: [part], text, lines: [line] });
-        }
-      }
-      edge -= space * size;
-    });
-
-    const depth = Math.max(...own.map((word) => word.depth));
-    const notes = arrange(found, width, measure);
-    dropped += found.length - notes.length;
-    const rowHeight = Math.round(noteSize * 1.2);
-    const top = baseline + Math.max(depth * size, 0.3 * size) + Math.max(14, size * 0.2);
-    const rows = 1 + Math.max(...notes.map((note) => note.row));
-    const line: VerseLine = {
-      start,
-      words: count,
-      space,
-      height: notes.length > 0 ? top + rows * rowHeight : baseline + Math.max(depth, 0.5) * size,
-      notes: notes.map(({ row, ...note }) => ({ ...note, top: top + row * rowHeight })),
-    };
+    const line = layOutLine(own, { ...options, start, size, space });
     start += count;
     return line;
   });
-  return { size, lines: set, dropped };
+  return { size, lines: set, dropped: set.reduce((sum, { dropped }) => sum + dropped, 0) };
+}
+
+export interface LineOptions extends Pick<VerseLayoutOptions, "width" | "noteSize" | "align" | "noteFor" | "measure" | "filled"> {
+  /** Letter size in px. */
+  size: number;
+  /** Between two words, in em. */
+  space: number;
+  /** Index of the first word. The notes count from there. */
+  start?: number;
+}
+
+/** One line of words with its notes under it. */
+export function layOutLine(words: readonly GlyphWord[], options: LineOptions): VerseLine {
+  const { width, size, noteSize, space, start = 0, align = "center", noteFor, measure, filled } = options;
+  const natural = words.reduce((sum, word) => sum + word.width, 0);
+  const free = width / size - natural - space * (words.length - 1);
+
+  const baseline = ABOVE * size;
+  let edge = width - (align === "center" ? (free / 2) * size : 0);
+  const found: Found[] = [];
+  words.forEach((word, i) => {
+    edge -= word.width * size;
+    for (const part of word.parts) {
+      const text = noteFor?.(part, start + i);
+      if (!text) continue;
+      const middle = word.width / 2;
+      const x = middle + (part.x - middle) * (filled?.[start + i] ?? 1);
+      const line = { x: edge + x * size, from: baseline + part.y * size + 5 };
+      const before = found.at(-1);
+      // Neighbours in one word that say the same share one note.
+      if (before?.word === start + i && before.text === text) {
+        before.parts.push(part);
+        before.lines.push(line);
+      } else {
+        found.push({ word: start + i, parts: [part], text, lines: [line] });
+      }
+    }
+    edge -= space * size;
+  });
+
+  const depth = Math.max(...words.map((word) => word.depth));
+  const notes = arrange(found, width, measure);
+  const rowHeight = Math.round(noteSize * 1.2);
+  const top = baseline + Math.max(depth * size, 0.3 * size) + Math.max(14, size * 0.2);
+  const rows = 1 + Math.max(...notes.map((note) => note.row));
+  return {
+    start,
+    words: words.length,
+    space,
+    height: notes.length > 0 ? top + rows * rowHeight : baseline + Math.max(depth, 0.5) * size,
+    notes: notes.map(({ row, ...note }) => ({ ...note, top: top + row * rowHeight })),
+    dropped: found.length - notes.length,
+  };
 }
 
 type Found = Omit<PlacedNote, "top" | "left">;
