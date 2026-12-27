@@ -1,16 +1,15 @@
 // Pure verse-scope enumeration and the guarded breakdown math for the
 // memorization tracker. Every list is bounded by the bundled per-surah ayah
 // counts so a scope can never name a verse a surah does not have, and every
-// percentage is derived from the memorized set, never stored. No React or next
-// imports: the verify script and SSG import this directly. The 6236 total is
-// owned by MAX_MEMORIZED in storage.ts; the `total` default below mirrors it for
-// these pure call sites and is not a second source of truth.
+// percentage is derived from the memorized set, never stored.
 
 import { ayahCountForSurah, versesForJuz, versesForRub, versesForHizb } from "./navigation";
 import { clampSurah, clampAyah } from "./validate";
 
 // Re-export so consumers have one import site for every scope enumeration.
 export { versesForJuz, versesForRub, versesForHizb };
+
+export const TOTAL_VERSES = 6236;
 
 // Every "surah:ayah" key in a surah, 1..its real ayah count.
 export function versesForSurah(surah: number): string[] {
@@ -40,7 +39,7 @@ export function versesForRange(surah: number, start: number, end: number): strin
 // at the edges: a single memorized verse must not read 0%, and 6235 of 6236 must
 // not read 100%, only a complete 6236 is 100%. The underlying count is always
 // shown exactly beside this figure.
-export function memorizedPercent(count: number, total = 6236): number {
+export function memorizedPercent(count: number, total = TOTAL_VERSES): number {
   if (count <= 0) return 0;
   if (count >= total) return 100;
   const pct = (count / total) * 100;
