@@ -21,12 +21,17 @@ const translations: Record<string, { en: string; ar: string }> = {
   "footer.source": { en: "Source", ar: "الشيفرة المصدرية" },
 
   // Connectivity
-  "offline.notice": { en: "Offline. The lessons and quizzes still work.", ar: "غير متصل. الدروس والاختبارات ما زالت تعمل." },
+  "offline.notice": {
+    en: "There's no connection. Lessons, quizzes and the mushaf pages you've opened still work, without sound.",
+    ar: "لا يوجد اتصال. الدروس والاختبارات وما فتحته من صفحات المصحف تعمل دون صوت.",
+  },
 
   "storage.failed": {
     en: "Your progress isn't being saved. This browser's storage is full or turned off.",
     ar: "لا يُحفظ تقدّمك. مساحة التخزين في هذا المتصفّح ممتلئة أو متوقّفة.",
   },
+  "reminder.title": { en: "Verses to go over", ar: "آيات للمراجعة" },
+  "reminder.body": { en: "Today: {verses}.", ar: "اليوم: {verses}." },
 
   // Home page
   "home.title": { en: "Learn to recite the Qur'an properly", ar: "تعلّم أحكام تلاوة القرآن" },
@@ -52,9 +57,8 @@ const translations: Record<string, { en: string; ar: string }> = {
   "home.stoppedAt": { en: "You were on page {n} of the mushaf.", ar: "كنت في صفحة {n} من المصحف." },
   "home.carryOn": { en: "Carry on reading", ar: "تابع القراءة" },
   "home.lessonsDone": { en: "You have finished {n} of {total} lessons.", ar: "أنهيت {n} من {total} دروس." },
-  "home.oneDay": { en: "You practised today or yesterday.", ar: "تدرّبت اليوم أو أمس." },
-  "home.daysInARow": { en: "You have practised {n} days in a row.", ar: "تدرّبت {n} أيام متتالية." },
   "home.practiseToday": { en: "Practise", ar: "تدرّب" },
+  "home.goOver": { en: "Go over them", ar: "راجعها" },
   "lesson.done": { en: "Finished", ar: "أنهيته" },
   "lesson.contents": { en: "In this lesson", ar: "في هذا الدرس" },
   "lesson.read": { en: "Read", ar: "قرأته" },
@@ -779,19 +783,22 @@ const translations: Record<string, { en: string; ar: string }> = {
   "ruleInfo.learnMore": { en: "Learn about {rule}", ar: "تعلّم {rule}" },
 
   // Not found
-  "notFound.title": { en: "Page Not Found", ar: "الصفحة غير موجودة" },
-  "notFound.description": { en: "The page you are looking for does not exist.", ar: "الصفحة التي تبحث عنها غير موجودة." },
-  "notFound.goHome": { en: "Go Home", ar: "العودة للرئيسية" },
-  "notFound.startLearning": { en: "Start Learning", ar: "ابدأ التعلّم" },
+  "notFound.title": { en: "There's no page here", ar: "لا توجد صفحة هنا" },
+  "notFound.description": {
+    en: "The address may have a mistake in it, or the page has moved. You can {search} for it, or go to {home}.",
+    ar: "قد يكون في العنوان خطأ، أو نُقلت الصفحة. يمكنك أن {search} عنها، أو تذهب إلى {home}.",
+  },
+  "notFound.search": { en: "search", ar: "تبحث" },
+  "notFound.home": { en: "the first page", ar: "الصفحة الأولى" },
 
   // Error boundary
   "error.title": { en: "Something went wrong", ar: "حدث خطأ ما" },
   "error.body": {
-    en: "This page ran into a problem. You can try again, or head back home.",
-    ar: "واجهت هذه الصفحة مشكلة. يمكنك إعادة المحاولة أو العودة إلى الرئيسية.",
+    en: "What you've saved on this device is still there. Try again, and if that doesn't help, reload the page.",
+    ar: "ما حفظته على هذا الجهاز لم يُفقد. أعد المحاولة، فإن لم ينفع ذلك فأعد تحميل الصفحة.",
   },
   "error.retry": { en: "Try again", ar: "إعادة المحاولة" },
-  "error.goHome": { en: "Go Home", ar: "العودة للرئيسية" },
+  "error.goHome": { en: "Go to the first page", ar: "إلى الصفحة الأولى" },
 
   // Weekday short labels (JS getDay(): 0=Sun, 1=Mon, ..., 6=Sat)
   "weekday.short.0": { en: "S", ar: "ح" },
