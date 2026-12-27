@@ -47,7 +47,7 @@ function Place({ text }: { text: string }) {
 }
 
 const Run = ({ text }: { text: string }) => (
-  <bdi lang="ar" className="font-quran text-[0.95em] leading-none">
+  <bdi lang="ar" className="mx-[0.08em] font-quran text-[0.95em] font-normal leading-none">
     {drawn(text)}
   </bdi>
 );
@@ -57,6 +57,6 @@ const Quoted = ({ text }: { text: string }) =>
   text.split(" ").map((word, i, all) => (
     <Fragment key={i}>
       {i > 0 && " "}
-      {isQuranWord(word, all[i + 1]) ? <span className="font-quran text-[0.95em] leading-none">{drawn(word)}</span> : word}
+      {isQuranWord(word, all[i + 1]) ? <span className="font-quran text-[0.95em] font-normal leading-none">{drawn(word)}</span> : word}
     </Fragment>
   ));
