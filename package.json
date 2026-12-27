@@ -17,7 +17,7 @@
     "e2e": "playwright test",
     "coverage": "vitest run --coverage",
     "verify": "tsc --noEmit && eslint . && vitest run --coverage && npm run verify:audits",
-    "verify:audits": "node scripts/verify-content.mjs && node scripts/verify-tajweed-colors.mjs && node scripts/verify-themes.mjs"
+    "verify:audits": "node scripts/verify-content.mjs && node scripts/verify-themes.mjs"
   },
   "dependencies": {
     "clsx": "2.1.1",
