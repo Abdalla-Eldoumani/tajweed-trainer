@@ -1,100 +1,43 @@
 "use client";
 
-import { RuleCard } from "@/components/learn/RuleCard";
-import { Card } from "@/components/ui/Card";
-import { ArabicText } from "@/components/ui/ArabicText";
-import { SectionBanner } from "@/components/ui/SectionBanner";
-import { LessonNavigation } from "@/components/learn/LessonNavigation";
-import { LessonProgress } from "@/components/learn/LessonProgress";
-import { useProgress } from "@/hooks/useProgress";
+import { Lesson } from "@/components/learn/Lesson";
+import { Examples, Letters, Mistakes, Mnemonic, Paragraph, Section } from "@/components/learn/parts";
 import { useTranslation } from "@/lib/i18n";
-import { ruleColor } from "@/lib/tajweed-colors";
-import qalqalahData from "@/data/content/qalqalah.json";
-
-const SECTIONS = [
-  "qalqalah-letters",
-  "qalqalah-mnemonic",
-  ...qalqalahData.levels.map((l) => l.id),
-  "qalqalah-mistakes",
-];
+import data from "@/data/content/qalqalah.json";
 
 export default function QalqalahPage() {
-  const { markLessonComplete, moduleProgress } = useProgress();
-  const progress = moduleProgress("qalqalah");
   const { t, isAr } = useTranslation();
-
+  const mistakes = t("module.commonMistakes");
   return (
-    <div className="space-y-8">
-      <div>
-        <SectionBanner
-          title={isAr ? qalqalahData.title_ar : qalqalahData.title_en}
-          subtitle={isAr ? qalqalahData.title_en : qalqalahData.title_ar}
-        />
-        <p className="text-small text-text-muted mt-4">
-          {isAr ? (qalqalahData.introduction_ar ?? qalqalahData.introduction) : qalqalahData.introduction}
-        </p>
-      </div>
-
-      <Card id="qalqalah-letters">
-        <h2 className="font-heading font-semibold text-h2 mb-3">{t("qalqalah.fiveLetters")}</h2>
-        <div className="flex flex-wrap justify-center gap-4 mb-4">
-          {qalqalahData.letters.map((letter) => (
-            <div key={letter.arabic} className="text-center">
-              <ArabicText text={letter.arabic} size="xl" className="block text-tajweed-qalqalah" />
-              <p className="text-micro text-text-muted mt-1">{isAr ? (letter.name_ar ?? letter.name_en) : letter.name_en}</p>
-            </div>
-          ))}
+    <Lesson
+      id="qalqalah"
+      title={isAr ? data.title_ar : data.title_en}
+      other={isAr ? data.title_en : data.title_ar}
+      intro={isAr ? data.introduction_ar : data.introduction}
+      parts={[
+        { id: "qalqalah-letters", title: t("qalqalah.fiveLetters") },
+        ...data.levels.map(({ id, title_en, title_ar }) => ({ id, title: isAr ? title_ar : title_en })),
+        { id: "qalqalah-mistakes", title: mistakes },
+      ]}
+      sources={data.id}
+    >
+      <Section id="qalqalah-letters" title={t("qalqalah.fiveLetters")}>
+        <Letters letters={data.letters} ink="bounce" bare />
+        <div id="qalqalah-mnemonic" className="scroll-mt-6">
+          <Mnemonic arabic={data.mnemonic_ar} english={data.mnemonic_en} />
         </div>
-        <div id="qalqalah-mnemonic" className="p-3 rounded-lg bg-accent/10 text-center scroll-mt-20">
-          <p className="text-micro font-semibold text-text-muted mb-1">{t("module.mnemonic")}</p>
-          <ArabicText text={qalqalahData.mnemonic_ar} size="md" />
-          {!isAr && <p className="text-micro text-text-muted mt-1">{qalqalahData.mnemonic_en}</p>}
-        </div>
-      </Card>
+      </Section>
 
-      <div className="space-y-4">
-        {qalqalahData.levels.map((level) => (
-          // Anchor target for question explanations that link back to a specific
-          // level. scroll-mt-20 keeps the heading clear of the sticky header.
-          <div key={level.id} id={level.id} className="scroll-mt-20">
-            <RuleCard
-              titleEn={level.title_en}
-              titleAr={level.title_ar}
-              description={level.description}
-              descriptionAr={level.description_ar}
-              examples={level.examples}
-              color={ruleColor("qalaqah")}
-              defaultExpanded
-            />
-          </div>
-        ))}
-      </div>
+      {data.levels.map((level) => (
+        <Section key={level.id} id={level.id} title={isAr ? level.title_ar : level.title_en} other={isAr ? level.title_en : level.title_ar}>
+          <Paragraph>{isAr ? level.description_ar : level.description}</Paragraph>
+          <Examples examples={level.examples} rule={level.id} />
+        </Section>
+      ))}
 
-      {qalqalahData.common_mistakes.length > 0 && (
-        <Card id="qalqalah-mistakes">
-          <h2 className="font-heading font-semibold text-h2 text-err mb-3">{t("module.commonMistakes")}</h2>
-          <ul className="space-y-2">
-            {(isAr && qalqalahData.common_mistakes_ar ? qalqalahData.common_mistakes_ar : qalqalahData.common_mistakes).map((mistake, i) => (
-              <li key={i} className="text-small text-text-muted flex gap-2">
-                <span className="text-err shrink-0">x</span>
-                {mistake}
-              </li>
-            ))}
-          </ul>
-        </Card>
-      )}
-
-      <LessonNavigation
-        prevHref="/learn/ghunnah"
-        prevLabel={{ en: "Ghunnah", ar: "الغنّة" }}
-        nextHref="/learn/madd"
-        nextLabel={{ en: "Madd", ar: "أحكام المد" }}
-        onMarkComplete={() => markLessonComplete("qalqalah", "qalqalah-main")}
-        isComplete={progress.lessonsCompleted.includes("qalqalah-main")}
-        practiceModuleId="qalqalah"
-      />
-
-      <LessonProgress moduleId="qalqalah" sections={SECTIONS} />
-    </div>
+      <Section id="qalqalah-mistakes" title={mistakes}>
+        <Mistakes items={isAr ? data.common_mistakes_ar : data.common_mistakes} bare />
+      </Section>
+    </Lesson>
   );
 }
