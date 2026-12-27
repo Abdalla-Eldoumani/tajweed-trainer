@@ -1,7 +1,6 @@
 import type { HTMLAttributes } from "react";
 import type { GlyphWord } from "@/lib/glyphs";
 import { pageFamily, type Inking } from "@/lib/page-font";
-import { drawn } from "@/lib/quran-text";
 import { cn } from "@/lib/utils";
 
 interface WordProps extends HTMLAttributes<HTMLSpanElement> {
@@ -12,7 +11,7 @@ interface WordProps extends HTMLAttributes<HTMLSpanElement> {
   inking?: Inking;
   /** Keeps the word's place without drawing it. */
   blank?: boolean;
-  /** The word in coloured text, for when the font isn't here. */
+  /** How the word is drawn when the font isn't here. */
   markup?: string | null;
   /** Space before the word, in em. */
   space?: number;
@@ -26,7 +25,7 @@ export function Word({ page, word, text, inking = "full", blank, markup, space =
       {...rest}
     >
       {blank ? null : markup ? (
-        <span aria-hidden="true" className={`q-text-version ink-${inking}`} dangerouslySetInnerHTML={{ __html: drawn(markup) }} />
+        <span aria-hidden="true" className={`q-text-version ink-${inking}`} dangerouslySetInnerHTML={{ __html: markup }} />
       ) : (
         <span aria-hidden="true" className={`q-glyph ${pageFamily(page)} ink-${inking}`}>
           {word.glyph}
