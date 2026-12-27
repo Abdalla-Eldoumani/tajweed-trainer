@@ -1,4 +1,3 @@
-import type { PlayerPosition } from "./player-position";
 
 export type Language = 'en' | 'ar';
 
@@ -109,14 +108,6 @@ export interface UserSettings {
   // (higher = longer gaps). Additive optional (mirrors translationId?) so old
   // backups without it still validate. Never touches the SM-2 easeFactor.
   reviewIntervalModifier?: number;
-  // Top-left corner of the dragged mini-player in viewport pixels. Absent means
-  // the player sits at its default dock. Re-clamped to the live viewport on
-  // load, so a value saved on a larger screen can never strand the player
-  // off-screen. Lives here so export / import / reset cover it.
-  playerPosition?: PlayerPosition | null;
-  // Collapsed state of the mini-player. Minimizing keeps playback running and
-  // the pill draggable; only the explicit stop control dismisses the player.
-  playerMinimized?: boolean;
   // Per-session peek/hint budget for the memorized-verse recall review:
   // how many "I'm stuck, show me" hints the learner may spend in one
   // session before the hint control disables. Default 3, clamped by
