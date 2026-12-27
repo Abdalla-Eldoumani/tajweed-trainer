@@ -8,7 +8,7 @@ import { useTranslation } from "@/lib/i18n";
 import type { GlyphWord, InkedPart } from "@/lib/glyphs";
 import { flow, type PageLine, type PageSetting, type PageWord } from "@/lib/mushaf-page";
 import { pageFamily, type Inking } from "@/lib/page-font";
-import { drawn } from "@/lib/quran-text";
+import type { TextWord } from "@/lib/text-inks";
 import { layOutLine } from "@/lib/verse-layout";
 import { surahName, toArabicIndic } from "@/lib/utils";
 import type { SurahHeader } from "@/lib/types";
@@ -27,8 +27,7 @@ interface MushafPageProps {
   juz: number;
   surahs: SurahHeader[];
   /** The words of the basmala, when a surah on the page opens with it. */
-  basmala: GlyphWord[] | null;
-  basmalaText: string;
+  basmala: { glyphs: GlyphWord[]; words: TextWord[] } | null;
   look: Look;
   /** How a word is inked, and which of its parts get a note. Without `noteFor` the page has none. */
   inking: (word: PageWord) => Inking;
@@ -37,7 +36,7 @@ interface MushafPageProps {
   onPress: (word: PageWord) => void;
 }
 
-export function MushafPage({ page, setting, juz, surahs, basmala, basmalaText, look, inking, inkings, noteFor, onPress }: MushafPageProps) {
+export function MushafPage({ page, setting, juz, surahs, basmala, look, inking, inkings, noteFor, onPress }: MushafPageProps) {
   const { t, isAr } = useTranslation();
   const { lines, full } = setting;
   const words = useMemo(() => lines.flatMap((line) => (line.kind === "words" ? line.words : [])), [lines]);
@@ -60,10 +59,10 @@ export function MushafPage({ page, setting, juz, surahs, basmala, basmalaText, l
     return (
       basmala && (
         <p className="m-row m-basmala">
-          {basmala.map((word, i) => (
+          {basmala.glyphs.map((word, i) => (
             <span key={i} className="q-word" data-first={i === 0 || undefined} style={{ width: `${word.width}em`, "--space": "0.1em" } as CSSProperties}>
-              <Glyph page={1} glyph={word} inking={inkings[0]} markup={shown === "text" ? basmalaText.split(" ")[i] : null} />
-              <span className="q-text">{basmalaText.split(" ")[i]} </span>
+              <Glyph page={1} glyph={word} inking={inkings[0]} markup={shown === "text" ? basmala.words[i].markup : null} />
+              <span className="q-text">{basmala.words[i].text} </span>
             </span>
           ))}
         </p>
@@ -135,7 +134,7 @@ function pairs(words: PageWord[]): PageWord[][] {
 
 function Glyph({ page, glyph, inking, markup }: { page: number; glyph: GlyphWord; inking: Inking; markup: string | null }) {
   return markup ? (
-    <span aria-hidden="true" className={`q-text-version ink-${inking}`} dangerouslySetInnerHTML={{ __html: drawn(markup) }} />
+    <span aria-hidden="true" className={`q-text-version ink-${inking}`} dangerouslySetInnerHTML={{ __html: markup }} />
   ) : (
     <span aria-hidden="true" className={`q-glyph ${pageFamily(page)} ink-${inking}`}>
       {glyph.glyph}
@@ -209,7 +208,8 @@ function NotedSheet({ page, shown, lines, words, full, noteFor, word, heading, p
   const [box, setBox] = useState<{ width: number; size: number; flows: boolean } | null>(null);
   const noteSize = 17;
   const measure = useMeasure(root, noteSize);
-  const filled = useTextFit(root, shown, `${page} ${box?.size}`);
+  const glyphs = useMemo(() => words.map(({ glyph }) => glyph), [words]);
+  const places = useTextFit(root, shown, `${page} ${box?.size}`, glyphs);
 
   useIsomorphicLayoutEffect(() => {
     const el = root.current;
@@ -239,7 +239,7 @@ function NotedSheet({ page, shown, lines, words, full, noteFor, word, heading, p
     const row = (own: PageWord[], space: number, align?: "start") => {
       const line = layOutLine(
         own.map(({ glyph }) => glyph),
-        { width, size, space, align, noteSize, start: own[0].at, noteFor: (part, at) => noteFor(part, words[at]), measure, filled },
+        { width, size, space, align, noteSize, start: own[0].at, noteFor: (part, at) => noteFor(part, words[at]), measure, places },
       );
       return { own, line, align };
     };
@@ -265,7 +265,7 @@ function NotedSheet({ page, shown, lines, words, full, noteFor, word, heading, p
     }
     end();
     return out;
-  }, [box, lines, words, noteFor, measure, filled]);
+  }, [box, lines, words, noteFor, measure, places]);
 
   return (
     <div
