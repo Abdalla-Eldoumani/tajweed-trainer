@@ -1,69 +1,36 @@
 "use client";
 
-import { RuleCard } from "@/components/learn/RuleCard";
-import { SectionBanner } from "@/components/ui/SectionBanner";
-import { LessonNavigation } from "@/components/learn/LessonNavigation";
-import { LessonProgress } from "@/components/learn/LessonProgress";
-import { useProgress } from "@/hooks/useProgress";
+import { Lesson } from "@/components/learn/Lesson";
+import { Examples, Letters, Mistakes, Paragraph, Section } from "@/components/learn/parts";
 import { useTranslation } from "@/lib/i18n";
-import { ruleColor } from "@/lib/tajweed-colors";
-import meemData from "@/data/content/meem-sakinah.json";
-
-const SECTIONS = ["meem-sakinah-overview", ...meemData.rules.map((r) => r.id)];
-
-// Izhar letters aren't coloured in the text, so its green is only used here.
-const RULE_COLORS: Record<string, string> = {
-  "ikhfaa-shafawi": ruleColor("ikhafa_shafawi"),
-  "idgham-shafawi": ruleColor("idgham_shafawi"),
-  "izhar-shafawi": "#169200",
-};
+import data from "@/data/content/meem-sakinah.json";
 
 export default function MeemSakinahPage() {
-  const { markLessonComplete, moduleProgress } = useProgress();
-  const progress = moduleProgress("meem-sakinah");
   const { t, isAr } = useTranslation();
-
   return (
-    <div className="space-y-8">
-      <div id="meem-sakinah-overview" className="scroll-mt-20">
-        <SectionBanner
-          title={isAr ? meemData.title_ar : meemData.title_en}
-          subtitle={isAr ? meemData.title_en : meemData.title_ar}
-        />
-        <p className="text-small text-text-muted mt-4">
-          {isAr ? (meemData.introduction_ar ?? meemData.introduction) : meemData.introduction}
-        </p>
-      </div>
-
-      <div className="space-y-4">
-        {meemData.rules.map((rule) => (
-          <div key={rule.id} id={rule.id} className="scroll-mt-20">
-            <RuleCard
-              titleEn={rule.title_en}
-              titleAr={rule.title_ar}
-              description={rule.description}
-              descriptionAr={rule.description_ar}
-              letters={rule.letters}
-              examples={rule.examples}
-              commonMistakes={rule.common_mistakes}
-              commonMistakesAr={rule.common_mistakes_ar}
-              color={RULE_COLORS[rule.id]}
-            />
-          </div>
-        ))}
-      </div>
-
-      <LessonNavigation
-        prevHref="/learn/noon-sakinah"
-        prevLabel={{ en: "Noon Sakinah", ar: "النون الساكنة والتنوين" }}
-        nextHref="/learn/ghunnah"
-        nextLabel={{ en: "Ghunnah", ar: "الغنّة" }}
-        onMarkComplete={() => markLessonComplete("meem-sakinah", "meem-sakinah-main")}
-        isComplete={progress.lessonsCompleted.includes("meem-sakinah-main")}
-        practiceModuleId="meem-sakinah"
-      />
-
-      <LessonProgress moduleId="meem-sakinah" sections={SECTIONS} />
-    </div>
+    <Lesson
+      id="meem-sakinah"
+      title={isAr ? data.title_ar : data.title_en}
+      other={isAr ? data.title_en : data.title_ar}
+      intro={isAr ? data.introduction_ar : data.introduction}
+      parts={data.rules.map(({ id, title_en, title_ar }) => ({ id, title: isAr ? title_ar : title_en }))}
+      sources={data.id}
+    >
+      {data.rules.map((rule) => (
+        <Section key={rule.id} id={rule.id} title={isAr ? rule.title_ar : rule.title_en} other={isAr ? rule.title_en : rule.title_ar}>
+          <Paragraph>{isAr ? rule.description_ar : rule.description}</Paragraph>
+          {rule.letters ? (
+            <Letters letters={rule.letters} />
+          ) : (
+            <div className="mt-6">
+              <h4 className="font-bold">{t("module.letters")}</h4>
+              <Paragraph>{(isAr ? rule.letters_description_ar : rule.letters_description) ?? ""}</Paragraph>
+            </div>
+          )}
+          <Examples examples={rule.examples} rule={rule.id} />
+          <Mistakes items={isAr ? rule.common_mistakes_ar : rule.common_mistakes} />
+        </Section>
+      ))}
+    </Lesson>
   );
 }
