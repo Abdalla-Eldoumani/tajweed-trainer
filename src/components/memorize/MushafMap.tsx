@@ -9,9 +9,6 @@ import { loadMap, strokes, type MapPage } from "@/lib/mushaf-map";
 import { pageForJuz, TOTAL_JUZ, TOTAL_MUSHAF_PAGES, versesForPage } from "@/lib/navigation";
 import { toArabicIndic } from "@/lib/utils";
 
-
-
-
 // The sizes of the drawing: a page with 15 lines, and how far it is to the next page. The last juz is the longest, with 23.
 const LINE = 1.8;
 const WIDE = 20;
