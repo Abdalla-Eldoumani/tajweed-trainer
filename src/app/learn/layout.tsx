@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Learn Tajweed | Tajweed Trainer",
-  description: "Interactive tajweed learning modules covering articulation points, noon sakinah, meem sakinah, qalqalah, madd, and more.",
+  title: "Nine lessons in tajweed | Tajweed Trainer",
+  description: "The rules of reciting the Qur'an in nine lessons. Each one is shown in words from the mushaf, and you can hear every word.",
 };
 
 export default function LearnLayout({ children }: { children: React.ReactNode }) {
