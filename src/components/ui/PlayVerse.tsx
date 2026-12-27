@@ -3,6 +3,7 @@
 import { usePlayer } from "@/hooks/usePlayer";
 import { useSettings } from "@/hooks/useSettings";
 import { useTranslation } from "@/lib/i18n";
+import type { ReciterId } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { PauseIcon, PlayIcon } from "./icons";
 
@@ -12,11 +13,13 @@ interface PlayVerseProps {
   surahName?: string | null;
   /** What the button says while the verse isn't playing. */
   label?: string;
+  /** Somebody else than the reader's own reciter. */
+  reciter?: ReciterId;
   variant?: "solid" | "plain";
   className?: string;
 }
 
-export function PlayVerse({ surah, ayah, surahName, label, variant = "plain", className }: PlayVerseProps) {
+export function PlayVerse({ surah, ayah, surahName, label, reciter, variant = "plain", className }: PlayVerseProps) {
   const { settings } = useSettings();
   const { t } = useTranslation();
   const isThis = usePlayer((s) => {
@@ -29,7 +32,7 @@ export function PlayVerse({ surah, ayah, surahName, label, variant = "plain", cl
   const press = () => {
     const player = usePlayer.getState();
     if (isThis) player.toggle();
-    else player.playVerse(surah, ayah, { reciter: settings.reciter, speed: settings.playbackSpeed, surahName: surahName ?? null });
+    else player.playVerse(surah, ayah, { reciter: reciter ?? settings.reciter, speed: settings.playbackSpeed, surahName: surahName ?? null });
   };
 
   return (
