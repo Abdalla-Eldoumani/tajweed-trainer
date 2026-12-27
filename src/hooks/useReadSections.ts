@@ -1,81 +1,63 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useEffect, useState } from "react";
 import { getReadSections, markSectionRead } from "@/lib/storage";
 
-// Tracks which lesson sections (by anchor slug) the user has scrolled into
-// view long enough to count as "read". An IntersectionObserver watches every
-// element whose [id] matches one of `sectionIds`. When such an element is
-// 40 % visible it's persisted via markSectionRead.
-//
-// SSR-safe: state stays empty on first render; the effect populates from
-// localStorage and wires up the observer after mount.
-export function useReadSections(moduleId: string, sectionIds: string[] = []) {
-  const [readSet, setReadSet] = useState<Set<string>>(new Set());
-  const [mounted, setMounted] = useState(false);
+// Long enough that scrolling past doesn't count.
+const READ_AFTER_MS = 2000;
+
+/**
+ * Which parts of a lesson have been read, and which one is on the screen now. A part counts as read once it
+ * has filled a good piece of the window, or been wholly in it, for a while. `ids` is a list with spaces, so
+ * it stays the same between renders.
+ */
+export function useReadSections(moduleId: string, ids: string) {
+  const [readSet, setReadSet] = useState<ReadonlySet<string>>(new Set());
+  const [current, setCurrent] = useState<string | null>(null);
+
+  useEffect(() => setReadSet(new Set(getReadSections(moduleId))), [moduleId]);
 
   useEffect(() => {
-    setReadSet(new Set(getReadSections(moduleId)));
-    setMounted(true);
-  }, [moduleId]);
-
-  useEffect(() => {
-    if (!mounted || typeof window === "undefined") return;
     if (typeof IntersectionObserver === "undefined") return;
-    if (sectionIds.length === 0) return;
+    const parts = ids.split(" ").flatMap((id) => document.getElementById(id) ?? []);
+    const timers = new Map<string, ReturnType<typeof setTimeout>>();
 
-    const sectionSet = new Set(sectionIds);
-    const observer = new IntersectionObserver(
+    const reading = new IntersectionObserver(
       (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          if (entry.intersectionRatio < 0.4) continue;
-          const slug = entry.target.id;
-          if (!slug || !sectionSet.has(slug)) continue;
-          setReadSet((prev) => {
-            if (prev.has(slug)) return prev;
-            markSectionRead(moduleId, slug);
-            const next = new Set(prev);
-            next.add(slug);
-            return next;
-          });
+        for (const { target, intersectionRect, intersectionRatio } of entries) {
+          const enough = intersectionRect.height >= window.innerHeight * 0.4 || intersectionRatio >= 0.95;
+          if (!enough) {
+            clearTimeout(timers.get(target.id));
+            timers.delete(target.id);
+          } else if (!timers.has(target.id)) {
+            const id = target.id;
+            timers.set(
+              id,
+              setTimeout(() => {
+                markSectionRead(moduleId, id);
+                setReadSet((read) => (read.has(id) ? read : new Set(read).add(id)));
+              }, READ_AFTER_MS),
+            );
+          }
         }
       },
-      { threshold: [0.4] },
+      { threshold: Array.from({ length: 21 }, (_, i) => i / 20) },
     );
-
-    // Defer one tick so the lesson DOM has settled (especially the dynamic-
-    // imported pieces in Makharij and the practice routes).
-    const timer = window.setTimeout(() => {
-      for (const slug of sectionIds) {
-        const el = document.getElementById(slug);
-        if (el) observer.observe(el);
-      }
-    }, 50);
-
+    // The last part that has started above the upper third of the window.
+    const place = new IntersectionObserver(
+      () => setCurrent(parts.findLast((part) => part.getBoundingClientRect().top < window.innerHeight / 3)?.id ?? null),
+      { rootMargin: "0px 0px -67% 0px" },
+    );
+    for (const part of parts) {
+      reading.observe(part);
+      place.observe(part);
+    }
     return () => {
-      window.clearTimeout(timer);
-      observer.disconnect();
+      reading.disconnect();
+      place.disconnect();
+      timers.forEach((timer) => clearTimeout(timer));
     };
-  }, [mounted, moduleId, sectionIds]);
+  }, [moduleId, ids]);
 
-  const markRead = useCallback(
-    (sectionId: string) => {
-      markSectionRead(moduleId, sectionId);
-      setReadSet((prev) => {
-        if (prev.has(sectionId)) return prev;
-        const next = new Set(prev);
-        next.add(sectionId);
-        return next;
-      });
-    },
-    [moduleId],
-  );
-
-  return {
-    readSet,
-    readCount: readSet.size,
-    markRead,
-    mounted,
-  };
+  return { readSet, current };
 }
