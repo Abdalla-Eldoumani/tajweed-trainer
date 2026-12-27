@@ -152,7 +152,7 @@ export const questions: Question[] = [
       { id: "opt-d", label: { en: "Only at the end of a surah", ar: "في آخر السورة فقط" } },
     ],
     correctOptionId: "opt-a",
-    explanation: { en: "Ghunnah on Noon/Meem Mushaddadah applies in BOTH cases: stopping and continuing.", ar: "الغنّة على النون والميم المشدّدتين تجب في حالتي الوقف والوصل.", lessonAnchor: "noon-mushaddad" },
+    explanation: { en: "Ghunnah on Noon/Meem Mushaddadah applies in both cases: stopping and continuing.", ar: "الغنّة على النون والميم المشدّدتين تجب في حالتي الوقف والوصل.", lessonAnchor: "noon-mushaddad" },
     source: { surah: 114, ayah: 1 },
   },
   {
