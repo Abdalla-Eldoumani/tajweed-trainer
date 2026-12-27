@@ -1,118 +1,68 @@
 "use client";
 
-import { RuleCard } from "@/components/learn/RuleCard";
-import { Card } from "@/components/ui/Card";
-import { SectionBanner } from "@/components/ui/SectionBanner";
-import { LessonNavigation } from "@/components/learn/LessonNavigation";
-import { LessonProgress } from "@/components/learn/LessonProgress";
-import { useProgress } from "@/hooks/useProgress";
+import { Lesson } from "@/components/learn/Lesson";
+import { Examples, Mistakes, Paragraph, Section } from "@/components/learn/parts";
 import { useTranslation } from "@/lib/i18n";
-import { toArabicIndic } from "@/lib/utils";
-import { ruleColor } from "@/lib/tajweed-colors";
-import ghunnahData from "@/data/content/ghunnah.json";
-
-const SECTIONS = [
-  "ghunnah-definition",
-  ...ghunnahData.rules.map((r) => r.id),
-  "ghunnah-prominence",
-];
+import { curly, toArabicIndic } from "@/lib/utils";
+import data from "@/data/content/ghunnah.json";
 
 export default function GhunnahPage() {
-  const { markLessonComplete, moduleProgress } = useProgress();
-  const progress = moduleProgress("ghunnah");
   const { t, isAr } = useTranslation();
-
+  const num = (n: number) => (isAr ? toArabicIndic(n) : String(n));
+  const mistakes = t("module.commonMistakes");
   return (
-    <div className="space-y-8">
-      <div>
-        <SectionBanner
-          title={isAr ? ghunnahData.title_ar : ghunnahData.title_en}
-          subtitle={isAr ? ghunnahData.title_en : ghunnahData.title_ar}
-        />
-        <p className="text-small text-text-muted mt-4">
-          {isAr ? (ghunnahData.introduction_ar ?? ghunnahData.introduction) : ghunnahData.introduction}
+    <Lesson
+      id="ghunnah"
+      title={isAr ? data.title_ar : data.title_en}
+      other={isAr ? data.title_en : data.title_ar}
+      intro={isAr ? data.introduction_ar : data.introduction}
+      parts={[
+        { id: "ghunnah-definition", title: t("ghunnah.definition") },
+        ...data.rules.map(({ id, title_en, title_ar }) => ({ id, title: isAr ? title_ar : title_en })),
+        { id: "ghunnah-prominence", title: t("ghunnah.ranking") },
+        { id: "ghunnah-mistakes", title: mistakes },
+      ]}
+      sources={data.id}
+    >
+      <Section id="ghunnah-definition" title={t("ghunnah.definition")}>
+        <Paragraph>{isAr ? data.definition_ar : data.definition}</Paragraph>
+        <p className="mt-3">
+          <strong className="font-bold" style={{ color: "var(--note-nose)" }}>
+            {isAr ? data.duration_ar : curly(data.duration)}
+          </strong>
         </p>
-      </div>
+      </Section>
 
-      <Card id="ghunnah-definition" className="scroll-mt-20">
-        <h2 className="font-heading font-semibold text-h2 mb-2">{t("ghunnah.definition")}</h2>
-        <p className="text-small text-text-muted">{isAr && ghunnahData.definition_ar ? ghunnahData.definition_ar : ghunnahData.definition}</p>
-        <p className="text-small font-medium mt-2 text-primary dark:text-primary-light">
-          {t("ghunnah.duration")}: {isAr && ghunnahData.duration_ar ? ghunnahData.duration_ar : ghunnahData.duration}
-        </p>
-      </Card>
+      {data.rules.map((rule) => (
+        <Section key={rule.id} id={rule.id} title={isAr ? rule.title_ar : rule.title_en} other={isAr ? rule.title_en : rule.title_ar}>
+          <Paragraph>{isAr ? rule.description_ar : rule.description}</Paragraph>
+          <Examples examples={rule.examples} rule={rule.id} />
+        </Section>
+      ))}
 
-      <div className="space-y-4">
-        {ghunnahData.rules.map((rule) => (
-          <div key={rule.id} id={rule.id} className="scroll-mt-20">
-            <RuleCard
-              titleEn={rule.title_en}
-              titleAr={rule.title_ar}
-              description={rule.description}
-              descriptionAr={rule.description_ar}
-              examples={rule.examples}
-              color={ruleColor("ghunnah")}
-              defaultExpanded
-            />
-          </div>
-        ))}
-      </div>
-
-      <Card id="ghunnah-prominence" variant="ornate" className="scroll-mt-20">
-        <h2 className="font-heading font-semibold text-h2 mb-3">{t("ghunnah.ranking")}</h2>
-        <div className="space-y-2">
-          {ghunnahData.ghunnah_prominence_ranking.map((item) => (
-            <div key={item.level} className="flex items-start gap-3 text-small">
-              <span className="w-6 h-6 shrink-0 rounded-full bg-primary/10 text-primary dark:bg-primary-light/20 dark:text-primary-light flex items-center justify-center text-micro font-bold">
-                {isAr ? toArabicIndic(item.level) : item.level}
+      <Section id="ghunnah-prominence" title={t("ghunnah.ranking")}>
+        <Paragraph>{isAr ? data.ghunnah_prominence_ranking_note_ar : data.ghunnah_prominence_ranking_note}</Paragraph>
+        <ol className="mt-6 border-b border-line">
+          {data.ghunnah_prominence_ranking.map((level) => (
+            <li key={level.level} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-x-3 border-t border-line py-4 sm:grid-cols-[2rem_minmax(0,1fr)_minmax(0,1fr)]">
+              <span className="text-h3 tabular-nums">{num(level.level)}</span>
+              <span>
+                <span className="block font-bold">{isAr ? level.maratib_ar : level.maratib_en}</span>
+                <span className="block text-soft">{isAr ? level.prominence_ar : level.prominence}</span>
               </span>
-              <div className="flex-1">
-                <span className="font-medium">{isAr && item.maratib_ar ? item.maratib_ar : item.maratib_en}</span>
-                <span className="text-text-muted ms-2">({isAr && item.prominence_ar ? item.prominence_ar : item.prominence})</span>
-                <div className="text-micro text-text-muted">
-                  {(isAr && item.contexts_ar ? item.contexts_ar : item.contexts).join(isAr ? "، " : ", ")}
-                </div>
-              </div>
-              {typeof item.beats === "number" && (
-                <span className="text-micro text-text-muted shrink-0">{isAr ? toArabicIndic(item.beats) : item.beats} {t("ghunnah.beats")}</span>
-              )}
-            </div>
+              <ul className="col-start-2 mt-1 sm:col-start-3 sm:mt-0">
+                {(isAr ? level.contexts_ar : level.contexts).map((context) => (
+                  <li key={context}>{context}</li>
+                ))}
+              </ul>
+            </li>
           ))}
-        </div>
-        {ghunnahData.ghunnah_prominence_ranking_note && (
-          <p className="text-micro text-text-muted mt-3">
-            {isAr && ghunnahData.ghunnah_prominence_ranking_note_ar
-              ? ghunnahData.ghunnah_prominence_ranking_note_ar
-              : ghunnahData.ghunnah_prominence_ranking_note}
-          </p>
-        )}
-      </Card>
+        </ol>
+      </Section>
 
-      {ghunnahData.common_mistakes.length > 0 && (
-        <Card>
-          <h2 className="font-heading font-semibold text-h2 text-err mb-3">{t("module.commonMistakes")}</h2>
-          <ul className="space-y-2">
-            {(isAr && ghunnahData.common_mistakes_ar ? ghunnahData.common_mistakes_ar : ghunnahData.common_mistakes).map((mistake, i) => (
-              <li key={i} className="text-small text-text-muted flex gap-2">
-                <span className="text-err shrink-0">x</span>
-                {mistake}
-              </li>
-            ))}
-          </ul>
-        </Card>
-      )}
-
-      <LessonNavigation
-        prevHref="/learn/meem-sakinah"
-        prevLabel={{ en: "Meem Sakinah", ar: "الميم الساكنة" }}
-        nextHref="/learn/qalqalah"
-        nextLabel={{ en: "Qalqalah", ar: "القلقلة" }}
-        onMarkComplete={() => markLessonComplete("ghunnah", "ghunnah-main")}
-        isComplete={progress.lessonsCompleted.includes("ghunnah-main")}
-        practiceModuleId="ghunnah"
-      />
-
-      <LessonProgress moduleId="ghunnah" sections={SECTIONS} />
-    </div>
+      <Section id="ghunnah-mistakes" title={mistakes}>
+        <Mistakes items={isAr ? data.common_mistakes_ar : data.common_mistakes} bare />
+      </Section>
+    </Lesson>
   );
 }
