@@ -1,40 +1,20 @@
-"use client";
+import type { Metadata } from "next";
+import { QuizPage } from "@/components/practice/QuizPage";
+import learningPath from "@/data/content/learning-path.json";
 
-import { use } from "react";
-import Link from "next/link";
-import dynamic from "next/dynamic";
-import { useTranslation } from "@/lib/i18n";
-import { MODULES } from "@/components/layout/nav-data";
+interface ModulePracticeProps {
+  params: Promise<{ module: string }>;
+}
 
-const QuizSession = dynamic(
-  () => import("@/components/practice/QuizSession").then((mod) => ({ default: mod.QuizSession })),
-  {
-    ssr: false,
-    loading: () => <div className="h-64 bg-bg-subtle dark:bg-bg-subtle-dark rounded-xl animate-pulse" />,
-  },
-);
+export const dynamicParams = false;
+export const generateStaticParams = () => learningPath.modules.map(({ id }) => ({ module: id }));
 
-export default function ModulePracticePage({ params }: { params: Promise<{ module: string }> }) {
-  const { t, isAr } = useTranslation();
-  const { module: moduleId } = use(params);
-  const mod = MODULES.find((m) => m.id === moduleId);
+export async function generateMetadata({ params }: ModulePracticeProps): Promise<Metadata> {
+  const { module } = await params;
+  const name = learningPath.modules.find(({ id }) => id === module)?.title_en;
+  return { title: `${name} questions | Tajweed Trainer`, description: `Ten questions on ${name}, each one on words from the Qur'an.` };
+}
 
-  return (
-    <div className="space-y-6">
-      <Link
-        href="/practice"
-        className="text-sm text-primary dark:text-primary-light hover:underline inline-flex items-center min-h-[44px]"
-      >
-        {isAr ? "→ " : "← "}
-        {t("practice.hub.backToHub")}
-      </Link>
-
-      <div>
-        <h1 className="text-h1 font-bold">{isAr ? mod?.labelAr : mod?.label}</h1>
-        <p className="text-sm text-text-muted mt-2">{t("practice.description")}</p>
-      </div>
-
-      <QuizSession key={moduleId} moduleFilter={moduleId} mode="random" />
-    </div>
-  );
+export default async function ModulePracticePage({ params }: ModulePracticeProps) {
+  return <QuizPage of={(await params).module} />;
 }
