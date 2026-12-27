@@ -21,7 +21,6 @@ export const RECITATIONS: Recitation[] = [
   { id: "ea-hudhaifi", nameEn: "Ali al-Hudhaifi", nameAr: "علي بن عبدالرحمن الحذيفي", style: null },
   { id: "ea-basfar", nameEn: "Abdullah Basfar", nameAr: "عبدالله بصفر", style: null },
   { id: "ea-dossari", nameEn: "Yasser al-Dossari", nameAr: "ياسر الدوسري", style: null },
-  { id: "ea-juhani", nameEn: "Abdullah Awad al-Juhani", nameAr: "عبدالله عواد الجهني", style: null },
   // Ayman Suwaid, Aziz Alili and Muhsin al-Qasim aren't on mp3quran.net, so their English names
   // stand in until somebody gives the Arabic.
   { id: "ea-abdullah-matroud", nameEn: "Abdullah Matroud", nameAr: "عبدالله المطرود", style: null },
@@ -57,7 +56,6 @@ export const EVERYAYAH_FOLDER: Record<string, string> = {
   "ea-hudhaifi": "Hudhaify_128kbps",
   "ea-basfar": "Abdullah_Basfar_192kbps",
   "ea-dossari": "Yasser_Ad-Dussary_128kbps",
-  "ea-juhani": "Abdullaah_3awwaad_Al-Juhaynee_128kbps",
   "ea-abdullah-matroud": "Abdullah_Matroud_128kbps",
   "ea-ahmed-al-ajmi": "Ahmed_ibn_Ali_al-Ajamy_128kbps_ketaballah.net",
   "ea-ahmed-nuaina": "Ahmed_Neana_128kbps",
@@ -83,30 +81,58 @@ export const EVERYAYAH_FOLDER: Record<string, string> = {
   "ea-yaser-salamah": "Yaser_Salamah_128kbps",
 };
 
-// Files on everyayah.com that would play the wrong thing, as [folder, surah, first verse, last
-// verse]. Found on 2026-12-25 from the files' lengths and from the site's own list of errors.
-export const BAD_FILES: [folder: string, surah: number, first: number, last: number][] = [
-  // Each of these holds the next verse, and no file holds 14:1.
-  ["Khalefa_Al_Tunaiji_64kbps", 14, 1, 50],
-  // The same file as 7:8.
-  ["Fares_Abbad_64kbps", 7, 7, 7],
-  // Cut short, nearly empty or damaged.
-  ["Ahmed_ibn_Ali_al-Ajamy_128kbps_ketaballah.net", 50, 9, 10],
-  ["Ahmed_Neana_128kbps", 18, 63, 63],
-  ["Fares_Abbad_64kbps", 75, 40, 40],
-  ["Khalefa_Al_Tunaiji_64kbps", 34, 50, 50],
-  ["aziz_alili_128kbps", 4, 17, 17],
-  ["aziz_alili_128kbps", 4, 80, 84],
-  ["aziz_alili_128kbps", 4, 90, 90],
-  ["mahmoud_ali_al_banna_32kbps", 12, 67, 67],
-  ["Muhammad_Jibreel_128kbps", 3, 38, 38],
-  // Not on the site.
-  ["Nabil_Rifa3i_48kbps", 27, 93, 93],
-  ["Nabil_Rifa3i_48kbps", 41, 51, 51],
-  ["Nabil_Rifa3i_48kbps", 72, 23, 23],
-  ["Nabil_Rifa3i_48kbps", 74, 56, 56],
-  ["Nabil_Rifa3i_48kbps", 102, 8, 8],
+// Recordings that nobody should hear under the verse they're named for, as [reciter, surah, first verse, last
+// verse]. They were heard by a speech model on 2026-12-27 and compared with the text, except where it says so.
+// wrong-recordings.fixture.json has what each of those holds, and a test keeps this list as long as that one.
+export const BAD_RECORDINGS: [reciter: string, surah: number, first: number, last: number][] = [
+  // The verse, and then all or part of the one after it. Or the one before it first.
+  ["ea-muaiqly", 2, 258, 258],
+  ["ea-muaiqly", 7, 199, 199],
+  ["ea-muaiqly", 8, 41, 41],
+  ["ea-muaiqly", 21, 70, 70],
+  ["ea-muaiqly", 22, 46, 46],
+  ["ea-muaiqly", 35, 4, 4],
+  ["ea-muaiqly", 44, 50, 50],
+  ["ea-muaiqly", 56, 80, 80],
+  ["ea-ali-hajjaj-al-suesy", 69, 45, 45],
+  ["ea-ayman-suwaid", 50, 25, 25],
+  ["ea-muhammad-abdul-kareem", 68, 17, 17],
+  ["ea-muhammad-abdul-kareem", 70, 7, 7],
+  ["8", 16, 73, 73],
+  ["8", 26, 207, 207],
+  ["11", 21, 71, 71],
+  // Another verse, most often the next one.
+  ["ea-ahmed-nuaina", 18, 61, 63],
+  ["ea-fares-abbad", 7, 7, 7],
+  ["ea-khalid-al-qahtani", 5, 72, 73],
+  ["ea-khalifa-al-tunaiji", 13, 1, 5],
+  ["ea-khalifa-al-tunaiji", 14, 1, 50],
+  ["ea-khalifa-al-tunaiji", 34, 47, 50],
+  ["ea-mahmoud-ali-al-banna", 12, 63, 67],
+  ["ea-yaser-salamah", 4, 167, 168],
+  // Cut short, with gaps, or with nothing on it.
+  ["ea-ahmed-al-ajmi", 50, 9, 10],
+  ["ea-aziz-alili", 4, 17, 17],
+  ["ea-aziz-alili", 4, 83, 84],
+  ["ea-aziz-alili", 4, 90, 90],
+  ["ea-fares-abbad", 75, 40, 40],
+  ["ea-muhammad-jibreel", 3, 38, 38],
+  ["ea-salah-bukhatir", 2, 74, 74],
+  // Every word was heard, but everyayah.com lists them as damaged. Somebody has to listen first.
+  ["ea-aziz-alili", 4, 80, 82],
+  // Not on the site at all.
+  ["ea-nabil-ar-rifai", 27, 93, 93],
+  ["ea-nabil-ar-rifai", 41, 51, 51],
+  ["ea-nabil-ar-rifai", 72, 23, 23],
+  ["ea-nabil-ar-rifai", 74, 56, 56],
+  ["ea-nabil-ar-rifai", 102, 8, 8],
 ];
+
+export const hasGoodRecording = (surah: number, ayah: number, reciter: string): boolean =>
+  !BAD_RECORDINGS.some(([own, inSurah, first, last]) => own === reciter && inSurah === surah && ayah >= first && ayah <= last);
+
+/** Who reads a verse: the reciter, or the default one where he has no good recording of it. */
+export const voiceFor = (surah: number, ayah: number, reciter: string): string => (hasGoodRecording(surah, ayah, reciter) ? reciter : DEFAULT_RECITER_ID);
 
 export function isEveryAyahReciter(id: string): boolean {
   return Object.prototype.hasOwnProperty.call(EVERYAYAH_FOLDER, id);
@@ -127,6 +153,15 @@ const LEGACY_ALIASES: Record<string, string> = {
 
 export function getRecitation(id: string): Recitation | undefined {
   return BY_ID.get(id);
+}
+
+const STYLES_AR: Record<string, string> = { Mujawwad: "مجوّد", Murattal: "مرتّل", Muallim: "المصحف المعلّم" };
+
+/** A reciter's name, with the style of the recording where he has more than one. The API writes an ayn as a backtick. */
+export function reciterName({ nameEn, nameAr, style }: Recitation, isAr: boolean): string {
+  const english = nameEn.replace(/`/g, "\u2018");
+  if (!style) return isAr ? nameAr : english;
+  return isAr ? `${nameAr}، ${STYLES_AR[style] ?? style}` : `${english}, ${style}`;
 }
 
 export function normalizeReciterId(value: unknown): string {
