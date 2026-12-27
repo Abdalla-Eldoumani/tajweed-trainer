@@ -1,6 +1,7 @@
 import { usePlayer } from "@/hooks/usePlayer";
 import { fetchSegments } from "./audio-api";
 import { canAlign, rangeBounds } from "./follow-along";
+import { voiceFor } from "./reciters";
 import type { UserSettings } from "./types";
 
 interface Part {
@@ -12,6 +13,8 @@ interface Part {
   last?: number;
   /** How many words the verse has. */
   words: number;
+  /** How many times. */
+  count?: number;
 }
 
 /**
@@ -20,10 +23,12 @@ interface Part {
  * has no timings.
  */
 export async function playPart(
-  { surah, ayah, surahName, first, last = first, words }: Part,
+  { surah, ayah, surahName, first, last = first, words, count }: Part,
   { reciter, playbackSpeed }: Pick<UserSettings, "reciter" | "playbackSpeed">,
 ): Promise<void> {
-  const segments = first === undefined ? null : await fetchSegments(surah, ayah, reciter);
+  // The words are cut out of the recording that will be played, which is somebody else's where his is no good.
+  const voice = voiceFor(surah, ayah, reciter);
+  const segments = first === undefined ? null : await fetchSegments(surah, ayah, voice);
   const part = segments && canAlign(segments.length, words) ? rangeBounds(segments, first!, last!) : null;
-  usePlayer.getState().playVerse(surah, ayah, { reciter, speed: playbackSpeed, surahName, part });
+  usePlayer.getState().playVerse(surah, ayah, { reciter, speed: playbackSpeed, surahName, part: part && { ...part, count } });
 }
