@@ -7,7 +7,10 @@ import { useTranslation } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { NAV_ITEMS } from "./nav-data";
 
-/** The line at the top of every page, like the running head of a mushaf page. The five places move to the bottom on a phone. */
+/**
+ * The line at the top of every page, like the running head of a mushaf page. The five places move to the bottom on a
+ * phone, and there the words stop growing where they would run into each other.
+ */
 export function Head() {
   const pathname = usePathname();
   const { settings, updateSettings } = useSettings();
@@ -26,9 +29,9 @@ export function Head() {
         {t("nav.skip")}
       </a>
 
-      <header className="border-b border-ink" style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}>
+      <header className="border-b border-ink max-md:text-[min(1.3125rem,5.6vw)]" style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}>
         <div className="mx-auto flex h-14 max-w-page items-stretch px-4 sm:px-8 md:h-16">
-          <Link href="/" className="me-6 flex items-center whitespace-nowrap text-body font-bold lg:me-12">
+          <Link href="/" className="me-6 flex items-center whitespace-nowrap font-bold lg:me-12">
             {/* The server renders English, and the stored language can be Arabic. */}
             <span suppressHydrationWarning>{t("app.title")}</span>
           </Link>
@@ -70,7 +73,7 @@ export function Head() {
 
       <nav
         aria-label={t("nav.main")}
-        className="fixed inset-x-0 bottom-0 z-40 flex justify-between border-t border-ink bg-paper px-2 md:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 flex justify-between border-t border-ink bg-paper px-[6px] text-[min(1.3125rem,5.6vw)] md:hidden"
         style={{ height: "var(--bar)", paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
       >
         {places.map(({ href, name, here }) => (
@@ -78,7 +81,7 @@ export function Head() {
             key={href}
             href={href}
             aria-current={here ? "page" : undefined}
-            className={cn("-mt-px flex min-w-tap flex-auto items-center justify-center border-t-[3px] px-1 pb-[3px]", here ? "border-ink" : "border-transparent")}
+            className={cn("-mt-px flex min-w-[44px] flex-auto items-center justify-center border-t-[3px] px-[4px] pb-[3px]", here ? "border-ink" : "border-transparent")}
             suppressHydrationWarning
           >
             {name}
