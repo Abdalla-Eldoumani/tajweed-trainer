@@ -353,6 +353,21 @@ html:has(.sheet[open]) {
   opacity: 0.3;
 }
 
+/* Notes are placed in px for the screen they were on. On paper they keep their places, and all of it shrinks to fit. */
+@media print {
+  .q-verse > [dir],
+  .m-sheet[data-noted] {
+    width: calc(var(--wide) * 1px);
+    margin-inline: auto;
+    zoom: min(1, calc(var(--fit, 600) / var(--wide)));
+  }
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+  }
+}
+
 .q-drop > i {
   transform-origin: top;
   animation: drop 420ms var(--out) both;
