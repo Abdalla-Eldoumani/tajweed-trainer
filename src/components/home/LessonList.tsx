@@ -74,7 +74,7 @@ export function LessonList({ as: Heading = "h3" }: { as?: "h2" | "h3" }) {
                     min={26}
                     max={50}
                     align="start"
-                    className="w-full"
+                    className="min-h-24 w-full"
                   />
                 ) : (
                   <span className="w-full text-right font-letter text-[3rem] leading-[1.6]" lang="ar">
