@@ -13,11 +13,13 @@ interface WordProps extends HTMLAttributes<HTMLSpanElement> {
   blank?: boolean;
   /** How the word is drawn when the font isn't here. */
   markup?: string | null;
+  /** The font is still on its way, so that drawing is only for somebody who prints the page now. */
+  waiting?: boolean;
   /** Space before the word, in em. */
   space?: number;
 }
 
-export function Word({ page, word, text, inking = "full", blank, markup, space = 0, className, style, ...rest }: WordProps) {
+export function Word({ page, word, text, inking = "full", blank, markup, waiting, space = 0, className, style, ...rest }: WordProps) {
   return (
     <span
       className={cn("q-word", className)}
@@ -25,7 +27,7 @@ export function Word({ page, word, text, inking = "full", blank, markup, space =
       {...rest}
     >
       {blank ? null : markup ? (
-        <span aria-hidden="true" className={`q-text-version ink-${inking}`} dangerouslySetInnerHTML={{ __html: markup }} />
+        <span aria-hidden="true" className={cn("q-text-version", `ink-${inking}`, waiting && "hidden print:inline")} dangerouslySetInnerHTML={{ __html: markup }} />
       ) : (
         <span aria-hidden="true" className={`q-glyph ${pageFamily(page)} ink-${inking}`}>
           {word.glyph}
