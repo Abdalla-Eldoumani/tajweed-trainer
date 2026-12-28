@@ -1,4 +1,4 @@
-# Asks Quran.com for one of everything the site shows, so that an address that stops answering is noticed here
+# Asks for one of everything the site shows or plays, so that an address that stops answering is noticed here
 # first. GitHub mails the owner when it fails.
 name: Live data
 
@@ -23,5 +23,5 @@ jobs:
           cache: 'npm'
       - name: Install dependencies
         run: npm ci
-      - name: Ask Quran.com
+      - name: Ask for one of everything
         run: npm run test:live
