@@ -159,9 +159,9 @@ export function MushafReader({ page, glyphs, basmala, data, surahs }: MushafRead
   );
 
   return (
-    <div className="pb-10 lg:grid lg:grid-cols-[minmax(0,1fr)_21rem] lg:gap-x-12 xl:grid-cols-[minmax(0,1fr)_24rem] xl:gap-x-16">
+    <div className="pb-10 lg:grid lg:grid-cols-[minmax(0,1fr)_21rem] lg:gap-x-12 xl:grid-cols-[minmax(0,1fr)_24rem] xl:gap-x-16 print:block print:p-0">
       <div className="min-w-0">
-        <div className="flex min-h-14 items-center justify-between gap-x-3 whitespace-nowrap sm:min-h-16 sm:justify-start sm:gap-x-8">
+        <div className="flex min-h-14 items-center justify-between gap-x-3 whitespace-nowrap print:hidden sm:min-h-16 sm:justify-start sm:gap-x-8">
           <Button variant="ghost" className="no-underline" onClick={play}>
             {playing ? <PauseIcon /> : <PlayIcon />}
             <span className="underline decoration-1 underline-offset-[0.22em]">
@@ -201,7 +201,7 @@ export function MushafReader({ page, glyphs, basmala, data, surahs }: MushafRead
           />
         </div>
 
-        <nav className="mt-4 flex justify-between gap-4" aria-label={t("mushaf.turnPage")}>
+        <nav className="mt-4 flex justify-between gap-4 print:hidden" aria-label={t("mushaf.turnPage")}>
           {page > 1 ? (
             <ButtonLink href={`/mushaf/page/${page - 1}`} variant="ghost">
               {t("mushaf.pageNumber")} {num(page - 1)}
@@ -215,13 +215,13 @@ export function MushafReader({ page, glyphs, basmala, data, surahs }: MushafRead
             </ButtonLink>
           )}
         </nav>
-        <div className="lg:hidden">
+        <div className="lg:hidden print:hidden">
           <StoppedListening />
         </div>
       </div>
 
       {/* The margin. On a narrower screen its contents come up as a sheet. */}
-      <aside className="hidden lg:block">
+      <aside className="hidden lg:block print:hidden">
         <div className="sticky top-4 max-h-[calc(100dvh-1rem-var(--player))] overflow-y-auto overscroll-contain pb-6 pe-3 ps-1">
           {side ? (
             <div role="dialog" aria-label={title}>
