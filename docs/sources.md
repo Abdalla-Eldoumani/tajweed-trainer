@@ -52,7 +52,7 @@ The lessons were compared with these works on 27 December 2026, and [content-rev
 
 - **Quran.com Foundation API v4** for per-ayah audio (`/recitations/{id}/by_ayah/{key}`). The returned paths resolve to the Quran.com audio CDNs (`verses.quran.com` and the `quranicaudio.com` mirrors).
 - **EveryAyah** (`https://everyayah.com`) for most of the reciters, served as per-ayah files. Their file paths are built from the folders recorded in `src/lib/reciters.ts`.
-- **Warsh narration (separate):** one per-surah recitation (Younes Souilass), behind a disclaimer on the list of surahs and served from `https://server16.mp3quran.net`. It's kept apart from the other reciters, because the text and the colours here are those of Hafs from Asim.
+- **Warsh narration (separate):** 65 surahs by Younes Souilass, one file each, behind a disclaimer on the list of surahs and served from `https://cdn.mp3quran.net`. It's kept apart from the other reciters, because the text and the colours here are those of Hafs from Asim.
 
 The full list is in `src/lib/reciters.ts`. The default is Mahmoud Khalil Al-Husary in the mu'allim (teaching) style, which is slow and clear. Where a reciter's file for a verse is missing, cut short or holds another verse, he reads it instead and the player says so.
 
