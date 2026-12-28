@@ -10,6 +10,7 @@ import { Pick, Sentence } from "@/components/ui/Sentence";
 import { Sheet } from "@/components/ui/Sheet";
 import { StandIn } from "@/components/ui/StandIn";
 import { usePlayer } from "@/hooks/usePlayer";
+import { useCount } from "@/lib/count";
 import { useTranslation } from "@/lib/i18n";
 import { ayahCountForSurah, pageForVerse } from "@/lib/navigation";
 import { getBundledChaptersIndex } from "@/lib/quran-api";
@@ -142,6 +143,7 @@ function Clock() {
 /** Speed, repeating and stopping by itself, each said in a sentence. */
 function Choices({ stop, onStop, onHide }: { stop: string; onStop: (stop: string) => void; onHide: () => void }) {
   const { t, isAr } = useTranslation();
+  const count = useCount();
   const num = (n: number) => (isAr ? toArabicIndic(n) : String(n));
   const verse = usePlayer((s) => s.queue[s.index] ?? null);
   const verses = usePlayer((s) => s.queue.length);
@@ -161,7 +163,7 @@ function Choices({ stop, onStop, onHide }: { stop: string; onStop: (stop: string
   const often = TIMES.map((value) => ({ value: value as number, label: t(`read.times.${value}`) }));
   const stops = [
     { value: "never", label: t("player.stop.never") },
-    ...MINUTES.map((n) => ({ value: String(n), label: t("player.stop.minutes").replace("{n}", num(n)) })),
+    ...MINUTES.map((n) => ({ value: String(n), label: t("player.stop.minutes").replace("{minutes}", count("minute", n, true)) })),
     { value: "surah", label: t("player.stop.surah") },
   ];
   const stopAt = (value: string) => {
