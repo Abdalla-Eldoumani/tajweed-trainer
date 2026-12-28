@@ -1,9 +1,16 @@
 import { describe, it, expect } from "vitest";
-import { toSafeAudioUrl } from "@/lib/media-url";
+import { AUDIO_HOSTS, toSafeAudioUrl } from "@/lib/media-url";
+import config from "../../next.config.mjs";
 
 // The lookalike hosts are here because the allowlist matches on a host's ending.
 
 const CDN = "https://verses.quran.com/";
+
+it("allows the hosts that the browser's own policy allows, and no others", async () => {
+  const policy = (await config.headers!())[0].headers.find(({ key }) => key === "Content-Security-Policy")!.value;
+  const hosts = policy.match(/media-src ([^;]+)/)![1].split(" ").filter((part) => part.startsWith("https://"));
+  expect(hosts).toEqual(AUDIO_HOSTS.map((host) => `https://${host}`));
+});
 
 describe("toSafeAudioUrl - resolution and https upgrade", () => {
   it("pins a relative path to the trusted CDN base", () => {
