@@ -1,22 +1,20 @@
-import { describe, it, expect } from "vitest";
-import { getYounesSurahUrl } from "@/lib/mp3quran-url";
+import { describe, expect, it } from "vitest";
+import { toSafeAudioUrl } from "./media-url";
+import { getYounesSurahUrl, YOUNES_SURAHS } from "./mp3quran-url";
 
-// A Warsh file is one per surah, with three digits. A Hafs verse has six.
-
-describe("getYounesSurahUrl", () => {
-  it("surah 1 is the exact per-surah server16 Warsh URL", () => {
-    expect(getYounesSurahUrl(1)).toBe(
-      "https://server16.mp3quran.net/souilass/Rewayat-Warsh-A-n-Nafi/001.mp3",
-    );
+describe("the recitation of Warsh", () => {
+  it("has one file for each surah, with three digits", () => {
+    expect(getYounesSurahUrl(1)).toBe("https://cdn.mp3quran.net/audio/younes-souilass/r1/001.mp3");
+    expect(getYounesSurahUrl(93)).toMatch(/\/093\.mp3$/);
   });
 
-  it("is per-surah: a 3-digit file, never a 6-digit per-ayah path", () => {
-    const url = getYounesSurahUrl(1);
-    expect(/\/\d{3}\.mp3$/.test(url)).toBe(true);
-    expect(/\d{6}\.mp3$/.test(url)).toBe(false);
+  it("comes from a host the site plays from", () => {
+    expect(toSafeAudioUrl(getYounesSurahUrl(1), "")).toBe(getYounesSurahUrl(1));
   });
 
-  it("zero-pads the surah to three digits (93 -> 093)", () => {
-    expect(getYounesSurahUrl(93).endsWith("/093.mp3")).toBe(true);
+  it("lists 65 surahs in order, each of them once", () => {
+    expect(YOUNES_SURAHS).toHaveLength(65);
+    expect(YOUNES_SURAHS).toEqual([...new Set(YOUNES_SURAHS)].sort((a, b) => a - b));
+    expect(YOUNES_SURAHS.every((surah) => surah >= 1 && surah <= 114)).toBe(true);
   });
 });
