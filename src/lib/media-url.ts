@@ -1,24 +1,17 @@
-// Normalizes the audio paths the Quran.com API hands us into safe, playable
-// URLs. The `url` field is populated by the API, not by the user, but we still
-// refuse to load media from an unexpected origin and never downgrade to plaintext
-// http, defense-in-depth in case the upstream response is ever tampered with.
-// This mirrors the `media-src` allowlist in next.config.mjs.
+// Turns the audio paths that the Quran.com API sends into addresses the site may play. They come from the API and
+// not from the reader, but nothing plays from an unexpected host, and nothing over plain http.
 
-const ALLOWED_AUDIO_HOSTS = new Set([
+/** The same hosts as the media-src in next.config.mjs. The browser refuses the others. */
+export const AUDIO_HOSTS = [
   "verses.quran.com",
+  "*.quranicaudio.com",
   "audio.qurancdn.com",
-  "quranicaudio.com",
-  // Reviewed per-ayah source for the EveryAyah reciters (deterministic file
-  // paths, no API). Mirrored in the CSP media-src in next.config.mjs.
   "everyayah.com",
-  // The recitation of Warsh, one file a surah. In the CSP too.
   "cdn.mp3quran.net",
-]);
+];
 
-function isAllowedAudioHost(hostname: string): boolean {
-  const h = hostname.toLowerCase();
-  return ALLOWED_AUDIO_HOSTS.has(h) || h.endsWith(".quranicaudio.com");
-}
+const isAllowedAudioHost = (hostname: string): boolean =>
+  AUDIO_HOSTS.some((host) => (host.startsWith("*.") ? hostname.endsWith(host.slice(1)) : hostname === host));
 
 // Resolve an API-provided path to an https URL on an allowlisted host, or null
 // if it is empty or points anywhere unexpected. Relative paths are pinned to the
