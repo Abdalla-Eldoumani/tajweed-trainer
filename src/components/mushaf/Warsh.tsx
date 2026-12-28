@@ -8,7 +8,7 @@ import { Sheet } from "@/components/ui/Sheet";
 import { usePlayer } from "@/hooks/usePlayer";
 import { useTranslation } from "@/lib/i18n";
 import { toSafeAudioUrl } from "@/lib/media-url";
-import { getYounesSurahUrl } from "@/lib/mp3quran-url";
+import { getYounesSurahUrl, YOUNES_SURAHS } from "@/lib/mp3quran-url";
 import { getWarshDisclaimerAck, setWarshDisclaimerAck } from "@/lib/storage";
 import { surahName, toArabicIndic } from "@/lib/utils";
 import type { SurahHeader } from "@/lib/types";
@@ -21,7 +21,7 @@ export function Warsh({ surahs }: { surahs: SurahHeader[] }) {
   const { t, isAr } = useTranslation();
   const audio = useRef<HTMLAudioElement>(null);
   const [surah, setSurah] = useState(1);
-  const [state, setState] = useState<"still" | "loading" | "playing" | "missing">("still");
+  const [state, setState] = useState<"still" | "loading" | "playing" | "failed">("still");
   const [asking, setAsking] = useState(false);
   const name = surahName(surahs[surah - 1], isAr);
 
@@ -37,8 +37,7 @@ export function Warsh({ surahs }: { surahs: SurahHeader[] }) {
     if (!el || !url) return;
     usePlayer.getState().pause();
     setState("loading");
-    if (el.src !== url) el.src = url;
-    // A surah he hasn't recorded fails here, and in onError.
+    if (el.src !== url || el.error) el.src = url;
     el.play().catch(() => {});
   };
   const press = () => {
@@ -59,7 +58,7 @@ export function Warsh({ surahs }: { surahs: SurahHeader[] }) {
               <Pick
                 label={t("warsh.surahSelectLabel")}
                 value={surah}
-                options={surahs.map((own) => ({ value: own.number, label: `${isAr ? toArabicIndic(own.number) : own.number}. ${surahName(own, isAr)}` }))}
+                options={YOUNES_SURAHS.map((n) => ({ value: n, label: `${isAr ? toArabicIndic(n) : n}. ${surahName(surahs[n - 1], isAr)}` }))}
                 onChange={(next) => {
                   audio.current?.pause();
                   setState("still");
@@ -74,14 +73,14 @@ export function Warsh({ surahs }: { surahs: SurahHeader[] }) {
         {state === "playing" ? <PauseIcon /> : <PlayIcon />}
         {state === "playing" ? t("player.pause") : t("warsh.playSurah").replace("{surah}", name)}
       </Button>
-      {state === "missing" && <p role="status">{t("warsh.notAvailable")}</p>}
+      {state === "failed" && <p role="status">{t("audio.failed")}</p>}
       <audio
         ref={audio}
         preload="none"
         onPlaying={() => setState("playing")}
-        onPause={() => setState("still")}
+        onPause={() => setState((now) => (now === "failed" ? now : "still"))}
         onEnded={() => setState("still")}
-        onError={() => setState("missing")}
+        onError={() => setState("failed")}
       />
 
       <Sheet open={asking} onClose={() => setAsking(false)} title={t("warsh.disclaimerTitle")}>
