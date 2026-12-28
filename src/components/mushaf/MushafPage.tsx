@@ -10,7 +10,7 @@ import { flow, type PageLine, type PageSetting, type PageWord } from "@/lib/mush
 import { pageFamily, type Inking } from "@/lib/page-font";
 import type { TextWord } from "@/lib/text-inks";
 import { layOutLine } from "@/lib/verse-layout";
-import { surahName, toArabicIndic } from "@/lib/utils";
+import { cn, surahName, toArabicIndic } from "@/lib/utils";
 import type { SurahHeader } from "@/lib/types";
 import { SurahBand } from "./SurahBand";
 import "./mushaf.css";
@@ -75,7 +75,7 @@ export function MushafPage({ page, setting, juz, surahs, basmala, look, inking, 
   );
 
   return (
-    <div>
+    <div className={cn("print:mx-auto", noteFor ? "print:w-fit" : "print:w-[33rem]")}>
       {pages.map((n) => (
         <PageFont key={n} page={n} inkings={inkings} />
       ))}
@@ -116,7 +116,7 @@ export function MushafPage({ page, setting, juz, surahs, basmala, look, inking, 
           </div>
         </div>
       </div>
-      <p className="mt-2 text-center">{num(page)}</p>
+      <p className="mt-2 text-center print:break-before-avoid">{num(page)}</p>
     </div>
   );
 }
@@ -187,7 +187,7 @@ const Word = memo(function Word({ page, word, space, first, state, inking, shown
   );
 });
 
-const LETTERS_ON_A_PHONE = "(max-width: 47.99rem)";
+const LETTERS_ON_A_PHONE = "screen and (max-width: 47.99rem)";
 const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 interface NotedSheetProps {
@@ -272,7 +272,7 @@ function NotedSheet({ page, shown, lines, words, full, noteFor, word, heading, p
       ref={root}
       className="m-sheet"
       data-noted=""
-      style={{ "--full": full, fontSize: box ? `${box.size}px` : undefined } as CSSProperties}
+      style={{ "--full": full, "--wide": box?.width, fontSize: box ? `${box.size}px` : undefined } as CSSProperties}
       dir="rtl"
       lang="ar"
       onClick={press}
