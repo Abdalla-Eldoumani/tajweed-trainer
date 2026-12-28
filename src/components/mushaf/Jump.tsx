@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { Sheet } from "@/components/ui/Sheet";
 import { useTranslation } from "@/lib/i18n";
 import { ayahCountForSurah, pageForJuz, pageForSurah, pageForVerse, TOTAL_JUZ, TOTAL_MUSHAF_PAGES } from "@/lib/navigation";
-import { surahName, toArabicIndic } from "@/lib/utils";
+import { fold, surahName, toArabicIndic } from "@/lib/utils";
 import type { SurahHeader } from "@/lib/types";
 
 interface JumpProps {
@@ -36,7 +36,7 @@ export function Jump({ open, onClose, surahs }: JumpProps) {
       const page = pageForSurah(surah.number);
       return { key: `s${surah.number}`, href: `/mushaf/page/${page}`, name: `${num(surah.number)}. ${surahName(surah, isAr)}`, end: pageLabel(page) };
     };
-    const typed = query.trim().replace(/[\u0660-\u0669]/g, (digit) => String(digit.charCodeAt(0) - 0x0660));
+    const typed = fold(query.trim());
     if (typed === "") return surahs.map(surahPlace);
 
     const found: Place[] = [];
@@ -52,10 +52,9 @@ export function Jump({ open, onClose, surahs }: JumpProps) {
     if (number >= 1 && number <= TOTAL_JUZ) {
       found.push({ key: "juz", href: `/mushaf/page/${pageForJuz(number)}`, name: `${t("mushaf.juz")} ${num(number)}`, end: pageLabel(pageForJuz(number)) });
     }
-    const words = typed.toLowerCase();
     return [
       ...found,
-      ...surahs.filter((own) => own.number === number || (number === 0 && (own.nameSimple.toLowerCase().includes(words) || own.nameArabic.includes(typed)))).map(surahPlace),
+      ...surahs.filter((own) => own.number === number || (number === 0 && fold(`${own.nameSimple} ${own.nameArabic}`).includes(typed))).map(surahPlace),
     ];
     // eslint-disable-next-line react-hooks/exhaustive-deps -- t and num only change with the language
   }, [query, surahs, isAr]);
