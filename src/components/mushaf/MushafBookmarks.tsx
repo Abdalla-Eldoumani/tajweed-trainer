@@ -10,7 +10,7 @@ import { useTags } from "@/hooks/useTags";
 import { useVerseNotes } from "@/hooks/useVerseNotes";
 import { useTranslation } from "@/lib/i18n";
 import { pageForVerse } from "@/lib/navigation";
-import { surahName, toArabicIndic } from "@/lib/utils";
+import { fold, surahName, toArabicIndic } from "@/lib/utils";
 import type { SurahHeader } from "@/lib/types";
 import { inOrder } from "./MushafIndex";
 import { TagEditor } from "./TagEditor";
@@ -26,10 +26,10 @@ export function MushafBookmarks({ surahs }: { surahs: SurahHeader[] }) {
   const [removed, setRemoved] = useState<string[]>([]);
 
   const verses = useMemo(() => inOrder([...new Set([...list, ...removed])]), [list, removed]);
-  const typed = query.trim().toLowerCase();
+  const typed = fold(query.trim());
   const found = verses.filter((key) => {
     const { nameSimple, nameArabic } = surahs[Number(key.split(":")[0]) - 1];
-    return [...getTags(key), nameSimple, nameArabic, key, toArabicIndic(key)].join(" ").toLowerCase().includes(typed);
+    return fold([...getTags(key), nameSimple, nameArabic, key].join(" ")).includes(typed);
   });
 
   return (
