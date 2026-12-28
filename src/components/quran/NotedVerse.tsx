@@ -32,6 +32,8 @@ export interface NotedVerseProps {
   spread?: boolean;
   align?: "center" | "start";
   inking?: Inking;
+  /** The verse a page opens with. Its font comes before the others. */
+  first?: boolean;
   /** The word being recited. The others step back. */
   lit?: number | null;
   /** Draws each line down from its letter, once. */
@@ -58,14 +60,15 @@ export function NotedVerse({
   spread = false,
   align = "center",
   inking = "full",
+  first = false,
   lit = null,
   drop = false,
   className,
 }: NotedVerseProps) {
   const root = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
-  const near = useNear(root);
-  const drawn = usePageFonts(near ? [page] : NONE);
+  const near = useNear(root) || first;
+  const drawn = usePageFonts(near ? [page] : NONE, first);
   const noteText = useNoteText();
   const measure = useMeasure(root, noteSize);
   const places = useTextFit(root, drawn, `${page} ${words.length} ${words[0]?.glyph} ${width}`, words);
