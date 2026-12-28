@@ -172,3 +172,21 @@ test("without the mushaf's own font the page is written in letters instead", asy
   await expect(page.locator(".m-row .q-glyph")).toHaveCount(0);
   await expect(page.locator(".m-row .q-text-version .t-heavy").first()).toBeVisible();
 });
+
+test("the recitation of Warsh asks first, plays what was recorded, and says when it can't", async ({ page }) => {
+  await page.goto("/mushaf");
+  const surah = page.getByRole("combobox", { name: "Choose a surah" });
+  await expect(surah.getByRole("option")).toHaveCount(65);
+  await page.getByRole("button", { name: "Play Al-Fatihah" }).click();
+  await page.getByRole("button", { name: "I understand" }).click();
+  await expect(page.getByRole("button", { name: "Pause" })).toBeVisible();
+
+  await page.route("https://cdn.mp3quran.net/**", (route) => route.abort());
+  await surah.selectOption("2");
+  await page.getByRole("button", { name: "Play Al-Baqarah" }).click();
+  await expect(page.getByText("Couldn’t load the audio.")).toBeVisible();
+
+  await page.unroute("https://cdn.mp3quran.net/**");
+  await page.getByRole("button", { name: "Play Al-Baqarah" }).click();
+  await expect(page.getByRole("button", { name: "Pause" })).toBeVisible();
+});
