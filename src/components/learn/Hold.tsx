@@ -94,11 +94,11 @@ export function Hold({ beats, ink, pace, explain }: HoldProps) {
         }`;
 
   return (
-    <div className="mt-6 grid max-w-[44rem] items-center gap-x-10 gap-y-5 sm:grid-cols-[auto_minmax(0,1fr)]">
+    <div className="mt-6 grid max-w-[44rem] items-center gap-x-10 gap-y-5 sm:grid-cols-[auto_minmax(0,1fr)] print:block">
       <Button
         size="lg"
         variant={running ? "primary" : "outline"}
-        className="min-w-[11rem] touch-manipulation select-none justify-self-start [-webkit-touch-callout:none]"
+        className="min-w-[11rem] touch-manipulation select-none justify-self-start [-webkit-touch-callout:none] print:hidden"
         onPointerDown={onPointerDown}
         onPointerUp={release}
         onPointerCancel={release}
@@ -133,7 +133,7 @@ export function Hold({ beats, ink, pace, explain }: HoldProps) {
           ))}
         </ol>
       </div>
-      <p className="min-h-[1.4em] sm:col-span-2" aria-live="polite">
+      <p className="min-h-[1.4em] sm:col-span-2 print:hidden" aria-live="polite">
         {result ?? (explain && <span className="text-soft">{t("madd.howTo")}</span>)}
       </p>
     </div>
