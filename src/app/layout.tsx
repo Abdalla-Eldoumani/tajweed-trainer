@@ -9,19 +9,22 @@ import { PAPERS, papersCss } from "@/lib/inks";
 import { textInksCss } from "@/lib/text-inks";
 import "./globals.css";
 
+// "block", because another font would break the lines elsewhere and the page would jump when this one comes. It's small
+// and preloaded.
 const markazi = Markazi_Text({
   subsets: ["latin", "arabic"],
   weight: "variable",
   variable: "--font-markazi",
-  display: "swap",
+  display: "block",
 });
 
-// The text version of a verse, while the mushaf's own font is on its way or can't be had.
+// The text version of a verse, while the mushaf's own font is on its way or can't be had. "block", because no verse
+// should be drawn in whatever Arabic font a phone has, not even for a moment.
 const amiriQuran = Amiri_Quran({
   subsets: ["arabic"],
   weight: "400",
   variable: "--font-quran",
-  display: "swap",
+  display: "block",
   preload: false,
 });
 
@@ -30,6 +33,7 @@ const amiriQuran = Amiri_Quran({
 const smallAlif = localFont({
   src: "../fonts/small-alif.woff2",
   variable: "--font-small-alif",
+  display: "block",
   adjustFontFallback: false,
   preload: false,
   declarations: [{ prop: "unicode-range", value: "U+0672, U+0653-0654" }],
