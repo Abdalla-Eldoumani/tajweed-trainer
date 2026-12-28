@@ -57,7 +57,7 @@ export function PlayerBar() {
   const player = usePlayer.getState;
 
   return (
-    <section aria-label={t("player.name")} className="player">
+    <section aria-label={t("player.name")} className="player print:hidden">
       <Line />
       <div className="mx-auto flex h-14 max-w-page items-center gap-x-1 px-2 sm:gap-x-2 sm:px-6">
         <button type="button" className="grid size-11 shrink-0 place-items-center" onClick={() => player().toggle()} aria-label={t(playing ? "player.pause" : "player.play")}>
