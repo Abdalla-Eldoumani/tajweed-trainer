@@ -36,9 +36,13 @@ export function RecitationCompare({ surah, ayah, reciter }: RecitationComparePro
 
   const play = (src: string | null) => {
     if (!src || !audio.current) return;
+    setError(null);
     usePlayer.getState().pause();
     audio.current.src = src;
-    audio.current.play().catch(() => {});
+    audio.current.play().catch((reason: Error) => {
+      // Another press while it loads isn't a failure.
+      if (reason.name !== "AbortError") setError("audio.failed");
+    });
   };
   const playReciter = async () => {
     setError(null);
