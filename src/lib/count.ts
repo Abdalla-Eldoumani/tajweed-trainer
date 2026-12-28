@@ -19,6 +19,7 @@ const NOUNS = {
   lesson: { en: ["lesson", "lessons"], ar: { one: "درس واحد", two: "درسان", twoAfter: "درسين", few: "دروس", many: "درسًا", other: "درس" } },
   day: { en: ["day", "days"], ar: { one: "يوم واحد", two: "يومان", twoAfter: "يومين", few: "أيام", many: "يومًا", other: "يوم" } },
   time: { en: ["time", "times"], ar: { one: "مرة واحدة", two: "مرتان", twoAfter: "مرتين", few: "مرات", many: "مرة", other: "مرة" } },
+  minute: { en: ["minute", "minutes"], ar: { one: "دقيقة واحدة", two: "دقيقتان", twoAfter: "دقيقتين", few: "دقائق", many: "دقيقة", other: "دقيقة" } },
   mistake: { en: ["mistake", "mistakes"], ar: { one: "خطأ واحد", two: "خطآن", twoAfter: "خطأين", few: "أخطاء", many: "خطأً", other: "خطأ" } },
 } satisfies Record<string, Noun>;
 
