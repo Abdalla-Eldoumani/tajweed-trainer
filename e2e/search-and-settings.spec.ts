@@ -90,6 +90,9 @@ test("the list of surahs finds one by name, and bookmarks are kept on a page of 
     await expect(page.getByRole("main").getByRole("link", { name: /Yusuf/ })).toBeVisible({ timeout: 1000 });
     await expect(page.getByRole("main").getByRole("link", { name: /Maryam/ })).toHaveCount(0, { timeout: 1000 });
   }).toPass();
+  // The way an iPhone types it.
+  await page.getByRole("searchbox", { name: /^A surah.s name or number$/ }).fill("Al-A’raf");
+  await expect(page.getByRole("main").getByRole("link", { name: /Al-A’raf/ })).toBeVisible();
 
   await page.goto("/mushaf/bookmarks");
   await expect(page.getByRole("main").getByRole("link", { name: /2:255/ }).first()).toBeVisible();
