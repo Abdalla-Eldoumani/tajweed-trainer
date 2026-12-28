@@ -37,7 +37,7 @@ export function PlayWords({ label, quiet, reciter, className, ...part }: PlayWor
     <button
       type="button"
       onClick={() => (playing ? usePlayer.getState().pause() : void playPart(part, reciter ? { ...settings, reciter } : settings))}
-      className={cn("inline-flex min-h-tap items-center gap-2.5 underline decoration-1 underline-offset-[0.22em] hover:decoration-2", className)}
+      className={cn("inline-flex min-h-tap items-center gap-2.5 underline decoration-1 underline-offset-[0.22em] hover:decoration-2 print:hidden", className)}
     >
       {!quiet && (playing ? <PauseIcon /> : <PlayIcon />)}
       {playing ? t("player.pause") : label}
