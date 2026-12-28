@@ -88,7 +88,7 @@ export const Example = memo(function Example({ example, rule }: { example: Quran
   const player = { surah, ayah, surahName: isAr ? nameAr : nameEn, words: total };
 
   return (
-    <li className="grid items-center gap-x-12 gap-y-2 border-t border-line py-4 md:py-8 md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
+    <li className="grid items-center gap-x-12 gap-y-2 border-t border-line py-4 md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] md:py-8 print:break-inside-avoid print:grid-cols-[19rem_minmax(0,1fr)] print:gap-x-8 print:py-4 print:[--fit:304]">
       <Quote
         verseKey={`${surah}:${ayah}`}
         quote={example.arabic}
