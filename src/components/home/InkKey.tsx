@@ -74,7 +74,8 @@ function KeyWordButton({ ink, verse, word }: KeyWord) {
       title={t("home.hearWord")}
       className="rounded pb-1.5 transition-colors hover:bg-wash"
     >
-      <QuotedWords verseKey={verse} first={word} min={40} max={56} inking={ink} notes={(part: InkedPart) => part.ink === ink} />
+      {/* The tallest of these words, so nothing moves when they come. */}
+      <QuotedWords verseKey={verse} first={word} min={40} max={56} inking={ink} notes={(part: InkedPart) => part.ink === ink} className="min-h-[8.6rem]" />
       <span className="sr-only">{t("home.hearWord")}</span>
     </button>
   );
