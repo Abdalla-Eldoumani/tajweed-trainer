@@ -25,7 +25,12 @@ const PATIENCE_MS = 700;
 /** "waiting" for a moment, then "text" until the font is there. It's never "glyphs" before that. */
 export type Drawn = "waiting" | "text" | "glyphs";
 
-export function usePageFonts(pages: readonly number[]): Drawn {
+// What the other fonts wait for, though not for ever.
+let ahead: Promise<unknown> = Promise.resolve();
+const LONGEST_WAIT_MS = 4000;
+
+/** `first` is for the verse a page opens with. On a slow connection it would have to share with those under it. */
+export function usePageFonts(pages: readonly number[], first = false): Drawn {
   const key = pages.join(" ");
   const [ready, setReady] = useState<string | null>(null);
   const [late, setLate] = useState<string | null>(null);
@@ -36,7 +41,10 @@ export function usePageFonts(pages: readonly number[]): Drawn {
     const timer = setTimeout(() => alive && setLate(key), PATIENCE_MS);
     const load = async () => {
       if (!document.fonts?.load) throw new Error("no font loading here");
-      const loaded = await Promise.all(key.split(" ").map((page) => document.fonts.load(`20px ${pageFamily(Number(page))}`, "\ufc41")));
+      if (!first) await ahead;
+      const all = Promise.all(key.split(" ").map((page) => document.fonts.load(`20px ${pageFamily(Number(page))}`, "\ufc41")));
+      if (first) ahead = Promise.race([all.catch(() => {}), new Promise((done) => setTimeout(done, LONGEST_WAIT_MS))]);
+      const loaded = await all;
       if (loaded.some((faces) => faces.length === 0)) throw new Error("no such font");
       if (alive) setReady(key);
     };
@@ -45,7 +53,7 @@ export function usePageFonts(pages: readonly number[]): Drawn {
       alive = false;
       clearTimeout(timer);
     };
-  }, [key]);
+  }, [key, first]);
 
   if (ready === key) return "glyphs";
   return late === key ? "text" : "waiting";
