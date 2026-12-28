@@ -1,23 +1,18 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import { DailyVerse } from "@/components/home/DailyVerse";
 import { InkKey } from "@/components/home/InkKey";
 import { LessonList } from "@/components/home/LessonList";
 import { WhereYouAre } from "@/components/home/WhereYouAre";
 import { useTranslation } from "@/lib/i18n";
 
-const DailyVerse = dynamic(() => import("@/components/home/DailyVerse").then((m) => m.DailyVerse), {
-  ssr: false,
-  loading: () => <div className="h-[34rem] sm:h-[22.75rem]" />,
-});
-
 export default function HomePage() {
   const { t } = useTranslation();
   return (
     <>
-      <header className="flex flex-wrap items-baseline gap-x-8 gap-y-1 pt-8 sm:pt-10">
-        <h1 className="text-h2 font-bold">{t("home.title")}</h1>
-        <p className="text-soft">{t("home.subtitle")}</p>
+      <header className="gap-x-8 pt-8 sm:pt-10 lg:flex lg:items-baseline">
+        <h1 className="text-h2 font-bold lg:whitespace-nowrap">{t("home.title")}</h1>
+        <p className="mt-1 text-soft lg:whitespace-nowrap">{t("home.subtitle")}</p>
       </header>
 
       <DailyVerse />
