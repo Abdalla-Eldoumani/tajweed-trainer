@@ -10,7 +10,7 @@ import { useSettings } from "@/hooks/useSettings";
 import { useTranslation } from "@/lib/i18n";
 import { pageForJuz, pageForSurah, pageForVerse, TOTAL_JUZ } from "@/lib/navigation";
 import { getProgress } from "@/lib/storage";
-import { cn, surahName, toArabicIndic } from "@/lib/utils";
+import { cn, fold, surahName, toArabicIndic } from "@/lib/utils";
 import type { SurahHeader, VerseLocation } from "@/lib/types";
 import { StoppedListening } from "./StoppedListening";
 import { Warsh } from "./Warsh";
@@ -33,12 +33,11 @@ export function MushafIndex({ surahs }: { surahs: SurahHeader[] }) {
   useEffect(() => setStopped(getProgress().lastReadBySurah ?? {}), []);
 
   const found = useMemo(() => {
-    const typed = search.trim().replace(/[\u0660-\u0669]/g, (digit) => String(digit.charCodeAt(0) - 0x0660));
-    const words = typed.toLowerCase();
+    const typed = fold(search.trim());
     return surahs.filter(
       (surah) =>
         (place === "all" || surah.revelationPlace === place) &&
-        (words === "" || surah.nameSimple.toLowerCase().includes(words) || surah.nameArabic.includes(typed) || String(surah.number) === typed),
+        (typed === "" || fold(`${surah.nameSimple} ${surah.nameArabic}`).includes(typed) || String(surah.number) === typed),
     );
   }, [surahs, search, place]);
 
@@ -132,7 +131,7 @@ function SurahRow({ surah, stopped }: { surah: SurahHeader; stopped?: VerseLocat
       <Link href={`/mushaf/page/${page}`} className="group grid grid-cols-[2rem_minmax(0,1fr)_auto_2.25rem] items-center gap-x-1.5 py-2 hover:bg-wash">
         <span className="tabular-nums">{num(surah.number)}</span>
         <span className="min-w-0">
-          {!isAr && <span className="block font-bold leading-tight underline-offset-4 group-hover:underline">{surah.nameSimple}</span>}
+          {!isAr && <span className="block font-bold leading-tight underline-offset-4 group-hover:underline">{surahName(surah, false)}</span>}
           {isAr && <SurahName surah={surah} className="py-1 text-[2.5rem]" />}
           <span className="block text-small text-soft">{facts}</span>
         </span>
