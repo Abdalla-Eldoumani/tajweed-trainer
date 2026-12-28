@@ -41,6 +41,16 @@ export function curly(text: string): string {
 export const surahName = (surah: Pick<SurahHeader, "nameArabic" | "nameSimple">, isAr: boolean): string =>
   isAr ? surah.nameArabic : curly(surah.nameSimple);
 
+/** Drops hamzas, vowel marks, accents and apostrophes, so a name still matches typed the quick way, or on a phone, which writes ’ for '. */
+export function fold(text: string): string {
+  return text
+    .normalize("NFD")
+    .replace(/[\u0300-\u036F\u0610-\u061A\u0621\u0640\u064B-\u065F\u0670\u06D6-\u06ED'\u2018\u2019\u02BB-\u02BF]/g, "")
+    .replace(/\u0671/g, "\u0627")
+    .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x660))
+    .toLowerCase();
+}
+
 const ARABIC_INDIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
 
 export function toArabicIndic(value: number | string): string {
