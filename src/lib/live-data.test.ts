@@ -1,9 +1,11 @@
-// Asks Quran.com for one of everything the site shows. An address that starts to answer with nothing doesn't fail
+// Asks for one of everything the site shows or plays. An address that starts to answer with nothing doesn't fail
 // anywhere else, and that's how the tafsir once went missing. It needs the network, so it only runs with
 // npm run test:live, which .github/workflows/live-data.yml does every week.
 
 import { describe, expect, it } from "vitest";
 import { fetchSegments, fetchAudioUrl } from "./audio-api";
+import { toSafeAudioUrl } from "./media-url";
+import { getYounesSurahUrl } from "./mp3quran-url";
 import { pageFontUrl } from "./page-font";
 import {
   getChaptersIndex,
@@ -17,7 +19,7 @@ import {
   searchVerses,
 } from "./quran-api";
 import { CURATED_TAFSIRS, CURATED_TRANSLATIONS } from "./reading-resources";
-import { DEFAULT_RECITER_ID } from "./reciters";
+import { DEFAULT_RECITER_ID, RECITATIONS } from "./reciters";
 import { wordAudioUrl } from "./word-audio";
 
 const MUYASSAR = { id: 16, name: "at-Tafsir al-Muyassar" };
@@ -60,9 +62,8 @@ describe.runIf(import.meta.env.MODE === "live")("Quran.com still sends", { timeo
     expect((await fetchSegments(112, 1, DEFAULT_RECITER_ID))?.length).toBeGreaterThan(3);
   });
 
-  it("the recitation, a word by itself, and the fonts", async () => {
+  it("a word by itself, and the fonts", async () => {
     const files = [
-      await fetchAudioUrl(112, 1, DEFAULT_RECITER_ID),
       wordAudioUrl(112, 1, 1),
       pageFontUrl(604),
       "https://verses.quran.foundation/fonts/quran/hafs/uthmanic_hafs/UthmanicHafs1Ver18.woff2",
@@ -70,4 +71,17 @@ describe.runIf(import.meta.env.MODE === "live")("Quran.com still sends", { timeo
     ];
     for (const file of files) expect((await fetch(file!, { method: "HEAD" })).status, file!).toBe(200);
   });
+});
+
+describe.runIf(import.meta.env.MODE === "live")("There's still a recording", { timeout: 30_000, retry: 2 }, () => {
+  // Where a file has moved, the browser only follows to a host that the site allows. It once didn't, for Warsh.
+  const answers = async (url: string | null) => {
+    const { status, url: end } = await fetch(url!, { method: "HEAD" });
+    expect(status, end).toBe(200);
+    expect(toSafeAudioUrl(end, ""), end).toBe(end);
+  };
+
+  it.each(RECITATIONS)("by $nameEn ($id)", async ({ id }) => answers(await fetchAudioUrl(112, 1, id)));
+
+  it("of Warsh", () => answers(getYounesSurahUrl(1)));
 });
