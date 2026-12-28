@@ -90,7 +90,7 @@
 [data-letters="xlarge"] {
   --letters: 44px;
 }
-@media (max-width: 47.99rem) {
+@media screen and (max-width: 47.99rem) {
   :root:not([data-printed]) .m-sheet {
     font-size: var(--letters);
   }
@@ -132,7 +132,7 @@
 .m-frame > div > div {
   border: 1px solid var(--ink);
 }
-@media (max-width: 47.99rem) {
+@media screen and (max-width: 47.99rem) {
   .m-frame,
   .m-frame > div,
   .m-frame > div > div {
@@ -150,4 +150,15 @@
   border: 1px solid var(--ink);
   box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4px var(--ink);
   word-spacing: 0;
+}
+
+/* On paper a page keeps its fifteen lines whatever it was printed from, and no line is cut in two. */
+@media print {
+  .m-page:has([data-noted]) {
+    container-type: normal;
+  }
+  .m-row,
+  .m-band {
+    break-inside: avoid;
+  }
 }
