@@ -12,6 +12,7 @@ The site is drawn again from the first page to the last. Under every coloured le
 - The home page opens with a verse and its notes, another one each day. Under it are the colours in four lines, with words you can hear.
 - The menu is a line at the top, and a bar of words at the bottom of a phone.
 - The icon is the letter noon with its dot in green, and a shared link has a picture.
+- Lessons and pages of the mushaf print on white paper without the buttons, a page of the mushaf on one sheet, or on two with its notes.
 
 ### The mushaf
 
