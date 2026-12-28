@@ -30,13 +30,14 @@ function colours(theme: Theme, inking: Inking): string {
 /** @font-palette-values blocks, and the rules that pick one by the theme on <html>. */
 export function inkingCss(page: number, inking: Inking): string {
   const family = pageFamily(page);
-  return THEMES.map((theme) => {
-    const name = `--${family}-${inking}-${theme}`;
-    return (
-      `@font-palette-values ${name}{font-family:${family};override-colors:${colours(theme, inking)}}` +
-      `[data-theme=${theme}] .${family}.ink-${inking}{font-palette:${name}}`
-    );
-  }).join("");
+  const word = `.${family}.ink-${inking}`;
+  const name = (theme: Theme) => `--${family}-${inking}-${theme}`;
+  const papers = THEMES.map(
+    (theme) =>
+      `@font-palette-values ${name(theme)}{font-family:${family};override-colors:${colours(theme, inking)}}` +
+      `[data-theme=${theme}] ${word}{font-palette:${name(theme)}}`,
+  );
+  return `${papers.join("")}@media print{[data-theme] ${word}{font-palette:${name("vellum")}}}`;
 }
 
 export function pageFontCss(page: number): string {
