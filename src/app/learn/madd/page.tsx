@@ -72,7 +72,7 @@ export default function MaddPage() {
 
       <Section id="madd-beat" title={t("madd.beat")}>
         <Paragraph>{t("madd.beatText")}</Paragraph>
-        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 print:hidden">
           <Button variant="outline" onClick={() => setPace(pace + 1)} disabled={pace === PACES.length - 1}>
             {t("madd.slower")}
           </Button>
@@ -89,7 +89,7 @@ export default function MaddPage() {
         const plain = type.examples.filter((example) => !kinds.some((kind) => kind.example_arabic === example.arabic));
         return (
           <Section key={type.id} id={type.id} title={isAr ? type.title_ar : type.title_en} other={isAr ? type.title_en : type.title_ar}>
-            <p className="mb-2 text-h3">
+            <p className="mb-2 text-h3 print:break-after-avoid">
               <strong className="font-bold" style={{ color: `var(--note-${INKS[type.id]})` }}>
                 {beatsPhrase(beats, isAr)}
               </strong>
