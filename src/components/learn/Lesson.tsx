@@ -47,8 +47,8 @@ export function Lesson({ id, title, other, intro, parts, sources, names, childre
   const read = parts.filter((part) => readSet.has(part.id)).length;
 
   return (
-    <div className="pt-8 sm:pt-12 lg:grid lg:grid-cols-[13.5rem_minmax(0,1fr)] lg:gap-x-16">
-      <nav aria-label={t("lesson.contents")} className="hidden lg:block">
+    <div className="pt-8 sm:pt-12 lg:grid lg:grid-cols-[13.5rem_minmax(0,1fr)] lg:gap-x-16 print:block print:pt-0">
+      <nav aria-label={t("lesson.contents")} className="hidden lg:block print:hidden">
         <div className="sticky top-8 max-h-[calc(100vh-4rem)] overflow-y-auto pb-4">
           <p className="font-bold">{t("lesson.contents")}</p>
           <ol className="mt-2 border-s border-line">
@@ -83,7 +83,7 @@ export function Lesson({ id, title, other, intro, parts, sources, names, childre
             </p>
           </div>
           <Paragraph className="mt-5">{intro}</Paragraph>
-          <nav aria-label={t("lesson.contents")} className="mt-5 flex flex-wrap gap-x-5 lg:hidden">
+          <nav aria-label={t("lesson.contents")} className="mt-5 flex flex-wrap gap-x-5 lg:hidden print:hidden">
             {parts.map((part) => (
               <a key={part.id} href={`#${part.id}`} className="link inline-flex min-h-tap items-center">
                 {short(part.title)}
@@ -94,7 +94,7 @@ export function Lesson({ id, title, other, intro, parts, sources, names, childre
 
         {children}
 
-        <footer className="mt-24 border-t border-ink pt-8">
+        <footer className="mt-24 border-t border-ink pt-8 print:hidden">
           <div className="flex flex-wrap gap-4">
             <ButtonLink href={`/practice/${id}`} size="lg">
               {t("learn.practiceThisModule")}
