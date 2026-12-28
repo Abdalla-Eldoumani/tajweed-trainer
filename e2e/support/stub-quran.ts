@@ -31,7 +31,7 @@ export async function stubQuran(context: BrowserContext): Promise<void> {
 
   // Silence, so the player really plays.
   await context.route(
-    /https:\/\/(verses\.quran\.com|[^/]*\.quranicaudio\.com|audio\.qurancdn\.com|everyayah\.com|server16\.mp3quran\.net)\/.*/,
+    /https:\/\/(verses\.quran\.com|[^/]*\.quranicaudio\.com|audio\.qurancdn\.com|everyayah\.com|cdn\.mp3quran\.net)\/.*/,
     (route: Route) => route.fulfill({ path: fixture("silent.mp3"), contentType: "audio/mpeg" }),
   );
 }
