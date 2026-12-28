@@ -11,6 +11,7 @@ import waqfData from "@/data/content/waqf-symbols.json";
 import makharijData from "@/data/content/makharij.json";
 import { ayahCountForSurah, pageForVerse } from "./navigation";
 import type { LearningModule, SurahHeader } from "./types";
+import { fold } from "./utils";
 
 export type SearchResultKind = "surah" | "verse" | "module" | "rule" | "waqf-symbol";
 
@@ -22,16 +23,6 @@ export interface SearchResult {
   subtitle?: { en: string; ar?: string };
   // What a query is matched against, title included.
   haystack: string;
-}
-
-// Drops hamzas, vowel marks, accents and apostrophes, so a name typed the quick way still matches.
-function fold(text: string): string {
-  return text
-    .normalize("NFD")
-    .replace(/[\u0300-\u036F\u0610-\u061A\u0621\u0640\u064B-\u065F\u0670\u06D6-\u06ED'\u2018\u2019\u02BB-\u02BF]/g, "")
-    .replace(/\u0671/g, "\u0627")
-    .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x660))
-    .toLowerCase();
 }
 
 function haystack(...fields: (string | number | undefined)[]): string {
