@@ -20,4 +20,8 @@ describe("search", () => {
     expect(ids.length).toBeGreaterThan(0);
     expect(ids).toEqual(search(full).map((r) => r.id));
   });
+
+  it.each(["al-a'raf", "Al-A’raf", "al-araf"])("finds surah 7 for %s", (typed) => {
+    expect(search(typed)[0].title.en).toBe("7. Al-A'raf");
+  });
 });
