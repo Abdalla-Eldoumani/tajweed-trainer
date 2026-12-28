@@ -827,8 +827,8 @@ const translations: Record<string, { en: string; ar: string }> = {
     ar: "الأحكام وفق رواية حفص عن عاصم من طريق الشاطبية. قورنت بكتب التجويد، ولم يراجعها معلّم بعد.",
   },
   "settings.sources.rest": {
-    en: "Translations and tafsirs come from Quran.com, and the recitations from Quran.com and EveryAyah.",
-    ar: "الترجمات والتفاسير من Quran.com، والتلاوات من Quran.com وEveryAyah.",
+    en: "Translations and tafsirs come from Quran.com, the recitations from Quran.com and EveryAyah, and the one of Warsh from MP3Quran.",
+    ar: "الترجمات والتفاسير من Quran.com، والتلاوات من Quran.com وEveryAyah، وتلاوة ورش من MP3Quran.",
   },
   "settings.sources.all": { en: "Every source, with the books and their pages", ar: "كل المصادر، ومعها الكتب وصفحاتها" },
 
