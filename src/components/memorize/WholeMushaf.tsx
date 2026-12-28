@@ -36,7 +36,7 @@ export function WholeMushaf({ known }: { known: Set<string> }) {
     else if (view === "known") says.push(own === verses ? t("heart.knowAll") : t("heart.knowPart").replace("{n}", num(own)).replace("{verses}", count("verse", verses, true)));
     else if (view === "when") {
       says.push(last ? t("heart.lastOn").replace("{date}", dayName(last, lang)) : t("heart.never"));
-      if (due > 0) says.push(t("heart.dueHere").replace("{verses}", count("verse", due)));
+      if (due > 0) says.push(t("heart.dueHere").replace("{verses}", count("verse", due, true)));
     } else says.push(slips > 0 ? t("heart.slipsHere").replace("{mistakes}", count("mistake", slips)) : t("heart.noSlipsHere"));
     return says.join(" ");
   };
@@ -95,7 +95,7 @@ function Parts({ known, view, now }: { known: Set<string>; view: View; now: Date
     return t(split === "page" ? "heart.onlyPage" : `heart.${split}`).replace("{n}", num(n));
   };
   const says = ({ verses, known: own, due, slips }: Standing) => {
-    if (view === "when") return due > 0 ? t("heart.due").replace("{verses}", count("verse", due)) : t("heart.notDue");
+    if (view === "when") return due > 0 ? t("heart.due").replace("{verses}", count("verse", due, true)) : t("heart.notDue");
     if (view === "slips") return slips > 0 ? count("mistake", slips) : t("heart.noSlipsHere");
     return own === verses ? t("heart.allOf").replace("{verses}", count("verse", verses)) : t("heart.partOf").replace("{n}", num(own)).replace("{verses}", count("verse", verses, true));
   };
