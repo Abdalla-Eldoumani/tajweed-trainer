@@ -178,7 +178,7 @@ const translations: Record<string, { en: string; ar: string }> = {
   "practice.next": { en: "Next question", ar: "السؤال التالي" },
   "practice.finish": { en: "See how you did", ar: "انظر النتيجة" },
   "practice.score": { en: "You got {n} of {total} right.", ar: "أصبت في {n} من {total}." },
-  "practice.allRight": { en: "You got all {questions} right.", ar: "أصبت في {questions} كلها." },
+  "practice.allRight": { en: "You got all {questions} right.", ar: "أجبت عن {questions} دون أي خطأ." },
   "practice.again": { en: "Ten more", ar: "عشرة أخرى" },
   "practice.moreDue": { en: "Go over the rest", ar: "راجع الباقي" },
   "practice.others": { en: "Practise something else", ar: "تدرّب على شيء آخر" },
@@ -226,9 +226,9 @@ const translations: Record<string, { en: string; ar: string }> = {
   },
   "heart.hint.when": {
     en: "The longer you leave a verse, the paler its ink gets, until it's due.",
-    ar: "كلما تركت آية بهت حبرها، حتى يحين موعد مراجعتها.",
+    ar: "كلما طال عهدك بآية بهت حبرها، حتى يحين موعد مراجعتها.",
   },
-  "heart.hint.slips": { en: "The darker the ink, the more often you've slipped there.", ar: "كلما اشتدّ سواد الحبر كثرت أخطاؤك هناك." },
+  "heart.hint.slips": { en: "The darker the ink, the more often you've slipped there.", ar: "كلما كثرت أخطاؤك في موضع اشتدّ سواد حبره." },
   "heart.mapLabel": {
     en: "The pages of the mushaf. The arrow keys move over them, and Enter opens a page.",
     ar: "صفحات المصحف. تنتقل بينها بالأسهم، وتفتح الصفحة بمفتاح الإدخال.",
@@ -237,7 +237,7 @@ const translations: Record<string, { en: string; ar: string }> = {
   "heart.knowPart": { en: "You know {n} of its {verses}.", ar: "تحفظ منها {n} من {verses}." },
   "heart.knowAll": { en: "You know all of it.", ar: "تحفظها كاملة." },
   "heart.knowNone": { en: "You don't know any of it yet.", ar: "لا تحفظ منها شيئًا بعد." },
-  "heart.dueHere": { en: "{verses} due.", ar: "المستحق منها {verses}." },
+  "heart.dueHere": { en: "{verses} due.", ar: "حان موعد {verses} منها." },
   "heart.lastOn": { en: "You last went over it on {date}.", ar: "راجعتها آخر مرة في {date}." },
   "heart.never": { en: "You haven't gone over it yet.", ar: "لم تراجعها بعد." },
   "heart.slipsHere": { en: "{mistakes} so far.", ar: "لك فيها حتى الآن {mistakes}." },
@@ -257,8 +257,8 @@ const translations: Record<string, { en: string; ar: string }> = {
   "heart.onlyPage": { en: "Page {n}", ar: "صفحة {n}" },
   "heart.partOf": { en: "{n} of {verses}", ar: "{n} من {verses}" },
   "heart.allOf": { en: "all {verses}", ar: "كاملة، {verses}" },
-  "heart.due": { en: "{verses} due", ar: "المستحق {verses}" },
-  "heart.notDue": { en: "nothing due", ar: "لا شيء مستحق" },
+  "heart.due": { en: "{verses} due", ar: "حان موعد {verses}" },
+  "heart.notDue": { en: "nothing due", ar: "لم يحن موعد شيء منها" },
   "heart.others": { en: "Show the others too", ar: "أظهر الباقي أيضًا" },
   "heart.change": { en: "Add verses or take them away", ar: "إضافة آيات أو حذفها" },
   "heart.add": { en: "Add the verses you know", ar: "أضف ما تحفظه" },
@@ -290,7 +290,7 @@ const translations: Record<string, { en: string; ar: string }> = {
   "heart.learnNew": { en: "To learn a verse you don't know yet, take it {pieces} or {repeat}.", ar: "ولتحفظ آية جديدة، خذها {pieces} أو {repeat}." },
   "heart.learnNew.pieces": { en: "in pieces", ar: "قطعةً قطعة" },
   "heart.learnNew.repeat": { en: "repeat it", ar: "كرّرها" },
-  "heart.revise": { en: "Go over what's due", ar: "مراجعة المستحق" },
+  "heart.revise": { en: "Go over what's due", ar: "مراجعة ما حان موعده" },
   "heart.revise.line": {
     en: "Each verse when its time comes. You recite it, look, and say how it went.",
     ar: "كل آية في موعدها. تتلوها ثم تنظر وتقول كيف كان حفظك لها.",
@@ -312,7 +312,7 @@ const translations: Record<string, { en: string; ar: string }> = {
   "heart.test": { en: "Test yourself", ar: "اختبر نفسك" },
   "heart.test.line": {
     en: "Against the clock, and the words stay hidden until you've said whether you knew them.",
-    ar: "مع الوقت، وتبقى الكلمات مخفية حتى تقول هل ذكرتها.",
+    ar: "اختبار موقوت، وتبقى الكلمات مخفية حتى تقول هل ذكرتها.",
   },
   "heart.needVerse": {
     en: "This exercise uses the verses you know by heart, and there are none yet.",
@@ -431,7 +431,7 @@ const translations: Record<string, { en: string; ar: string }> = {
   "khatmah.onTime": { en: "You're on time.", ar: "أنت في الموعد." },
   "khatmah.ahead": { en: "You're {days} ahead.", ar: "أنت متقدم {days}." },
   "khatmah.behind": { en: "You're {days} behind.", ar: "أنت متأخر {days}." },
-  "khatmah.lastDay": { en: "That was for today, and there are {pages} to go.", ar: "كان ذلك اليوم، وبقيت {pages}." },
+  "khatmah.lastDay": { en: "That was for today, and there are {pages} to go.", ar: "كان الموعد اليوم، وبقيت {pages}." },
   "khatmah.amen": { en: "May Allah accept it.", ar: "تقبّل الله." },
   "progress.heart": { en: "You know {verses} by heart. {due}", ar: "تحفظ {verses}. {due}" },
   "progress.heartDue": { en: "To go over today: {n}.", ar: "ولمراجعة اليوم {n}." },
@@ -517,7 +517,7 @@ const translations: Record<string, { en: string; ar: string }> = {
 
   // On more than one page
   "common.next": { en: "Next", ar: "التالي" },
-  "common.markComplete": { en: "Mark as finished", ar: "علّم الدرس كمنتهٍ" },
+  "common.markComplete": { en: "Mark as finished", ar: "أنهيت هذا الدرس" },
   "common.completed": { en: "Finished", ar: "أنهيته" },
 
   // The player
@@ -530,7 +530,7 @@ const translations: Record<string, { en: string; ar: string }> = {
   "player.eachVerse": { en: "Play each verse {times}.", ar: "تشغيل كل آية {times}." },
   "player.stopAt": { en: "Stop {when}.", ar: "الإيقاف {when}." },
   "player.stop.never": { en: "at the end", ar: "في الآخر" },
-  "player.stop.minutes": { en: "in {n} minutes", ar: "بعد {n} دقيقة" },
+  "player.stop.minutes": { en: "in {minutes}", ar: "بعد {minutes}" },
   "player.stop.surah": { en: "at the end of this surah", ar: "في آخر هذه السورة" },
   "player.goOn": { en: "Go on to the next verse", ar: "الانتقال إلى الآية التالية" },
   "player.repeatRange": { en: "Repeat verse {from} to {to} {times}.", ar: "تكرار من الآية {from} إلى {to} {times}." },
@@ -655,14 +655,14 @@ const translations: Record<string, { en: string; ar: string }> = {
   "read.repeat": { en: "Repeat", ar: "التكرار" },
   "read.repeatVerses": {
     en: "Play verse {from} to {to}, each one {times}, with {gap} between them.",
-    ar: "شغّل من الآية {from} إلى {to}، كل آية {times}، وبينها {gap}.",
+    ar: "شغّل من الآية {from} إلى {to}، كل آية {times}، والفاصل بينها {gap}.",
   },
   "read.times.1": { en: "once", ar: "مرة" },
   "read.times.2": { en: "twice", ar: "مرتين" },
   "read.times.3": { en: "3 times", ar: "٣ مرات" },
   "read.times.5": { en: "5 times", ar: "٥ مرات" },
   "read.times.10": { en: "10 times", ar: "١٠ مرات" },
-  "read.gap.0": { en: "no pause", ar: "لا فاصل" },
+  "read.gap.0": { en: "no pause", ar: "لا شيء" },
   "read.gap.1": { en: "a second", ar: "ثانية" },
   "read.gap.2": { en: "2 seconds", ar: "ثانيتان" },
   "read.gap.4": { en: "4 seconds", ar: "٤ ثوانٍ" },
@@ -852,8 +852,8 @@ const translations: Record<string, { en: string; ar: string }> = {
   // The narration of Warsh
   "warsh.title": { en: "Another narration: Warsh", ar: "رواية أخرى: ورش" },
   "warsh.about": {
-    en: "Younes Souilass recites whole surahs in the narration of Warsh from Nafi‘. The mushaf and the lessons here are for Hafs from ‘Asim, so they don't match it.",
-    ar: "يونس سويلص يقرأ سورًا كاملة برواية ورش عن نافع. أما المصحف والدروس هنا فبرواية حفص عن عاصم، فلا تطابقها.",
+    en: "Younes Souilass recites 65 whole surahs in the narration of Warsh from Nafi‘. The mushaf and the lessons here are for Hafs from ‘Asim, so they don't match it.",
+    ar: "٦٥ سورة كاملة بصوت يونس اسويلص برواية ورش عن نافع. أما المصحف والدروس هنا فبرواية حفص عن عاصم، فلا تطابقها.",
   },
   "warsh.listenTo": { en: "Listen to {surah}.", ar: "استمع إلى {surah}." },
   "warsh.disclaimerTitle": { en: "A different narration", ar: "رواية مختلفة" },
@@ -865,7 +865,6 @@ const translations: Record<string, { en: string; ar: string }> = {
   "warsh.acknowledge": { en: "I understand", ar: "فهمت" },
   "warsh.cancel": { en: "Cancel", ar: "إلغاء" },
   "warsh.playSurah": { en: "Play {surah}", ar: "تشغيل {surah}" },
-  "warsh.notAvailable": { en: "There's no recording of this surah in this narration.", ar: "لا يوجد تسجيل لهذه السورة بهذه الرواية." },
   "warsh.surahSelectLabel": { en: "Choose a surah", ar: "اختر سورة" },
 };
 
