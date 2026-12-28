@@ -29,7 +29,7 @@ export function Head() {
         {t("nav.skip")}
       </a>
 
-      <header className="border-b border-ink max-md:text-[min(1.3125rem,5.6vw)]" style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}>
+      <header className="border-b border-ink print:hidden max-md:text-[min(1.3125rem,5.6vw)]" style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}>
         <div className="mx-auto flex h-14 max-w-page items-stretch px-4 sm:px-8 md:h-16">
           <Link href="/" className="me-6 flex items-center whitespace-nowrap font-bold lg:me-12">
             {/* The server renders English, and the stored language can be Arabic. */}
@@ -73,7 +73,7 @@ export function Head() {
 
       <nav
         aria-label={t("nav.main")}
-        className="fixed inset-x-0 bottom-0 z-40 flex justify-between border-t border-ink bg-paper px-[6px] text-[min(1.3125rem,5.6vw)] md:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 flex justify-between border-t border-ink bg-paper px-[6px] text-[min(1.3125rem,5.6vw)] md:hidden print:hidden"
         style={{ height: "var(--bar)", paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
       >
         {places.map(({ href, name, here }) => (
