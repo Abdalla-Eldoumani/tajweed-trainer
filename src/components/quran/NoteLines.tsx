@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, type CSSProperties, type RefObject } from "react";
+import { useEffect, useLayoutEffect, useMemo, useState, type CSSProperties, type RefObject } from "react";
 import type { PlacedNote } from "@/lib/verse-layout";
 import { cn } from "@/lib/utils";
 
@@ -47,16 +47,19 @@ function Bar({ xs, top }: { xs: number[]; top: number }) {
   return <i style={{ left: `${left}px`, top: `${top}px`, width: `${Math.max(...xs) - left + 1}px`, height: "1px" }} />;
 }
 
+const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
 /** Widths in the notes' own font, measured again once that font has loaded. */
 export function useMeasure(root: RefObject<HTMLElement | null>, noteSize: number): (text: string) => number {
   const [font, setFont] = useState<string | null>(null);
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (!root.current) return;
     const own = `500 ${noteSize}px ${getComputedStyle(root.current).fontFamily}`;
     let alive = true;
     const done = () => alive && setFont(own);
-    if (document.fonts?.load) document.fonts.load(own, "2 م").then(done, done);
-    else done();
+    // Usually it's here already, and then nothing is ever laid out by a guess.
+    if (!document.fonts?.load || document.fonts.check(own, "2 م")) done();
+    else document.fonts.load(own, "2 م").then(done, done);
     return () => {
       alive = false;
     };
@@ -66,6 +69,6 @@ export function useMeasure(root: RefObject<HTMLElement | null>, noteSize: number
     const context = font ? document.createElement("canvas").getContext("2d") : null;
     if (context && font) context.font = font;
     // Good enough for the frame before the font is known.
-    return (text: string) => (context ? context.measureText(text).width : text.length * noteSize * 0.42);
+    return (text: string) => (context ? context.measureText(text).width : text.length * noteSize * 0.35);
   }, [font, noteSize]);
 }
