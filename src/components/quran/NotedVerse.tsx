@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { useNear } from "@/hooks/useNear";
 import type { GlyphWord, InkedPart } from "@/lib/glyphs";
 import type { Inking } from "@/lib/page-font";
@@ -105,7 +105,7 @@ export function NotedVerse({
     <div ref={root} className={cn("q-verse", className)} data-reciting={lit !== null || undefined}>
       {near && <PageFont page={page} inkings={[inking]} />}
       {layout && (
-        <div dir="rtl" lang="ar" style={{ fontSize: `${layout.size}px` }}>
+        <div dir="rtl" lang="ar" style={{ "--wide": width, fontSize: `${layout.size}px` } as CSSProperties}>
           {layout.lines.map((line) => (
             <div key={line.start} className="q-line" style={{ height: `${line.height}px`, textAlign: align }}>
               {words.slice(line.start, line.start + line.words).map((word, i) => {
@@ -117,10 +117,11 @@ export function NotedVerse({
                     className={hidden ? "q-covered" : undefined}
                     page={page}
                     word={word}
-                    blank={!near || hidden}
+                    blank={hidden}
                     text={hidden ? undefined : texts?.[at]}
                     inking={inking}
-                    markup={drawn === "text" ? (markup?.[at] ?? texts?.[at]) : null}
+                    markup={drawn === "glyphs" ? null : (markup?.[at] ?? texts?.[at])}
+                    waiting={drawn === "waiting"}
                     space={i > 0 ? line.space : 0}
                     data-lit={at === lit || undefined}
                   />
