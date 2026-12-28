@@ -40,7 +40,8 @@ The site is drawn again from the first page to the last. Under every coloured le
 
 ### Fixed
 
-- The tafsir is back. Quran.com had moved it, and the panel said there was none for any verse. Every week a check asks for one of everything the site shows.
+- The tafsir is back. Quran.com had moved it, and the panel said there was none for any verse. Every week a check asks for one of everything the site shows and a recording by every reciter.
+- The recitation of Warsh plays again. Its files had moved to an address the site didn't allow, and pressing play did nothing. The list has the 65 surahs that were recorded instead of all 114.
 - 735 madds that are munfasil were called muttasil.
 - A run of days ends when it's broken. It used to stay until the next quiz.
 - The icon shows on an iPhone's home screen.
