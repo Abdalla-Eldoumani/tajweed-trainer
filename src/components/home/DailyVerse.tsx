@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { NotedVerse } from "@/components/quran/NotedVerse";
 import { PlayVerse } from "@/components/ui/PlayVerse";
@@ -18,25 +18,25 @@ import type { SurahHeader } from "@/lib/types";
 
 const INDEX = surahIndex as SurahHeader[];
 
-function dayOfYear(d: Date): number {
-  const start = new Date(d.getFullYear(), 0, 0);
-  return Math.floor((d.getTime() - start.getTime()) / 86_400_000);
+function verseOfToday(): string {
+  const now = new Date();
+  const day = Math.floor((now.getTime() - new Date(now.getFullYear(), 0, 0).getTime()) / 86_400_000);
+  return DAILY_VERSES[day % DAILY_VERSES.length];
 }
+const never = () => () => {};
 
 export function DailyVerse() {
   const { t, lang, isAr } = useTranslation();
   const { settings } = useSettings();
-  const [verseKey, setVerseKey] = useState<string | null>(null);
+  // Only the browser knows what day it is. The page was built on another one.
+  const verseKey = useSyncExternalStore(never, verseOfToday, () => null);
   const small = useSmall();
-
-  // After mount, because the page was built on some other day.
-  useEffect(() => setVerseKey(DAILY_VERSES[dayOfYear(new Date()) % DAILY_VERSES.length]), []);
 
   const verse = useMemo(() => (verseKey ? quotedVerse(verseKey) : undefined), [verseKey]);
   const [surah, ayah] = (verseKey ?? "0:0").split(":").map(Number);
   // The last glyph is the verse's number.
   const lit = useLitWord(surah, ayah, (verse?.words.length ?? 0) - 1);
-  if (!verse) return null;
+  if (!verse) return <div className={WHOLE_HEIGHT} />;
 
   const name = INDEX[surah - 1];
   const reciter = getRecitation(settings.reciter);
@@ -53,6 +53,7 @@ export function DailyVerse() {
           max={128}
           noteSize={small ? 17 : 20}
           notes={isInked}
+          first
           spread
           drop
           lit={lit}
@@ -72,5 +73,6 @@ export function DailyVerse() {
   );
 }
 
-// Room for the tallest of the verses, so the page under it stays where it is.
-const HEIGHT = "flex min-h-[26rem] flex-col justify-center py-4 sm:min-h-[20rem]";
+// Room for nearly all of the verses, so the page under them stays where it is. The second is with the row under it.
+const HEIGHT = "flex min-h-[26rem] flex-col justify-center py-4 lg:min-h-[20rem]";
+const WHOLE_HEIGHT = "h-[36.7rem] sm:h-[32.25rem] lg:h-[22.75rem]";
