@@ -34,7 +34,7 @@ export function Section({ id, title, other, nested, children }: SectionProps) {
   const Heading = nested ? "h3" : "h2";
   return (
     <section id={id} className={cn("scroll-mt-6", nested ? "mt-10 sm:mt-12" : "mt-14 sm:mt-20")}>
-      <div className="mb-3 flex flex-wrap items-baseline gap-x-6">
+      <div className="mb-3 flex flex-wrap items-baseline gap-x-6 print:break-after-avoid">
         <Heading className={cn("font-bold", nested ? "text-h3" : "text-h2")}>{curly(title)}</Heading>
         {other && (
           <span className="text-h3 text-soft" lang={isAr ? "en" : "ar"} dir={isAr ? "ltr" : "rtl"}>
@@ -73,7 +73,7 @@ export function LetterName({ letter }: { letter: ArabicLetter }) {
 export function Letters({ letters, ink, bare }: { letters: ArabicLetter[]; ink?: Ink; /** Under a title that already says what they are. */ bare?: boolean }) {
   const { t } = useTranslation();
   return (
-    <div className={bare ? undefined : "mt-6"}>
+    <div className={cn("print:break-inside-avoid", !bare && "mt-6")}>
       {!bare && <h4 className="font-bold">{t("module.letters")}</h4>}
       <ul className="flex flex-wrap gap-x-7 gap-y-3">
         {letters.map((letter) => (
