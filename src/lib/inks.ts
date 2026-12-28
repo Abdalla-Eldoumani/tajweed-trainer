@@ -89,12 +89,14 @@ export const PAPERS: Record<Theme, Paper> = {
 
 export const THEMES = Object.keys(PAPERS) as Theme[];
 
-/** The variables the stylesheet uses, one block for each paper. */
+function variables(theme: Theme): string {
+  const p = PAPERS[theme];
+  const inks = INKS.map((ink) => `--letter-${ink}:${p.letters[ink]};--note-${ink}:${p.notes[ink]}`).join(";");
+  return `{color-scheme:${p.dark ? "dark" : "light"};--paper:${p.paper};--wash:${p.wash};--ink:${p.ink};--soft:${p.soft};--line:${p.line};${inks}}`;
+}
+
+/** The variables the stylesheet uses, one block for each paper. What comes out of a printer is white. */
 export function papersCss(): string {
-  return THEMES.map((theme) => {
-    const p = PAPERS[theme];
-    const inks = INKS.map((ink) => `--letter-${ink}:${p.letters[ink]};--note-${ink}:${p.notes[ink]}`).join(";");
-    const selector = theme === "vellum" ? `:root,[data-theme=${theme}]` : `[data-theme=${theme}]`;
-    return `${selector}{color-scheme:${p.dark ? "dark" : "light"};--paper:${p.paper};--wash:${p.wash};--ink:${p.ink};--soft:${p.soft};--line:${p.line};${inks}}`;
-  }).join("");
+  const papers = THEMES.map((theme) => `${theme === "vellum" ? ":root," : ""}[data-theme=${theme}]${variables(theme)}`);
+  return `${papers.join("")}@media print{[data-theme]${variables("vellum")}}`;
 }
